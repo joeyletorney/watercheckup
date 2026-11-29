@@ -24,7 +24,8 @@ function source(rel: string) {
 test('pitcher unique title plus WaterCheckup suffix stays near 60 characters', () => {
   const title = CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'].title;
   assert.equal(title, 'Best Water Filter Pitchers 2026: Lab-Tested Picks');
-  assert.ok(`${title} | WaterCheckup`.length <= 64, `${title} | WaterCheckup`.length);
+  const withSuffix = `${title} | WaterCheckup`;
+  assert.ok(withSuffix.length <= 64, `full title is ${withSuffix.length} chars: ${withSuffix}`);
   assert.doesNotMatch(title, /anker/i);
 });
 
