@@ -28,6 +28,7 @@ const PRODUCT_IDS = {
   clearlyFiltered: 9,
   zeroWater: 10,
   sk99: 23,
+  pd1000: 27,
 } as const;
 
 export type FilterConcerns = {
@@ -209,9 +210,15 @@ function reasonForProduct(
       reason: `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise.`,
     };
   }
+  if (id === PRODUCT_IDS.pd1000) {
+    return {
+      badge: 'ALT UNDER-SINK RO',
+      reason: `Frizzlife PD1000-TAM4 is a tankless 1000 GPD under-sink RO with a TAM4 remineralization stage. NSF/ANSI 372 (lead-free materials); reduction claims are tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. For ${cityName} it is an alternative to Waterdrop/AquaTru when this report includes ${summary || 'dissolved contaminants'}.`,
+    };
+  }
   return {
     badge: 'DIRECT-CONNECT CARBON',
-    reason: `Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42, 53, and 372 and uses the existing cold-water faucet. For ${cityName} it fits ${summary || 'chlorine, DBPs, or lead at the tap'} when you do not want an RO drain. It does not soften water or reduce dissolved salts.`,
+    reason: `Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 and uses the existing cold-water faucet. For ${cityName} it fits ${summary || 'chlorine, DBPs, or lead at the tap'} when you do not want an RO drain. It does not soften water or reduce dissolved salts.`,
   };
 }
 
@@ -221,6 +228,7 @@ function productIdsForConcerns(concerns: FilterConcerns): number[] {
     if (concerns.hasPfas) ids.push(PRODUCT_IDS.clearlyFiltered);
     else if (concerns.hasLead) ids.push(PRODUCT_IDS.zeroWater);
     else ids.push(PRODUCT_IDS.sk99);
+    ids.push(PRODUCT_IDS.pd1000);
     return ids;
   }
   if (concerns.hasLead) {
@@ -275,7 +283,7 @@ export function picksForCityProfile(
       buyLabel: buy.label,
       img: typeof product.img === 'string' ? product.img : undefined,
     });
-    if (picks.length >= 3) break;
+    if (picks.length >= 4) break;
   }
 
   return { concerns, certs, picks };

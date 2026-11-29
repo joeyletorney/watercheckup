@@ -67,6 +67,8 @@ import { HowToTestYourWater } from '@/components/HowToTestYourWater';
 import { WellVsCityTesting } from '@/components/WellVsCityTesting';
 import { buildWellVsCityTestingGuide } from '@/lib/well-vs-city-testing';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { FRIZZLIFE_PD1000_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { WaterSearch } from '@/components/WaterSearch';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 
@@ -108,8 +110,9 @@ function getPfasData(pwsid: string) {
 }
 
 const RO_PICKS = [
-
-  { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: "https://www.frizzlife.com/products/sk99-new", amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless under-sink RO — NSF 42/53/58/372. Top pick for PFAS, lead, and dissolved contaminants. Confirm the live listing before you buy.', link: WATERDROP_G3P600_URL, amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20', badge: 'UNDER-SINK RO' },
+  { product: 'Frizzlife PD1000-TAM4', brand: 'Frizzlife', price: 'Check current price', reason: 'Tankless 1000 GPD under-sink RO with TAM4 remineralization. NSF/ANSI 372; tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. Alternative to Waterdrop, not a replacement top pick.', link: FRIZZLIFE_PD1000_URL, amazon: '', badge: 'ALT UNDER-SINK RO' },
+  { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 

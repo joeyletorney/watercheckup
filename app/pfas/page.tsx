@@ -9,6 +9,7 @@ import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data'
 import { PFAS_PAGE_FAQS } from '@/lib/faq-pfas';
 import { PFAS_SEO_DESCRIPTION, PFAS_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
+import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 
 export const metadata: Metadata = {
   title: PFAS_SEO_TITLE,
@@ -95,6 +96,7 @@ const FILTERS: FilterPick[] = [
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     cert: "Check exact model performance data",
     amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    directLink: FRIZZLIFE_SK99_URL,
   },
   {
     rank: 3,

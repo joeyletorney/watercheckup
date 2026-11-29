@@ -24,6 +24,7 @@ import { HowToTestYourWater } from "@/components/HowToTestYourWater";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
 import { amazonDpUrl } from "@/lib/amazon-affiliate";
+import { FRIZZLIFE_SK99_URL } from "@/lib/frizzlife-links";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -69,7 +70,7 @@ const RO_PICKS = [
     price: "Check current price",
     reason:
       "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    link: "https://www.frizzlife.com/products/sk99-new",
+    link: FRIZZLIFE_SK99_URL,
     amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
     badge: "DIRECT-CONNECT CARBON",
   },

@@ -89,7 +89,12 @@ test('next-step CTA offers ZIP, quiz, and tracked affiliate product links', () =
   assert.ok(picks.some((p) => p.destination === 'direct' && p.href.includes('ref=anbyjkqb')));
 
   const wholeHouse = conversionPicksFor('wholeHouse');
-  assert.ok(wholeHouse.every((p) => /whole|WH-|WGB32B|WHF3T/i.test(`${p.product} ${p.reason}`)));
+  assert.ok(wholeHouse.every((p) => /whole|WH-|WGB32B|WHF3T|JG40|sediment/i.test(`${p.product} ${p.reason}`)));
+  const frizzlife = wholeHouse.find((p) => p.brand === 'Frizzlife');
+  assert.ok(frizzlife);
+  assert.match(frizzlife.product, /JG40-100/);
+  assert.equal(frizzlife.destination, 'direct');
+  assert.match(frizzlife.href, /awin1\.com\/cread\.php|frizzlife\.com\/products\/jg40-100/);
 });
 
 test('high-engagement routes and shopping guides include the conversion next-step block', () => {

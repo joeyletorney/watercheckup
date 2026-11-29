@@ -2,6 +2,12 @@ import type { TopPickRow } from '@/app/blog/post-types';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { attachProductImages } from '@/lib/filter-product-images';
 import { WATERDROP_G3P600_URL, WATERDROP_PT07_URL } from '@/lib/waterdrop-buy';
+import {
+  FRIZZLIFE_JG40_URL,
+  FRIZZLIFE_MK99_URL,
+  FRIZZLIFE_PD1000_URL,
+  FRIZZLIFE_SK99_URL,
+} from '@/lib/frizzlife-links';
 
 const WATERDROP_RO = WATERDROP_G3P600_URL;
 const AMAZON = 'watercheckup-20';
@@ -63,7 +69,7 @@ export const TOP_LEAD: TopPickRow[] = [
     brand: "Frizzlife",
     price: "Check current price",
     reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    link: "https://www.frizzlife.com/products/sk99-new",
+    link: FRIZZLIFE_SK99_URL,
     amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
     badge: "DIRECT-CONNECT CARBON",
   },
@@ -81,7 +87,7 @@ export const TOP_LEAD: TopPickRow[] = [
     brand: 'Frizzlife',
     price: 'Check current price',
     reason: 'Under-sink carbon (not RO). NSF/ANSI 53 for lead — installs in minutes.',
-    link: 'https://www.frizzlife.com/products/mk99',
+    link: FRIZZLIFE_MK99_URL,
     amazon: `https://www.amazon.com/dp/B07MFYQBTX?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
   },
@@ -89,8 +95,8 @@ export const TOP_LEAD: TopPickRow[] = [
     product: 'Frizzlife SK99-NEW',
     brand: 'Frizzlife',
     price: '~$126',
-    reason: 'IAPMO certified to NSF/ANSI 42, 53, and 372. Dual-stage under-sink carbon without RO waste water.',
-    link: 'https://www.frizzlife.com/products/sk99-new',
+    reason: 'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect under-sink carbon without RO waste water. Confirm the live listing’s reduction claims.',
+    link: FRIZZLIFE_SK99_URL,
     amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
   },
@@ -156,7 +162,7 @@ export const TOP_PFAS: TopPickRow[] = [
     brand: "Frizzlife",
     price: "Check current price",
     reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    link: "https://www.frizzlife.com/products/sk99-new",
+    link: FRIZZLIFE_SK99_URL,
     amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
     badge: "DIRECT-CONNECT CARBON",
   },
@@ -179,11 +185,11 @@ export const TOP_PFAS: TopPickRow[] = [
     badge: "UNDER-SINK RO",
   },
   {
-    product: 'Frizzlife PD1000-TAM4 + MWT3 / IMC-1 Bundle',
+    product: 'Frizzlife PD1000-TAM4',
     brand: 'Frizzlife',
     price: 'Check current price',
-    reason: 'Certified NSF/ANSI 372 (lead-free). Third-party tested to NSF/ANSI 42/53/58 methods — not NSF 58 certified. 1000 GPD tankless RO.',
-    link: 'https://www.frizzlife.com/products/pd1000-tam4',
+    reason: 'Tankless 1000 GPD under-sink RO with TAM4 remineralization. NSF/ANSI 372 (lead-free materials). Performance data is tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. Alternative to Waterdrop/AquaTru, not a replacement top pick.',
+    link: FRIZZLIFE_PD1000_URL,
     amazon: '',
     badge: 'UNDER-SINK RO',
   },
@@ -246,8 +252,8 @@ export const TOP_UNDERSINK: TopPickRow[] = [
     product: 'Frizzlife SK99-NEW',
     brand: 'Frizzlife',
     price: '~$126',
-    reason: 'IAPMO certified to NSF/ANSI 42, 53, and 372. Quick-change carbon — not NSF 401.',
-    link: 'https://www.frizzlife.com/products/sk99-new',
+    reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58.',
+    link: FRIZZLIFE_SK99_URL,
     amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
   },
@@ -256,7 +262,7 @@ export const TOP_UNDERSINK: TopPickRow[] = [
     brand: 'Frizzlife',
     price: 'Check current price',
     reason: 'Best-value under-sink carbon — NSF 53 lead; under 2-minute install.',
-    link: 'https://www.frizzlife.com/products/mk99',
+    link: FRIZZLIFE_MK99_URL,
     amazon: `https://www.amazon.com/dp/B07MFYQBTX?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
   },
@@ -353,6 +359,16 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
     link: 'https://www.waterdropfilter.com/products/whole-house-water-filter-for-tap-water-wd-whf3t-pg?ref=anbyjkqb',
     amazon: '',
     badge: 'WHOLE HOUSE',
+  },
+  {
+    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
+    brand: 'Frizzlife',
+    price: 'Check current price',
+    reason:
+      'Reusable 40/100 micron spin-down sediment pre-filter with a pressure gauge. Captures sand, rust, and debris at the main line — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems, not a substitute for them.',
+    link: FRIZZLIFE_JG40_URL,
+    amazon: '',
+    badge: 'SEDIMENT PRE-FILTER',
   },
 ];
 
@@ -622,8 +638,8 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       brand: 'Frizzlife',
       price: '~$126',
       reason:
-        'IAPMO certified to NSF/ANSI 42, 53, and 372. Direct-connect carbon — no RO drain. Best budget under-sink when you do not need RO.',
-      link: 'https://www.frizzlife.com/products/sk99-new',
+        'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect carbon — no RO drain. Best budget under-sink when you do not need RO.',
+      link: FRIZZLIFE_SK99_URL,
       amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
       badge: 'BEST BUDGET',
     },

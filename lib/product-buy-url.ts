@@ -9,6 +9,7 @@ import {
   WATERDROP_G3P600_URL,
   WATERDROP_PT07_URL,
 } from '@/lib/waterdrop-buy';
+import { frizzlifeUrlForName, isFrizzlifeBrand, isFrizzlifeProductName } from '@/lib/frizzlife-links';
 
 export type ProductBuyLink = { href: string; label: string; destination: 'direct' | 'amazon' };
 
@@ -36,6 +37,11 @@ export function resolveProductBuyLink(input: {
     if (directLink && /waterdropfilter\.com/i.test(directLink) && !isAmazonSearch(directLink)) {
       return { href: appendWaterdropRef(directLink), label: 'Check price at Waterdrop →', destination: 'direct' };
     }
+  }
+
+  if (isFrizzlifeBrand(brand ?? '') || isFrizzlifeProductName(name)) {
+    const href = frizzlifeUrlForName(name, directLink);
+    if (href) return { href, label: 'Check price at FrizzLife →', destination: 'direct' };
   }
 
   const preferredAmazon = preferredAmazonPurchaseUrl(amazon);

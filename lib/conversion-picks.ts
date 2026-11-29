@@ -1,6 +1,7 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import type { AffiliateDestination } from '@/lib/affiliate-tracking';
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
 
 export type ConversionPick = {
   product: string;
@@ -54,6 +55,13 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
     brand: 'Waterdrop',
     reason: 'NSF 372 whole-house carbon with transparent housings and a pressure gauge.',
     href: WATERDROP_DIRECT_BY_ID[34] ?? WATERDROP_G3P600_URL,
+    destination: 'direct',
+  },
+  {
+    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
+    brand: 'Frizzlife',
+    reason: 'Reusable whole-house sediment pre-filter (40/100 micron). Not a chlorine or PFAS carbon system.',
+    href: FRIZZLIFE_JG40_URL,
     destination: 'direct',
   },
 ];

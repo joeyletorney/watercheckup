@@ -58,6 +58,9 @@ const IMG_BY_PRODUCT_KEY: Record<string, string> = {
   'aquatru under-sink ro': IMG_BY_ASIN.B0GGTSFZMY,
   'waterdrop d6': IMG_BY_ASIN.B08746G2XX,
   'frizzlife pd1000-tam4': IMG_BY_ASIN.B083DFW1QS,
+  'frizzlife pd1000-tam4 + mwt3 / imc-1 bundle': IMG_BY_ASIN.B083DFW1QS,
+  'frizzlife jg40-100 spin-down pre-filter':
+    'https://cdn.shopify.com/s/files/1/0159/8429/5990/files/2025-02-08_10.49.31_2x_23f27bd4-03d6-4d06-9132-e0a89206037f.png?v=1741059378',
   'waterdrop k19-s countertop ro': IMG_BY_ASIN.B0BHQRNGZ8,
   'aquatru classic': IMG_BY_ASIN.B0CQS3HQ8F,
   'frizzlife sk99': IMG_BY_ASIN.B08NDYVZV5,

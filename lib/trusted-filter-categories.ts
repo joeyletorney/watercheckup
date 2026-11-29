@@ -50,7 +50,7 @@ export const TRUSTED_FILTER_CATEGORIES: TrustedFilterCategory[] = [
     label: 'Best whole-house',
     accent: '#34d399',
     summary: 'Every tap and shower — carbon & sediment',
-    productIds: [32, 19, 33],
+    productIds: [32, 19, 33, 48],
   },
   {
     id: 'shower',

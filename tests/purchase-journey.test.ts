@@ -20,8 +20,8 @@ test('all 24 quiz paths respect installation limits and give one coherent primar
     }
     if (concern === 'taste') assert.match(rec.title, /Pitcher/);
     assert.equal(rec.title, rec.alts[0].product);
-    assert.equal(rec.alts.length, 2);
-    assert.equal(new Set(rec.alts.map(p => p.product)).size, 2);
+    assert.ok(rec.alts.length >= 2 && rec.alts.length <= 3);
+    assert.equal(new Set(rec.alts.map(p => p.product)).size, rec.alts.length);
     for (const pick of rec.alts) {
       assert.doesNotMatch(pick.product, /K19|Whole House/);
       assert.equal(new URL(pick.link).protocol, 'https:');

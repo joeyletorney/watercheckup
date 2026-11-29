@@ -683,7 +683,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'How to Choose'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Decision guide: '),
-        'If you have multiple contaminants (PFAS + lead + nitrates + arsenic): under-sink RO (Waterdrop G3P600, about $399) is the most comprehensive solution. If you are a renter and cannot install under-sink: AquaTru Classic (~$380) or Clearly Filtered pitcher (~$90; NSF 42/372, PFAS figures from published lab tests). If you want under-sink without RO: Frizzlife SK99-NEW (~$126, IAPMO 42/53/372) or Epic Smart Shield (check current price). Always verify the specific certification for PFAS — not all systems are certified even if they advertise PFAS removal.'
+        'If you have multiple contaminants (PFAS + lead + nitrates + arsenic): under-sink RO (Waterdrop G3P600, about $399) is the most comprehensive solution. If you are a renter and cannot install under-sink: AquaTru Classic (~$380) or Clearly Filtered pitcher (~$90; NSF 42/372, PFAS figures from published lab tests). If you want under-sink without RO: Frizzlife SK99-NEW (~$126, IAPMO 42/53) or Epic Smart Shield (check current price). Always verify the specific certification for PFAS — not all systems are certified even if they advertise PFAS removal.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How to Know If You Have PFAS in Your Water'),
