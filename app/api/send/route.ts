@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { AMAZON_ASSOCIATE_TAG } from '@/lib/amazon-affiliate';
 import { syncContactToBrevoAsync } from '@/lib/brevo-sync';
 import { getOrCreateWatercheckupAudienceId, resendRequest } from '../newsletter/resend-audience';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
-const TAG = process.env.AMAZON_AFFILIATE_TAG || 'watercheckup-20';
+const TAG = AMAZON_ASSOCIATE_TAG;
 
 async function addContact(apiKey: string, email: string, city: string, pwsid: string, alertOptIn: boolean) {
   try {

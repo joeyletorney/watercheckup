@@ -1,4 +1,6 @@
-export const AMAZON_TAG = 'watercheckup-20';
+import { AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
+
+export const AMAZON_TAG = AMAZON_ASSOCIATE_TAG;
 
 export type Product = {
   name: string;
@@ -494,7 +496,8 @@ function formatInline(text: string): string {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
-      '<a href="$2" style="color:#0891b2;font-weight:600;text-decoration:underline">$1</a>'
+      (_match, label: string, href: string) =>
+        `<a href="${withAmazonAssociateTag(href)}" style="color:#0891b2;font-weight:600;text-decoration:underline">${label}</a>`
     );
 }
 
@@ -506,14 +509,14 @@ function blocksHtml(text: string, style: string): string {
 }
 
 function productUrl(product: Product): string {
-  if (product.url) return product.url;
+  if (product.url) return withAmazonAssociateTag(product.url);
   return `https://www.amazon.com/s?k=${encodeURIComponent(product.search)}&tag=${AMAZON_TAG}`;
 }
 
 function buttonsHtml(buttons: IssueLink[]): string {
   if (!buttons.length) return '';
   const links = buttons.map((b) => (
-    `<a href="${b.url}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:6px;color:#0f172a;text-decoration:none;font-size:12px;font-weight:700;margin:0 8px 8px 0">${b.label} →</a>`
+    `<a href="${withAmazonAssociateTag(b.url)}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:6px;color:#0f172a;text-decoration:none;font-size:12px;font-weight:700;margin:0 8px 8px 0">${b.label} →</a>`
   )).join('');
   return `<div style="margin-top:12px">${links}</div>`;
 }
