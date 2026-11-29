@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -10,7 +11,7 @@ const TOP_3_PITCHER = [
     brand: 'Clearly Filtered',
     price: '~$90',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Ideal for NYC renters without under-sink install.',
-    link: 'https://clearlyfiltered.com/products/clean-water-pitcher',
+    link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
     badge: 'BEST FOR NYC RENTERS',
   },

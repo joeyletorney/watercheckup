@@ -108,7 +108,6 @@ const FILTERS: FilterPick[] = [
     badgeColor: '#059669',
     why: 'NSF/ANSI 42 and 372 certified. Broader lead-reduction figures are published lab tests, not NSF listings — a practical option if you cannot install under-sink RO.',
     cert: 'NSF/ANSI 42, 372 (lab tests cover broader claims)',
-    directLink: 'https://clearlyfiltered.com/products/clean-water-pitcher',
     amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20',
   },
   {

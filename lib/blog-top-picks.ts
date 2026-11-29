@@ -1,4 +1,5 @@
 import type { TopPickRow } from '@/app/blog/post-types';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { attachProductImages } from '@/lib/filter-product-images';
 import { WATERDROP_G3P600_URL, WATERDROP_PT07_URL } from '@/lib/waterdrop-buy';
 
@@ -218,7 +219,7 @@ export const TOP_PFAS: TopPickRow[] = [
     brand: 'Clearly Filtered',
     price: '~$90',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
-    link: 'https://clearlyfiltered.com/products/clean-water-pitcher',
+    link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
     badge: 'PITCHER',
   },
@@ -283,7 +284,7 @@ export const TOP_PITCHER: TopPickRow[] = [
     brand: 'Clearly Filtered',
     price: '~$90',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
-    link: 'https://clearlyfiltered.com/products/clean-water-pitcher',
+    link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
     badge: 'PITCHER',
   },
@@ -560,7 +561,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       price: '~$90',
       reason:
         'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
-      link: 'https://clearlyfiltered.com/products/clean-water-pitcher',
+      link: amazonDpUrl('B0DFC22BHT'),
       amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
       badge: 'BROADER LAB TESTS',
     },

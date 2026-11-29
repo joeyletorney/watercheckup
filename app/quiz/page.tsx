@@ -13,12 +13,11 @@ import { trackEvent } from '@/lib/track-event';
 import { getQuizRecommendation as getRec, type QuizPick as AltPick } from '@/lib/quiz-recommendations';
 
 function showBuyDirectForBrand(brand: string) {
-  return brand === 'Waterdrop' || brand === 'Clearly Filtered';
+  return brand === 'Waterdrop';
 }
 
 function directBuyLabelForBrand(brand: string) {
   if (brand === 'Waterdrop') return 'Waterdrop.com →';
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
   return 'Buy Direct →';
 }
 

@@ -1,10 +1,12 @@
 /** Public evidence links; purchase destinations are kept separately. */
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
+
 export const GUIDE_SOURCES = {
   epaLead: 'https://www.epa.gov/water-research/consumer-tool-identifying-point-use-and-pitcher-filters-certified-reduce-lead',
   cdc: 'https://www.cdc.gov/drinking-water/prevention/about-choosing-home-water-filters.html',
   brita: 'https://www.brita.com/products/brita-elite-replacement-filters/',
   britaPds: 'https://www.brita.com/support/performance-data/brita-elite/',
-  clearlyFiltered: 'https://clearlyfiltered.com/pages/pitcher-performance-data',
+  clearlyFiltered: amazonDpUrl('B0DFC22BHT'),
   clearlyFilteredPds: 'https://cdn.shopify.com/s/files/1/1011/0318/files/Clearly_Filtered_Performance_Data_Sheet_Final_05_26_26_0133.pdf?v=1779825325',
   zeroWater: 'https://zerowater.com/pages/results',
   pur: 'https://www.pur.com/shop/pitchers/11-cup-pitcher-ppt111/',

@@ -106,7 +106,6 @@ const FILTERS: FilterPick[] = [
     badgeColor: '#059669',
     why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Best no-install option for renters or anyone who can\'t install an under-sink system.',
     cert: 'NSF/ANSI 42, 372 (lab tests cover broader claims)',
-    directLink: 'https://clearlyfiltered.com/products/clean-water-pitcher',
     amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20',
   },
 ];
