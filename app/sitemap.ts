@@ -48,6 +48,8 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '',              priority: 1.0, changeFreq: 'daily'   as const },
     { path: '/about',        priority: 0.5, changeFreq: 'monthly' as const },
     { path: '/about/joe-letorney', priority: 0.55, changeFreq: 'monthly' as const },
+    { path: '/press',        priority: 0.6,  changeFreq: 'monthly' as const },
+    { path: '/widget',       priority: 0.5,  changeFreq: 'monthly' as const },
     { path: '/contact',      priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/privacy',      priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/terms',        priority: 0.35, changeFreq: 'yearly'  as const },
