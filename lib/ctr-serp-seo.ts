@@ -54,9 +54,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Aquasana vs Waterdrop in 2026: G3P600 is the current buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
   },
   '/water/gaithersburg': {
-    title: 'Gaithersburg Water Quality & Testing (City vs Well)',
+    title: 'Gaithersburg MD Water Quality & Testing (2026 Report)',
     description:
-      'Free Gaithersburg water quality report by ZIP code. Gaithersburg well water testing vs WSSC city, water testing Gaithersburg MD, Maryland-certified labs.',
+      'Free Gaithersburg water quality report. Gaithersburg well water testing vs city, water testing Gaithersburg MD options, and filters for treatment.',
   },
   '/water/san-antonio': {
     title: 'San Antonio Water Quality: PFAS & Contamination 2026',
