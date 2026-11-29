@@ -1,4 +1,7 @@
 import { AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
+import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
+
+export { EARLY_2027_ISSUE_OVERRIDES };
 
 export const AMAZON_TAG = AMAZON_ASSOCIATE_TAG;
 
@@ -476,6 +479,7 @@ WaterCheckup
 export const ISSUE_OVERRIDES: Record<string, Issue> = {
   '2026-11-30': HOLIDAY_NOV30,
   '2026-12-07': HOLIDAY_DEC7,
+  ...EARLY_2027_ISSUE_OVERRIDES,
 };
 
 export function weeksSinceEpoch(date: Date): number {
@@ -483,7 +487,7 @@ export function weeksSinceEpoch(date: Date): number {
   return Math.floor((date.getTime() - epoch.getTime()) / (7 * 24 * 60 * 60 * 1000));
 }
 
-/** Everyone gets the same issue this week — rotates automatically each Monday. Holiday dates are one-off overrides and do not change the 16-week modulus. */
+/** Everyone gets the same issue this week — rotates automatically each Monday. Dated overrides (holiday editions and the early-2027 series) do not change the 16-week modulus. */
 export function getCurrentIssue(now: Date = new Date()): Issue {
   const override = ISSUE_OVERRIDES[now.toISOString().slice(0, 10)];
   if (override) return override;

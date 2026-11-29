@@ -6,6 +6,7 @@ import { NextRequest } from 'next/server';
 import {
   AMAZON_TAG,
   buildWeeklyHtml,
+  EARLY_2027_ISSUE_OVERRIDES,
   getCurrentIssue,
   HOLIDAY_DEC7,
   HOLIDAY_NOV30,
@@ -16,16 +17,18 @@ import {
 import { AMAZON_ASSOCIATE_TAG } from '../lib/amazon-affiliate';
 import { GET } from '../app/api/newsletter/weekly/route';
 import { POST as subscribe } from '../app/api/newsletter/subscribe/route';
+import { buildStateRankingRows } from '../lib/water-rankings';
 
 function monday(isoDate: string): Date {
   return new Date(`${isoDate}T14:00:00.000Z`);
 }
 
-test('ISSUES stays a 16-week rotation and holiday overrides are date-keyed, not appended', () => {
+test('ISSUES stays a 16-week rotation and dated overrides are keyed, not appended', () => {
   assert.equal(ISSUES.length, 16);
   assert.equal(ISSUE_OVERRIDES['2026-11-30'], HOLIDAY_NOV30);
   assert.equal(ISSUE_OVERRIDES['2026-12-07'], HOLIDAY_DEC7);
-  assert.equal(Object.keys(ISSUE_OVERRIDES).length, 2);
+  assert.equal(Object.keys(EARLY_2027_ISSUE_OVERRIDES).length, 12);
+  assert.equal(Object.keys(ISSUE_OVERRIDES).length, 14);
 });
 
 test('getCurrentIssue returns holiday editions on 2026-11-30 and 2026-12-07', () => {
@@ -34,16 +37,57 @@ test('getCurrentIssue returns holiday editions on 2026-11-30 and 2026-12-07', ()
   assert.equal(getCurrentIssue(monday('2026-11-30')).subject, 'Holiday prices on water systems — a note from Joe');
 });
 
-test('getCurrentIssue keeps the existing rotation on other Mondays', () => {
+const SEND_SCHEDULE: [string, string][] = [
+  ['2026-11-30', 'Holiday prices on water systems — a note from Joe'],
+  ['2026-12-07', 'Last call on holiday water-system prices — plus a note on gifts'],
+  ['2026-12-14', 'That filter in your fridge? Check the date'],
+  ['2026-12-21', 'The 20°F night that floods basements'],
+  ['2026-12-28', 'Why your skin itches every January'],
+  ['2027-01-04', 'Is your water heater set to "bacteria"?'],
+  ['2027-01-11', 'Your $400 coffee maker has a $12 problem'],
+  ['2027-01-18', 'The one glass of water you can\'t guess on'],
+  ['2027-01-25', 'Your dog drinks what you drink'],
+  ['2027-02-01', 'Your water company\'s secret ingredient'],
+  ['2027-02-08', 'Rotten eggs from the tap? Read this first'],
+  ['2027-02-15', '4 water myths I hear every single week'],
+  ['2027-02-22', 'I graded the states on tap-water red flags'],
+  ['2027-03-01', 'The 3-day water kit almost nobody has'],
+];
+
+test('getCurrentIssue maps every scheduled send date to the expected subject', () => {
+  for (const [date, subject] of SEND_SCHEDULE) {
+    assert.equal(getCurrentIssue(monday(date)).subject, subject, date);
+  }
+  assert.equal(getCurrentIssue(monday('2026-11-30')), HOLIDAY_NOV30);
+  assert.equal(getCurrentIssue(monday('2026-12-07')), HOLIDAY_DEC7);
+});
+
+test('state-grades issue quotes rankings numbers that exist in /rankings data', () => {
+  const { rows, statesWithGuidelinesConcern } = buildStateRankingRows();
+  const tracked = rows.filter((r) => r.totalCities > 0);
+  const html = buildWeeklyHtml(ISSUE_OVERRIDES['2027-02-22'], 'reader@example.com');
+  assert.match(html, new RegExp(`${statesWithGuidelinesConcern} of the ${tracked.length} states`));
+  for (const [abbr, name] of [['TX', 'Texas'], ['CA', 'California'], ['FL', 'Florida']] as const) {
+    const row = tracked.find((r) => r.stateAbbr === abbr);
+    assert.ok(row, abbr);
+    assert.match(html, new RegExp(`${name}:</strong> ${row!.citiesAtRisk} of ${row!.totalCities}`));
+  }
+  const fStates = tracked.filter((r) => r.grade === 'F').map((r) => r.stateName);
+  for (const name of fStates) {
+    assert.match(html, new RegExp(name));
+  }
+});
+
+test('getCurrentIssue keeps the existing rotation before the holiday window and after 2027-03-01', () => {
   assert.equal(weeksSinceEpoch(monday('2026-11-23')) % ISSUES.length, 7);
   assert.equal(weeksSinceEpoch(monday('2026-12-14')) % ISSUES.length, 10);
   const nov23 = getCurrentIssue(monday('2026-11-23'));
-  const dec14 = getCurrentIssue(monday('2026-12-14'));
   assert.equal(nov23, ISSUES[7]);
   assert.match(nov23.subject, /Which water filter actually works/);
-  assert.equal(dec14, ISSUES[10]);
-  assert.match(dec14.subject, /Private well water/);
-  assert.equal(getCurrentIssue(monday('2026-12-21')), ISSUES[11]);
+
+  const mar8 = monday('2027-03-08');
+  assert.equal(ISSUE_OVERRIDES['2027-03-08'], undefined);
+  assert.equal(getCurrentIssue(mar8), ISSUES[weeksSinceEpoch(mar8) % ISSUES.length]);
 });
 
 test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and disclosure', () => {
@@ -137,7 +181,15 @@ test('GET preview=2026-11-30 returns HTML without sending mail', async () => {
       headers: { authorization: 'Bearer weekly-test-secret' },
     }));
     assert.equal(rotation.status, 200);
-    assert.match(await rotation.text(), /Well water safety/);
+    assert.match(await rotation.text(), /The oldest thing you drink from/);
+
+    const afterSeries = await GET(new NextRequest('http://localhost/api/newsletter/weekly?preview=2027-03-08', {
+      headers: { authorization: 'Bearer weekly-test-secret' },
+    }));
+    assert.equal(afterSeries.status, 200);
+    const afterHtml = await afterSeries.text();
+    assert.doesNotMatch(afterHtml, /The 3-day water kit almost nobody has/);
+    assert.match(afterHtml, /Run my free water report/);
   } finally {
     globalThis.fetch = originalFetch;
     if (originalSecret === undefined) delete process.env.CRON_SECRET;
@@ -164,11 +216,13 @@ test('every Amazon URL in newsletter content uses tag=watercheckup-20', () => {
   assert.equal(AMAZON_TAG, 'watercheckup-20');
   assert.equal(AMAZON_ASSOCIATE_TAG, 'watercheckup-20');
 
-  const issues = [...ISSUES, HOLIDAY_NOV30, HOLIDAY_DEC7];
+  const issues = [...ISSUES, ...Object.values(ISSUE_OVERRIDES)];
   for (const issue of issues) {
     const html = buildWeeklyHtml(issue, 'reader@example.com');
     const urls = amazonUrlsIn(html);
-    assert.ok(urls.length > 0, `${issue.subject} has no Amazon URLs`);
+    if (issue === HOLIDAY_NOV30 || issue === HOLIDAY_DEC7 || ISSUES.includes(issue)) {
+      assert.ok(urls.length > 0, `${issue.subject} has no Amazon URLs`);
+    }
     for (const href of urls) {
       assertCorrectAmazonTag(href, issue.subject);
     }
@@ -237,6 +291,26 @@ function walkSourceFiles(dir: string, acc: string[] = []): string[] {
   }
   return acc;
 }
+
+test('early 2027 issues use the holiday letter layout and omit stale price lines', () => {
+  for (const [date, issue] of Object.entries(EARLY_2027_ISSUE_OVERRIDES)) {
+    const html = buildWeeklyHtml(issue, 'reader@example.com');
+    assert.match(html, /mso-hide:all/, date);
+    assert.match(html, /Check your ZIP code/, date);
+    assert.match(html, /WaterCheckup may earn a commission/, date);
+    assert.match(html, /Joe Letorney/, date);
+    assert.doesNotMatch(html, /This week's top picks/, date);
+    assert.doesNotMatch(html, /Price I saw/i, date);
+    assert.doesNotMatch(html, /\$104\.30|\$27\.53|\$399|\$269\.99|\$380/, date);
+    assert.doesNotMatch(html, /Nov 28, 2026/, date);
+    for (const href of amazonUrlsIn(html)) {
+      assertCorrectAmazonTag(href, `${date} ${issue.subject}`);
+    }
+    if (/waterdropfilter\.com/.test(html)) {
+      assert.match(html, /ref=anbyjkqb/, date);
+    }
+  }
+});
 
 test('production source does not hardcode a retired Amazon Associates tag', () => {
   const root = new URL('..', import.meta.url).pathname;
