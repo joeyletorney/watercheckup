@@ -23,6 +23,9 @@ test('light-panel prose inverts text inside navy callouts instead of lightening 
     /\.wc-reading-prose div\[style\*='background: #0d2240'\][\s\S]{0,280}?background:\s*#f1f5f9\s*!important/,
   );
   assert.equal(lightenCallout, null, 'navy callouts must stay dark; do not restyle them to #f1f5f9');
+
+  assert.match(css, /\[style\*='background:#ef4444'\]/);
+  assert.match(css, /color:\s*var\(--wc-reading-text\)\s*!important/);
 });
 
 test('shower filter quick-answer box opts into the shared invert class', () => {

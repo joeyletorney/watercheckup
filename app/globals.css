@@ -2217,6 +2217,38 @@ button.wc-nav-badge-nsf:focus-visible {
   color: #e0f2fe !important;
 }
 
+/*
+ * Translucent red warn boxes (#ef444410) sit on the light article panel.
+ * Inline color is still dark-theme slate (#cbd5e1), which fails contrast.
+ * Match background only so navy cards with a red accent border stay inverted.
+ */
+.wc-reading-prose :is(
+  [style*='background:#ef4444'],
+  [style*='background: #ef4444'],
+  [style*='background:rgba(239, 68, 68'],
+  [style*='background: rgba(239, 68, 68']
+) {
+  color: var(--wc-reading-text) !important;
+}
+
+.wc-reading-prose :is(
+  [style*='background:#ef4444'],
+  [style*='background: #ef4444'],
+  [style*='background:rgba(239, 68, 68'],
+  [style*='background: rgba(239, 68, 68']
+) :is(p, li, span, label, em, i, small) {
+  color: var(--wc-reading-text) !important;
+}
+
+.wc-reading-prose :is(
+  [style*='background:#ef4444'],
+  [style*='background: #ef4444'],
+  [style*='background:rgba(239, 68, 68'],
+  [style*='background: rgba(239, 68, 68']
+) :is(strong, b) {
+  color: #9a3412 !important;
+}
+
 .wc-reading-panel .wc-reading-faq h2,
 .wc-reading-panel .wc-reading-faq h3 {
   color: var(--wc-reading-heading);
