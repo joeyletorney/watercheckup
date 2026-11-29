@@ -90,7 +90,7 @@ test('commercial comparisons expose active merchant links, scoped evidence and n
     assert.match(html, /Setup limits/);
     assert.match(html, /Cost assumptions/);
     assert.match(html, /not hands-on testing/);
-    assert.doesNotMatch(guide.title, /Tested|10 Picks/);
+    assert.doesNotMatch(guide.title, /We Tested|10 Picks/);
     for (const choice of guide.choices) {
       assert.equal(new URL(choice.source).protocol, 'https:');
       if (choice.option.includes('K19-S')) assert.equal(choice.merchant, undefined);

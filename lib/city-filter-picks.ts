@@ -31,7 +31,22 @@ const PRODUCT_IDS = {
   sk99: 23,
   pd1000: 27,
   britaFaucet: 14,
+  fleckSoftener: 39,
 } as const;
+
+/** Primary residential technology this city's measured profile actually requires. */
+export type RecommendedFilterTech = 'ro' | 'softener' | 'pointOfUse';
+
+export function recommendedFilterTech(concerns: FilterConcerns): RecommendedFilterTech {
+  if (concerns.needsRo || concerns.hasFluoride) return 'ro';
+  if (concerns.hasHardness) return 'softener';
+  return 'pointOfUse';
+}
+
+/** Budget pitchers/faucets only lead when they can actually treat this profile. */
+export function pitcherCoversProfile(concerns: FilterConcerns): boolean {
+  return recommendedFilterTech(concerns) === 'pointOfUse';
+}
 
 export type FilterConcerns = {
   pfasNames: string[];
@@ -201,15 +216,35 @@ function reasonForProduct(
     };
   }
   if (id === PRODUCT_IDS.clearlyFiltered) {
+    if (!pitcherCoversProfile(concerns)) {
+      return {
+        badge: 'NO-INSTALL ALTERNATIVE',
+        reason: `Clearly Filtered's 10-cup pitcher is NSF/ANSI 42 and 372 certified. Broader PFAS and lead figures are published lab tests, not NSF 53, 401, 58, or P473 listings. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis — not a substitute for NSF 58${concerns.hasHardness ? ', and it does not soften hard water' : ''}.`,
+      };
+    }
     return {
       badge: 'PITCHER · LAB-TESTED PFAS',
       reason: `Clearly Filtered's 10-cup pitcher is NSF/ANSI 42 and 372 certified. Broader PFAS and lead figures are published lab tests, not NSF 53, 401, or P473 listings. A no-install option for ${cityName} when the report includes ${summary || 'PFAS or metals'}.`,
     };
   }
   if (id === PRODUCT_IDS.zeroWater) {
+    if (!pitcherCoversProfile(concerns)) {
+      return {
+        badge: 'NO-INSTALL ALTERNATIVE',
+        reason: concerns.hasHardness
+          ? `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is a no-install drinking-water alternative — not a softener. It does not treat hardness or protect showers, laundry, or the water heater.`
+          : `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis. It is not NSF/ANSI 58 and does not replace under-sink RO for this city's dissolved-contaminant profile.`,
+      };
+    }
     return {
       badge: 'PITCHER · NSF 53 LEAD',
       reason: `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise.`,
+    };
+  }
+  if (id === PRODUCT_IDS.fleckSoftener) {
+    return {
+      badge: 'WHOLE-HOUSE SOFTENER',
+      reason: `Fleck 5600SXT is a salt-based ion-exchange softener (NSF/ANSI 44 category). For ${cityName} it addresses measured hardness at every tap. A pitcher or under-sink RO does not soften showers, laundry, or the water heater. Size grain capacity to a hardness test and household use.`,
     };
   }
   if (id === PRODUCT_IDS.britaFaucet) {
@@ -231,23 +266,21 @@ function reasonForProduct(
 }
 
 function productIdsForConcerns(concerns: FilterConcerns): number[] {
+  const noInstall = concerns.hasPfas ? PRODUCT_IDS.clearlyFiltered : PRODUCT_IDS.zeroWater;
   if (concerns.needsRo || concerns.hasFluoride) {
-    if (concerns.hasPfas) {
-      return [PRODUCT_IDS.clearlyFiltered, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.pd1000];
+    if (concerns.hasHardness) {
+      return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall, PRODUCT_IDS.fleckSoftener];
     }
-    if (concerns.hasLead || concerns.hasChromium6 || concerns.hasArsenic) {
-      return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.pd1000];
-    }
-    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.sk99, PRODUCT_IDS.pd1000];
+    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall, PRODUCT_IDS.pd1000];
+  }
+  if (concerns.hasHardness) {
+    return [PRODUCT_IDS.fleckSoftener, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall];
   }
   if (concerns.hasLead) {
     return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600];
   }
   if (concerns.hasDbp || concerns.hasChlorine) {
     return [PRODUCT_IDS.britaFaucet, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.clearlyFiltered];
-  }
-  if (concerns.hasHardness) {
-    return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.sk99];
   }
   return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic];
 }
@@ -295,5 +328,6 @@ export function picksForCityProfile(
     if (picks.length >= 4) break;
   }
 
-  return { concerns, certs, picks: applyBudgetBadge(picks) };
+  const ranked = pitcherCoversProfile(concerns) ? applyBudgetBadge(picks) : picks;
+  return { concerns, certs, picks: ranked };
 }

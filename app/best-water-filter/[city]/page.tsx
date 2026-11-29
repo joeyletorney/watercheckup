@@ -321,7 +321,14 @@ export default async function CityBestWaterFilterPage({
         <ConversionNextStep
           page={path}
           headingId="wc-filter-city-next"
-          picks={/Clearly Filtered/i.test(page.picks[0]?.product ?? '') ? 'pfas' : 'default'}
+          picks={page.picks.map((pick) => ({
+            product: pick.product,
+            brand: pick.brand,
+            reason: pick.reason,
+            href: pick.href,
+            destination: pick.destination,
+            badge: pick.badge,
+          }))}
         />
 
         <PageFaq faqs={page.faqs} pageUrl={`${SITE_ORIGIN}${path}`} heading="Frequently asked questions" />

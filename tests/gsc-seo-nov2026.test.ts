@@ -61,11 +61,11 @@ test('Nov 2026 CTR titles and descriptions stay within SERP limits and match GSC
   assert.equal(RANKINGS_SEO_TITLE, CTR_SERP_OVERRIDES['/rankings'].title);
 });
 
-test('shared city title template names quality, contaminants, PFAS, and testing', () => {
+test('shared city title template uses the tap-water-safe 2026 report pattern', () => {
   const title = buildCitySeoTitle('Honolulu');
-  assert.equal(title, 'Honolulu Water Quality: Contaminants, PFAS & Testing (2026)');
+  assert.equal(title, 'Is Honolulu Tap Water Safe? 2026 Report');
   assert.ok(title.length <= SERP_TITLE_MAX);
-  assert.match(buildCitySeoTitle('Parkersburg'), /Water Quality/);
+  assert.match(buildCitySeoTitle('Parkersburg'), /Is Parkersburg Tap Water Safe/);
 });
 
 test('BreadcrumbList JSON-LD names every item and uses absolute watercheckup.com URLs', () => {

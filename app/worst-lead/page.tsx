@@ -13,13 +13,13 @@ const LEAD_ISSUE_RE = /lead|service line|lsl/i;
 const ctr = getCtrSerpOverride('/worst-lead');
 
 export const metadata: Metadata = {
-  title: ctr?.title ?? 'Worst US Cities for Lead in Tap Water (2026)',
+  title: ctr?.title ?? 'Lead in Tap Water by City: 2026 Rankings',
   description:
     ctr?.description ??
-    'The worst US cities for lead in tap water in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city.',
+    'Lead in tap water by city in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city’s pipes and filters.',
   alternates: { canonical: 'https://watercheckup.com/worst-lead' },
   openGraph: {
-    title: ctr?.title ?? 'Worst US Cities for Lead in Tap Water (2026)',
+    title: ctr?.title ?? 'Lead in Tap Water by City: 2026 Rankings',
     description:
       ctr?.description ??
       'Lead has no safe level for children. These tracked cities have the highest lead-risk profiles in our database.',
@@ -43,7 +43,7 @@ export default function WorstLeadPage() {
             LEAD AT THE TAP — 2026
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-            Worst US cities for lead in tap water in 2026
+            Lead in tap water by city: 2026 rankings
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 20px' }}>
             The EPA has no safe level for lead exposure in children. Lead in tap water usually comes from pipes, solder,

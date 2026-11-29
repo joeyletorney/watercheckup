@@ -54,7 +54,6 @@ const nextConfig: NextConfig = {
       'www.aquasana.com',
       'www.epicwaterfilters.com',
       'www.pur.com',
-      'shop.culligan.com',
       'www.ispringwatersystems.com',
       'www.expresswater.com',
       'www.hquatech.com',
