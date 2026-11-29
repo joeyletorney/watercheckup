@@ -97,14 +97,46 @@ function tapScoreDestination(href: string): string | null {
   return null;
 }
 
+/** Pathname of a mytapscore.com URL (`/` for the homepage), or null. */
+function tapScorePath(href: string): string | null {
+  try {
+    const url = new URL(href);
+    if (url.hostname.replace(/^www\./, '').toLowerCase() !== 'mytapscore.com') return null;
+    return (url.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Option A: full Awin URLs from Link Builder. Same env vars as SIMPLELAB_*
+ * constants, read at call time so newsletter wrapping and new CTAs keep
+ * clickref / campaign params instead of rebuilding with fallback IDs.
+ */
+function explicitAwinUrl(target: string): string | undefined {
+  const path = tapScorePath(target);
+  if (!path) return undefined;
+  let envName: string | undefined;
+  if (path === '/') envName = 'NEXT_PUBLIC_SIMPLELAB_AWIN_URL';
+  else if (path === '/collections/well-water-tests') envName = 'NEXT_PUBLIC_SIMPLELAB_AWIN_WELL_URL';
+  else if (path === '/collections/city-water-tests') envName = 'NEXT_PUBLIC_SIMPLELAB_AWIN_CITY_URL';
+  else return undefined;
+  const full = process.env[envName]?.trim();
+  return full || undefined;
+}
+
 /**
  * Wrap any mytapscore.com URL in the Awin deep link. Leaves non-Tap Score URLs
- * unchanged (including Amazon). Already-wrapped Awin deep links are rebuilt with
- * the current publisher / advertiser IDs so they are not double-wrapped.
+ * unchanged (including Amazon). Home / well / city destinations use
+ * NEXT_PUBLIC_SIMPLELAB_AWIN_* full-URL overrides when set (same as SIMPLELAB_*);
+ * otherwise the link is built with env or default publisher / advertiser IDs.
+ * Already-wrapped Awin deep links are not double-wrapped.
  */
 export function tapScoreUrl(destination: string): string {
   const target = tapScoreDestination(destination);
   if (!target) return destination;
+  const explicit = explicitAwinUrl(target);
+  if (explicit) return explicit;
   return buildAwinDeepLink(target);
 }
 

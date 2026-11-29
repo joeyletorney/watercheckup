@@ -103,6 +103,60 @@ test('tapScoreUrl honors Awin env overrides at call time', () => {
   assert.equal(tapScoreUrl(CITY_DEST), expectedAwin(CITY_DEST));
 });
 
+test('tapScoreUrl honors NEXT_PUBLIC_SIMPLELAB_AWIN_* full-URL overrides', () => {
+  const prevHome = process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_URL;
+  const prevWell = process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_WELL_URL;
+  const prevCity = process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_CITY_URL;
+  const prevAff = process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID;
+  const prevMid = process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID;
+
+  const cityOverride =
+    'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&clickref=city-campaign&ued=' +
+    encodeURIComponent(CITY_DEST);
+  const wellOverride =
+    'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&clickref=well-campaign&ued=' +
+    encodeURIComponent(WELL_DEST);
+  const homeOverride =
+    'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&clickref=home-campaign&ued=' +
+    encodeURIComponent(HOME_DEST);
+
+  process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_CITY_URL = cityOverride;
+  process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_WELL_URL = wellOverride;
+  process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_URL = homeOverride;
+  process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID = '1111111';
+  process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID = '2222222';
+
+  try {
+    assert.equal(tapScoreUrl(CITY_DEST), cityOverride);
+    assert.equal(tapScoreUrl(WELL_DEST), wellOverride);
+    assert.equal(tapScoreUrl(HOME_DEST), homeOverride);
+    assert.equal(tapScoreUrl(expectedAwin(CITY_DEST)), cityOverride);
+    assert.equal(tapScoreUrl(cityOverride), cityOverride);
+    assert.equal(
+      tapScoreUrl(withAmazonAssociateTag(expectedAwin(CITY_DEST))),
+      cityOverride,
+    );
+    const blog = 'https://mytapscore.com/blogs/tips/lead';
+    const blogHref = tapScoreUrl(blog);
+    assert.match(blogHref, /awinmid=2222222/);
+    assert.match(blogHref, /awinaffid=1111111/);
+    assert.equal(new URL(blogHref).searchParams.get('ued'), blog);
+    assert.doesNotMatch(blogHref, /clickref=city-campaign/);
+  } finally {
+    if (prevHome === undefined) delete process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_URL;
+    else process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_URL = prevHome;
+    if (prevWell === undefined) delete process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_WELL_URL;
+    else process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_WELL_URL = prevWell;
+    if (prevCity === undefined) delete process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_CITY_URL;
+    else process.env.NEXT_PUBLIC_SIMPLELAB_AWIN_CITY_URL = prevCity;
+    if (prevAff === undefined) delete process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID;
+    else process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID = prevAff;
+    if (prevMid === undefined) delete process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID;
+    else process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID = prevMid;
+  }
+  assert.equal(tapScoreUrl(CITY_DEST), expectedAwin(CITY_DEST));
+});
+
 test('SIMPLELAB fallbacks are Awin deep links with publisher 2847509', () => {
   assert.equal(SIMPLELAB_HOME_URL, expectedAwin(HOME_DEST));
   assert.equal(SIMPLELAB_WELL_TESTS_URL, expectedAwin(WELL_DEST));
