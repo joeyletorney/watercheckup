@@ -59,7 +59,7 @@ export default function RankingsPage() {
           NATIONAL COMPARISON · 50 STATES + DC
         </div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.15, margin: '0 0 22px' }}>
-          Worst Drinking Water by City: 2026 Rankings &amp; States
+          Worst Drinking Water by City &amp; State (2026)
         </h1>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
           Compare the <strong style={{ color: '#e2e8f0' }}>worst drinking water by city</strong> and the best, state by

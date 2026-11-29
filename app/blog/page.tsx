@@ -323,8 +323,8 @@ const POST_BY_SLUG: Record<
     badgeColor: '#a78bfa',
   },
   'best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026 (Incl. Anker Review)',
-    excerpt: 'Best water filter pitchers of 2026, including an Anker review. Compare documented lead and PFAS claims — not just taste.',
+    title: 'Best Water Filter Pitchers 2026: Lab-Tested Picks',
+    excerpt: 'Best water filter pitchers of 2026 — lab-tested picks. Compare documented lead and PFAS claims — not just taste.',
     date: 'April 20, 2026',
     readTime: '9 min read',
     badge: 'Filters',

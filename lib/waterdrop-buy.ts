@@ -16,6 +16,9 @@ export const WATERDROP_PT07_URL =
 export const WATERDROP_G3P600_URL =
   `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=${WATERDROP_REF}`;
 
+export const WATERDROP_FRIDGE_FILTERS_URL =
+  `https://www.waterdropfilter.com/collections/refrigerator-filters?ref=${WATERDROP_REF}`;
+
 export const WATERDROP_DIRECT_BY_ID: Partial<Record<number, string>> = {
   47: WATERDROP_G3P600_URL,
   26: `https://www.waterdropfilter.com/products/ro-water-filter-system-d6?ref=${WATERDROP_REF}`,

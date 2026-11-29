@@ -176,9 +176,15 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
 
         {params.slug === 'best-water-filter-pitcher-2025' && <PitcherCartridgeVideo />}
 
+        <div className="wc-reading-prose" style={{ fontSize: 16 }}>
+          {/k19|smartflow|waterdrop d6|aquatru under.sink/i.test(`${post.title} ${articleText(post.content)}`) && <aside style={{ padding: 16, marginBottom: 24, border: '1px solid #64748b', borderRadius: 8 }}>
+            <strong>Purchase options updated November 18, 2026.</strong> Waterdrop K19 is discontinued; D6, Aquasana SmartFlow and AquaTru Under-Sink listings were unavailable at our check. Older comparisons below may still discuss them. Use the current options above or <Link href="/quiz">compare available filters</Link>. Replacement models have their own specifications; stock can change.
+          </aside>}
+          {post.content}
+        </div>
+
         {params.slug === 'best-water-filter-for-lead-removal' ? <LeadGuideTopPick /> : null}
 
-        {/* Check ZIP CTA — top (slug-specific copy for high-impression posts) */}
         <BlogCommercialComparison slug={params.slug} />
 
         {(() => {
@@ -231,13 +237,6 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
           );
         })()}
 
-        <div className="wc-reading-prose" style={{ fontSize: 16 }}>
-          {/k19|smartflow|waterdrop d6|aquatru under.sink/i.test(`${post.title} ${articleText(post.content)}`) && <aside style={{ padding: 16, marginBottom: 24, border: '1px solid #64748b', borderRadius: 8 }}>
-            <strong>Purchase options updated November 18, 2026.</strong> Waterdrop K19 is discontinued; D6, Aquasana SmartFlow and AquaTru Under-Sink listings were unavailable at our check. Older comparisons below may still discuss them. Use the current options above or <Link href="/quiz">compare available filters</Link>. Replacement models have their own specifications; stock can change.
-          </aside>}
-          {post.content}
-        </div>
-
         {nextSteps ? <BlogNextSteps slug={params.slug} guidance={nextSteps} /> : params.slug !== 'best-shower-filter-2026' && (!COMMERCIAL_GUIDES[params.slug] || preserveTopPicksOrder) ? <BlogTopPicks picks={topPicks} subtitle={topPicksSubtitle} page={`/blog/${params.slug}`} preserveOrder={preserveTopPicksOrder} /> : null}
 
         {(params.slug === 'best-water-filter-for-lead-removal' ||
@@ -264,15 +263,6 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
             ))}
           </section>
         )}
-
-        {isShoppingGuide(params.slug) ? (
-          <ConversionNextStep
-            page={`/blog/${params.slug}`}
-            headingId="wc-guide-next-end"
-            tone="light"
-            picks={conversionKindForSlug(params.slug)}
-          />
-        ) : null}
 
         <div className="wc-reading-inset" style={{ marginTop: 96 }}>
           <div className="wc-reading-inset__label">MORE GUIDES</div>

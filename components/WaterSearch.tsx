@@ -119,7 +119,7 @@ export function WaterSearch({
           ) : (
             <>
               Free public-supplier records for your ZIP — no signup. A city name works on a keyboard too.{' '}
-              <Link href="/sample-report">See a sample report →</Link>
+              <Link href="/sample-report" className="wc-sample-report-link">See a sample report →</Link>
             </>
           )}
         </p>

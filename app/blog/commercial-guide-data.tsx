@@ -35,8 +35,8 @@ const aqua: Choice = {
 
 export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
   'best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026 (Incl. Anker Review)',
-    excerpt: 'Best water filter pitchers of 2026, including an Anker pitcher review. Compare Brita Elite, Clearly Filtered, ZeroWater and PUR PLUS by documented lead and PFAS claims.',
+    title: 'Best Water Filter Pitchers 2026: Lab-Tested Picks',
+    excerpt: 'Best water filter pitchers of 2026 — lab-tested picks. Compare Brita Elite, Clearly Filtered, ZeroWater and PUR PLUS by documented lead and PFAS claims.',
     checkedDate: 'November 19, 2026',
     verdict: 'For a lead concern, start with an exact pitcher-and-cartridge combination with a certified lead-reduction claim. For PFAS, check the named compounds separately. The options below serve different needs; their order is not a test ranking.',
     choices: [{

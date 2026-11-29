@@ -20,10 +20,12 @@ import { LeadGuideTopPick } from '../app/blog/lead-guide-content';
 const PITCHER = 'best-water-filter-pitcher-2025';
 const COMPARE = 'waterdrop-g3p600-vs-aquasana-smartflow';
 
-test('pitcher guide targets the Anker review query without inventing Anker NSF claims', () => {
+test('pitcher guide title drops Anker; body/FAQ still review unverified Anker listings', () => {
   const post = POSTS[PITCHER];
   assert.match(post.title, /2026/);
-  assert.match(post.title, /anker review/i);
+  assert.match(post.title, /lab-tested picks/i);
+  assert.doesNotMatch(post.title, /anker/i);
+  assert.doesNotMatch(post.excerpt, /anker/i);
   assert.equal(post.dateModified, '2026-11-19');
   const ankerFaq = post.faq?.find((item) => /anker/i.test(item.q));
   assert.ok(ankerFaq);
@@ -168,6 +170,9 @@ test('lead guide opens with a top pick and NSF 53 comparison table', () => {
   assert.match(top, /watercheckup-20/);
 
   const page = readFileSync(join(process.cwd(), 'app/blog/[slug]/page.tsx'), 'utf8');
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<LeadGuideTopPick'));
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<BlogCommercialComparison'));
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<ConversionNextStep'));
   assert.ok(page.indexOf('<LeadGuideTopPick') < page.indexOf('<BlogCommercialComparison'));
 });
 
@@ -183,7 +188,7 @@ test('hard-water guide uses filter phrases and distinguishes softeners', () => {
 test('rankings lists cities with descriptive tap-water-report anchors', () => {
   const source = readFileSync(join(process.cwd(), 'app/rankings/page.tsx'), 'utf8');
   assert.match(source, /tap water quality report/);
-  assert.match(source, /Worst Drinking Water by City: 2026 Rankings/);
+  assert.match(source, /Worst Drinking Water by City/);
   assert.match(source, /href="\/worst-cities"/);
   assert.match(source, /href="\/best-cities"/);
   const demand = readFileSync(join(process.cwd(), 'components/SearchDemandCities.tsx'), 'utf8');

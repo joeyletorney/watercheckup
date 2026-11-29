@@ -73,7 +73,7 @@ test('PFAS and shower conversion shortlists lead with a matching budget pick', (
   assert.match(shower[0]!.href, /tag=watercheckup-20/);
   assert.equal(conversionKindForSlug('best-shower-filter-2026'), 'shower');
   assert.equal(conversionKindForSlug('what-water-filter-removes-pfas'), 'pfas');
-  assert.equal(conversionKindForSlug('refrigerator-water-filters-what-they-actually-remove'), 'faucet');
+  assert.equal(conversionKindForSlug('refrigerator-water-filters-what-they-actually-remove'), 'fridge');
 });
 
 test('conversion default picks lead with a labeled budget pitcher and keep premium systems', () => {
@@ -97,19 +97,32 @@ test('trusted renter and whole-house categories lead with budget catalog ids', (
   assert.equal(whole.productIds[0], 48);
 });
 
-test('city profile picks: PFAS leads with Clearly Filtered; lead leads with ZeroWater; RO stays in the list', () => {
+test('city profile picks: RO/PFAS lead with G3P600; lead-only still leads with ZeroWater', () => {
   const pfas = picksForCityProfile(
     'San Diego',
     [row({ name: 'PFOA', level: 6, unit: 'ppt', isPFAS: true })],
     [],
   );
-  assert.match(pfas.picks[0]!.product, /Clearly Filtered/);
-  assert.match(pfas.picks[0]!.badge, /BEST BUDGET PICK/);
-  assert.ok(pfas.picks.some((p) => /G3P600/.test(p.product)));
+  assert.match(pfas.picks[0]!.product, /G3P600/);
+  assert.ok(pfas.picks.some((p) => /Clearly Filtered/.test(p.product)));
+  assert.match(pfas.picks.find((p) => /Clearly Filtered/.test(p.product))!.badge, /NO-INSTALL ALTERNATIVE/);
 
   const lead = picksForCityProfile('Chicago', [row({ name: 'Lead', level: 5, unit: 'ppb' })], ['lead']);
   assert.match(lead.picks[0]!.product, /ZeroWater/);
   assert.ok(lead.picks.some((p) => /G3P600/.test(p.product)));
+
+  const hard = picksForCityProfile(
+    'Phoenix',
+    [row({ name: 'Hardness', level: 250, unit: 'mg/L' })],
+    ['hard water'],
+  );
+  assert.match(hard.picks[0]!.product, /Fleck|G3P600/);
+  assert.doesNotMatch(hard.picks[0]!.product, /Pitcher/);
+  const pitcher = hard.picks.find((p) => /Pitcher/.test(p.product));
+  if (pitcher) {
+    assert.doesNotMatch(pitcher.reason, /treats hardness|softens hardness/i);
+    assert.match(pitcher.reason, /does not treat hardness|not a softener|does not soften/i);
+  }
 });
 
 test('ZIP matching pick is the cheapest suitable option, not an unmatched cheap pitcher', () => {
@@ -149,9 +162,10 @@ test('shower, faucet, fridge, and whole-house blog lists lead with an easy-yes b
   assert.match(shower[0]!.product, /AquaBliss/);
   assert.match(shower[0]!.badge ?? '', /BEST BUDGET PICK/);
 
-  const faucet = resolveBlogTopPicks('refrigerator-water-filters-what-they-actually-remove');
-  assert.match(faucet[0]!.product, /Brita Elite Advanced Faucet/);
-  assert.ok(faucet.some((p) => /PUR PLUS Vertical/.test(p.product)));
+  const fridge = resolveBlogTopPicks('refrigerator-water-filters-what-they-actually-remove');
+  assert.match(fridge[0]!.product, /refrigerator filter|WDP-F05/i);
+  assert.match(fridge[0]!.amazon, /tag=watercheckup-20/);
+  assert.ok(fridge.some((p) => /Brita Elite Advanced Faucet/.test(p.product)));
 
   const whole = getTopPicksForSegment('wholeHouse');
   assert.match(whole[0]!.product, /JG40/);
