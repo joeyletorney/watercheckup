@@ -40,7 +40,7 @@ test('pitcher guide targets the Anker review query without inventing Anker NSF c
 
 test('Waterdrop vs Aquasana opens with a 2026 verdict and a comparison table', () => {
   const post = POSTS[COMPARE];
-  assert.equal(post.title, 'Aquasana vs Waterdrop (2026): Which Is Better?');
+  assert.equal(post.title, 'Aquasana vs Waterdrop: 2026 Comparison & Verdict');
   assert.equal(post.dateModified, '2026-11-19');
   assert.ok(post.faq?.some((item) => /waterdrop or aquasana better/i.test(item.q)));
   const html = renderToStaticMarkup(createElement('div', null, post.content));
@@ -128,6 +128,9 @@ test('GSC opportunity titles stay within SERP limits', () => {
     '/blog/best-countertop-water-filter',
     '/blog/pfas-in-san-antonio-water',
     '/rankings',
+    '/pfas',
+    '/lead',
+    '/water/state/maryland',
     '/utilities/md/annapolis',
     '/about/joe-letorney',
   ]) {
@@ -180,7 +183,7 @@ test('hard-water guide uses filter phrases and distinguishes softeners', () => {
 test('rankings lists cities with descriptive tap-water-report anchors', () => {
   const source = readFileSync(join(process.cwd(), 'app/rankings/page.tsx'), 'utf8');
   assert.match(source, /tap water quality report/);
-  assert.match(source, /Best Tap Water by City 2026: Rankings/);
+  assert.match(source, /Worst Drinking Water by City: 2026 Rankings/);
   assert.match(source, /href="\/worst-cities"/);
   assert.match(source, /href="\/best-cities"/);
   const demand = readFileSync(join(process.cwd(), 'components/SearchDemandCities.tsx'), 'utf8');

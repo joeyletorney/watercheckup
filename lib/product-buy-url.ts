@@ -20,7 +20,7 @@ export function resolveProductBuyLink(input: {
   directLink?: string;
 }): ProductBuyLink {
   const { name, brand, amazon, directLink } = input;
-  if (unavailablePurchase(name, amazon)) return { href: '/#find-a-filter', label: 'Compare available filters →', destination: 'direct' };
+  if (unavailablePurchase(name, amazon)) return { href: '/quiz', label: 'Compare available filters →', destination: 'direct' };
 
   if (isClearlyFilteredBrand(brand ?? '') || /clearly\s*filtered/i.test(name)) {
     return { href: clearlyFilteredAmazonUrl(), label: 'Check price on Amazon →', destination: 'amazon' };

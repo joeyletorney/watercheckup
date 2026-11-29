@@ -17,9 +17,11 @@ export const RELATED_CITY_SLUGS: Record<string, readonly string[]> = {
 export const STATE_FEATURED_CITIES: Record<string, readonly { slug: string; label: string }[]> = {
   WV: [{ slug: 'parkersburg', label: 'Parkersburg tap water — PFOA / Ohio River history' }],
   MD: [
-    { slug: 'gaithersburg', label: 'Gaithersburg water testing — well vs city (WSSC)' },
+    { slug: 'gaithersburg', label: 'Gaithersburg water quality & testing — well vs city (WSSC)' },
     { slug: 'baltimore', label: 'Baltimore water testing' },
     { slug: 'rockville', label: 'Rockville tap water' },
+    { slug: 'silver-spring', label: 'Silver Spring (WSSC) tap water' },
+    { slug: 'bethesda', label: 'Bethesda (WSSC) tap water' },
   ],
 };
 

@@ -70,7 +70,7 @@ test('www apex and state-abbr redirects in next.config are permanent', async () 
   assert.equal(ca?.permanent, true);
 });
 
-test('BreadcrumbList items always have a non-empty name on the ListItem and nested item', () => {
+test('BreadcrumbList items always have a non-empty name, position, and absolute item URL', () => {
   const ld = breadcrumbListJsonLd([
     { name: 'Home', path: '/' },
     { name: '  ', path: '/blank' },
@@ -80,16 +80,20 @@ test('BreadcrumbList items always have a non-empty name on the ListItem and nest
   assert.equal(ld.itemListElement.length, 2);
   for (const item of ld.itemListElement) {
     assert.ok(item.name && item.name.trim().length > 0);
-    assert.equal(item.item['@type'], 'WebPage');
-    assert.ok(item.item.name && item.item.name.trim().length > 0);
-    assert.match(item.item['@id'], /^https:\/\/watercheckup\.com/);
+    assert.equal(typeof item.position, 'number');
+    assert.equal(typeof item.item, 'string');
+    assert.match(item.item, /^https:\/\/watercheckup\.com/);
+    assert.doesNotMatch(item.item, /#/);
   }
+  assert.equal(ld.itemListElement[0]?.item, 'https://watercheckup.com/');
+  assert.equal(ld.itemListElement[1]?.item, 'https://watercheckup.com/water/honolulu');
+  assert.equal(ld.itemListElement[0]?.name, 'Home');
+  assert.equal(ld.itemListElement[1]?.name, 'Honolulu Water Quality');
 
   const cityPage = readFileSync(join(root, 'app/water/[city]/page.tsx'), 'utf8');
   const blogPage = readFileSync(join(root, 'app/blog/[slug]/page.tsx'), 'utf8');
   assert.match(cityPage, /breadcrumbListJsonLd/);
   assert.match(blogPage, /breadcrumbListJsonLd/);
-  assert.doesNotMatch(cityPage, /item: 'https:\/\/watercheckup\.com'/);
 });
 
 test('sitemap lastmod is a real content date, not Date.now, and omits bulk utility URLs', () => {

@@ -2,21 +2,29 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { PageFaq } from '@/components/PageFaq';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data';
+import { PFAS_PAGE_FAQS } from '@/lib/faq-pfas';
+import { PFAS_SEO_DESCRIPTION, PFAS_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 
 export const metadata: Metadata = {
-  title: 'PFAS in Tap Water: Is Your City Affected? (2026)',
-  description:
-    'See if PFAS showed up in your city’s EPA monitoring, the health risks, and which filters are certified to reduce them. Free ZIP lookup.',
+  title: PFAS_SEO_TITLE,
+  description: PFAS_SEO_DESCRIPTION,
   alternates: { canonical: 'https://watercheckup.com/pfas' },
   openGraph: {
-    title: 'PFAS in Tap Water: Is Your City Affected? (2026)',
-    description:
-      'See if PFAS showed up in your city’s EPA monitoring, the health risks, and which filters are certified to reduce them. Free ZIP lookup.',
+    title: PFAS_SEO_TITLE,
+    description: PFAS_SEO_DESCRIPTION,
     images: [{ url: 'https://watercheckup.com/api/og?city=PFAS+Guide&score=&grade=&violations=', width: 1200, height: 630 }],
   },
 };
+
+const pfasBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'PFAS in Tap Water', path: '/pfas' },
+]);
 
 const p = { fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 22px' } as React.CSSProperties;
 const h2 = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 18px' } as React.CSSProperties;
@@ -25,7 +33,7 @@ const label = { fontSize: 13, fontWeight: 700, letterSpacing: 2, color: '#0891b2
 const PFAS_FACTS = [
   { stat: '45%', desc: 'of US tap water contains detectable PFAS — USGS 2023 study' },
   { stat: '12,000+', desc: 'individual PFAS compounds exist. EPA regulates 6.' },
-  { stat: '4 ppt', desc: 'EPA\'s 2024 MCL for PFOA and PFOS — the strictest ever set' },
+  { stat: '4 ppt', desc: 'EPA 2024 MCL for PFOA and PFOS (MCLG is 0) — see EPA’s PFAS drinking-water rule' },
   { stat: '6,151', desc: 'water systems tested in the 2023-2025 federal PFAS monitoring program' },
 ];
 
@@ -112,6 +120,7 @@ const STATES_HIGH_RISK = [
 export default function PfasPage() {
   return (
     <div style={{ minHeight: '100vh', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pfasBreadcrumbLd) }} />
       <SiteHeader variant="inner" showCta ctaLabel="Check My ZIP →" />
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px 100px' }}>
 
@@ -119,13 +128,17 @@ export default function PfasPage() {
         <div style={{ marginBottom: 96 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#ef4444', letterSpacing: 2, marginBottom: 12 }}>PFAS FOREVER CHEMICALS</div>
           <h1 style={{ fontSize: 36, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-            PFAS in Drinking Water — What It Is, Where It Is, and What Removes It
+            PFAS in Tap Water: EPA Limits, Health Risks &amp; How to Check by ZIP
           </h1>
           <p style={p}>
             PFAS — per- and polyfluoroalkyl substances — are a group of over 12,000 synthetic chemicals that don&apos;t break down in the environment or your body.
             They&apos;ve been manufactured since the 1940s and are now found in the drinking water of an estimated
             <strong style={{ color: '#e2e8f0' }}> 200 million Americans</strong>.
-            In 2023 the USGS found PFAS in 45% of US tap water samples. In 2024 the EPA set the first-ever legally enforceable limits.
+            In 2023 the USGS found PFAS in 45% of US tap water samples. In 2024 the{' '}
+            <a href={EPA_REFERENCE_LINKS.pfasNpdwr} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+              EPA set the first legally enforceable PFAS drinking-water limits
+            </a>
+            . Enter your ZIP code below to see whether your public water system was tested.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
             {PFAS_FACTS.map(f => (
@@ -185,15 +198,21 @@ export default function PfasPage() {
         <div style={{ marginBottom: 96, padding: '24px 26px', background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: 14 }}>
           <span style={{ ...label, color: '#ef4444' }}>EPA 2024 PFAS RULE</span>
           <h2 style={h2}>The first legally enforceable PFAS limits in US history</h2>
-          <p style={p}>In April 2024, the EPA finalized the first-ever legally enforceable Maximum Contaminant Levels (MCLs) for PFAS in drinking water:</p>
+          <p style={p}>
+            In April 2024,{' '}
+            <a href={EPA_REFERENCE_LINKS.pfasNpdwr} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+              EPA finalized National Primary Drinking Water Regulations for PFAS
+            </a>
+            {' '}— the first legally enforceable Maximum Contaminant Levels (MCLs) for these compounds:
+          </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
             {[
-              { compound: 'PFOA', limit: '4 ppt', note: 'The health goal is actually zero' },
-              { compound: 'PFOS', limit: '4 ppt', note: 'The health goal is actually zero' },
-              { compound: 'PFNA', limit: '10 ppt', note: 'Newly regulated 2024' },
-              { compound: 'PFHxS', limit: '10 ppt', note: 'Newly regulated 2024' },
-              { compound: 'HFPO-DA (GenX)', limit: '10 ppt', note: 'Newly regulated 2024' },
-              { compound: 'PFBS mixture', limit: '1 (hazard index)', note: 'Combined limit' },
+              { compound: 'PFOA', limit: `${EPA_REGULATED_PFAS_MCL_PPT.PFOA} ppt`, note: 'MCLG is zero' },
+              { compound: 'PFOS', limit: `${EPA_REGULATED_PFAS_MCL_PPT.PFOS} ppt`, note: 'MCLG is zero' },
+              { compound: 'PFNA', limit: `${EPA_REGULATED_PFAS_MCL_PPT.PFNA} ppt`, note: 'Newly regulated 2024' },
+              { compound: 'PFHxS', limit: `${EPA_REGULATED_PFAS_MCL_PPT.PFHxS} ppt`, note: 'Newly regulated 2024' },
+              { compound: 'HFPO-DA (GenX)', limit: `${EPA_REGULATED_PFAS_MCL_PPT['HFPO-DA']} ppt`, note: 'Newly regulated 2024' },
+              { compound: 'PFHxS + PFNA + GenX + PFBS', limit: 'Hazard Index 1', note: 'Mixture MCL' },
             ].map(c => (
               <div key={c.compound} style={{ flex: '1 1 120px', padding: '10px 14px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 8 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, color: '#ef4444' }}>{c.compound}</div>
@@ -267,34 +286,11 @@ export default function PfasPage() {
           </Link>
         </div>
 
-        {/* FAQ */}
-        <div style={{ marginBottom: 96 }}>
-          <span style={label}>FREQUENTLY ASKED QUESTIONS</span>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {[
-              { q: 'Does boiling water remove PFAS?', a: 'No. Boiling does not remove PFAS — it actually concentrates them by evaporating water while leaving the chemicals behind. The only way to remove PFAS from drinking water is through reverse osmosis, activated carbon block filtration (certified NSF P473), or distillation.' },
-              { q: 'Does a Brita filter remove PFAS?', a: 'Standard Brita pitchers with basic carbon filters do not remove PFAS effectively. Brita\'s Longlast+ filter claims some PFAS reduction but is not independently certified to NSF P473. For confirmed PFAS removal, use a filter certified to NSF/ANSI 58 (RO) or NSF/ANSI P473.' },
-              { q: 'What is the safe level of PFAS in drinking water?', a: 'The EPA\'s 2024 MCL is 4 parts per trillion (ppt) for PFOA and PFOS individually. However, the EPA\'s own Maximum Contaminant Level Goal (MCLG) — the health-ideal level — is zero for both. There is no established safe level of PFAS exposure. EWG recommends 1 ppt as a health guideline.' },
-              { q: 'How do I know if my water has PFAS?', a: 'Enter your ZIP code at watercheckup.com to see the federal PFAS testing results for your specific water system. The EPA tested 6,151 systems in 2023-2025 under the UCMR5 monitoring program. If your system was tested and PFAS was detected, it will show in your report. Well water owners need a certified lab test — well water is not included in the federal monitoring.' },
-              { q: 'Are PFAS in bottled water?', a: 'Yes. Studies have found PFAS in bottled water brands including several major national brands. Bottled water is regulated as a food product under the FDA, which has not yet set PFAS limits for bottled water. A reverse osmosis system at home produces water that is generally cleaner and cheaper than bottled water.' },
-              { q: 'Does reverse osmosis remove PFAS?', a: 'Yes. NSF/ANSI 58–certified reverse osmosis systems are designed to reduce a wide range of contaminants, including PFAS, by forcing water through a semipermeable membrane. Performance depends on the specific system and maintenance — replace prefilters and the RO membrane on the schedule the manufacturer recommends.' },
-              { q: 'Do refrigerator or faucet filters remove PFAS?', a: 'Most OEM refrigerator filters and basic faucet-mount filters target taste, odor, and chlorine. They are not a substitute for NSF/ANSI 58 (RO) or certified carbon-block systems tested for PFAS. Check the label for explicit NSF standards (58, 53 with lead/PFAS claims, or P473) — marketing language like “reduces contaminants” is not enough.' },
-              { q: 'What is the difference between PFOA, PFOS, and GenX?', a: 'PFOA and PFOS are two of the best-studied “long-chain” PFAS historically used in nonstick coatings and firefighting foam. GenX (HFPO-DA) is a newer replacement chemistry. The EPA now regulates six PFAS in drinking water, including PFOA, PFOS, and GenX, because each has distinct chemistry but similar persistence in water and the environment.' },
-              { q: 'Can you absorb PFAS from showering or bathing?', a: 'Drinking water is the main exposure route regulators focus on for municipal systems. Dermal absorption from short showers is thought to be minor compared with ingestion, but hot showers aerosolize water — if you have elevated PFAS, a whole-house or shower filter may reduce exposure for sensitive groups. For drinking and cooking, treat at the point of use with certified filtration.' },
-              { q: 'Do water softeners remove PFAS?', a: 'No. Ion-exchange water softeners swap calcium and magnesium for sodium (or potassium) to reduce hardness. They are not designed to remove PFAS. Some whole-house systems combine softening with other media — only components certified for PFAS or RO at the kitchen tap should be relied on for drinking water.' },
-              { q: 'Is well water safer from PFAS than city water?', a: 'Not automatically. Wells can be contaminated by septic systems, landfills, firefighting training sites, biosolids on farmland, or industrial plumes — all documented PFAS sources. City water is tested under federal programs; private wells are not. If you use a well near a known contamination corridor, lab testing (EPA Method 533 or 537.1) is the only way to know.' },
-              { q: 'How long do PFAS stay in the body?', a: 'Elimination half-lives vary by compound — on the order of years for some legacy PFAS in blood. That is why they are called “forever chemicals”: they clear slowly and can accumulate with ongoing exposure. Reducing intake from water and dust helps; the science on reversing long-term body burden is still evolving.' },
-              { q: 'What do NSF/ANSI 58 and P473 mean on a filter label?', a: 'NSF/ANSI 58 certifies reverse osmosis systems for structural integrity and contaminant reduction claims the certifier validates. NSF/ANSI P473 specifically covers PFOA and PFOS reduction in drinking water treatment devices. Always read which standard applies — a pitcher certified to P473 is not the same as an under-sink RO certified to 58.' },
-              { q: 'Does distillation remove PFAS?', a: 'Distillation can remove many non-volatile contaminants, including PFAS, because they are left behind when water vapor condenses. Practical downsides include energy use, maintenance, and taste. If you choose distillation, use equipment designed for drinking water and follow cleaning instructions so residues do not build up.' },
-              { q: 'Should I worry about PFAS if my public water system is "in compliance"?', a: 'Legal compliance means your system meets EPA enforceable limits on the schedule the rule requires — it does not mean zero PFAS. Many systems show detections below the new MCLs, or were not yet in violation when data were published. Your ZIP-level report shows what was measured, not just pass/fail language from a brochure.' },
-            ].map(({ q, a }) => (
-              <div key={q} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: '#f1f5f9', marginBottom: 8 }}>{q}</div>
-                <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>{a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <PageFaq
+          faqs={PFAS_PAGE_FAQS.map((faq) => ({ question: faq.question, answer: faq.answer }))}
+          pageUrl="https://watercheckup.com/pfas"
+          heading="Frequently asked questions"
+        />
 
         {/* Related */}
         <div>
@@ -309,6 +305,7 @@ export default function PfasPage() {
               { href: '/water/san-antonio', label: 'PFAS in San Antonio water — free city report' },
               { href: '/water/miami', label: 'Miami-Dade PFAS violations — free city report' },
               { href: '/water/parkersburg', label: 'Parkersburg WV — DuPont PFOA legacy report' },
+              { href: '/water/state/maryland', label: 'Maryland water quality — PFAS, lead & city testing' },
               { href: '/water/gaithersburg', label: 'Gaithersburg water testing — WSSC and wells' },
               { href: '/rankings', label: 'Best tap water by city rankings' },
               { href: '/worst-cities', label: 'Worst drinking water by city' },

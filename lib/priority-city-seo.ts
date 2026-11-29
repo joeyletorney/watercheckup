@@ -12,14 +12,14 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'New York City tap water quality: PFOS in EPA monitoring, lead in pre-1986 buildings. Free 2026 NYC water report with grade and NSF filter picks.',
   },
   'san-antonio': {
-    title: 'San Antonio Water Quality & Contamination (2026)',
+    title: 'San Antonio Water Quality: PFAS & Contamination 2026',
     description:
-      'San Antonio water quality and contamination: 3 PFAS compounds, ~272 mg/L hardness. Free SAWS snapshot — PFAS guide and hard-water filter guide.',
+      'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
   gaithersburg: {
-    title: 'Gaithersburg Water Testing: City vs Well Water (2026)',
+    title: 'Gaithersburg Water Quality & Testing (City vs Well)',
     description:
-      'Gaithersburg well water testing vs WSSC city. Water testing Gaithersburg MD, Gaithersburg water quality, free ZIP report, Maryland-certified labs.',
+      'Free Gaithersburg water quality report by ZIP code. Gaithersburg well water testing vs WSSC city, water testing Gaithersburg MD, Maryland-certified labs.',
   },
   raleigh: {
     title: 'Is Raleigh Tap Water Safe? 2026 EPA Water Quality Report',
@@ -215,7 +215,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
 
 /** H1 copy for priority city pages — matches the “is tap water safe?” SERP intent */
 export const PRIORITY_CITY_H1: Record<string, string> = {
-  gaithersburg: 'Gaithersburg Water Testing: City vs Well Water',
+  gaithersburg: 'Gaithersburg Water Quality & Testing: City vs Well',
   'san-antonio': 'San Antonio Water Quality: Contamination, PFAS & Hardness',
   raleigh: 'Is Raleigh Tap Water Safe?',
   houston: 'Is Houston Tap Water Safe?',

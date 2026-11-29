@@ -133,8 +133,8 @@ test('filter-page breadcrumbs keep named items; city and state hubs link in', ()
   assert.equal(ld.itemListElement.length, 3);
   for (const item of ld.itemListElement) {
     assert.ok(item.name.trim().length > 0);
-    assert.equal(item.item['@type'], 'WebPage');
-    assert.ok(item.item.name.trim().length > 0);
+    assert.equal(typeof item.item, 'string');
+    assert.match(item.item, /^https:\/\/watercheckup\.com/);
   }
 
   const cityPage = readFileSync(join(root, 'app/water/[city]/page.tsx'), 'utf8');

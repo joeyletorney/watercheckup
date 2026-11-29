@@ -54,7 +54,7 @@ const FILTERS = [
 const phoenixBreadcrumbLd = breadcrumbListJsonLd([
   { name: 'Home', path: '/' },
   { name: 'Water Quality by City', path: '/water' },
-  { name: 'AZ', path: '/water/state/arizona' },
+  { name: 'Arizona', path: '/water/state/arizona' },
   { name: 'Phoenix Water Quality', path: '/water/phoenix' },
 ]);
 

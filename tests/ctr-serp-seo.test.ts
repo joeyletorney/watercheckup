@@ -39,15 +39,16 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   assert.match(pitcher.title, /anker review/i);
 
   const waterdrop = CTR_SERP_OVERRIDES['/blog/waterdrop-g3p600-vs-aquasana-smartflow'];
-  assert.match(waterdrop.title, /aquasana vs waterdrop/i);
+  assert.match(waterdrop.title, /^Aquasana vs Waterdrop/i);
   assert.match(waterdrop.title, /2026/);
 
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.match(gaithersburg.title, /gaithersburg water testing/i);
+  assert.match(gaithersburg.title, /gaithersburg water quality/i);
+  assert.match(gaithersburg.title, /testing/i);
   assert.match(gaithersburg.title, /city vs well/i);
 
   const rankings = CTR_SERP_OVERRIDES['/rankings'];
-  assert.match(rankings.title, /best tap water by city/i);
+  assert.match(rankings.title, /worst drinking water by city/i);
 
   const worst = CTR_SERP_OVERRIDES['/worst-lead'];
   assert.match(worst.title, /worst us cities for lead in tap water/i);
@@ -68,6 +69,7 @@ test('Jersey City, Stamford, Indianapolis, and Nashville H1s use the safety ques
     assert.match(PRIORITY_CITY_H1[slug], /^Is .+ Tap Water Safe/);
   }
   assert.equal(PRIORITY_CITY_H1['san-antonio'], 'San Antonio Water Quality: Contamination, PFAS & Hardness');
+  assert.equal(PRIORITY_CITY_H1.gaithersburg, 'Gaithersburg Water Quality & Testing: City vs Well');
 });
 
 test('Gaithersburg FAQs distinguish wells from WSSC and are not a treatment company', () => {

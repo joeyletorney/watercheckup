@@ -220,14 +220,14 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
   // ─── POST 4: WATERDROP G3P600 vs AQUASANA SMARTFLOW ──────────────────────
   'waterdrop-g3p600-vs-aquasana-smartflow': {
-    title: 'Aquasana vs Waterdrop (2026): Which Is Better?',
+    title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
     excerpt: 'Aquasana vs Waterdrop in 2026: G3P600 is the current under-sink RO buy (~$399). SmartFlow listings were unavailable. Honest comparison of flow, NSF claims, and who each filter fits.',
     seo: {
-      title: 'Aquasana vs Waterdrop (2026): Which Is Better?',
+      title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
       description: 'Aquasana vs Waterdrop in 2026: G3P600 is the current buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
       canonical: 'https://watercheckup.com/blog/waterdrop-g3p600-vs-aquasana-smartflow',
       openGraph: {
-        title: 'Aquasana vs Waterdrop (2026): Which Is Better?',
+        title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
         description: 'G3P600 is the current buy at about $399. SmartFlow listings were unavailable at our November 2026 check. Compare flow, NSF claims, and who each filter fits.',
       },
     },

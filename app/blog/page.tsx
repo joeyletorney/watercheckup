@@ -266,7 +266,7 @@ const POST_BY_SLUG: Record<
     badgeColor: '#a855f7',
   },
   'waterdrop-g3p600-vs-aquasana-smartflow': {
-    title: 'Aquasana vs Waterdrop (2026): Which Is Better?',
+    title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
     excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
     date: 'June 1, 2026',
     readTime: '8 min read',

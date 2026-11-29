@@ -49,19 +49,19 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Best water filter pitchers 2026, including an Anker review — compare certified lead and PFAS claims, cartridge life, and what they actually remove.',
   },
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
-    title: 'Aquasana vs Waterdrop (2026): Which Is Better?',
+    title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
     description:
       'Aquasana vs Waterdrop in 2026: G3P600 is the current buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
   },
   '/water/gaithersburg': {
-    title: 'Gaithersburg Water Testing: City vs Well Water (2026)',
+    title: 'Gaithersburg Water Quality & Testing (City vs Well)',
     description:
-      'Gaithersburg well water testing vs WSSC city. Water testing Gaithersburg MD, Gaithersburg water quality, free ZIP report, Maryland-certified labs.',
+      'Free Gaithersburg water quality report by ZIP code. Gaithersburg well water testing vs WSSC city, water testing Gaithersburg MD, Maryland-certified labs.',
   },
   '/water/san-antonio': {
-    title: 'San Antonio Water Quality & Contamination (2026)',
+    title: 'San Antonio Water Quality: PFAS & Contamination 2026',
     description:
-      'San Antonio water quality and contamination: 3 PFAS compounds, ~272 mg/L hardness. Free SAWS snapshot — PFAS guide and hard-water filter guide.',
+      'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
   '/water/baltimore': {
     title: 'Baltimore Water Testing: Free & Certified Options (2026)',
@@ -104,9 +104,24 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'The worst US cities for lead in tap water in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city.',
   },
   '/rankings': {
-    title: 'Best Tap Water by City 2026: Rankings & States',
+    title: 'Worst Drinking Water by City: 2026 Rankings & States',
     description:
-      'Best tap water by city, 2026: compare city reports and 50-state rankings from EPA PFAS data. See worst drinking water cities too. Free, no signup.',
+      'See the worst drinking water by city in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.',
+  },
+  '/pfas': {
+    title: 'PFAS in Tap Water: EPA Limits & ZIP Check (2026)',
+    description:
+      'What PFAS are, EPA 2024 limits (4 ppt PFOA/PFOS), health effects, and certified filters. Check PFAS in your tap water by ZIP code — free lookup.',
+  },
+  '/lead': {
+    title: 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check',
+    description:
+      'Lead has no safe level (EPA MCLG of 0). See how pipes add lead, EPA action levels, NSF 53/58 filters, and check your water by ZIP code — free.',
+  },
+  '/water/state/maryland': {
+    title: 'Maryland Water Quality: PFAS, Lead & City Testing (2026)',
+    description:
+      'Maryland tap water by city: Baltimore lead lines, WSSC PFAS monitoring, and Gaithersburg well vs city testing. Check your ZIP code — free EPA snapshot.',
   },
   '/blog/what-water-filter-removes-pfas': {
     title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',

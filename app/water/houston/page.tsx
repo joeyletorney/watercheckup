@@ -54,7 +54,7 @@ const FILTER_PICKS = [
 const houstonBreadcrumbLd = breadcrumbListJsonLd([
   { name: 'Home', path: '/' },
   { name: 'Water Quality by City', path: '/water' },
-  { name: 'TX', path: '/water/state/texas' },
+  { name: 'Texas', path: '/water/state/texas' },
   { name: 'Houston Water Quality', path: '/water/houston' },
 ]);
 
