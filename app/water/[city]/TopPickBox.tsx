@@ -8,11 +8,12 @@ import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 type Pick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge?: string; outOfStock?: boolean };
 
 function showBuyDirectBrand(brand: string) {
-  return brand === 'Waterdrop';
+  return brand === 'Waterdrop' || /frizzlife/i.test(brand);
 }
 
 function directBuyLabel(brand: string) {
   if (brand === 'Waterdrop') return 'Buy Direct →';
+  if (/frizzlife/i.test(brand)) return 'Frizzlife.com →';
   return 'Buy Direct →';
 }
 

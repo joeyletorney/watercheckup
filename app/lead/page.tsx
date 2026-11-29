@@ -14,7 +14,7 @@ import {
 import { LEAD_PAGE_FAQS } from '@/lib/faq-lead';
 import { LEAD_SEO_DESCRIPTION, LEAD_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
-import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 
 export const metadata: Metadata = {
   title: LEAD_SEO_TITLE,
@@ -263,7 +263,10 @@ export default function LeadPage() {
                     <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, margin: 0 }}>{f.why}</p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
-                    {f.brand === 'Waterdrop' && f.directLink ? (
+                    {isFrizzlifeBrand(f.brand) && f.directLink ? (
+                      <AffiliateLink href={f.directLink} product={f.name} brand={f.brand} destination="direct" page="lead" target="_blank" rel="noopener noreferrer sponsored"
+                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Frizzlife.com →</AffiliateLink>
+                    ) : f.brand === 'Waterdrop' && f.directLink ? (
                       <AffiliateLink href={f.directLink} product={f.name} brand={f.brand} destination="direct" page="lead" target="_blank" rel="noopener noreferrer sponsored"
                         style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Waterdrop.com →</AffiliateLink>
                     ) : isClearlyFilteredBrand(f.brand) ? (

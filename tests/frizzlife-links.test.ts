@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   FRIZZLIFE_DEFAULT_MERCHANT_ID,
   FRIZZLIFE_DEST,
@@ -186,4 +188,45 @@ test('catalog FrizzLife products keep dest brandLinks and honest certifications'
     assert.equal(buy.href, runtime);
     assert.equal(buy.destination, 'direct');
   }
+});
+
+test('city TopPickBox uses the FrizzLife Awin link when Amazon is empty', async () => {
+  const React = await import('react');
+  const { renderToStaticMarkup } = await import('react-dom/server');
+  const { default: TopPickBox } = await import('../app/water/[city]/TopPickBox');
+  const html = renderToStaticMarkup(
+    React.createElement(TopPickBox, {
+      picks: [
+        {
+          product: 'Frizzlife PD1000-TAM4',
+          brand: 'Frizzlife',
+          price: 'Check current price',
+          reason: 'Alternative tankless RO.',
+          link: FRIZZLIFE_PD1000_URL,
+          amazon: '',
+          badge: 'ALT UNDER-SINK RO',
+        },
+      ],
+      label: 'RO',
+      cityName: 'Houston',
+      citySlug: 'houston',
+    }),
+  );
+  assert.match(html, /awin1\.com\/cread\.php|frizzlife\.com\/products\/pd1000-tam4/);
+  assert.doesNotMatch(html, /href=""/);
+  assert.doesNotMatch(html, /Check price on Amazon/);
+  assert.match(html, /Frizzlife\.com/);
+});
+
+test('lead, PFAS, and blog pick renderers prefer FrizzLife Awin over Amazon', () => {
+  const root = process.cwd();
+  const lead = readFileSync(join(root, 'app/lead/page.tsx'), 'utf8');
+  const pfas = readFileSync(join(root, 'app/pfas/page.tsx'), 'utf8');
+  const blog = readFileSync(join(root, 'components/BlogTopPicks.tsx'), 'utf8');
+  const top = readFileSync(join(root, 'app/water/[city]/TopPickBox.tsx'), 'utf8');
+  assert.match(lead, /isFrizzlifeBrand\(f\.brand\) && f\.directLink/);
+  assert.match(pfas, /isFrizzlifeBrand\(f\.brand\) && f\.directLink/);
+  assert.match(blog, /preferManufacturerDirect[\s\S]*frizzlife/i);
+  assert.match(top, /frizzlife/i);
+  assert.match(top, /brand === 'Waterdrop' \|\| \/frizzlife\/i\.test\(brand\)/);
 });
