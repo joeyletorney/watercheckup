@@ -115,7 +115,7 @@ test('Waterdrop and FrizzLife catalog, shop, quiz, ZIP, blog, city, email, and s
     }
   }
 
-  const slugs = new Set([...Object.keys(GUIDE_TOP3_OVERRIDES), ...Object.keys(POSTS)]);
+  const slugs = Array.from(new Set([...Object.keys(GUIDE_TOP3_OVERRIDES), ...Object.keys(POSTS)]));
   for (const slug of slugs) {
     for (const pick of resolveBlogTopPicks(slug, POSTS[slug]?.topPicks, POSTS[slug]?.badge)) {
       if (!isWdFl(pick.product, pick.brand)) continue;
