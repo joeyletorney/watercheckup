@@ -20,22 +20,17 @@ import { LeadGuideTopPick } from '../app/blog/lead-guide-content';
 const PITCHER = 'best-water-filter-pitcher-2025';
 const COMPARE = 'waterdrop-g3p600-vs-aquasana-smartflow';
 
-test('pitcher guide title drops Anker; body/FAQ still review unverified Anker listings', () => {
+test('pitcher guide does not include Anker or Aarke review copy', () => {
   const post = POSTS[PITCHER];
   assert.match(post.title, /2026/);
   assert.match(post.title, /lab-tested picks/i);
-  assert.doesNotMatch(post.title, /anker/i);
-  assert.doesNotMatch(post.excerpt, /anker/i);
+  assert.doesNotMatch(post.title, /anker|aarke/i);
+  assert.doesNotMatch(post.excerpt, /anker|aarke/i);
   assert.equal(post.dateModified, '2026-11-19');
-  const ankerFaq = post.faq?.find((item) => /anker/i.test(item.q));
-  assert.ok(ankerFaq);
-  assert.match(ankerFaq!.a, /could not verify|NSF/i);
-  assert.doesNotMatch(ankerFaq!.a, /Anker is NSF/);
+  assert.equal(post.faq?.some((item) => /anker|aarke/i.test(item.q) || /anker|aarke/i.test(item.a)), false);
 
   const html = renderToStaticMarkup(createElement('div', null, post.content));
-  assert.match(html, /Anker water filter pitcher review/);
-  assert.match(html, /Aarke Purifier/);
-  assert.match(html, /EN 17093/);
+  assert.doesNotMatch(html, /Anker|Aarke|eufy|EN 17093/i);
   assert.doesNotMatch(html, /tag=watercheckup-20.*anker/i);
   assert.doesNotMatch(html, /amazon\.com\/dp\/B0[A-Z0-9]+.*Anker/i);
 });

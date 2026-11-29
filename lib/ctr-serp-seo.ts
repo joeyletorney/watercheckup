@@ -5,7 +5,7 @@
  *
  * Keep `/blog/best-water-filter-pitcher-2025`. A 2026 slug redirect would
  * abandon a URL that already ranks. Title, H1, and description target real
- * pitcher queries (no Anker wording); Anker stays in the body/FAQ only.
+ * pitcher queries (no Anker wording).
  */
 export type CtrSerpCopy = {
   title: string;
