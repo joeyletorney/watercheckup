@@ -2,11 +2,11 @@ import { commercialPost } from './commercial-guide-data';
 import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
-const TAP_SCORE_CITY_URL = 'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&ued=https%3A%2F%2Fmytapscore.com%2Fcollections%2Fcity-water-tests';
-const TAP_SCORE_WELL_URL = 'https://mytapscore.com/collections/well-water-tests?utm_source=watercheckup';
+const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-water-tests');
 const WATERDROP_TAG = 'anbyjkqb';
 
 const TOP_3_WHOLE_HOUSE = [
@@ -202,7 +202,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         React.createElement('p', { style: { margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 } },
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
-        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
+        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
           'Tap Score City Water Test — from $89 →'
         )
       ),
@@ -474,7 +474,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         React.createElement('p', { style: { margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 } },
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
-        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
+        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
           'Tap Score City Water Test — from $89 →'
         )
       ),

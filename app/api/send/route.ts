@@ -3,6 +3,7 @@ import { AMAZON_ASSOCIATE_TAG } from '@/lib/amazon-affiliate';
 import { syncContactToBrevoAsync } from '@/lib/brevo-sync';
 import { getOrCreateWatercheckupAudienceId, resendRequest } from '../newsletter/resend-audience';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
+import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const TAG = AMAZON_ASSOCIATE_TAG;
@@ -110,6 +111,11 @@ export async function POST(req: NextRequest) {
       </td>
     </tr></table>
   </div>`).join('')}
+  <div style="background:#12081f;border:1px solid #7c3aed44;border-radius:8px;padding:14px 16px;margin:16px 0;">
+    <div style="font-size:11px;letter-spacing:2px;color:#a78bfa;font-weight:800;margin-bottom:8px;">CERTIFIED LAB TEST</div>
+    <div style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:10px;">A mail-in Tap Score panel measures what's at your faucet — PFAS, lead, nitrates, bacteria, and 100+ contaminants — instead of guessing from the city average.</div>
+    <a href="${tapScoreUrl('https://mytapscore.com/collections/city-water-tests')}" style="display:inline-block;padding:8px 14px;background:#7c3aed;border-radius:5px;color:#fff;font-size:10px;font-weight:800;text-decoration:none;">Tap Score city water test →</a>
+  </div>
   ${alertOptIn ? `
   <div style="background:#07111a;border:1px solid #0891b244;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:11px;color:#64748b;line-height:1.7;">
     🔔 <strong style="color:#22d3ee;">Local alerts unavailable</strong>.<br>

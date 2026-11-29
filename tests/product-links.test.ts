@@ -14,6 +14,9 @@ test('legacy PD1000 remaps keep the Amazon ASIN for old URLs, but the catalog bu
   assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
   assert.equal(withAmazonAssociateTag('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
   assert.equal(withAmazonAssociateTag('https://watercheckup.com/quiz'), 'https://watercheckup.com/quiz');
+  const awin = 'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&ued=https%3A%2F%2Fmytapscore.com%2F';
+  assert.equal(withAmazonAssociateTag(awin), awin);
+  assert.equal(normalizeAmazonUrl(awin), awin);
   const pd1000 = PRODUCTS.find(p => p.id === 27);
   assert.equal(pd1000?.amazon, '');
   assert.equal(pd1000?.brandLink, 'https://www.frizzlife.com/products/pd1000-tam4');
