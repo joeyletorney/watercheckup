@@ -2,7 +2,6 @@ import { GUIDE_SOURCES } from './commercial-guide-sources';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
 
-const AMAZON = 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20';
 const ZERO_WATER_AMAZON = 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20';
 
 type Row = {
@@ -127,18 +126,6 @@ export function LeadGuideTopPick() {
           className="wc-buy-cta"
         >
           Check price at Waterdrop →
-        </AffiliateLink>
-        <AffiliateLink
-          href={AMAZON}
-          product="Waterdrop G3P600"
-          brand="Waterdrop"
-          destination="amazon"
-          page="/blog/best-water-filter-for-lead-removal"
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="wc-buy-cta"
-        >
-          Check price on Amazon →
         </AffiliateLink>
       </p>
     </div>

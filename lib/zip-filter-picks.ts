@@ -92,7 +92,7 @@ const PRODUCTS = {
     name: 'Waterdrop G3P600 RO',
     brand: 'Waterdrop',
     price: '~$399',
-    amazon: amazonDpUrl('B07P1XFYJP'),
+    amazon: '',
     directLink: WATERDROP_G3P600_URL,
     reasonDefault: 'Removes 99%+ PFAS, lead, and disinfection byproducts. Tankless, 600 GPD, smart TDS display.',
   },
@@ -101,7 +101,7 @@ const PRODUCTS = {
     name: 'Frizzlife SK99-NEW',
     brand: 'Frizzlife',
     price: 'Check current price',
-    amazon: amazonDpUrl('B08NDYVZV5'),
+    amazon: '',
     directLink: FRIZZLIFE_SK99_URL,
     reasonDefault:
       'Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.',

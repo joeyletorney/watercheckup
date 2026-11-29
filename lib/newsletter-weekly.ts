@@ -1,6 +1,7 @@
 import { AMAZON_ASSOCIATE_TAG, amazonDpUrl, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
 import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
 import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL, tapScoreUrl } from '@/lib/simplelab-links';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
 export { EARLY_2027_ISSUE_OVERRIDES };
 
@@ -519,6 +520,7 @@ function blocksHtml(text: string, style: string): string {
 
 function productUrl(product: Product): string {
   if (product.url) return outboundHref(product.url);
+  if (/waterdrop/i.test(product.name)) return outboundHref(WATERDROP_G3P600_URL);
   return `https://www.amazon.com/s?k=${encodeURIComponent(product.search)}&tag=${AMAZON_TAG}`;
 }
 
@@ -553,7 +555,7 @@ export function buildWeeklyHtml(issue: Issue, email: string): string {
 
   const productsHtml = issue.products.map((p) => {
     const url = productUrl(p);
-    const label = p.cta || 'View on Amazon →';
+    const label = p.cta || (/waterdrop/i.test(p.name) ? 'Check price at Waterdrop →' : 'View on Amazon →');
     return `
     <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px;margin-bottom:10px">
       <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:3px">${p.name}</div>

@@ -164,7 +164,8 @@ test('shower, faucet, fridge, and whole-house blog lists lead with an easy-yes b
 
   const fridge = resolveBlogTopPicks('refrigerator-water-filters-what-they-actually-remove');
   assert.match(fridge[0]!.product, /refrigerator filter|WDP-F05/i);
-  assert.match(fridge[0]!.amazon, /tag=watercheckup-20/);
+  assert.match(fridge[0]!.link, /waterdropfilter\.com/);
+  assert.equal(fridge[0]!.amazon, '');
   assert.ok(fridge.some((p) => /Brita Elite Advanced Faucet/.test(p.product)));
 
   const whole = getTopPicksForSegment('wholeHouse');

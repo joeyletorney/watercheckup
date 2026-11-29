@@ -54,7 +54,8 @@ test('Waterdrop vs Aquasana opens with a 2026 verdict and a comparison table', (
   assert.match(css, /\.wc-reading-prose table\s*\{[^}]*color:\s*var\(--wc-reading-text\)\s*!important/);
   assert.match(css, /\.wc-reading-prose th\s*\{[^}]*color:\s*var\(--wc-reading-heading\)\s*!important/);
   assert.match(css, /\.wc-reading-prose td\s*\{[^}]*color:\s*var\(--wc-reading-text\)\s*!important/);
-  assert.ok(post.topPicks.some((pick) => /tag=watercheckup-20/.test(pick.amazon)));
+  assert.ok(post.topPicks.some((pick) => /ref=anbyjkqb/.test(pick.link)));
+  assert.ok(post.topPicks.every((pick) => !/amazon\.com/i.test(pick.amazon)));
 });
 
 test('Gaithersburg testing copy links WSSC CCR and the MDE certified lab list', () => {
@@ -160,7 +161,7 @@ test('lead guide opens with a top pick and NSF 53 comparison table', () => {
   assert.match(top, /TOP-RATED NSF 53 LEAD AND PFAS PICK/);
   assert.match(top, /Waterdrop G3P600/);
   assert.match(top, /Check price at Waterdrop/);
-  assert.match(top, /Check price on Amazon/);
+  assert.match(top, /Best budget pick on Amazon/);
   assert.match(top, /anbyjkqb/);
   assert.match(top, /watercheckup-20/);
 

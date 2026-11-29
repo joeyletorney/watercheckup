@@ -25,7 +25,12 @@ test('all 24 quiz paths respect installation limits and give one coherent primar
     for (const pick of rec.alts) {
       assert.doesNotMatch(pick.product, /K19|Whole House/);
       assert.equal(new URL(pick.link).protocol, 'https:');
-      assert.equal(new URL(pick.amazon).searchParams.get('tag'), 'watercheckup-20');
+      if (/waterdrop/i.test(pick.brand) || /frizzlife/i.test(pick.brand)) {
+        assert.equal(pick.amazon, '');
+        assert.doesNotMatch(pick.link, /amazon\.com/i);
+      } else {
+        assert.equal(new URL(pick.amazon).searchParams.get('tag'), 'watercheckup-20');
+      }
       if (situation === 'renter') assert.doesNotMatch(pick.product, /Under-Sink|G3P600/);
     }
   }

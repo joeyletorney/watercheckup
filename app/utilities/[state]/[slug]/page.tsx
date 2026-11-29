@@ -61,7 +61,7 @@ const RO_PICKS = [
     reason:
       "Tankless 600 GPD, removes 99%+ PFAS & lead, 10-stage filtration. Smart faucet TDS display.",
     link: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb",
-    amazon: "https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20",
+    amazon: '',
     badge: "EDITORS PICK",
   },
   {
@@ -71,7 +71,7 @@ const RO_PICKS = [
     reason:
       "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     link: FRIZZLIFE_SK99_URL,
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
     badge: "DIRECT-CONNECT CARBON",
   },
   {
@@ -104,7 +104,7 @@ const PITCHER_PICKS = [
     reason:
       "Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.",
     link: "https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb",
-    amazon: "https://www.amazon.com/dp/B07C3P2RZP?tag=watercheckup-20",
+    amazon: '',
     badge: "BEST VALUE",
   },
   {

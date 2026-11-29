@@ -85,7 +85,8 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(results, /YOUR MATCHING FILTER PICK/);
   assert.match(results, /ZipMatchingPick/);
   assert.ok(results.indexOf('ZipMatchingPick') < results.indexOf("tab === 'report'"));
-  assert.match(results, /tag=watercheckup-20/);
+  assert.match(results, /const TAG = 'watercheckup-20'/);
+  assert.match(results, /amazon\.com\/dp\/B0DFC22BHT\?tag=\$\{TAG\}/);
   assert.match(results, /ref=anbyjkqb/);
 });
 
