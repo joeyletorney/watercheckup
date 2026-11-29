@@ -36,7 +36,8 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   const pitcher = CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'];
   assert.match(pitcher.title, /2026/);
   assert.match(pitcher.title, /best water filter pitcher/i);
-  assert.match(pitcher.title, /anker review/i);
+  assert.doesNotMatch(pitcher.title, /anker|aarke/i);
+  assert.doesNotMatch(pitcher.description, /anker|aarke/i);
 
   const waterdrop = CTR_SERP_OVERRIDES['/blog/waterdrop-g3p600-vs-aquasana-smartflow'];
   assert.match(waterdrop.title, /^Aquasana vs Waterdrop/i);

@@ -4,8 +4,7 @@
  * When set, these replace default blog / rankings / utility / city SEO for SERP snippets.
  *
  * Keep `/blog/best-water-filter-pitcher-2025`. A 2026 slug redirect would
- * abandon a URL that already ranks (GSC position ~8 for Anker pitcher queries).
- * Title, H1, and description are 2026 and mention the Anker review; the path stays.
+ * abandon a URL that already ranks. Title, H1, and description are 2026; the path stays.
  */
 export type CtrSerpCopy = {
   title: string;
@@ -44,9 +43,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Do shower filters work? Compare 2026 picks for chlorine, chloramine, and hard water. NSF 177, ZIP report, and honest limits.',
   },
   '/blog/best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026 (Incl. Anker Review)',
+    title: 'Best Water Filter Pitchers 2026',
     description:
-      'Best water filter pitchers 2026, including an Anker review — compare certified lead and PFAS claims, cartridge life, and what they actually remove.',
+      'Best water filter pitchers 2026 — compare certified lead and PFAS claims, cartridge life, and what they actually remove.',
   },
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
