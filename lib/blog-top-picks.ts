@@ -689,6 +689,17 @@ const SEGMENT_BUDGET_CONCERN: Partial<Record<BlogPickSegment, 'pfas' | 'lead' | 
   distillerRo: 'ro',
 };
 
+/** Map a blog page path or slug to the matching concern so UI re-sorts cannot promote ZeroWater on PFAS lists. */
+export function budgetConcernForBlogPage(page?: string): 'pfas' | 'lead' | 'ro' | 'general' | undefined {
+  if (!page) return undefined;
+  const slug = page.replace(/^\/blog\//, '').replace(/^\//, '').split(/[?#]/)[0] ?? '';
+  const segment = BLOG_SLUG_PICK_SEGMENT[slug];
+  if (segment && SEGMENT_BUDGET_CONCERN[segment]) return SEGMENT_BUDGET_CONCERN[segment];
+  if (/pfas|pfoa/.test(slug)) return 'pfas';
+  if (/lead/.test(slug)) return 'lead';
+  return undefined;
+}
+
 export function getTopPicksForSegment(segment: BlogPickSegment): TopPickRow[] {
   const picks = orderPicksBudgetFirst(
     (PICKS_BY_SEGMENT[segment] ?? TOP_RO).slice(0, MAX_PICKS),

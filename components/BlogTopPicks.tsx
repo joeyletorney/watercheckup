@@ -2,7 +2,7 @@ import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability'
 import Image from 'next/image';
 import Link from 'next/link';
 import type { TopPickRow } from '@/app/blog/post-types';
-import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-picks';
+import { budgetConcernForBlogPage, getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-picks';
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
@@ -21,10 +21,10 @@ type Props = {
 
 export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = false }: Props) {
   const available = picks.filter((p, i) => !p.outOfStock && !unavailablePurchase(p.product, p.amazon) && picks.findIndex(other => other.product === p.product) === i);
-  const budgetOrdered = orderPicksBudgetFirst(available);
+  const budgetOrdered = orderPicksBudgetFirst(available, budgetConcernForBlogPage(page));
   const budget = budgetOrdered[0];
-  const renter = available.find(p => /countertop|pitcher|no.install/i.test(`${p.product} ${p.badge}`));
-  const homeowner = available.find(p => /under.sink|under.counter/i.test(`${p.product} ${p.badge}`));
+  const renter = budgetOrdered.find(p => /countertop|pitcher|no.install/i.test(`${p.product} ${p.badge}`));
+  const homeowner = budgetOrdered.find(p => /under.sink|under.counter/i.test(`${p.product} ${p.badge}`));
   const visible = preserveOrder
     ? available.slice(0, 3)
     : Array.from(new Set([budget, renter, homeowner, ...budgetOrdered].filter((p): p is TopPickRow => !!p))).slice(0, 3);

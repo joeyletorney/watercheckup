@@ -533,11 +533,14 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     (pfas?.compounds?.length ?? 0) > 0 ||
     Boolean(filterPage?.concerns.hasPfas) ||
     (cd?.issues ?? []).some((issue) => /pfas/i.test(issue));
-  const cityPicks =
-    TOP_PICKS[slug] ||
-    (hasPfas
-      ? { label: 'PFAS detected in monitoring data', picks: PFAS_RO_PICKS, why: '' }
-      : DEFAULT_PICKS);
+  const mappedPicks = TOP_PICKS[slug];
+  const cityPicks = hasPfas
+    ? {
+        label: mappedPicks?.label ?? 'PFAS detected in monitoring data',
+        picks: PFAS_RO_PICKS,
+        why: mappedPicks?.why ?? '',
+      }
+    : mappedPicks || DEFAULT_PICKS;
   const conversionKind = /Clearly Filtered/i.test(cityPicks.picks[0]?.product ?? '') ? 'pfas' : 'default';
   const cityWhyText = getCityWhy(slug, cd, pfas);
   const webPageAuthorLd = {

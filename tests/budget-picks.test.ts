@@ -12,6 +12,17 @@ import { HOME_SHOPPING_CATEGORIES } from '../lib/home-shopping';
 import { TRUSTED_FILTER_CATEGORIES } from '../lib/trusted-filter-categories';
 import { picksForCityProfile } from '../lib/city-filter-picks';
 import type { ContaminantRow } from '../lib/water-contaminants';
+import { buildZipFilterPicks } from '../lib/zip-filter-picks';
+import { getQuizRecommendation } from '../lib/quiz-recommendations';
+import {
+  budgetConcernForBlogPage,
+  getTopPicksForSegment,
+  orderPicksBudgetFirst,
+  resolveBlogTopPicks,
+} from '../lib/blog-top-picks';
+import { getCityFilterPage } from '../lib/city-filter-pages';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 function row(partial: Partial<ContaminantRow> & Pick<ContaminantRow, 'name'>): ContaminantRow {
   return {
@@ -24,9 +35,6 @@ function row(partial: Partial<ContaminantRow> & Pick<ContaminantRow, 'name'>): C
     ...partial,
   };
 }
-import { buildZipFilterPicks } from '../lib/zip-filter-picks';
-import { getQuizRecommendation } from '../lib/quiz-recommendations';
-import { getTopPicksForSegment, resolveBlogTopPicks } from '../lib/blog-top-picks';
 
 test('promoteBudgetFirst moves the cheapest suitable easy-yes pick to index 0 without dropping items', () => {
   const items = [
@@ -142,6 +150,26 @@ test('blog PFAS segment does not put ZeroWater first; pitcher segment does', () 
 
   const pitcher = resolveBlogTopPicks('best-water-filter-pitcher-2025');
   assert.match(pitcher[0]!.product, /ZeroWater/);
+});
+
+test('PFAS guide UI re-sort keeps Clearly Filtered first, not ZeroWater', () => {
+  const slug = 'what-water-filter-removes-pfas';
+  assert.equal(budgetConcernForBlogPage(`/blog/${slug}`), 'pfas');
+  const resolved = resolveBlogTopPicks(slug);
+  const resorted = orderPicksBudgetFirst(resolved, budgetConcernForBlogPage(`/blog/${slug}`));
+  assert.match(resorted[0]!.product, /Clearly Filtered/);
+  assert.ok(resorted.some((p) => /ZeroWater/.test(p.product)));
+});
+
+test('Dallas PFAS detections override the hardcoded lead/THM shortlist', () => {
+  const dallas = getCityFilterPage('dallas');
+  assert.ok(dallas);
+  assert.equal(dallas.concerns.hasPfas, true);
+  assert.match(dallas.picks[0]!.product, /Clearly Filtered/);
+  const src = readFileSync(join(process.cwd(), 'app/water/[city]/page.tsx'), 'utf8');
+  assert.match(src, /hasPfas\s*\?/);
+  assert.match(src, /picks: PFAS_RO_PICKS/);
+  assert.match(src, /mappedPicks \|\| DEFAULT_PICKS/);
 });
 
 test('shower, faucet, fridge, and whole-house blog lists lead with an easy-yes budget pick', () => {
