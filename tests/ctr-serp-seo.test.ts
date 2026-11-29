@@ -45,9 +45,9 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   assert.match(waterdrop.title, /2026/);
 
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.match(gaithersburg.title, /gaithersburg water quality/i);
+  assert.match(gaithersburg.title, /gaithersburg md water quality/i);
   assert.match(gaithersburg.title, /testing/i);
-  assert.match(gaithersburg.title, /city vs well/i);
+  assert.match(gaithersburg.title, /2026 report/i);
 
   const rankings = CTR_SERP_OVERRIDES['/rankings'];
   assert.match(rankings.title, /worst drinking water by city/i);

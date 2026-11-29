@@ -98,13 +98,14 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
   assert.doesNotMatch(String(nyc.description), /\d+(\.\d+)?\s*ppt/i);
 
   const gaithersburg = cityMeta('gaithersburg');
-  assert.equal(gaithersburg.title, 'Gaithersburg Water Quality & Testing (City vs Well)');
+  assert.equal(gaithersburg.title, 'Gaithersburg MD Water Quality & Testing (2026 Report)');
+  assert.equal(gaithersburg.openGraph?.title, gaithersburg.title);
+  assert.equal(gaithersburg.openGraph?.description, gaithersburg.description);
+  assert.match(String(gaithersburg.description), /Free Gaithersburg water quality report/i);
   assert.match(String(gaithersburg.description), /Gaithersburg well water testing/i);
   assert.match(String(gaithersburg.description), /water testing Gaithersburg MD/i);
-  assert.match(String(gaithersburg.description), /Gaithersburg water quality/i);
-  assert.match(String(gaithersburg.description), /WSSC/i);
-  assert.match(String(gaithersburg.description), /Maryland-certified labs/i);
-  assert.match(String(gaithersburg.description), /ZIP code/i);
+  assert.match(String(gaithersburg.description), /options/i);
+  assert.match(String(gaithersburg.description), /filters/i);
 
   const sanAntonio = cityMeta('san-antonio');
   assert.equal(sanAntonio.title, 'San Antonio Water Quality: PFAS & Contamination 2026');

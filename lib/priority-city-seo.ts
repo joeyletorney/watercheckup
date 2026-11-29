@@ -17,9 +17,9 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
   gaithersburg: {
-    title: 'Gaithersburg Water Quality & Testing (City vs Well)',
+    title: 'Gaithersburg MD Water Quality & Testing (2026 Report)',
     description:
-      'Free Gaithersburg water quality report by ZIP code. Gaithersburg well water testing vs WSSC city, water testing Gaithersburg MD, Maryland-certified labs.',
+      'Free Gaithersburg water quality report. Gaithersburg well water testing vs city, water testing Gaithersburg MD options, and filters for treatment.',
   },
   raleigh: {
     title: 'Is Raleigh Tap Water Safe? 2026 EPA Water Quality Report',
