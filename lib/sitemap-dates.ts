@@ -23,6 +23,8 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '': '2026-11-28',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
+  '/press': '2026-11-29',
+  '/widget': '2026-11-29',
   '/contact': '2026-11-15',
   '/privacy': '2026-06-01',
   '/terms': '2026-06-01',

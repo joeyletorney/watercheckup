@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { SiteHeader } from '../components/SiteHeader';
 import { WaterSearch } from '@/components/WaterSearch';
+import { trackingQueryString } from '@/lib/tracking-query';
 import { resolveWaterSearch } from '@/lib/water-search';
 
 export const metadata: Metadata = {
@@ -10,11 +11,16 @@ export const metadata: Metadata = {
 };
 
 /** Native GET form fallback keeps search usable with JavaScript disabled or still loading. */
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
-  const { q } = await searchParams;
-  const value = (typeof q === 'string' ? q : '').slice(0, 80);
+export default async function SearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const raw = params.q;
+  const value = (typeof raw === 'string' ? raw : Array.isArray(raw) ? raw[0] || '' : '').slice(0, 80);
   const match = resolveWaterSearch(value);
-  if (match) redirect(`/results/${match.zip}`);
+  if (match) redirect(`/results/${match.zip}${trackingQueryString(params)}`);
   return <>
     <SiteHeader variant="inner" />
     <section className="wc-page" aria-labelledby="wc-search-page-heading">

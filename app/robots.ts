@@ -19,28 +19,28 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/embed/'],
       },
       // Allow AI crawlers full access to public content
       {
         userAgent: 'GPTBot',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/embed/'],
       },
       {
         userAgent: 'ClaudeBot',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/embed/'],
       },
       {
         userAgent: 'anthropic-ai',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/embed/'],
       },
       {
         userAgent: 'PerplexityBot',
         allow: '/',
-        disallow: ['/api/'],
+        disallow: ['/api/', '/embed/'],
       },
     ],
     sitemap: `${SITE_ORIGIN}/sitemap.xml`,

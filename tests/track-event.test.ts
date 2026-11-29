@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { buildAffiliateClickEvent, trackAffiliateClick } from '../lib/affiliate-tracking';
-import { trackEvent, trackNewsletterSignup } from '../lib/track-event';
+import { trackEvent, trackNewsletterSignup, trackReportEmailSignup } from '../lib/track-event';
 
 const root = join(process.cwd());
 
@@ -62,10 +62,26 @@ test('newsletter signup sends newsletter_signup plus sign_up and generate_lead w
       for (const event of events) {
         const payload = event[2] as Record<string, unknown>;
         assert.equal(payload.source, 'weekly-newsletter');
+        assert.equal(payload.signup_source, 'weekly-newsletter');
         assert.equal(payload.page_path, '/');
         assert.equal(payload.method, 'newsletter_form');
         assert.equal(payload.transport_type, 'beacon');
       }
+    },
+  );
+
+  const reportEvents: unknown[][] = [];
+  withWindow(
+    {
+      gtag: (...args: unknown[]) => reportEvents.push(args),
+      location: { pathname: '/results/78205', origin: 'https://watercheckup.com' },
+    },
+    () => {
+      trackReportEmailSignup('zip-report');
+      assert.deepEqual(
+        reportEvents.map((event) => event[1]),
+        ['newsletter_signup', 'sign_up', 'generate_lead', 'report_email_signup'],
+      );
     },
   );
 
@@ -74,11 +90,16 @@ test('newsletter signup sends newsletter_signup plus sign_up and generate_lead w
   const email = readFileSync(join(root, 'app/water/[city]/EmailCapture.tsx'), 'utf8');
   const results = readFileSync(join(root, 'app/results/[zip]/ResultsClient.tsx'), 'utf8');
   const subscribe = readFileSync(join(root, 'app/api/newsletter/subscribe/route.ts'), 'utf8');
+  assert.match(home, /trackNewsletterSignup\(/);
+  assert.match(signup, /trackNewsletterSignup\(/);
+  assert.match(email, /trackNewsletterSignup\(/);
+  assert.match(results, /trackReportEmailSignup\(/);
   for (const source of [home, signup, email, results]) {
-    assert.match(source, /trackNewsletterSignup\(/);
     assert.doesNotMatch(source, /window\.gtag\?\.?\(/);
   }
   assert.match(subscribe, /best-effort/);
+  assert.match(subscribe, /TODO\(report-email\)/);
+  assert.match(subscribe, /CITY:/);
   assert.doesNotMatch(subscribe, /Email could not be sent/);
 });
 

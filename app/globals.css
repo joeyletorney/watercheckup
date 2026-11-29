@@ -2932,3 +2932,109 @@ a.wc-cost-buy:hover {
     background: #071828; color: #f8fafc; border: 1px solid #1a3a5c; font-weight: 700;
   }
 }
+
+.wc-report-quiz-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fbbf24;
+  color: #162332;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+@media (max-width: 640px) {
+  .wc-report-quiz-cta { font-size: 15px; padding: 12px; }
+}
+.wc-matching-pick-buys a {
+  min-height: 44px;
+}
+
+html:has(.wc-embed-page),
+body.wc-ocean-bg:has(.wc-embed-page) {
+  min-height: 0 !important;
+  height: auto !important;
+  background: #fff !important;
+  background-image: none !important;
+}
+body:has(.wc-embed-page) .wc-site-footer,
+body:has(.wc-embed-page) .wc-skip-link,
+body:has(.wc-embed-page) canvas {
+  display: none !important;
+}
+body:has(.wc-embed-page) #wc-main {
+  min-height: 0;
+  flex: none;
+}
+.wc-embed-page {
+  min-height: 0;
+  padding: 8px;
+  background: #fff;
+  color: #0f172a;
+  font-family: Inter, system-ui, sans-serif;
+}
+.wc-embed-widget {
+  padding: 16px 16px 12px;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #f0f9ff, #fff);
+}
+.wc-embed-widget-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #0369a1;
+}
+.wc-embed-widget-title {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: #0f172a;
+}
+.wc-embed-widget-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wc-embed-widget-row input {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #7dd3fc;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #0f172a;
+  background: #fff;
+}
+.wc-embed-widget-row button {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #0891b2;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.wc-embed-widget-error {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b91c1c;
+}
+.wc-embed-widget-credit {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0369a1;
+  text-decoration: underline;
+}

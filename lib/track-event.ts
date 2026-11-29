@@ -28,6 +28,8 @@ function ensureGtagStub(): NonNullable<Window['gtag']> {
 /**
  * Send a GA4 event. Prefers `window.gtag`; if it is missing, installs the official
  * `dataLayer.push(arguments)` stub so a late-loading gtag.js can still flush the hit.
+ * Also pushes a GTM-style object so a blocked gtag.js still leaves a first-party
+ * dataLayer record (server Measurement Protocol is the ad-blocker fallback).
  */
 export function trackEvent(name: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
@@ -44,19 +46,31 @@ export function trackEvent(name: string, params: TrackEventParams = {}): void {
   }
 }
 
-/** Newsletter conversion: custom event plus GA4 recommended sign_up / generate_lead. */
-export function trackNewsletterSignup(source: string, extra: TrackEventParams = {}): void {
+function signupParams(source: string, extra: TrackEventParams = {}): TrackEventParams {
   const page_path = typeof extra.page_path === 'string' && extra.page_path
     ? extra.page_path
     : currentPagePath() || undefined;
-  const params: TrackEventParams = {
+  return {
     method: 'newsletter_form',
     transport_type: 'beacon',
     ...extra,
     source,
+    signup_source: source,
     page_path,
   };
+}
+
+/** Newsletter conversion: custom event plus GA4 recommended sign_up / generate_lead. */
+export function trackNewsletterSignup(source: string, extra: TrackEventParams = {}): void {
+  const params = signupParams(source, extra);
   trackEvent('newsletter_signup', params);
   trackEvent('sign_up', params);
   trackEvent('generate_lead', params);
+}
+
+/** ZIP report email capture: keep newsletter_signup and add report_email_signup. */
+export function trackReportEmailSignup(source: string, extra: TrackEventParams = {}): void {
+  const params = signupParams(source, { method: 'report_email_form', ...extra });
+  trackNewsletterSignup(source, extra);
+  trackEvent('report_email_signup', params);
 }

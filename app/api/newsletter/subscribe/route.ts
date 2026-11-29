@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
+import { sendGa4ServerEvent } from '@/lib/ga4-server';
 import { getSiteNotifyEmail } from '@/lib/site-notify-email';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
@@ -7,7 +8,7 @@ const BREVO = 'https://api.brevo.com/v3';
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, zip, weekly = true, source = 'unknown' } = await req.json();
+    const { email, zip, city, weekly = true, source = 'unknown' } = await req.json();
     const normalizedSource = String(source || 'unknown').trim().toLowerCase();
     const isViolationAlert =
       normalizedSource === 'violation-alert' ||
@@ -63,10 +64,11 @@ export async function POST(req: NextRequest) {
         listIds,
         attributes: {
           ZIP: zip || undefined,
+          CITY: typeof city === 'string' ? city.slice(0, 80) : undefined,
           WEEKLY_OPT_IN: weekly ? 'true' : 'false',
           VIOLATION_ALERT_OPT_IN: isViolationAlert ? 'true' : 'false',
           SOURCE: source,
-          SIGNUP_SOURCE: isViolationAlert ? 'violation-alert' : 'newsletter',
+          SIGNUP_SOURCE: isViolationAlert ? 'violation-alert' : (normalizedSource === 'zip-report' ? 'report-email' : 'newsletter'),
           SIGNUP_AT: new Date().toISOString(),
         },
       }),
@@ -140,6 +142,26 @@ export async function POST(req: NextRequest) {
 
     </div>
     </body></html>`;
+
+    // TODO(report-email): send a transactional copy of the ZIP report (city, score,
+    // top contaminants, quiz link). Not implemented — capture stores ZIP/CITY on the
+    // same Brevo list and the UI says we do not email the full report yet.
+
+    const isReportCapture = normalizedSource === 'zip-report';
+    void sendGa4ServerEvent(isReportCapture ? 'report_email_signup' : 'newsletter_signup', {
+      source: String(source || 'unknown').slice(0, 80),
+      signup_source: String(source || 'unknown').slice(0, 80),
+      method: isReportCapture ? 'report_email_form' : 'newsletter_form',
+      engagement_time_msec: 1,
+    });
+    if (isReportCapture) {
+      void sendGa4ServerEvent('newsletter_signup', {
+        source: String(source || 'unknown').slice(0, 80),
+        signup_source: String(source || 'unknown').slice(0, 80),
+        method: 'report_email_form',
+        engagement_time_msec: 1,
+      });
+    }
 
     // Welcome email is best-effort: the contact is already on the list. Failing the
     // HTTP response here used to skip the client-side newsletter_signup GA event.
