@@ -5,13 +5,29 @@ import { notFound } from 'next/navigation';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { CITIES } from '../../[city]/cities-data';
 import EmailCapture from '../../[city]/EmailCapture';
+import { WaterSearch } from '@/components/WaterSearch';
 import ucmr5Raw from '../../../../lib/ucmr5.json';
 import { getAverageHardnessForState } from '@/lib/water-hardness';
 import { computeCityWaterScore } from '@/lib/city-water-score';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
-import { buildStateSeoDescription, buildStateSeoTitle } from '@/lib/serp-copy';
+import {
+  buildStateSeoDescription,
+  buildStateSeoTitle,
+  MARYLAND_SEO_DESCRIPTION,
+  MARYLAND_SEO_TITLE,
+} from '@/lib/serp-copy';
 import { cityFilterPagePath, hasCityFilterPage } from '@/lib/city-filter-pages';
 import { featuredCitiesForState } from '@/lib/related-cities';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
+import { PageFaq } from '@/components/PageFaq';
+import {
+  MARYLAND_CITY_LINKS,
+  MARYLAND_FAQS,
+  MARYLAND_GUIDE_LINKS,
+  MARYLAND_H1,
+  MARYLAND_STATEWIDE_SECTIONS,
+} from '@/lib/maryland-water';
 
 // UCMR5: [maxPFASppt, regulatedViolations, [[name, level, hasBenchmark, aboveBenchmark], ...], lithiumUgL?]
 const UCMR5 = ucmr5Raw as unknown as Record<string, [number, number, [string, number, number, number][], number?]>;
@@ -140,13 +156,16 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const rows = buildStateRows(stateAbbr);
   const atRisk = rows.filter((r) => r.band === 'at_risk').length;
   const topChem = topContaminantsInState(rows, 1)[0];
-  const title = buildStateSeoTitle(stateName);
-  const description = buildStateSeoDescription({
+  const ctr = getCtrSerpOverride(`/water/state/${stateSlug}`);
+  const generatedTitle = buildStateSeoTitle(stateName);
+  const generatedDescription = buildStateSeoDescription({
     stateName,
     cityCount: rows.length,
     atRiskCount: atRisk,
     topAnalyte: topChem,
   });
+  const title = ctr?.title ?? (stateSlug === 'maryland' ? MARYLAND_SEO_TITLE : generatedTitle);
+  const description = ctr?.description ?? (stateSlug === 'maryland' ? MARYLAND_SEO_DESCRIPTION : generatedDescription);
   return {
     title,
     description,
@@ -179,9 +198,16 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
     sortedByPop[0],
   );
   const featuredCities = featuredCitiesForState(stateAbbr);
+  const isMaryland = stateAbbr === 'MD';
+  const breadcrumbLd = breadcrumbListJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Water Quality by City', path: '/water' },
+    { name: `${stateName} Water Quality`, path: `/water/state/${stateSlug}` },
+  ]);
 
   return (
     <div style={{ minHeight: '100vh', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
       <SiteHeader variant="inner" showCta ctaLabel="Find the right filter →" ctaHref="/quiz" />
 
       <div style={{ maxWidth: 880, margin: '0 auto', padding: '40px 24px 80px' }}>
@@ -202,7 +228,7 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
             EPA WATER QUALITY DATA · {stateAbbr}
           </div>
           <h1 style={{ fontSize: 30, fontWeight: 900, color: '#f1f5f9', margin: '0 0 14px', lineHeight: 1.2 }}>
-            {stateName} Tap Water Quality 2026
+            {isMaryland ? MARYLAND_H1 : `${stateName} Water Quality: PFAS, Lead & City Testing`}
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 24px' }}>
             EPA UCMR5 PFAS monitoring, MCL / guideline flags, and WaterCheckup grades for {totalCities} cities in {stateName}.
@@ -271,6 +297,72 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
             </Link>
             .
           </p>
+
+          {isMaryland && (
+            <div style={{ margin: '0 0 28px', padding: '22px 24px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 14 }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>
+                MARYLAND TAP WATER BY CITY
+              </div>
+              <h2 style={{ fontSize: 22, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.25, margin: '0 0 14px' }}>
+                Baltimore, WSSC suburbs, Rockville, and wells
+              </h2>
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
+                Check Maryland water quality by ZIP code — free EPA snapshot, not a tap test.
+              </p>
+              <div style={{ margin: '0 0 18px' }}>
+                <WaterSearch variant="compact" idPrefix="wc-maryland" />
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 16 }}>
+                {MARYLAND_STATEWIDE_SECTIONS.map((section) => (
+                  <div key={section.heading} style={{ padding: '14px 16px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10 }}>
+                    <h3 style={{ fontSize: 16, fontWeight: 800, color: '#e2e8f0', margin: '0 0 8px', lineHeight: 1.35 }}>
+                      {section.heading}
+                    </h3>
+                    <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>{section.body}</p>
+                  </div>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+                {MARYLAND_CITY_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    prefetch
+                    href={link.href}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: '#67e8f9',
+                      textDecoration: 'none',
+                      padding: '8px 12px',
+                      background: 'rgba(8,145,178,0.12)',
+                      border: '1px solid rgba(8,145,178,0.35)',
+                      borderRadius: 8,
+                    }}
+                  >
+                    {link.label} →
+                  </Link>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {MARYLAND_GUIDE_LINKS.map((link) => (
+                  <Link
+                    key={link.href}
+                    prefetch
+                    href={link.href}
+                    style={{
+                      fontSize: 13,
+                      fontWeight: 700,
+                      color: '#cbd5e1',
+                      textDecoration: 'none',
+                      padding: '7px 10px',
+                    }}
+                  >
+                    {link.label} →
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {featuredCities.length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 24px' }}>
@@ -456,6 +548,10 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
             </table>
           </div>
         </div>
+
+        {isMaryland && (
+          <PageFaq faqs={MARYLAND_FAQS} pageUrl="https://watercheckup.com/water/state/maryland" heading="Maryland tap water FAQ" />
+        )}
 
         <div style={{ marginBottom: 72 }}>
           <EmailCapture cityName={stateName} slug={stateSlug} stateScope={{ stateName, stateSlug }} />

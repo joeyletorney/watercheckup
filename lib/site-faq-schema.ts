@@ -39,6 +39,6 @@ export const SITE_FAQ_MAIN_ENTITY = HOME_FAQS.map(faq => ({
 export const SITE_FAQ_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  '@id': 'https://watercheckup.com/#faq',
+  '@id': 'https://watercheckup.com/',
   mainEntity: SITE_FAQ_MAIN_ENTITY,
 } as const;

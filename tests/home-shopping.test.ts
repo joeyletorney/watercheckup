@@ -46,7 +46,7 @@ test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', ()
   assert.equal(new URL(pt.href).searchParams.get('ref'), 'anbyjkqb');
   const k19 = resolveProductBuyLink({ name: 'Waterdrop K19-S', brand: 'Waterdrop', amazon: '' });
   assert.equal(k19.destination, 'direct');
-  assert.equal(k19.href, '/#find-a-filter');
+  assert.equal(k19.href, '/quiz');
 });
 
 test('current home picks exclude unavailable models and preserve RO versus carbon distinctions', () => {

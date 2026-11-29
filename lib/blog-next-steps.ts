@@ -31,7 +31,7 @@ export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
     description:
       'Follow your water supplier or local health department’s current instructions. A shopping recommendation does not resolve an active advisory, a lead action-level result, or a PFAS finding.',
     links: [
-      { href: '/#wc-hero-anchor', label: 'Check my ZIP', detail: 'See available public-supplier records for your system.', step: 'supplier_report' },
+      { href: '/', label: 'Check my ZIP', detail: 'See available public-supplier records for your system.', step: 'supplier_report' },
       { href: 'https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html', label: 'Read CDC advisory guidance', detail: 'Understand boil, do-not-drink, and do-not-use notices.', step: 'advisory_guidance' },
       { href: '/blog/boil-water-advisory-what-to-do-and-how-long', label: 'Boil-advisory playbook', detail: 'What to do, what to avoid, and how long notices last.', step: 'boil_guide' },
     ],
@@ -54,14 +54,14 @@ export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
     title: 'Choose a test for your water source', description: 'Decide what you need measured before buying treatment. Confirm the panel, sampling instructions, laboratory credentials and total price.',
     links: [
       { href: '/well', label: 'I use a private well', detail: 'Review well-water testing and laboratory options.', step: 'well_testing' },
-      { href: '/#wc-hero-anchor', label: 'I use a public water supplier', detail: 'Check available supplier records for context; they are not a test of your tap.', step: 'supplier_report' },
+      { href: '/', label: 'I use a public water supplier', detail: 'Check available supplier records for context; they are not a test of your tap.', step: 'supplier_report' },
       { href: 'https://www.epa.gov/dwlabcert', label: 'Find a certified laboratory', detail: 'Use EPA’s laboratory-certification resources for your state.', step: 'certified_laboratory' },
     ],
   };
   return {
     title: 'Turn this information into a next step', description: 'Check the source and date of the information, then decide whether you need a household test or a treatment comparison. A supplier record does not measure your own tap.',
     links: [
-      { href: '/#wc-hero-anchor', label: 'Check my supplier’s records', detail: 'Find available public-water records by ZIP or city.', step: 'supplier_report' },
+      { href: '/', label: 'Check my supplier’s records', detail: 'Find available public-water records by ZIP or city.', step: 'supplier_report' },
       { href: TESTING, label: 'Understand tap-water testing', detail: 'See when a household measurement can answer a different question.', step: 'testing_guide' },
       { href: '/quiz', label: 'Help me choose a filter', detail: 'Compare options for your water source, concern and installation needs.', step: 'filter_quiz' },
     ],

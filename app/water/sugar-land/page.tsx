@@ -69,7 +69,7 @@ const sugarLandFaqSchema = buildFaqPageSchema(
 const sugarLandBreadcrumbLd = breadcrumbListJsonLd([
   { name: 'Home', path: '/' },
   { name: 'Water Quality by City', path: '/water' },
-  { name: 'TX', path: '/water/state/texas' },
+  { name: 'Texas', path: '/water/state/texas' },
   { name: 'Sugar Land Water Quality', path: '/water/sugar-land' },
 ]);
 

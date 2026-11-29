@@ -11,6 +11,7 @@ import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
 import { PriorityDiscoveryLinks } from '@/components/PriorityDiscoveryLinks';
 import { RankingRelatedLinks } from '@/components/RankingRelatedLinks';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 
 const ctr = getCtrSerpOverride('/rankings');
 const rankingsTitle = ctr?.title ?? RANKINGS_SEO_TITLE;
@@ -30,6 +31,11 @@ export const metadata: Metadata = {
   },
 };
 
+const rankingsBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Worst drinking water by city', path: '/rankings' },
+]);
+
 export default function RankingsPage() {
   const { rows, statesWithGuidelinesConcern, worstCities } = buildStateRankingRows();
   const worstByScore = buildWorstCitiesBySafetyScore(20);
@@ -37,6 +43,7 @@ export default function RankingsPage() {
 
   return (
     <div style={{ minHeight: '100vh', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(rankingsBreadcrumbLd) }} />
       <SiteHeader variant="inner" showCta ctaLabel="Check your ZIP →" ctaHref="/" />
 
       <div style={{ maxWidth: 960, margin: '0 auto', padding: '40px 24px 80px' }}>
@@ -52,13 +59,14 @@ export default function RankingsPage() {
           NATIONAL COMPARISON · 50 STATES + DC
         </div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.15, margin: '0 0 22px' }}>
-          Best Tap Water by City 2026: Rankings &amp; States
+          Worst Drinking Water by City: 2026 Rankings &amp; States
         </h1>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
-          Compare the <strong style={{ color: '#e2e8f0' }}>best tap water by city</strong> and by state. The table below
-          defaults to best rank first — the lowest share of tracked cities with UCMR5 data flagged over an EPA limit or
-          an active PFAS MCL violation (same bar as our state and city reports). Sort any column to reverse the view.
-          States without a city guide yet appear at the bottom.
+          Compare the <strong style={{ color: '#e2e8f0' }}>worst drinking water by city</strong> and the best, state by
+          state. The table below defaults to best rank first — the lowest share of tracked cities with UCMR5 data flagged
+          over an EPA limit or an active PFAS MCL violation (same bar as our state and city reports). Sort any column to
+          reverse the view and see the worst drinking water cities first. States without a city guide yet appear at the
+          bottom.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 20px' }}>
           Looking for a short list? See the{' '}
@@ -113,7 +121,7 @@ export default function RankingsPage() {
               borderBottom: '1px solid #0f2336',
             }}
           >
-            LOWEST WATER SAFETY SCORES (TOP 20 CITIES)
+            WORST DRINKING WATER BY CITY (LOWEST SAFETY SCORES)
           </div>
           <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 18px', lineHeight: 1.6 }}>
             Composite 0–88 exposure profile (PFAS MCL, monitoring, lead/DBP flags).{' '}

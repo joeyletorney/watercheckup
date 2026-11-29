@@ -57,7 +57,7 @@ const FILTER_PICKS = [
 const saBreadcrumbLd = breadcrumbListJsonLd([
   { name: 'Home', path: '/' },
   { name: 'Water Quality by City', path: '/water' },
-  { name: 'TX', path: '/water/state/texas' },
+  { name: 'Texas', path: '/water/state/texas' },
   { name: 'San Antonio Water Quality', path: '/water/san-antonio' },
 ]);
 

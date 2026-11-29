@@ -9,7 +9,7 @@ import EmailCapture from './EmailCapture';
 import { cacheLife } from 'next/cache'
 
 import { CITIES } from './cities-data';
-import { stateAbbrToSlug } from '@/lib/cities';
+import { stateAbbrToName, stateAbbrToSlug } from '@/lib/cities';
 import ucmr5Raw from '../../../lib/ucmr5.json';
 import cityBlurbs from '@/lib/cityBlurbs';
 import { FounderCityAttribution } from '@/components/FounderCityAttribution';
@@ -535,7 +535,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     { name: 'Home', path: '/' },
     { name: 'Water Quality by City', path: '/water' },
     ...(cd?.state
-      ? [{ name: cd.state, path: `/water/state/${stateAbbrToSlug(cd.state)}` }]
+      ? [{ name: stateAbbrToName(cd.state), path: `/water/state/${stateAbbrToSlug(cd.state)}` }]
       : []),
     { name: cityCrumbName, path: `/water/${slug}` },
   ]);
@@ -570,7 +570,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             {cd?.state && (
               <>
                 <span style={{ margin: '0 6px' }}>›</span>
-                <span>{cd.state}</span>
+                <Link prefetch href={`/water/state/${stateAbbrToSlug(cd.state)}`} style={{ color: '#a8b4c4', textDecoration: 'none' }}>{stateAbbrToName(cd.state)}</Link>
               </>
             )}
             <span style={{ margin: '0 6px' }}>›</span>

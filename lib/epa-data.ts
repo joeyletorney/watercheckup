@@ -16,7 +16,18 @@ export const EPA_REFERENCE_LINKS = {
   sdwisAbout: 'https://www.epa.gov/sdwa',
   ucmr: 'https://www.epa.gov/dwucmr',
   consumerConfidence: 'https://www.epa.gov/ccr',
+  pfasNpdwr: 'https://www.epa.gov/sdwa/and-polyfluoroalkyl-substances-pfas',
+  leadInfo: 'https://www.epa.gov/ground-water-and-drinking-water/basic-information-about-lead-drinking-water',
+  lcri: 'https://www.epa.gov/ground-water-and-drinking-water/lead-and-copper-rule-improvements',
+  npdwr: 'https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations',
 } as const;
+
+/** EPA health goal (MCLG) for lead in drinking water — no safe exposure level. */
+export const EPA_LEAD_MCLG_UGL = 0;
+/** Lead and Copper Rule 90th-percentile action level (µg/L / ppb). */
+export const EPA_LEAD_ACTION_LEVEL_UGL = 15;
+/** Lead and Copper Rule Improvements (Oct 2024) action level (µg/L / ppb). */
+export const EPA_LCRI_ACTION_LEVEL_UGL = 10;
 
 /** Federal SDWIS public PWS search → report for a given PWSID (same pattern as `app/epa/sdwis/[pwsid]`). */
 export function sdwisPublicReportUrl(pwsid: string): string {

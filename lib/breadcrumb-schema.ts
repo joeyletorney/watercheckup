@@ -6,16 +6,17 @@ export type BreadcrumbCrumb = {
 };
 
 function absoluteUrl(pathOrUrl: string): string {
-  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl.replace(/#.*$/, '');
   const path = pathOrUrl.startsWith('/') ? pathOrUrl : `/${pathOrUrl}`;
-  return `${SITE_ORIGIN}${path === '/' ? '' : path}`;
+  const withoutHash = path.replace(/#.*$/, '');
+  if (withoutHash === '/' || withoutHash === '') return `${SITE_ORIGIN}/`;
+  return `${SITE_ORIGIN}${withoutHash}`;
 }
 
 /**
- * BreadcrumbList JSON-LD in the format Google's rich-result parser associates
- * with a visible name. Putting `name` on both the ListItem and the nested
- * WebPage item avoids GSC's "Unnamed item" warning, which appears when `item`
- * is only a URL string.
+ * BreadcrumbList JSON-LD in Google's documented ListItem shape:
+ * every item has `position`, a visible `name`, and `item` as an absolute URL.
+ * Nested WebPage objects without a URL were reported in GSC as "Unnamed item".
  */
 export function breadcrumbListJsonLd(crumbs: BreadcrumbCrumb[]) {
   const itemListElement = crumbs
@@ -30,11 +31,7 @@ export function breadcrumbListJsonLd(crumbs: BreadcrumbCrumb[]) {
         '@type': 'ListItem' as const,
         position: index + 1,
         name: crumb.name,
-        item: {
-          '@type': 'WebPage' as const,
-          '@id': url,
-          name: crumb.name,
-        },
+        item: url,
       };
     });
 

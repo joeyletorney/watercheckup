@@ -14,13 +14,13 @@ function source(rel: string) {
 
 test('Gaithersburg, San Antonio, and lead SERP copy stay within limits and match GSC wording', () => {
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.equal(gaithersburg.title, 'Gaithersburg Water Testing: City vs Well Water (2026)');
+  assert.equal(gaithersburg.title, 'Gaithersburg Water Quality & Testing (City vs Well)');
   assert.ok(gaithersburg.title.length <= SERP_TITLE_MAX);
   assert.ok(gaithersburg.description.length <= SERP_DESCRIPTION_MAX);
   assert.match(gaithersburg.description, /Gaithersburg well water testing/);
   assert.match(gaithersburg.description, /water testing Gaithersburg MD/i);
   assert.match(gaithersburg.description, /Gaithersburg water quality/);
-  assert.match(gaithersburg.description, /ZIP report/);
+  assert.match(gaithersburg.description, /ZIP code/);
   assert.match(gaithersburg.description, /Maryland-certified labs/);
 
   const sanAntonio = CTR_SERP_OVERRIDES['/water/san-antonio'];

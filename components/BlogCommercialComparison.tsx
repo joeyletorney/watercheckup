@@ -43,7 +43,7 @@ export function BlogCommercialComparison({ slug }: { slug: string }) {
       <p>Check the exact model and claim, setup requirements, replacement schedule and total upkeep before buying.</p>
       <div>
         <JourneyLink href={guideQuizHref(slug)} eventName="guide_next_step" step="filter_quiz" page={`/blog/${slug}`}>Help me choose: 3-question quiz →</JourneyLink>
-        <JourneyLink href="/#wc-hero-anchor" eventName="guide_next_step" step="supplier_report" page={`/blog/${slug}`}>Check my supplier’s records →</JourneyLink>
+        <JourneyLink href="/" eventName="guide_next_step" step="supplier_report" page={`/blog/${slug}`}>Check my supplier’s records →</JourneyLink>
         <JourneyLink href="/blog/how-to-test-your-tap-water-mail-in-labs-explained" eventName="guide_next_step" step="testing_guide" page={`/blog/${slug}`}>Understand tap-water testing →</JourneyLink>
       </div>
     </aside>

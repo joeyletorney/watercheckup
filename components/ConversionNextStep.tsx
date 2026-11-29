@@ -36,7 +36,7 @@ export function ConversionNextStep({
       {zipSearch ? <div className="wc-next-step-zip-box">{zipSearch}</div> : null}
       <div className="wc-next-step-actions">
         {zipSearch ? null : (
-          <Link href="/#wc-hero-anchor" className="wc-next-step-zip">
+          <Link href="/" className="wc-next-step-zip">
             Check your ZIP
           </Link>
         )}

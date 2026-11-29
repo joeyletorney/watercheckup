@@ -86,7 +86,7 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       '@id': 'https://watercheckup.com/#website',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       name: 'WaterCheckup',
       description: 'Free EPA water quality reports for any US ZIP code.',
       potentialAction: {
@@ -99,7 +99,7 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': 'https://watercheckup.com/#organization',
       name: 'WaterCheckup',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       logo: 'https://watercheckup.com/icon.png',
       description: SITE_HOME_META_DESCRIPTION,
       founder: {
@@ -120,7 +120,7 @@ const jsonLd = {
     {
       '@type': 'WebPage',
       '@id': 'https://watercheckup.com/#webpage',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       name: HOME_SEO_TITLE,
       isPartOf: { '@id': 'https://watercheckup.com/#website' },
       about: { '@id': 'https://watercheckup.com/#organization' },

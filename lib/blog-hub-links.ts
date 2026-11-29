@@ -11,7 +11,7 @@ const BLOG_HUB_LABELS: Record<string, string> = {
   'best-ro-system-for-pfas-removal': 'Best RO for PFAS',
   'why-does-tap-water-taste-bad': 'Why tap water tastes bad',
   'fluoride-in-tap-water-safe-or-not': 'Fluoride in tap water',
-  'waterdrop-g3p600-vs-aquasana-smartflow': 'Waterdrop vs Aquasana',
+  'waterdrop-g3p600-vs-aquasana-smartflow': 'Aquasana vs Waterdrop',
   'best-water-filter-for-lead-removal': 'Best filters for lead',
   'best-water-filter-hard-water': 'Hard water filter guide',
   'top-10-most-pfas-contaminated-cities': 'Top PFAS-contaminated cities',
