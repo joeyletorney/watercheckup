@@ -10,7 +10,7 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`, badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
@@ -20,7 +20,7 @@ const TOP_3_LEAD = [
 ];
 const TOP_3_PITCHER = [
   { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
-  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: `https://www.amazon.com/dp/B07C3P2RZP?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
   { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
 ];
 const TOP_3_PFAS = [
@@ -51,7 +51,7 @@ const TOP_3_PFAS = [
     reason:
       'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD, removes 99%+ PFAS including PFOA, PFOS, and emerging PFAS variants. Smart TDS display.',
     link: WATERDROP,
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
 ];
@@ -655,7 +655,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: { ...pStyle, marginBottom: 56 } },
         '👉 ',
-        React.createElement('a', { href: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`, style: linkStyle, target: '_blank', rel: 'noopener noreferrer' }, 'Buy on Amazon')
+        React.createElement('a', { href: WATERDROP, style: linkStyle, target: '_blank', rel: 'noopener noreferrer sponsored' }, 'Check price at Waterdrop')
       ),
 
       React.createElement('p', { style: pStyle },

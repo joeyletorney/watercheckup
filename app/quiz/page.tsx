@@ -4,8 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { SiteHeader } from '../components/SiteHeader';
-import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
-import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
+import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { quizEntryContext, quizWaterSourceFromParams } from '@/lib/quiz-entry';
 import { trackEvent } from '@/lib/track-event';
@@ -118,8 +117,12 @@ export default function QuizPage() {
 
   const renderAltRows = (alts: AltPick[], keyPrefix: string) =>
     alts.map((alt, i) => {
-      const preferredAmazon = preferredAmazonPurchaseUrl(alt.amazon);
-      const showDirect = alt.brand === 'Frizzlife' || (!preferredAmazon && showBuyDirectForBrand(alt.brand));
+      const buy = resolveProductBuyLink({
+        name: alt.product,
+        brand: alt.brand,
+        amazon: alt.amazon,
+        directLink: alt.link,
+      });
       return (
         <div key={`${keyPrefix}-${i}`} style={{ padding: '14px 16px', background: i === 0 ? 'rgba(8,145,178,0.08)' : 'rgba(255,255,255,0.02)', borderRadius: 10, border: i === 0 ? '1px solid rgba(8,145,178,0.3)' : '1px solid #0f2336' }}>
           {alt.categoryLabel && <div style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1.5, color: '#22d3ee', marginBottom: 6 }}>{alt.categoryLabel}</div>}
@@ -141,15 +144,9 @@ export default function QuizPage() {
               {alt.evidence && <a href={alt.evidence} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 8, color: '#67e8f9', fontSize: 13 }}>Check this model’s published evidence →</a>}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5, flexShrink: 0 }}>
-              {showDirect ? (
-                <a data-wc-affiliate-tracked="true" className="wc-buy-cta" href={alt.link} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: 'direct', product: alt.product, page: 'quiz', brand: alt.brand, href: alt.link })}>
-                  {directBuyLabelForBrand(alt.brand)}
-                </a>
-              ) : (
-              <a data-wc-affiliate-tracked="true" className="wc-buy-cta" href={preferredAmazon ?? normalizeAmazonUrl(alt.amazon) ?? alt.amazon} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: 'amazon', product: alt.product, page: 'quiz', brand: alt.brand, href: preferredAmazon ?? normalizeAmazonUrl(alt.amazon) ?? alt.amazon })}>
-                Check price on Amazon →
+              <a data-wc-affiliate-tracked="true" className="wc-buy-cta" href={buy.href} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: buy.destination, product: alt.product, page: 'quiz', brand: alt.brand, href: buy.href })}>
+                {showBuyDirectForBrand(alt.brand) ? directBuyLabelForBrand(alt.brand) : buy.label}
               </a>
-              )}
             </div>
           </div>
         </div>

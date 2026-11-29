@@ -6,6 +6,7 @@ import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
+import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
 import { buildZipFilterPicks, type ZipFilterPick } from '@/lib/zip-filter-picks';
@@ -31,7 +32,6 @@ function ZipBuyButtons({
     amazon: prod.amazon,
     directLink: prod.directLink,
   });
-  const amazonAlt = buy.destination === 'direct' && prod.amazon ? prod.amazon : null;
   const buttonStyle = (primary: boolean, destination: 'direct' | 'amazon') => ({
     display: 'inline-flex' as const,
     alignItems: 'center' as const,
@@ -71,27 +71,6 @@ function ZipBuyButtons({
       >
         {buy.label}
       </a>
-      {amazonAlt ? (
-        <a
-          data-wc-affiliate-tracked="true"
-          href={amazonAlt}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          onClick={() =>
-            trackAffiliateClick({
-              product: prod.name,
-              destination: 'amazon',
-              page: 'results',
-              brand: prod.brand,
-              zip,
-              href: amazonAlt,
-            })
-          }
-          style={buttonStyle(false, 'amazon')}
-        >
-          Check price on Amazon →
-        </a>
-      ) : null}
     </div>
   );
 }
@@ -948,7 +927,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               badge: 'EDITORS PICK',
               price: '~$399',
               reason: 'Removes 99%+ PFAS, lead, and disinfection byproducts. Tankless, 600 GPD, smart TDS display.',
-              amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${TAG}`,
+              amazon: '',
               directLink: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
               best: true,
             },
@@ -958,7 +937,8 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               badge: "DIRECT-CONNECT CARBON",
               price: "Check current price",
               reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-              amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+              amazon: '',
+              directLink: FRIZZLIFE_SK99_URL,
               best: false,
             },
             {

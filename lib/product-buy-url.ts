@@ -2,14 +2,17 @@ import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability'
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import {
-  appendWaterdropRef,
   clearlyFilteredAmazonUrl,
   isClearlyFilteredBrand,
   isWaterdropBrand,
-  WATERDROP_G3P600_URL,
-  WATERDROP_PT07_URL,
+  waterdropDirectUrlForName,
 } from '@/lib/waterdrop-buy';
-import { frizzlifeUrlForName, isFrizzlifeBrand, isFrizzlifeProductName } from '@/lib/frizzlife-links';
+import {
+  buildFrizzlifeAwinUrl,
+  frizzlifeUrlForName,
+  isFrizzlifeBrand,
+  isFrizzlifeProductName,
+} from '@/lib/frizzlife-links';
 
 export type ProductBuyLink = { href: string; label: string; destination: 'direct' | 'amazon' };
 
@@ -28,20 +31,16 @@ export function resolveProductBuyLink(input: {
   }
 
   if (isWaterdropBrand(brand ?? '') || /waterdrop/i.test(name)) {
-    if (/g3p600|g3 p600|g3p/i.test(name)) {
-      return { href: WATERDROP_G3P600_URL, label: 'Check price at Waterdrop →', destination: 'direct' };
-    }
-    if (/pt-?07/i.test(name)) {
-      return { href: WATERDROP_PT07_URL, label: 'Check price at Waterdrop →', destination: 'direct' };
-    }
-    if (directLink && /waterdropfilter\.com/i.test(directLink) && !isAmazonSearch(directLink)) {
-      return { href: appendWaterdropRef(directLink), label: 'Check price at Waterdrop →', destination: 'direct' };
-    }
+    return {
+      href: waterdropDirectUrlForName(name, directLink),
+      label: 'Check price at Waterdrop →',
+      destination: 'direct',
+    };
   }
 
   if (isFrizzlifeBrand(brand ?? '') || isFrizzlifeProductName(name)) {
-    const href = frizzlifeUrlForName(name, directLink);
-    if (href) return { href, label: 'Check price at FrizzLife →', destination: 'direct' };
+    const href = frizzlifeUrlForName(name, directLink) ?? buildFrizzlifeAwinUrl('https://www.frizzlife.com/');
+    return { href, label: 'Check price at FrizzLife →', destination: 'direct' };
   }
 
   const preferredAmazon = preferredAmazonPurchaseUrl(amazon);

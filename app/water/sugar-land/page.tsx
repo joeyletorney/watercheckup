@@ -37,7 +37,7 @@ const FILTERS = [
     badge: 'STRONGEST REMOVAL',
     price: '~$399',
     why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
-    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },
 ];
@@ -180,7 +180,7 @@ export default function SugarLandWaterPage() {
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={f.link.includes('amazon.com') ? 'amazon' : 'direct'} page="water/sugar-land" city="sugar-land" href={f.link} target="_blank" rel="noopener noreferrer sponsored" style={{ display: 'inline-block', padding: '8px 16px', background: f.best ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', border: f.best ? 'none' : '1px solid #1a3a5c', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
-                  Check price on Amazon →
+                  {f.link.includes('amazon.com') ? 'Check price on Amazon →' : 'Check price at Waterdrop →'}
                 </AffiliateLink>
               </div>
             </div>

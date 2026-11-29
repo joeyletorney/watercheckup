@@ -119,7 +119,7 @@ const PRODUCTS = [
     why: 'Reverse osmosis is the only affordable residential technology that handles arsenic, nitrates, and PFAS simultaneously. The G3P600 is the highest-rated under-sink RO on the market — 600 GPD, tankless, 10-stage filtration.',
     cert: 'NSF/ANSI 42, 53, 58, 372',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    amazon: '',
   },
   {
     rank: 2,

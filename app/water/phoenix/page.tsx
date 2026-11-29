@@ -38,7 +38,7 @@ const FILTERS = [
     badge: 'BEST FOR PHOENIX',
     price: '~$399',
     why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF 42/53/58 certified.",
-    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },
   {
@@ -180,7 +180,7 @@ export default function PhoenixWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {f.link.includes('springwellwater.com') ? 'SpringWell.com →' : 'Check price on Amazon →'}
+                  {f.link.includes('springwellwater.com') ? 'SpringWell.com →' : f.link.includes('waterdropfilter.com') ? 'Check price at Waterdrop →' : 'Check price on Amazon →'}
                 </AffiliateLink>
               </div>
             </div>

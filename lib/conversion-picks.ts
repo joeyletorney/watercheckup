@@ -1,10 +1,8 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import type { AffiliateDestination } from '@/lib/affiliate-tracking';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
-import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
-
-const WATERDROP_FRIDGE_AMAZON = amazonDpUrl('B079Z23XQZ');
 
 export type ConversionPick = {
   product: string;
@@ -141,8 +139,8 @@ const FRIDGE_PICKS: ConversionPick[] = [
     product: 'Waterdrop Plus refrigerator filter (WDP-F05)',
     brand: 'Waterdrop',
     reason: 'NSF 401/53/42 fridge cartridge (LT500P-style). Match the model on your old filter; not NSF 58 reverse osmosis.',
-    href: WATERDROP_FRIDGE_AMAZON,
-    destination: 'amazon',
+    href: WATERDROP_FRIDGE_FILTERS_URL,
+    destination: 'direct',
   },
   FAUCET_PICKS[0]!,
   FAUCET_PICKS[1]!,

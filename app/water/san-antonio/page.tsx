@@ -19,6 +19,7 @@ import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { AdSenseSlot } from '@/components/AdSenseLoader';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -33,7 +34,7 @@ const FILTER_PICKS = [
     badge: 'BEST FOR SA WATER',
     price: '~$399',
     why: 'Removes 99%+ PFAS, radium, arsenic, sodium, and hardness minerals. NSF 58 certified. Tankless design fits under most SA kitchen sinks. Handles the full SA contaminant profile.',
-    dp: 'B07P1XFYJP',
+    directLink: WATERDROP_G3P600_URL,
     best: true,
   },
   {

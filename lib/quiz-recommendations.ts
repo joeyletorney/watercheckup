@@ -30,14 +30,14 @@ const undersink: QuizPick = {
   reason: 'Under-sink drinking-water option. Requires an outlet, drain connection, compatible feed-water conditions and space for a dedicated faucet. Confirm the exact model’s listed contaminant claims before ordering.',
   link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
   evidence: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system',
-  amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20', badge: 'KITCHEN INSTALL',
+  amazon: '', badge: 'KITCHEN INSTALL',
 };
 const sk99: QuizPick = {
   product: 'Frizzlife SK99-NEW', brand: 'Frizzlife', price: 'Check current price',
   reason: 'Budget under-sink carbon on the existing faucet. IAPMO NSF/ANSI 42 and 53 on the product page — not reverse osmosis. Confirm the exact cartridge’s listed reduction claims.',
   link: FRIZZLIFE_SK99_URL,
   evidence: 'https://www.frizzlife.com/products/sk99-new',
-  amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20', badge: 'BUDGET UNDER-SINK',
+  amazon: '', badge: 'BUDGET UNDER-SINK',
 };
 export function getQuizRecommendation(answers: Record<string, string>): QuizRecommendation {
   const well = answers.source === 'well';

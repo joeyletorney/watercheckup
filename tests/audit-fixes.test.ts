@@ -54,7 +54,7 @@ test('ZeroWater product image is first-party and Culligan is not a next/image ho
   assert.match(source('lib/filter-product-images.ts'), /B0DWTTYTQN: '\/products\/zerowater-10-cup\.jpg'/);
 });
 
-test('fridge guide explains NSF 42/53/401/58 and leads conversion with an Amazon cartridge', () => {
+test('fridge guide explains NSF 42/53/401/58 and leads conversion with a Waterdrop cartridge', () => {
   const post = POSTS['refrigerator-water-filters-what-they-actually-remove'];
   const html = renderToStaticMarkup(createElement('div', null, post.content));
   assert.match(html, /Quick answer/);
@@ -72,7 +72,8 @@ test('fridge guide explains NSF 42/53/401/58 and leads conversion with an Amazon
   assert.equal(conversionKindForSlug('refrigerator-water-filters-what-they-actually-remove'), 'fridge');
   const picks = conversionPicksFor('fridge');
   assert.match(picks[0]!.product, /refrigerator filter|WDP-F05/i);
-  assert.match(picks[0]!.href, /tag=watercheckup-20/);
+  assert.match(picks[0]!.href, /waterdropfilter\.com/);
+  assert.match(picks[0]!.href, /ref=anbyjkqb/);
   assert.doesNotMatch(picks[0]!.product, /Faucet/i);
   assert.ok(picks.some((p) => /Faucet/i.test(p.product)));
 });

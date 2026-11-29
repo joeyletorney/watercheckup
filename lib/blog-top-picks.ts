@@ -90,7 +90,7 @@ export const TOP_LEAD: TopPickRow[] = [
     reason:
       'Tankless under-sink RO — NSF 42/53/58/372. Removes 99%+ lead and PFAS; smart faucet TDS display.',
     link: WATERDROP_RO,
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-SINK RO',
   },
   {
@@ -99,7 +99,7 @@ export const TOP_LEAD: TopPickRow[] = [
     price: "Check current price",
     reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     link: FRIZZLIFE_SK99_URL,
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
     badge: "DIRECT-CONNECT CARBON",
   },
   {
@@ -117,7 +117,7 @@ export const TOP_LEAD: TopPickRow[] = [
     price: 'Check current price',
     reason: 'Under-sink carbon (not RO). NSF/ANSI 53 for lead — installs in minutes.',
     link: FRIZZLIFE_MK99_URL,
-    amazon: `https://www.amazon.com/dp/B07MFYQBTX?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
   {
@@ -126,7 +126,7 @@ export const TOP_LEAD: TopPickRow[] = [
     price: '~$126',
     reason: 'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect under-sink carbon without RO waste water. Confirm the live listing’s reduction claims.',
     link: FRIZZLIFE_SK99_URL,
-    amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
   {
@@ -162,7 +162,7 @@ export const TOP_LEAD: TopPickRow[] = [
     price: 'Check current price',
     reason: 'Certified NSF/ANSI 42 and 372 only. Not NSF 53; PFOA/PFOS reduction is third-party lab testing, not certified lead reduction.',
     link: WATERDROP_PT07_URL,
-    amazon: `https://www.amazon.com/dp/B07C3P2RZP?tag=${AMAZON}`,
+    amazon: '',
     badge: 'PITCHER',
   },
 ];
@@ -174,7 +174,7 @@ export const TOP_PFAS: TopPickRow[] = [
     price: '~$399',
     reason: 'Tankless under-sink RO — NSF 58. Removes 99%+ PFAS, lead, and arsenic; smart TDS faucet.',
     link: WATERDROP_RO,
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-SINK RO',
   },
   {
@@ -183,7 +183,7 @@ export const TOP_PFAS: TopPickRow[] = [
     price: "Check current price",
     reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     link: FRIZZLIFE_SK99_URL,
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
     badge: "DIRECT-CONNECT CARBON",
   },
   {
@@ -201,7 +201,7 @@ export const TOP_PFAS: TopPickRow[] = [
     price: "Check current price",
     reason: "Tankless kitchen reverse osmosis. Needs an outlet, dedicated faucet and drain connection. Match the exact model’s listed reduction claims to your concern.",
     link: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb",
-    amazon: "https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20",
+    amazon: '',
     badge: "UNDER-SINK RO",
   },
   {
@@ -274,7 +274,7 @@ export const TOP_UNDERSINK: TopPickRow[] = [
     price: '~$126',
     reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58.',
     link: FRIZZLIFE_SK99_URL,
-    amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
   {
@@ -283,7 +283,7 @@ export const TOP_UNDERSINK: TopPickRow[] = [
     price: 'Check current price',
     reason: 'Best-value under-sink carbon — NSF 53 lead; under 2-minute install.',
     link: FRIZZLIFE_MK99_URL,
-    amazon: `https://www.amazon.com/dp/B07MFYQBTX?tag=${AMAZON}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
   TOP_PFAS[7],
@@ -338,7 +338,7 @@ export const TOP_PITCHER: TopPickRow[] = [
     price: 'Check current price',
     reason: 'Certified NSF/ANSI 42 and 372 only. Not NSF 53; PFOA/PFOS reduction is third-party lab testing, not certified lead reduction.',
     link: WATERDROP_PT07_URL,
-    amazon: `https://www.amazon.com/dp/B07C3P2RZP?tag=${AMAZON}`,
+    amazon: '',
     badge: 'PITCHER',
   },
 ];
@@ -629,7 +629,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       reason:
         'Tankless under-sink RO — NSF 42/53/58/372. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
       link: WATERDROP_RO,
-      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      amazon: '',
       badge: 'BEST OVERALL',
     },
     {
@@ -650,7 +650,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       reason:
         'NSF 401, 53, and 42 fridge cartridge (LT500P-style). Match the model on the cartridge you remove. Not NSF 58 reverse osmosis.',
       link: WATERDROP_FRIDGE_FILTERS_URL,
-      amazon: `https://www.amazon.com/dp/B079Z23XQZ?tag=${AMAZON}`,
+      amazon: '',
       badge: 'FRIDGE CARTRIDGE',
     },
     {
@@ -660,7 +660,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       reason:
         'Add under-sink NSF 58 RO when the city report lists PFAS, nitrate, fluoride, or high TDS. Fridge cartridges are not RO.',
       link: WATERDROP_RO,
-      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      amazon: '',
       badge: 'WHEN RO IS NEEDED',
     },
     {
@@ -681,7 +681,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       reason:
         'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect carbon — no RO drain. Best budget under-sink when you do not need RO.',
       link: FRIZZLIFE_SK99_URL,
-      amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON}`,
+      amazon: '',
       badge: 'BEST BUDGET',
     },
     {
@@ -701,7 +701,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       reason:
         'Tankless under-sink RO — NSF 42/53/58/372. Best overall when PFAS, lead, or dissolved solids are the concern.',
       link: WATERDROP_RO,
-      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      amazon: '',
       badge: 'BEST OVERALL',
     },
   ],

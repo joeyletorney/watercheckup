@@ -53,7 +53,8 @@ test('fridge guide leads with a refrigerator cartridge, not a faucet filter', ()
   assert.equal(hasExplicitTopPicks(FRIDGE), true);
   const fridge = resolveBlogTopPicks(FRIDGE);
   assert.match(fridge[0]!.product, /WDP-F05|refrigerator filter/i);
-  assert.match(fridge[0]!.amazon, /tag=watercheckup-20/);
+  assert.match(fridge[0]!.link, /waterdropfilter\.com/);
+  assert.equal(fridge[0]!.amazon, '');
   assert.doesNotMatch(fridge[0]!.product, /Faucet/i);
   assert.ok(fridge.some((p) => /Faucet/i.test(p.product)));
 });
@@ -69,7 +70,7 @@ test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not A
   const picks = [...GUIDE_TOP3_OVERRIDES[PITCHER], ...resolveBlogTopPicks('is-new-york-city-tap-water-safe-2026')];
   for (const pick of picks.filter((p) => /PT-07B/i.test(p.product))) {
     assert.equal(pick.link, WATERDROP_PT07_URL);
-    assert.match(pick.amazon, /tag=watercheckup-20/);
+    assert.equal(pick.amazon, '');
   }
 
   const src = [

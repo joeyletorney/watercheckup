@@ -120,7 +120,7 @@ const FILTERS: FilterPick[] = [
     badgeColor: '#d97706',
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     cert: "Check exact model performance data",
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
     directLink: FRIZZLIFE_SK99_URL,
   },
   {
@@ -133,7 +133,7 @@ const FILTERS: FilterPick[] = [
     why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
     cert: 'NSF/ANSI 42, 53, 58, 372',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    amazon: '',
   },
 ];
 

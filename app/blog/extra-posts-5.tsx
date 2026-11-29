@@ -18,8 +18,8 @@ const TOP_3_WHOLE_HOUSE = [
 ];
 
 const TOP_3_UNDERSINK = [
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`, badge: 'BEST VALUE' },
-  { product: 'Frizzlife SK99-NEW Under-Sink Filter', brand: 'Frizzlife', price: '~$126', reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58. Best budget under-sink.', link: FRIZZLIFE_SK99_URL, amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON_TAG}`, badge: 'BEST BUDGET' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Frizzlife SK99-NEW Under-Sink Filter', brand: 'Frizzlife', price: '~$126', reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58. Best budget under-sink.', link: FRIZZLIFE_SK99_URL, amazon: '', badge: 'BEST BUDGET' },
   { product: 'Epic Smart Shield', brand: 'Epic Water Filters', price: 'Check current price', reason: 'Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.', link: 'https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system', amazon: 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20', badge: 'DIRECT-CONNECT CARBON' },
 ];
 
@@ -247,8 +247,8 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badge: 'Comparison',
     badgeColor: '#7c3aed',
     topPicks: [
-      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. NSF 42/53/58 certified. Best if you want instant-flow water and real-time quality monitoring.', link: WATERDROP, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`, badge: 'FASTEST FLOW' },
-      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. NSF 42/53/58 certified. Best if you want instant-flow water and real-time quality monitoring.', link: WATERDROP, amazon: '', badge: 'FASTEST FLOW' },
+      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
       { q: 'Is Waterdrop or Aquasana better in 2026?', a: 'For a new under-sink RO purchase, Waterdrop G3P600 is the current buy at about $399. Aquasana SmartFlow listings were unavailable at our November 2026 check, so it is not a live shopping option here. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on 600 GPD tankless flow and a smart TDS faucet.' },
@@ -435,7 +435,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     topPicks: [
 
       { product: "AquaTru Classic Countertop RO", brand: "AquaTru", price: "Check current price", reason: "Countertop reverse osmosis without plumbing changes. Requires an outlet, manual tank refills and cleaning. Check the exact Classic model’s performance data and replacement costs.", link: "https://aquatru.com/products/countertop-reverse-osmosis-water-purifier", amazon: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20", badge: "COUNTERTOP RO" },
-      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
       { q: 'Is Gaithersburg tap water safe to drink?', a: 'WSSC water meets all federal EPA standards and has no active violations. However, EPA UCMR5 monitoring detected PFAS at 6.7 ppt in the WSSC system — above EWG health guidelines. Homes built before 1986 also face lead risk from premise plumbing. For the cleanest possible drinking water, a reverse osmosis filter certified to NSF 58 removes PFAS and lead at the tap.' },

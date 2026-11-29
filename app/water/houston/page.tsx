@@ -10,6 +10,7 @@ import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { CityFAQ } from '@/components/CityFAQ';
 import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { houstonFAQs } from '@/lib/faq-houston';
 import { CITIES } from '../[city]/cities-data';
 import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
@@ -39,7 +40,6 @@ const FILTER_PICKS = [
     badge: "DIRECT-CONNECT CARBON",
     price: "Check current price",
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    dp: "B08NDYVZV5",
     directLink: FRIZZLIFE_SK99_URL,
     best: false,
   },
@@ -48,7 +48,7 @@ const FILTER_PICKS = [
     badge: 'STRONGEST REMOVAL',
     price: '~$399',
     why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF 42/53/58 certified. The right choice for Houston's high PFAS and arsenic levels.",
-    dp: 'B07P1XFYJP',
+    directLink: WATERDROP_G3P600_URL,
     best: false,
   },
 ] as const;
@@ -168,7 +168,7 @@ export default function HoustonWaterPage() {
           </div>
           {FILTER_PICKS.map((f, i) => (
             <div
-              key={f.dp}
+              key={f.name}
               style={{
                 display: 'flex',
                 gap: 14,
@@ -202,8 +202,8 @@ export default function HoustonWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
-                <AffiliateLink className="wc-product-purchase" product={f.name} destination={(f as any).directLink ? 'direct' : 'amazon'} page="water/houston" city="houston"
-                  href={(f as any).directLink || `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
+                <AffiliateLink className="wc-product-purchase" product={f.name} destination={'directLink' in f ? 'direct' : 'amazon'} page="water/houston" city="houston"
+                  href={'directLink' in f ? f.directLink : `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   style={{
@@ -218,7 +218,7 @@ export default function HoustonWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {(f as any).directLink ? 'Buy Direct →' : 'Check price on Amazon →'}
+                  {'directLink' in f ? 'Buy Direct →' : 'Check price on Amazon →'}
                 </AffiliateLink>
               </div>
             </div>

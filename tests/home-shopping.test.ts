@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { HOME_SHOPPING_CATEGORIES, homeShoppingProduct, preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 import { resolveProductBuyLink } from '../lib/product-buy-url';
 
-test('short home categories contain three distinct available exact-model Amazon destinations each', () => {
+test('short home categories contain three distinct available exact-model destinations each', () => {
   assert.equal(HOME_SHOPPING_CATEGORIES.length, 3);
   for (const category of HOME_SHOPPING_CATEGORIES) {
     assert.equal(category.picks.length, 3);
@@ -11,12 +11,26 @@ test('short home categories contain three distinct available exact-model Amazon 
     for (const pick of category.picks) {
       const product = homeShoppingProduct(pick.id);
       assert.ok(product);
-      const url = new URL(product.amazon);
-      assert.equal(url.hostname, 'www.amazon.com');
-      assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
-      assert.match(url.pathname, /^\/dp\/[A-Z0-9]{10}$/);
+      const url = new URL(product.href);
       assert.doesNotMatch(product.name, /K19-S/);
       if (category.id === 'no-install') assert.doesNotMatch(product.name, /Under-Sink|Whole House/);
+      if (product.brand === 'Waterdrop') {
+        assert.equal(url.hostname, 'www.waterdropfilter.com');
+        assert.equal(url.searchParams.get('ref'), 'anbyjkqb');
+        assert.equal(product.destination, 'direct');
+      } else if (/frizzlife/i.test(product.brand)) {
+        assert.equal(product.destination, 'direct');
+        if (url.hostname === 'www.awin1.com') {
+          assert.equal(url.searchParams.get('awinaffid'), '2847509');
+          assert.match(url.searchParams.get('ued') ?? '', /frizzlife\.com\/products\//);
+        } else {
+          assert.equal(url.hostname, 'www.frizzlife.com');
+        }
+      } else {
+        assert.equal(url.hostname, 'www.amazon.com');
+        assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
+        assert.match(url.pathname, /^\/dp\/[A-Z0-9]{10}$/);
+      }
     }
   }
 });
@@ -25,7 +39,8 @@ test('Amazon preference never promotes missing, mismatched, unverified or search
   for (const href of [undefined, '', '#', 'not-a-url', 'https://www.amazon.com/s?k=water+filter', 'https://www.amazon.com/dp/B0BHQRNGZ8', 'https://www.amazon.com/dp/B0FYCRPXLZ', 'https://example.com/dp/B07P1XFYJP']) {
     assert.equal(preferredAmazonPurchaseUrl(href), undefined, String(href));
   }
-  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
+  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), undefined);
+  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheck20-20'), 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20');
   assert.equal(homeShoppingProduct(6), undefined);
   assert.equal(homeShoppingProduct(999), undefined);
 });

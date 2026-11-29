@@ -95,7 +95,7 @@ const FILTERS: FilterPick[] = [
     badgeColor: '#d97706',
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     cert: "Check exact model performance data",
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
     directLink: FRIZZLIFE_SK99_URL,
   },
   {
@@ -109,7 +109,7 @@ const FILTERS: FilterPick[] = [
     why: 'Reverse osmosis is the gold standard for PFAS removal — the only residential technology proven to remove PFAS at >99%. The G3P600 is NSF 58 certified, tankless, 600 GPD, and removes PFOA, PFOS, GenX, and all 6 EPA-regulated PFAS compounds.',
     cert: 'NSF/ANSI 42, 53, 58, 372',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    amazon: '',
   },
 ];
 

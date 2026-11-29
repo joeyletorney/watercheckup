@@ -1,10 +1,19 @@
 import { PRODUCTS } from './home-products-catalog';
 import { amazonDpUrl, extractAmazonAsin, normalizeAmazonUrl } from './amazon-affiliate';
+import { unavailablePurchase } from './product-availability';
+import { frizzlifeUrlForName, isFrizzlifeBrand } from './frizzlife-links';
+import {
+  isClearlyFilteredBrand,
+  isWaterdropBrand,
+  waterdropDirectUrl,
+  waterdropDirectUrlForName,
+} from './waterdrop-buy';
 
 /** Exact product destinations checked in the November 18 product-link audit.
  * Missing, search-only and known mismatched listings must not become primary Amazon buttons.
+ * Waterdrop (B07P1XFYJP) and FrizzLife (B08NDYVZV5) are manufacturer/Awin, never Amazon.
  */
-const VERIFIED_ASINS = new Set(['B08NDYVZV5', 'B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B07P1XFYJP', 'B008GNRMYK', 'B00XAJJVHQ', 'B01LFMTYBM']);
+const VERIFIED_ASINS = new Set(['B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B008GNRMYK', 'B00XAJJVHQ', 'B01LFMTYBM']);
 export function preferredAmazonPurchaseUrl(href?: string): string | undefined {
   if (!href) return undefined;
   let url: URL;
@@ -34,8 +43,25 @@ export const HOME_SHOPPING_CATEGORIES = [
 ] as const;
 export function homeShoppingProduct(id: number) {
   const p = PRODUCTS.find(p => p.id === id);
-  if (!p || p.outOfStock || !preferredAmazonPurchaseUrl(p.amazon)) return undefined;
-  return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, amazon: preferredAmazonPurchaseUrl(p.amazon)! };
+  if (!p || p.outOfStock || unavailablePurchase(p.name, p.amazon)) return undefined;
+
+  if (isWaterdropBrand(p.brand) || /waterdrop/i.test(p.name)) {
+    const href = waterdropDirectUrl(p.id) ?? waterdropDirectUrlForName(p.name, p.brandLink);
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'Check price at Waterdrop →' };
+  }
+  if (isFrizzlifeBrand(p.brand) || /frizzlife/i.test(p.name)) {
+    const href = frizzlifeUrlForName(p.name, p.brandLink);
+    if (!href) return undefined;
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'Check price at FrizzLife →' };
+  }
+  if (isClearlyFilteredBrand(p.brand)) {
+    const href = preferredAmazonPurchaseUrl(p.amazon);
+    if (!href) return undefined;
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'amazon' as const, label: 'Check price on Amazon →' };
+  }
+  const amazon = preferredAmazonPurchaseUrl(p.amazon);
+  if (!amazon) return undefined;
+  return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href: amazon, destination: 'amazon' as const, label: 'Check price on Amazon →' };
 }
 
 

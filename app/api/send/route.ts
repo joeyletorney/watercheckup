@@ -4,6 +4,7 @@ import { syncContactToBrevoAsync } from '@/lib/brevo-sync';
 import { getOrCreateWatercheckupAudienceId, resendRequest } from '../newsletter/resend-audience';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
 import { tapScoreUrl } from '@/lib/simplelab-links';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const TAG = AMAZON_ASSOCIATE_TAG;
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest) {
     const products = [
       { name: 'iSpring RCC7AK', price: '$190', cert: 'NSF/ANSI 58', removes: 'Lead >98.9%, PFAS >96%, Fluoride >97%', asin: 'B005LJ8EXU' },
       { name: 'APEC ROES-50',   price: '$145', cert: 'WQA Gold Seal', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM' },
-      { name: 'Waterdrop G3P600', price: '$399', cert: 'NSF 42+53+58+372', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', asin: 'B07P1XFYJP' },
+      { name: 'Waterdrop G3P600', price: '$399', cert: 'NSF 42+53+58+372', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
     ];
 
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -107,7 +108,7 @@ export async function POST(req: NextRequest) {
       </td>
       <td align="right" style="white-space:nowrap;vertical-align:middle;">
         <div style="font-size:20px;font-weight:900;color:#22d3ee;margin-bottom:6px;">${p.price}</div>
-        <a href="https://www.amazon.com/dp/${p.asin}?tag=${TAG}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:5px;color:#000;font-size:10px;font-weight:800;text-decoration:none;">Buy on Amazon →</a>
+        <a href="${'href' in p && p.href ? p.href : `https://www.amazon.com/dp/${p.asin}?tag=${TAG}`}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:5px;color:#000;font-size:10px;font-weight:800;text-decoration:none;">${'cta' in p && p.cta ? p.cta : 'Buy on Amazon →'}</a>
       </td>
     </tr></table>
   </div>`).join('')}

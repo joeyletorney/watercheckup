@@ -51,7 +51,7 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
           <ProductPhoto key={product.id} product={product} />
           <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}{budgetLabel ? <span className="wc-shop-budget-badge">{budgetLabel}</span> : null}</h3></div>
           <dl className="wc-shop-decision"><div><dt>Why consider it</dt><dd>{pick.advantage}</dd></div><div><dt>Main trade-off</dt><dd>{pick.tradeoff}</dd></div><div><dt>Replacement upkeep</dt><dd>{pick.upkeep}</dd></div></dl>
-          <AffiliateLink href={product.amazon} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination="amazon" page="home-shop" className="wc-shop-buy" aria-label={`Check current price on Amazon for ${product.name}`}>Check current price on Amazon →</AffiliateLink>
+          <AffiliateLink href={product.href} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination={product.destination} page="home-shop" className="wc-shop-buy" aria-label={`${product.label.replace(/ →$/, '')} for ${product.name}`}>{product.label}</AffiliateLink>
           <details><summary>Evidence and ongoing costs</summary><p>{pick.limits}</p><a href={pick.evidenceUrl} target="_blank" rel="noopener noreferrer">Manufacturer specifications →</a><p><Link href={pick.guide ?? category.guide}>Compare evidence and maintenance →</Link></p></details>
         </article>;
       })}

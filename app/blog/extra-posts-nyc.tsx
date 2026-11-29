@@ -21,7 +21,7 @@ const TOP_3_PITCHER = [
     price: 'Check current price',
     reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No plumber needed.',
     link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb',
-    amazon: `https://www.amazon.com/dp/B07C3P2RZP?tag=${AMAZON_TAG}`,
+    amazon: '',
     badge: 'BEST VALUE',
   },
   {
@@ -42,7 +42,7 @@ const TOP_3_RO = [
     price: '~$399',
     reason: 'Tankless RO removes 99%+ PFAS, lead, and DBPs. Strong choice for NYC homeowners who control their plumbing.',
     link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    amazon: '',
     badge: 'EDITORS PICK',
   },
     {
@@ -51,7 +51,7 @@ const TOP_3_RO = [
     price: '~$399',
     reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372, 600 GPD, removes 99%+ PFAS, lead, and DBPs. Best value for NYC homeowners.',
     link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`,
+    amazon: '',
     badge: 'BEST VALUE',
   },
   {
