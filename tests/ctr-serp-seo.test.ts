@@ -36,6 +36,7 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   const pitcher = CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'];
   assert.match(pitcher.title, /2026/);
   assert.match(pitcher.title, /best water filter pitcher/i);
+  assert.match(pitcher.title, /lab-tested picks/i);
   assert.doesNotMatch(pitcher.title, /anker|aarke/i);
   assert.doesNotMatch(pitcher.description, /anker|aarke/i);
 
@@ -50,10 +51,14 @@ test('opportunity pages target the queries that actually earn clicks', () => {
 
   const rankings = CTR_SERP_OVERRIDES['/rankings'];
   assert.match(rankings.title, /worst drinking water by city/i);
+  assert.match(rankings.title, /state/i);
 
   const worst = CTR_SERP_OVERRIDES['/worst-lead'];
-  assert.match(worst.title, /worst us cities for lead in tap water/i);
+  assert.match(worst.title, /lead in tap water by city/i);
   assert.match(worst.title, /2026/);
+
+  const stamford = CTR_SERP_OVERRIDES['/water/stamford'];
+  assert.equal(stamford.title, 'Is Stamford Tap Water Safe? 2026 Report');
 });
 
 test('keep the 2025 pitcher URL instead of inventing a 2026 slug', async () => {

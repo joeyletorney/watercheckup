@@ -14,6 +14,7 @@ import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 const PITCHER = 'best-water-filter-pitcher-2025';
 const RO = 'best-ro-system-for-pfas-removal';
 const UNDERSINK = 'best-under-sink-water-filter';
+const FRIDGE = 'refrigerator-water-filters-what-they-actually-remove';
 
 test('pitcher, RO, and under-sink guides use explicit Top 3 that match the articles', () => {
   assert.equal(hasExplicitTopPicks(PITCHER), true);
@@ -46,6 +47,15 @@ test('pitcher, RO, and under-sink guides use explicit Top 3 that match the artic
     'Waterdrop G3P600',
   ]);
   assert.equal(sink.some((p) => /MK99/i.test(p.product)), false);
+});
+
+test('fridge guide leads with a refrigerator cartridge, not a faucet filter', () => {
+  assert.equal(hasExplicitTopPicks(FRIDGE), true);
+  const fridge = resolveBlogTopPicks(FRIDGE);
+  assert.match(fridge[0]!.product, /WDP-F05|refrigerator filter/i);
+  assert.match(fridge[0]!.amazon, /tag=watercheckup-20/);
+  assert.doesNotMatch(fridge[0]!.product, /Faucet/i);
+  assert.ok(fridge.some((p) => /Faucet/i.test(p.product)));
 });
 
 test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not Amazon or the collection', () => {

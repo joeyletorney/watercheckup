@@ -8,7 +8,7 @@ import {
   promoteBudgetFirst,
 } from '@/lib/budget-picks';
 import { attachProductImages } from '@/lib/filter-product-images';
-import { WATERDROP_G3P600_URL, WATERDROP_PT07_URL } from '@/lib/waterdrop-buy';
+import { WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL, WATERDROP_PT07_URL } from '@/lib/waterdrop-buy';
 import {
   FRIZZLIFE_JG40_URL,
   FRIZZLIFE_MK99_URL,
@@ -642,6 +642,37 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       badge: 'NO-INSTALL RO',
     },
   ],
+  'refrigerator-water-filters-what-they-actually-remove': [
+    {
+      product: 'Waterdrop Plus refrigerator filter (WDP-F05)',
+      brand: 'Waterdrop',
+      price: 'Check current price',
+      reason:
+        'NSF 401, 53, and 42 fridge cartridge (LT500P-style). Match the model on the cartridge you remove. Not NSF 58 reverse osmosis.',
+      link: WATERDROP_FRIDGE_FILTERS_URL,
+      amazon: `https://www.amazon.com/dp/B079Z23XQZ?tag=${AMAZON}`,
+      badge: 'FRIDGE CARTRIDGE',
+    },
+    {
+      product: 'Waterdrop G3P600',
+      brand: 'Waterdrop',
+      price: '~$399',
+      reason:
+        'Add under-sink NSF 58 RO when the city report lists PFAS, nitrate, fluoride, or high TDS. Fridge cartridges are not RO.',
+      link: WATERDROP_RO,
+      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      badge: 'WHEN RO IS NEEDED',
+    },
+    {
+      product: 'Brita Elite Advanced Faucet Filter',
+      brand: 'Brita',
+      price: '~$30',
+      reason: 'Fallback if the fridge has no dispenser. NSF 42/53 faucet mount — still not reverse osmosis.',
+      link: 'https://www.brita.com/faucet-systems/',
+      amazon: `https://www.amazon.com/dp/B00006IV0P?tag=${AMAZON}`,
+      badge: 'FAUCET FALLBACK',
+    },
+  ],
   'best-under-sink-water-filter': [
     {
       product: 'Frizzlife SK99-NEW',
@@ -703,7 +734,13 @@ export function resolveBlogTopPicks(
   badge?: string
 ): TopPickRow[] {
   const override = GUIDE_TOP3_OVERRIDES[slug];
-  if (override?.length) return attachProductImages(orderPicksBudgetFirst(override.slice(0, MAX_PICKS)));
+  if (override?.length) {
+    const ordered =
+      slug === 'refrigerator-water-filters-what-they-actually-remove'
+        ? override.slice(0, MAX_PICKS)
+        : orderPicksBudgetFirst(override.slice(0, MAX_PICKS));
+    return attachProductImages(ordered);
+  }
   const segment =
     BLOG_SLUG_PICK_SEGMENT[slug] ?? (badge ? inferSegmentFromBadge(badge) : undefined);
   if (segment) return getTopPicksForSegment(segment);

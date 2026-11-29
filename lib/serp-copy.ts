@@ -43,10 +43,9 @@ export function citySeoDisplayName(slug: string, cityName: string): string {
 
 export function buildCitySeoTitle(cityName: string): string {
   return pickFitting([
-    `${cityName} Water Quality: Contaminants, PFAS & Testing (2026)`,
-    `${cityName} Water Quality: PFAS, Contaminants & Testing`,
-    `${cityName} Water Quality: Contaminants & PFAS (2026)`,
-    `${cityName} Water Quality: PFAS & Testing (2026)`,
+    `Is ${cityName} Tap Water Safe? 2026 Report`,
+    `Is ${cityName} Tap Water Safe? 2026`,
+    `${cityName} Tap Water Safe? 2026 Report`,
     `${cityName} Water Quality Report (2026)`,
   ]);
 }
@@ -167,9 +166,9 @@ export function buildStateSeoDescription(input: {
 export const HOME_SEO_TITLE = 'Is My Tap Water Safe by ZIP Code? Free Report';
 export const HOME_SEO_DESCRIPTION = SITE_HOME_META_DESCRIPTION;
 
-export const RANKINGS_SEO_TITLE = 'Worst Drinking Water by City: 2026 Rankings & States';
+export const RANKINGS_SEO_TITLE = 'Worst Drinking Water by City & State (2026)';
 export const RANKINGS_SEO_DESCRIPTION =
-  'See the worst drinking water by city in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.';
+  'Worst drinking water by city and state in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.';
 
 export const PFAS_SEO_TITLE = 'PFAS in Tap Water: EPA Limits & ZIP Check (2026)';
 export const PFAS_SEO_DESCRIPTION =

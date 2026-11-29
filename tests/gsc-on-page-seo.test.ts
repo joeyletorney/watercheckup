@@ -23,6 +23,7 @@ const COMPARE = 'waterdrop-g3p600-vs-aquasana-smartflow';
 test('pitcher guide does not include Anker or Aarke review copy', () => {
   const post = POSTS[PITCHER];
   assert.match(post.title, /2026/);
+  assert.match(post.title, /lab-tested picks/i);
   assert.doesNotMatch(post.title, /anker|aarke/i);
   assert.doesNotMatch(post.excerpt, /anker|aarke/i);
   assert.equal(post.dateModified, '2026-11-19');
@@ -164,6 +165,9 @@ test('lead guide opens with a top pick and NSF 53 comparison table', () => {
   assert.match(top, /watercheckup-20/);
 
   const page = readFileSync(join(process.cwd(), 'app/blog/[slug]/page.tsx'), 'utf8');
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<LeadGuideTopPick'));
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<BlogCommercialComparison'));
+  assert.ok(page.indexOf('{post.content}') < page.indexOf('<ConversionNextStep'));
   assert.ok(page.indexOf('<LeadGuideTopPick') < page.indexOf('<BlogCommercialComparison'));
 });
 
@@ -179,7 +183,7 @@ test('hard-water guide uses filter phrases and distinguishes softeners', () => {
 test('rankings lists cities with descriptive tap-water-report anchors', () => {
   const source = readFileSync(join(process.cwd(), 'app/rankings/page.tsx'), 'utf8');
   assert.match(source, /tap water quality report/);
-  assert.match(source, /Worst Drinking Water by City: 2026 Rankings/);
+  assert.match(source, /Worst Drinking Water by City/);
   assert.match(source, /href="\/worst-cities"/);
   assert.match(source, /href="\/best-cities"/);
   const demand = readFileSync(join(process.cwd(), 'components/SearchDemandCities.tsx'), 'utf8');

@@ -193,9 +193,23 @@ test('San Diego filter analysis keeps PFAS that the 18-row city table drops', ()
   assert.equal(page.concerns.hasPfas, true);
   assert.ok(page.certs.some((c) => c.code === 'NSF P473'));
   assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58'));
-  assert.match(page.picks[0]!.product, /Clearly Filtered/);
-  assert.match(page.picks[0]!.badge, /BEST BUDGET PICK/);
-  assert.ok(page.picks.some((p) => /G3P600/.test(p.product)));
+  assert.match(page.picks[0]!.product, /G3P600/);
+  assert.ok(page.picks.some((p) => /Clearly Filtered/.test(p.product)));
+  const noInstall = page.picks.find((p) => /Clearly Filtered/.test(p.product));
+  assert.match(noInstall!.badge, /NO-INSTALL ALTERNATIVE/);
+});
+
+test('Phoenix hardness + dissolved contaminants rank RO first, not a pitcher', () => {
+  const page = getCityFilterPage('phoenix');
+  assert.ok(page);
+  assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58') || page.concerns.hasHardness);
+  assert.match(page.picks[0]!.product, /G3P600|Fleck/);
+  assert.doesNotMatch(page.picks[0]!.product, /Pitcher/);
+  const pitcher = page.picks.find((p) => /Pitcher/.test(p.product));
+  assert.ok(pitcher);
+  assert.match(pitcher.badge, /NO-INSTALL ALTERNATIVE/);
+  assert.doesNotMatch(pitcher.reason, /treats hardness|softens hardness/i);
+  assert.match(pitcher.reason, /does not treat hardness|not a softener|does not soften/i);
 });
 
 test('unknown or data-less slugs do not mint a filter page', () => {

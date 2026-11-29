@@ -62,6 +62,10 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { q: 'What is the difference between a water filter and a water softener?', a: 'A water filter removes contaminants. A water softener removes hardness (calcium and magnesium) through ion exchange. They serve different purposes. If you have both hard water and contamination concerns, you may need both — a softener for scale protection and a whole-house filter (or under-sink RO) for contaminant removal.' },
     ],
     content: React.createElement(React.Fragment, null,
+      React.createElement('div', { style: calloutStyle },
+        React.createElement('strong', { style: strongStyle }, 'Quick answer. '),
+        'A whole-house carbon filter treats chlorine/chloramine taste at every tap and shower. It does not replace a salt-based softener for hardness, and it is not NSF 58 reverse osmosis for PFAS, nitrate, or fluoride at the kitchen tap. Start here if showers and laundry are the complaint; add under-sink RO if the city report lists dissolved contaminants.'
+      ),
       React.createElement('p', { style: pStyle },
         'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current catalog prices: Aquasana WH-1000-B is check-current-price; iSpring WGB32B about $359; Express Water WH300SCKS about $500. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
       ),

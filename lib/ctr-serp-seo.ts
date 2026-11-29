@@ -4,7 +4,8 @@
  * When set, these replace default blog / rankings / utility / city SEO for SERP snippets.
  *
  * Keep `/blog/best-water-filter-pitcher-2025`. A 2026 slug redirect would
- * abandon a URL that already ranks. Title, H1, and description are 2026; the path stays.
+ * abandon a URL that already ranks. Title, H1, and description target real
+ * pitcher queries (no Anker wording).
  */
 export type CtrSerpCopy = {
   title: string;
@@ -43,9 +44,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Do shower filters work? Compare 2026 picks for chlorine, chloramine, and hard water. NSF 177, ZIP report, and honest limits.',
   },
   '/blog/best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026',
+    title: 'Best Water Filter Pitchers 2026: Lab-Tested Picks',
     description:
-      'Best water filter pitchers 2026 — compare certified lead and PFAS claims, cartridge life, and what they actually remove.',
+      'Compare the best water filter pitchers of 2026 by certified lead and PFAS claims, cartridge life, and what they actually remove. Lab-tested picks.',
   },
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
@@ -98,14 +99,19 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Chestertown MD water testing: not a testing company. Town CCR, 410-778-0500 for lead questions, Maryland certified labs, and a ZIP report.',
   },
   '/worst-lead': {
-    title: 'Worst US Cities for Lead in Tap Water (2026)',
+    title: 'Lead in Tap Water by City: 2026 Rankings',
     description:
-      'The worst US cities for lead in tap water in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city.',
+      'Lead in tap water by city in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city’s pipes and filters.',
   },
   '/rankings': {
-    title: 'Worst Drinking Water by City: 2026 Rankings & States',
+    title: 'Worst Drinking Water by City & State (2026)',
     description:
-      'See the worst drinking water by city in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.',
+      'Worst drinking water by city and state in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.',
+  },
+  '/water/stamford': {
+    title: 'Is Stamford Tap Water Safe? 2026 Report',
+    description:
+      'Is Stamford tap water safe? 2026 Aquarion report: PFAS context, lead in older plumbing, and NSF filter picks. Free ZIP snapshot — not a tap test.',
   },
   '/pfas': {
     title: 'PFAS in Tap Water: EPA Limits & ZIP Check (2026)',

@@ -25,7 +25,7 @@ const IMG_BY_ASIN: Record<string, string> = {
   B076S1W5QY: 'https://www.epicwaterfilters.com/cdn/shop/files/Smartshieldmexicowhitebox.png?v=1767726801',
   B0DFC22BHT:
     'https://cdn.shopify.com/s/files/1/1011/0318/files/NewPitcher_PDP_1_33692813-0a8f-4ee9-9f9c-4de3c5a6e397.png?v=1724107995',
-  B0DWTTYTQN: 'https://shop.culligan.com/cdn/shop/files/UMC_10C_White_Zoom_IAPMO.jpg?v=1769531157',
+  B0DWTTYTQN: '/products/zerowater-10-cup.jpg',
   B09LKTLVNR: 'https://www.pur.com/wp-content/uploads/product_ppt111w_pour_digital.png',
   B07C3P2RZP: 'https://m.media-amazon.com/images/I/71J2Klen7iL._AC_SL1500_.jpg',
   B01JSJFBNE: 'https://m.media-amazon.com/images/I/71J2Klen7iL._AC_SL1500_.jpg',
@@ -128,7 +128,6 @@ export const FILTER_PRODUCT_IMAGE_HOSTS = [
   'cdn.shopify.com',
   'www.epicwaterfilters.com',
   'www.pur.com',
-  'shop.culligan.com',
   'images.ctfassets.net',
   'www.ispringwatersystems.com',
   'www.expresswater.com',

@@ -30,6 +30,7 @@ const pStyle: React.CSSProperties = { margin: '0 0 20px', color: '#cbd5e1', line
 const strongStyle: React.CSSProperties = { color: '#e2e8f0', fontWeight: 700 };
 const calloutStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const warnStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#ef444410', border: '1px solid #ef444430', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
+const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' };
 
 export const EXTRA_POSTS_2: Record<string, Post> = {
   'hard-water-explained-scale-softeners-and-your-taps': {
@@ -235,26 +236,66 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
     excerpt:
       'Fridge filters are convenient — but certification varies wildly. Here is how to read NSF claims and when you still need RO.',
     ...blogPostDateFields('refrigerator-water-filters-what-they-actually-remove', '2026-04-09'),
-    readTime: '7 min read',
+    readTime: '9 min read',
     badge: 'Filters',
     badgeColor: '#06b6d4',
     topPicks: TOP_3_RO,
+    faq: [
+      {
+        q: 'What does NSF/ANSI 42 vs 53 vs 401 vs 58 mean on a fridge filter?',
+        a: 'NSF/ANSI 42 is chlorine taste and odor. NSF/ANSI 53 is health-effects claims such as lead — only if that exact cartridge lists lead. NSF/ANSI 401 is some emerging contaminants, not a blanket PFAS guarantee. NSF/ANSI 58 is reverse osmosis and is not a typical fridge-cartridge listing. Look up the model printed on the cartridge, not the fridge brand on the door.',
+      },
+      {
+        q: 'When is a refrigerator filter enough?',
+        a: 'A fridge cartridge can be enough for chlorine taste when it holds a current NSF/ANSI 42 listing, and for lead only when the exact model lists NSF/ANSI 53 lead reduction. It is not enough for hardness, nitrate, fluoride, or PFAS that need NSF/ANSI 58 reverse osmosis.',
+      },
+      {
+        q: 'Should I buy a knockoff fridge filter?',
+        a: 'Match the replacement to the model number on the cartridge you remove, then confirm that same model in NSF’s certified-products directory. Unlisted “compatible” cartridges can fit the housing without carrying the reduction claims on the OEM or certified listing.',
+      },
+    ],
     content: (
       <>
+        <div style={calloutStyle}>
+          <strong style={strongStyle}>Quick answer. </strong>
+          A refrigerator cartridge is a small carbon filter. Read the NSF listing on the exact replacement — 42 for taste, 53 for listed health claims such as lead, 401 for some emerging contaminants, 58 for reverse osmosis (almost never a fridge filter). Match the model printed on the cartridge. If your city report lists PFAS, nitrate, fluoride, or high dissolved solids, add under-sink RO for drinking water and keep the fridge for ice and convenience.
+        </div>
         <p style={pStyle}>
-          Most refrigerator filters use <strong style={strongStyle}>activated carbon</strong> to improve taste and reduce chlorine. Performance depends on the exact cartridge and whether it is NSF-certified for what you care about.
+          Most refrigerator filters use <strong style={strongStyle}>activated carbon</strong> to improve taste and reduce chlorine. Performance depends on the exact cartridge and whether it is NSF-certified for what you care about — not on the fridge brand on the door.
         </p>
-        <h2 style={h2Style}>Check NSF labels</h2>
+        <h2 style={h2Style}>How to read a fridge cartridge’s NSF listing</h2>
         <p style={pStyle}>
-          Look up the model on NSF’s listings. <strong style={strongStyle}>NSF/ANSI 42</strong> is taste/chlorine. <strong style={strongStyle}>NSF/ANSI 53</strong> covers health effects like lead (when certified). <strong style={strongStyle}>NSF/ANSI 58</strong> is RO systems — not typical fridge filters.
+          Pull the cartridge and write down the <strong style={strongStyle}>model printed on the filter</strong>, not the refrigerator model alone. Then look it up in{' '}
+          <a href="https://www.nsf.org/certified-products-systems" style={linkStyle}>NSF’s certified products directory</a>.
+          The standard number on the box is not proof of every reduction claim.
         </p>
-        <h2 style={h2Style}>Limitations</h2>
+        <ul style={{ margin: '0 0 20px', paddingLeft: 22, color: '#cbd5e1', lineHeight: 1.85 }}>
+          <li><strong style={strongStyle}>NSF/ANSI 42</strong> — aesthetic effects: chlorine, taste, and odor. This is the most common fridge listing.</li>
+          <li><strong style={strongStyle}>NSF/ANSI 53</strong> — health effects such as lead, cysts, or specified VOCs, <em>only when that contaminant is listed for that cartridge</em>.</li>
+          <li><strong style={strongStyle}>NSF/ANSI 401</strong> — some emerging contaminants. A 401 mark is not a PFAS guarantee unless the named compounds are on the sheet.</li>
+          <li><strong style={strongStyle}>NSF/ANSI 58</strong> — reverse osmosis systems. Fridge ice-and-water cartridges are not RO. If 58 is the listing you need, that is an under-sink or countertop RO, not a fridge swap.</li>
+        </ul>
         <p style={pStyle}>
-          Fridge filters have low flow and limited contact time. They can be excellent for taste and odor — but may not be the right tool for PFAS, nitrates, or high lead. Current faucet-mount alternatives in the catalog: PUR PLUS Vertical (~$60) and Brita Elite Advanced (~$30), both NSF 42/53 — still not RO.
+          NSF/ANSI 372 is a materials lead-content mark (the cartridge itself is lead-free). It does not mean the filter removes lead from water.
         </p>
-        <h2 style={h2Style}>When to upgrade</h2>
+        <h2 style={h2Style}>When a fridge filter is enough</h2>
         <p style={pStyle}>
-          If your WaterCheckup report shows detections you care about, pair a certified filter with a real plan — often <strong style={strongStyle}>undersink RO for drinking</strong> and the fridge for convenience.
+          Keep the fridge cartridge as the drinking-water plan when your concern is chlorine taste and the replacement holds a current 42 listing, or when a first-draw lead concern is covered by an exact 53 lead listing on that cartridge. Ice and dispenser water then match the same certified filter. Replace on the gallon or six-month schedule printed for that model — an overdue carbon block can stop adsorbing.
+        </p>
+        <h2 style={h2Style}>When to add under-sink reverse osmosis</h2>
+        <p style={pStyle}>
+          Add NSF/ANSI 58 RO at the kitchen tap when the city or ZIP report lists PFAS, nitrate, fluoride, arsenic, chromium-6, or high TDS. Fridge flow and contact time are not built for those jobs, and a 42-only cartridge does not become a PFAS filter because the refrigerator is expensive. A common split: RO for drinking and cooking, fridge cartridge for ice. Waterdrop G3P600 is the catalog under-sink RO (~$399, NSF 42/53/58/372).
+        </p>
+        <h2 style={h2Style}>Certified replacements vs knockoff cartridges</h2>
+        <p style={pStyle}>
+          “Fits Samsung / LG / GE” is a housing claim, not a reduction claim. Buy a replacement whose model number you can find in the NSF directory (or the manufacturer’s current performance sheet). Knockoff packs that omit a listing, reuse another model’s claims, or only say “comparable to” the OEM number are a fit-and-hope purchase. Waterdrop publishes NSF 42/53 (and on some Plus models 401) fridge replacements; match the OEM number on your old cartridge, then confirm the Waterdrop model in the directory. Amazon links use tag=watercheckup-20; Waterdrop’s fridge collection uses ref=anbyjkqb.
+        </p>
+        <p style={pStyle}>
+          A faucet-mount filter (Brita Elite Advanced, about $30; PUR PLUS Vertical, about $60 — both NSF 42/53 in the catalog) is a fallback when the fridge has no dispenser or the ice line is not worth a certified cartridge. It is still not reverse osmosis.
+        </p>
+        <h2 style={h2Style}>Start with the cartridge, not the faucet</h2>
+        <p style={pStyle}>
+          If you already have a fridge dispenser, replace that cartridge with a listed model first. Example: Waterdrop Plus WDP-F05 (LT500P-style) is sold as NSF 401, 53, and 42 — still confirm the live listing for your exact pack, and still not NSF 58. Check current price on Amazon (tag watercheckup-20). Then decide whether RO is needed from the city report.
         </p>
       </>
     ),
