@@ -67,6 +67,7 @@ import { HowToTestYourWater } from '@/components/HowToTestYourWater';
 import { WellVsCityTesting } from '@/components/WellVsCityTesting';
 import { buildWellVsCityTestingGuide } from '@/lib/well-vs-city-testing';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { getCityFilterPage } from '@/lib/city-filter-pages';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_PD1000_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { WaterSearch } from '@/components/WaterSearch';
@@ -109,6 +110,9 @@ function getPfasData(pwsid: string) {
   return getCityPfasData(pwsid);
 }
 
+const ZERO_WATER_PICK = { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'BEST BUDGET PICK' };
+const CLEARLY_FILTERED_PICK = { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: amazonDpUrl('B0DFC22BHT'), badge: 'BEST BUDGET PICK' };
+
 const RO_PICKS = [
   { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless under-sink RO — NSF 42/53/58/372. Top pick for PFAS, lead, and dissolved contaminants. Confirm the live listing before you buy.', link: WATERDROP_G3P600_URL, amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20', badge: 'UNDER-SINK RO' },
   { product: 'Frizzlife PD1000-TAM4', brand: 'Frizzlife', price: 'Check current price', reason: 'Tankless 1000 GPD under-sink RO with TAM4 remineralization. NSF/ANSI 372; tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. Alternative to Waterdrop, not a replacement top pick.', link: FRIZZLIFE_PD1000_URL, amazon: '', badge: 'ALT UNDER-SINK RO' },
@@ -117,25 +121,32 @@ const RO_PICKS = [
 ];
 
 const PITCHER_PICKS = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: amazonDpUrl('B0DFC22BHT'), badge: 'BEST FOR PFAS & LEAD' },
+  ZERO_WATER_PICK,
+  CLEARLY_FILTERED_PICK,
   { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: 'https://www.amazon.com/dp/B07C3P2RZP?tag=watercheckup-20', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'REMOVES TDS' },
 ];
 
+function withBudgetFirst<T extends { product: string }>(budget: T, picks: T[]): T[] {
+  return [budget, ...picks.filter((p) => p.product !== budget.product)];
+}
+
+const PFAS_RO_PICKS = withBudgetFirst(CLEARLY_FILTERED_PICK, RO_PICKS);
+const LEAD_RO_PICKS = withBudgetFirst(ZERO_WATER_PICK, RO_PICKS);
+
 const TOP_PICKS: Record<string, { label: string; picks: typeof RO_PICKS; why?: string }> = {
-  'chicago':       { label: 'Lead detected in tap water', picks: RO_PICKS, why: 'Chosen for Chicago because it removes lead at the tap — the primary concern for homes with older plumbing in Chicago.' },
-  'los-angeles':   { label: 'Chromium-6 flagged in LADWP water', picks: RO_PICKS, why: 'Chosen for LA because reverse osmosis is the residential technology with published chromium-6 reduction data. This UCMR5 snapshot lists no reportable PFAS for LADWP (CA1910067).' },
-  'houston':       { label: 'Elevated THMs in tap water', picks: RO_PICKS, why: 'Chosen for Houston because RO is the most effective method for removing trihalomethanes and disinfection byproducts.' },
+  'chicago':       { label: 'Lead detected in tap water', picks: LEAD_RO_PICKS, why: 'Chosen for Chicago because it removes lead at the tap — the primary concern for homes with older plumbing in Chicago.' },
+  'los-angeles':   { label: 'Chromium-6 flagged in LADWP water', picks: LEAD_RO_PICKS, why: 'Chosen for LA because reverse osmosis is the residential technology with published chromium-6 reduction data. This UCMR5 snapshot lists no reportable PFAS for LADWP (CA1910067).' },
+  'houston':       { label: 'Elevated THMs in tap water', picks: LEAD_RO_PICKS, why: 'Chosen for Houston because RO is the most effective method for removing trihalomethanes and disinfection byproducts.' },
   'new-york':      { label: 'Lead risk from building pipes', picks: PITCHER_PICKS, why: 'Chosen for NYC because building pipe lead risk is the main concern — a certified pitcher is practical for renters and apartment dwellers.' },
-  'phoenix':       { label: 'PFAS + high TDS detected', picks: RO_PICKS, why: 'Chosen for Phoenix because it removes both PFAS and the high dissolved solids common in Arizona groundwater.' },
-  'philadelphia':  { label: 'PFAS from Delaware River', picks: RO_PICKS, why: 'Chosen for Philadelphia because it removes PFAS from the Delaware River source — the primary concern for Philly residents.' },
-  'san-antonio':   { label: 'Hard water + DBP violations', picks: RO_PICKS, why: 'Chosen for San Antonio because it specifically addresses disinfection byproducts and hard water — the two primary concerns for SAWS customers.' },
-  'gaithersburg':  { label: 'DBPs + PFAS monitoring', picks: RO_PICKS, why: 'Chosen for Gaithersburg/WSSC customers because under-sink RO removes PFAS, lead at the tap, and disinfection byproducts in one certified system.' },
-  'dallas':        { label: 'Elevated THMs + HAA5', picks: RO_PICKS, why: 'Chosen for Dallas because RO reliably removes trihalomethanes and haloacetic acids logged in Dallas water violations.' },
-  'miami':         { label: 'PFAS + aging infrastructure', picks: RO_PICKS, why: 'Chosen for Miami because it removes PFAS and protects against contaminants from aging South Florida infrastructure.' },
+  'phoenix':       { label: 'PFAS + high TDS detected', picks: PFAS_RO_PICKS, why: 'Chosen for Phoenix because it removes both PFAS and the high dissolved solids common in Arizona groundwater.' },
+  'philadelphia':  { label: 'PFAS from Delaware River', picks: PFAS_RO_PICKS, why: 'Chosen for Philadelphia because it removes PFAS from the Delaware River source — the primary concern for Philly residents.' },
+  'san-antonio':   { label: 'Hard water + DBP violations', picks: PFAS_RO_PICKS, why: 'Chosen for San Antonio because it specifically addresses disinfection byproducts and hard water — the two primary concerns for SAWS customers.' },
+  'gaithersburg':  { label: 'DBPs + PFAS monitoring', picks: PFAS_RO_PICKS, why: 'Chosen for Gaithersburg/WSSC customers because under-sink RO removes PFAS, lead at the tap, and disinfection byproducts in one certified system.' },
+  'dallas':        { label: 'Elevated THMs + HAA5', picks: LEAD_RO_PICKS, why: 'Chosen for Dallas because RO reliably removes trihalomethanes and haloacetic acids logged in Dallas water violations.' },
+  'miami':         { label: 'PFAS + aging infrastructure', picks: PFAS_RO_PICKS, why: 'Chosen for Miami because it removes PFAS and protects against contaminants from aging South Florida infrastructure.' },
   'seattle':       { label: 'Building pipe lead risk', picks: PITCHER_PICKS, why: 'Chosen for Seattle because building pipe lead risk is the main concern — a certified pitcher is practical for renters.' },
 };
-const DEFAULT_PICKS = { label: 'Contaminants detected in local water', picks: RO_PICKS, why: '' };
+const DEFAULT_PICKS = { label: 'Contaminants detected in local water', picks: LEAD_RO_PICKS, why: '' };
 
 /** Build a city-specific recommendation reason from its data profile. */
 function getCityWhy(_slug: string, cd: typeof CITIES[string] | undefined, pfas?: { compounds: [string, number, number, number][]; maxPpt: number } | null): string {
@@ -517,7 +528,17 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const contaminantRows = cd
     ? buildCityContaminantDisplay(slug, cd.pwsid, cd.waterProfile, 18, cd.zip, cd.state)
     : [];
-  const cityPicks = TOP_PICKS[slug] || DEFAULT_PICKS;
+  const filterPage = getCityFilterPage(slug);
+  const hasPfas =
+    (pfas?.compounds?.length ?? 0) > 0 ||
+    Boolean(filterPage?.concerns.hasPfas) ||
+    (cd?.issues ?? []).some((issue) => /pfas/i.test(issue));
+  const cityPicks =
+    TOP_PICKS[slug] ||
+    (hasPfas
+      ? { label: 'PFAS detected in monitoring data', picks: PFAS_RO_PICKS, why: '' }
+      : DEFAULT_PICKS);
+  const conversionKind = /Clearly Filtered/i.test(cityPicks.picks[0]?.product ?? '') ? 'pfas' : 'default';
   const cityWhyText = getCityWhy(slug, cd, pfas);
   const webPageAuthorLd = {
     '@context': 'https://schema.org',
@@ -635,6 +656,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 heading="Get your Gaithersburg ZIP report or matching filter"
                 intro="City (WSSC) vs well is the first split. Enter your ZIP for a free report, then pick a matching filter — or use a Maryland-certified lab for a tap test. A ZIP report is not a test of your own tap."
                 zipSearch={<WaterSearch variant="compact" idPrefix="wc-gaithersburg" />}
+                picks={conversionKind}
               />
             </>
           )}
@@ -938,7 +960,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
 
             <CityFilterTechMatrix rows={contaminantRows} cityName={cd.name} />
 
-            <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-mid" />
+            <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-mid" picks={conversionKind} />
 
             <TestVsFilterCta
               contextLabel={cd.name}
@@ -1107,7 +1129,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
         {/* ── STEP 4: EMAIL CAPTURE ── */}
         <EmailCapture cityName={cd?.name ?? cityName} slug={params.city} />
 
-        <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-end" heading="Check your specific address" />
+        <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-end" heading="Check your specific address" picks={conversionKind} />
 
         {/* ── RELATED BLOG POSTS ── */}
         <div style={{ marginBottom: 72 }}>

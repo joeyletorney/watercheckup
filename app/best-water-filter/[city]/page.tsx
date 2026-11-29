@@ -318,7 +318,11 @@ export default async function CityBestWaterFilterPage({
           </section>
         )}
 
-        <ConversionNextStep page={path} headingId="wc-filter-city-next" />
+        <ConversionNextStep
+          page={path}
+          headingId="wc-filter-city-next"
+          picks={/Clearly Filtered/i.test(page.picks[0]?.product ?? '') ? 'pfas' : 'default'}
+        />
 
         <PageFaq faqs={page.faqs} pageUrl={`${SITE_ORIGIN}${path}`} heading="Frequently asked questions" />
 

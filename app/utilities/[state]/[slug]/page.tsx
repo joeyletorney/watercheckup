@@ -95,7 +95,7 @@ const PITCHER_PICKS = [
       "NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.",
     link: amazonDpUrl("B0DFC22BHT"),
     amazon: amazonDpUrl("B0DFC22BHT"),
-    badge: "BEST FOR PFAS & LEAD",
+    badge: "BEST BUDGET PICK",
   },
   {
     product: "Waterdrop PT-07B Pitcher",
@@ -223,8 +223,12 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
         ? "PFAS detected (UCMR5)"
         : "Recommended protection for municipal tap water";
 
+  const budgetPitcher =
+    pfas && pfas.compounds.length > 0 ? PITCHER_PICKS[0]! : PITCHER_PICKS[2]!;
   const picks =
-    pfas && pfas.compounds.length > 0 && vc < 5 ? PITCHER_PICKS : RO_PICKS;
+    pfas && pfas.compounds.length > 0 && vc < 5
+      ? PITCHER_PICKS
+      : [budgetPitcher, ...RO_PICKS.filter((p) => p.product !== budgetPitcher.product)];
   const whyText = getUtilityWhy(u, pfas);
 
   const hasPfasTable = pfas && pfas.compounds.length > 0;

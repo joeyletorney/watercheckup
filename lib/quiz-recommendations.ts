@@ -1,4 +1,6 @@
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { clearlyFilteredAmazonUrl } from '@/lib/waterdrop-buy';
 
 /** Recommendations describe fit, never diagnose a household's water. */
 export type QuizPick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge: string; evidence?: string; certs?: string[]; categoryLabel?: string; outOfStock?: boolean };
@@ -15,7 +17,13 @@ const pitcher: QuizPick = {
   reason: 'No outlet or installation. Smaller batches and manual refilling; filter life varies with incoming dissolved solids. Confirm the exact replacement cartridge and its listed reduction claims.',
   link: 'https://shop.culligan.com/products/10-cup-zerowater-pitcher',
   evidence: 'https://shop.culligan.com/pages/culligan-with-zerowater-technology-support',
-  amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'SMALL SPACE',
+  amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: budgetPickBadgeForProductId(10),
+};
+const pfasPitcher: QuizPick = {
+  product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price',
+  reason: 'No-install pitcher. NSF/ANSI 42 and 372 certified; broader PFAS figures are published lab tests, not NSF 53/401/P473 listings. Confirm the exact cartridge’s published reduction claims.',
+  link: clearlyFilteredAmazonUrl(),
+  amazon: clearlyFilteredAmazonUrl(), badge: budgetPickBadgeForProductId(9),
 };
 const undersink: QuizPick = {
   product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price',
@@ -52,13 +60,20 @@ export function getQuizRecommendation(answers: Record<string, string>): QuizReco
     } as Record<string, string>)[answers.concern] ?? 'Identify your treatment goal and household peak flow before comparing systems.',
     alts: [],
   };
-  const primary = answers.concern === 'taste' ? pitcher : renter ? countertop : undersink;
-  const alternative = primary === countertop ? pitcher : countertop;
-  const concern = answers.concern === 'lead' ? 'lead reduction' : answers.concern === 'pfas' ? 'PFAS reduction' : answers.concern === 'taste' ? 'taste and odor' : 'your specific concern';
+  const pfas = answers.concern === 'pfas';
+  const budget = pfas ? pfasPitcher : pitcher;
+  const concern = answers.concern === 'lead' ? 'lead reduction' : pfas ? 'PFAS reduction' : answers.concern === 'taste' ? 'taste and odor' : 'your specific concern';
+  const alts = renter
+    ? [budget, countertop]
+    : answers.concern === 'taste'
+      ? [pitcher, countertop]
+      : pfas
+        ? [pfasPitcher, undersink, countertop]
+        : [pitcher, undersink, sk99];
   return {
-    title: primary.product, badge: renter ? 'NO PLUMBING' : 'KITCHEN OPTION', badgeColor: '#0891b2',
-    tagline: primary === pitcher ? 'Start with a pitcher for taste and odor. Compare countertop RO if you also need its documented reduction claims.' : renter ? 'One primary option and one alternative that need no plumbing changes.' : 'A kitchen option, with a no-plumbing alternative.',
+    title: alts[0]!.product, badge: renter ? 'NO PLUMBING' : 'KITCHEN OPTION', badgeColor: '#0891b2',
+    tagline: 'Start with a budget no-install pick. Premium systems are listed below if you need broader documented reduction claims.',
     why: `For ${concern}, verify the exact model and replacement cartridge’s listed claim; a standard number alone does not establish every contaminant reduction. Verify your concern before buying.`,
-    alts: renter || primary === pitcher ? [primary, alternative] : [primary, alternative, sk99],
+    alts,
   };
 }

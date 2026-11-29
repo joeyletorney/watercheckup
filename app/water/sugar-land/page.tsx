@@ -25,19 +25,19 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
-    name: 'Waterdrop G3P600 Reverse Osmosis',
-    badge: 'BEST FOR SUGAR LAND',
-    price: '~$399',
-    why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
-    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
-    best: true,
-  },
-  {
     name: 'Clearly Filtered 10-Cup Pitcher',
-    badge: 'BEST NO-INSTALL',
+    badge: 'BEST BUDGET PICK',
     price: '~$90',
     why: 'No-install pitcher option. Check the exact cartridge’s current independent certification, claimed compounds, and replacement capacity before purchasing.',
     link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    best: true,
+  },
+  {
+    name: 'Waterdrop G3P600 Reverse Osmosis',
+    badge: 'STRONGEST REMOVAL',
+    price: '~$399',
+    why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
+    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
     best: false,
   },
 ];
@@ -187,7 +187,7 @@ export default function SugarLandWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-mid" />
+        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-mid" picks="pfas" />
 
         <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 16 }}>FREQUENTLY ASKED QUESTIONS</div>
@@ -199,7 +199,7 @@ export default function SugarLandWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" />
+        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" picks="pfas" />
         <FounderCityAttribution />
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
           Data sourced from EPA UCMR5 (TX0790005), EPA SDWIS, and public water system CCRs. Not affiliated with the City of Sugar Land. Some filter links are affiliate links.

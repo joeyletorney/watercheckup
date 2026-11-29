@@ -3,6 +3,7 @@ import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
 
 const AMAZON = 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20';
+const ZERO_WATER_AMAZON = 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20';
 
 type Row = {
   product: string;
@@ -94,15 +95,27 @@ export function LeadGuideTopPick() {
         QUICK ANSWER · TOP-RATED NSF 53 LEAD AND PFAS PICK
       </p>
       <p style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
-        Top pick: Waterdrop G3P600 under-sink RO when you want certified lead reduction plus PFAS (NSF/ANSI 53 and 58).
+        Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 53 and 58).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
-        About $399; catalog filter allowance about $150/year. Budget lead-only: Brita Elite OB06 in a compatible pitcher,
-        or ZeroWater 10-cup (NSF 42/53, about $23). A standard 372 “lead-free materials” mark is not lead removal. We did
-        not laboratory-test these products; claims below are from NSF/IAPMO/WQA-style listings or the manufacturer’s
-        current sheet as cited in this guide.
+        Catalog snapshot: ZeroWater about $23; G3P600 about $399 with a catalog filter allowance about $150/year.
+        Brita Elite OB06 in a compatible pitcher is the other budget NSF 53 route. A standard 372 “lead-free materials”
+        mark is not lead removal. We did not laboratory-test these products; claims below are from NSF/IAPMO/WQA-style
+        listings or the manufacturer’s current sheet as cited in this guide.
       </p>
       <p style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: 0 }}>
+        <AffiliateLink
+          href={ZERO_WATER_AMAZON}
+          product="ZeroWater 10-Cup Pitcher"
+          brand="ZeroWater"
+          destination="amazon"
+          page="/blog/best-water-filter-for-lead-removal"
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="wc-buy-cta"
+        >
+          Best budget pick on Amazon →
+        </AffiliateLink>
         <AffiliateLink
           href={WATERDROP_G3P600_URL}
           product="Waterdrop G3P600"

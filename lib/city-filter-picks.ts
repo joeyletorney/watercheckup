@@ -3,6 +3,7 @@
 import { PRODUCTS } from '@/lib/home-products-catalog';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import { applyBudgetBadge } from '@/lib/budget-picks';
 
 export type NsfCertNeed = {
   code: 'NSF/ANSI 42' | 'NSF/ANSI 53' | 'NSF/ANSI 58' | 'NSF/ANSI 401' | 'NSF P473';
@@ -29,6 +30,7 @@ const PRODUCT_IDS = {
   zeroWater: 10,
   sk99: 23,
   pd1000: 27,
+  britaFaucet: 14,
 } as const;
 
 export type FilterConcerns = {
@@ -210,6 +212,12 @@ function reasonForProduct(
       reason: `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise.`,
     };
   }
+  if (id === PRODUCT_IDS.britaFaucet) {
+    return {
+      badge: 'FAUCET · NSF 53',
+      reason: `Brita's Elite faucet filter is NSF/ANSI 42 and 53 listed for chlorine, chloramine, and lead. For ${cityName} it is a tool-free budget option when this report includes ${summary || 'chlorine, chloramine, or lead at the tap'}. Confirm the exact Elite cartridge.`,
+    };
+  }
   if (id === PRODUCT_IDS.pd1000) {
     return {
       badge: 'ALT UNDER-SINK RO',
@@ -224,23 +232,24 @@ function reasonForProduct(
 
 function productIdsForConcerns(concerns: FilterConcerns): number[] {
   if (concerns.needsRo || concerns.hasFluoride) {
-    const ids: number[] = [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic];
-    if (concerns.hasPfas) ids.push(PRODUCT_IDS.clearlyFiltered);
-    else if (concerns.hasLead) ids.push(PRODUCT_IDS.zeroWater);
-    else ids.push(PRODUCT_IDS.sk99);
-    ids.push(PRODUCT_IDS.pd1000);
-    return ids;
+    if (concerns.hasPfas) {
+      return [PRODUCT_IDS.clearlyFiltered, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.pd1000];
+    }
+    if (concerns.hasLead || concerns.hasChromium6 || concerns.hasArsenic) {
+      return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.pd1000];
+    }
+    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.sk99, PRODUCT_IDS.pd1000];
   }
   if (concerns.hasLead) {
-    return [PRODUCT_IDS.sk99, PRODUCT_IDS.zeroWater, PRODUCT_IDS.g3p600];
+    return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600];
   }
   if (concerns.hasDbp || concerns.hasChlorine) {
-    return [PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.clearlyFiltered];
+    return [PRODUCT_IDS.britaFaucet, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.clearlyFiltered];
   }
   if (concerns.hasHardness) {
-    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.sk99];
+    return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, PRODUCT_IDS.sk99];
   }
-  return [PRODUCT_IDS.g3p600, PRODUCT_IDS.sk99, PRODUCT_IDS.aquatruClassic];
+  return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic];
 }
 
 export function picksForCityProfile(
@@ -286,5 +295,5 @@ export function picksForCityProfile(
     if (picks.length >= 4) break;
   }
 
-  return { concerns, certs, picks };
+  return { concerns, certs, picks: applyBudgetBadge(picks) };
 }

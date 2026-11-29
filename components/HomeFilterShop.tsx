@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AffiliateLink } from './AffiliateLink';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
+import { BUDGET_PICK_BADGE, catalogNumericPrice, catalogPriceRangeLabel, liveCatalogProduct, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import type { HomeShoppingCategory, HomeShoppingProduct } from '@/lib/home-shopping';
 
 function ProductPhoto({ product }: { product: HomeShoppingProduct }) {
@@ -38,12 +39,17 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
     <AffiliateDisclosure style={{ margin: '0 0 8px' }} />
     <p className="wc-shop-disclosure">As an Amazon Associate I earn from qualifying purchases. Check current prices, model and availability on Amazon.</p>
     <div id="wc-shop-products" className="wc-shop-products" aria-label={`${category.label}: compare ${category.picks.length} options`}>
-      {category.picks.map(pick => {
+      {category.picks.map((pick, idx) => {
         const product = pick.product;
         if (!product) return null;
+        const catalog = liveCatalogProduct(pick.id);
+        const price = catalogNumericPrice(catalog);
+        const budgetLabel = idx === 0 && shouldLabelAsBudgetPick({ price, cat: catalog?.cat, name: product.name })
+          ? `${BUDGET_PICK_BADGE}${catalogPriceRangeLabel(price) ? ` · ${catalogPriceRangeLabel(price)}` : ''}`
+          : null;
         return <article className="wc-shop-card" key={pick.id}>
           <ProductPhoto key={product.id} product={product} />
-          <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}</h3></div>
+          <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}{budgetLabel ? <span className="wc-shop-budget-badge">{budgetLabel}</span> : null}</h3></div>
           <dl className="wc-shop-decision"><div><dt>Why consider it</dt><dd>{pick.advantage}</dd></div><div><dt>Main trade-off</dt><dd>{pick.tradeoff}</dd></div><div><dt>Replacement upkeep</dt><dd>{pick.upkeep}</dd></div></dl>
           <AffiliateLink href={product.amazon} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination="amazon" page="home-shop" className="wc-shop-buy" aria-label={`Check current price on Amazon for ${product.name}`}>Check current price on Amazon →</AffiliateLink>
           <details><summary>Evidence and ongoing costs</summary><p>{pick.limits}</p><a href={pick.evidenceUrl} target="_blank" rel="noopener noreferrer">Manufacturer specifications →</a><p><Link href={pick.guide ?? category.guide}>Compare evidence and maintenance →</Link></p></details>

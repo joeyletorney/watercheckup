@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { AffiliateLink } from '@/components/AffiliateLink';
-import { conversionPicksFor, type ConversionPick } from '@/lib/conversion-picks';
+import { conversionPicksFor, type ConversionPick, type ConversionPickKind } from '@/lib/conversion-picks';
 
 type Props = {
   page: string;
   headingId: string;
   tone?: 'dark' | 'light';
-  picks?: 'default' | 'wholeHouse' | ConversionPick[];
+  picks?: ConversionPickKind | ConversionPick[];
   heading?: string;
   intro?: string;
   /** Inline ZIP lookup (WaterSearch). When set, replaces the homepage ZIP link. */
@@ -49,6 +49,7 @@ export function ConversionNextStep({
         {products.map((pick) => (
           <article key={`${pick.brand}-${pick.product}`} className="wc-next-step-pick">
             <div>
+              {pick.badge ? <span className="wc-next-step-pick-badge">{pick.badge}</span> : null}
               <strong>{pick.product}</strong>
               <span>{pick.brand}</span>
               <p>{pick.reason}</p>

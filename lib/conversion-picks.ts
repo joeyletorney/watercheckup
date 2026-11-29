@@ -1,5 +1,6 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import type { AffiliateDestination } from '@/lib/affiliate-tracking';
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
 
@@ -9,9 +10,18 @@ export type ConversionPick = {
   reason: string;
   href: string;
   destination: AffiliateDestination;
+  badge?: string;
 };
 
 const DEFAULT_PICKS: ConversionPick[] = [
+  {
+    product: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    reason: 'No-install NSF 42/53 pitcher for lead, chromium, and arsenic. Includes a TDS meter.',
+    href: amazonDpUrl('B0DWTTYTQN'),
+    destination: 'amazon',
+    badge: budgetPickBadgeForProductId(10),
+  },
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
@@ -37,18 +47,12 @@ const DEFAULT_PICKS: ConversionPick[] = [
 
 const WHOLE_HOUSE_PICKS: ConversionPick[] = [
   {
-    product: 'Aquasana Whole House WH-1000-B',
-    brand: 'Aquasana',
-    reason: 'Whole-house carbon for chlorine at every tap. Confirm the current WH-1000-B package.',
-    href: amazonDpUrl('B00XAJJVHQ'),
-    destination: 'amazon',
-  },
-  {
-    product: 'iSpring WGB32B 3-Stage',
-    brand: 'iSpring',
-    reason: 'DIY whole-house sediment + dual carbon — NSF 42.',
-    href: amazonDpUrl('B008GNRMYK'),
-    destination: 'amazon',
+    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
+    brand: 'Frizzlife',
+    reason: 'Reusable whole-house sediment pre-filter (40/100 micron). Not a chlorine or PFAS carbon system.',
+    href: FRIZZLIFE_JG40_URL,
+    destination: 'direct',
+    badge: budgetPickBadgeForProductId(48),
   },
   {
     product: 'Waterdrop WHF3T-PG',
@@ -58,14 +62,93 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
     destination: 'direct',
   },
   {
-    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
-    brand: 'Frizzlife',
-    reason: 'Reusable whole-house sediment pre-filter (40/100 micron). Not a chlorine or PFAS carbon system.',
-    href: FRIZZLIFE_JG40_URL,
-    destination: 'direct',
+    product: 'iSpring WGB32B 3-Stage',
+    brand: 'iSpring',
+    reason: 'DIY whole-house sediment + dual carbon — NSF 42.',
+    href: amazonDpUrl('B008GNRMYK'),
+    destination: 'amazon',
+  },
+  {
+    product: 'Aquasana Whole House WH-1000-B',
+    brand: 'Aquasana',
+    reason: 'Whole-house carbon for chlorine at every tap. Confirm the current WH-1000-B package.',
+    href: amazonDpUrl('B00XAJJVHQ'),
+    destination: 'amazon',
   },
 ];
 
-export function conversionPicksFor(kind: 'default' | 'wholeHouse' = 'default'): ConversionPick[] {
-  return kind === 'wholeHouse' ? WHOLE_HOUSE_PICKS : DEFAULT_PICKS;
+const PFAS_PICKS: ConversionPick[] = [
+  {
+    product: 'Clearly Filtered 10-Cup Pitcher',
+    brand: 'Clearly Filtered',
+    reason: 'No-install pitcher. NSF 42/372 certified, with published PFAS lab tests — the budget pick when PFAS is the concern.',
+    href: clearlyFilteredAmazonUrl(),
+    destination: 'amazon',
+    badge: budgetPickBadgeForProductId(9),
+  },
+  DEFAULT_PICKS[2]!,
+  DEFAULT_PICKS[3]!,
+  DEFAULT_PICKS[0]!,
+];
+
+const SHOWER_PICKS: ConversionPick[] = [
+  {
+    product: 'AquaBliss SF100 Daily Revitalize',
+    brand: 'AquaBliss',
+    reason: 'Budget shower filter for free chlorine. Not NSF 177 and not a softener — confirm shower-arm fit.',
+    href: amazonDpUrl('B01MUBU0YC'),
+    destination: 'amazon',
+    badge: budgetPickBadgeForProductId(20),
+  },
+  {
+    product: 'AquaTru Shower Filter',
+    brand: 'AquaTru',
+    reason: 'IAPMO R&T certified to NSF/ANSI 177 for free chlorine. Confirm the exact model listing.',
+    href: amazonDpUrl('B0FLHFTGYD'),
+    destination: 'amazon',
+  },
+  {
+    product: 'Sonaki Vitamin C Inline Shower Filter SUF-100v',
+    brand: 'Sonaki',
+    reason: 'Vitamin C inline filter for chloramine-heavy cities. Not NSF 177; cartridge life is 4–6 weeks.',
+    href: amazonDpUrl('B01BLO3FAU'),
+    destination: 'amazon',
+  },
+];
+
+const FAUCET_PICKS: ConversionPick[] = [
+  {
+    product: 'Brita Elite Advanced Faucet Filter',
+    brand: 'Brita',
+    reason: 'NSF 42/53 faucet mount for lead and chlorine. Tool-free attach — a fridge-filter alternative under $50.',
+    href: amazonDpUrl('B00006IV0P'),
+    destination: 'amazon',
+    badge: budgetPickBadgeForProductId(14),
+  },
+  {
+    product: 'PUR PLUS Vertical Faucet Filter (Stainless Steel)',
+    brand: 'PUR',
+    reason: 'NSF 42/53 faucet mount for lead, arsenic, and mercury. One-click on/off; no permanent install.',
+    href: amazonDpUrl('B009V9K6BY'),
+    destination: 'amazon',
+  },
+];
+
+export type ConversionPickKind = 'default' | 'wholeHouse' | 'pfas' | 'shower' | 'faucet';
+
+export function conversionPicksFor(kind: ConversionPickKind = 'default'): ConversionPick[] {
+  if (kind === 'wholeHouse') return WHOLE_HOUSE_PICKS;
+  if (kind === 'pfas') return PFAS_PICKS;
+  if (kind === 'shower') return SHOWER_PICKS;
+  if (kind === 'faucet') return FAUCET_PICKS;
+  return DEFAULT_PICKS;
+}
+
+/** Map a shopping-guide slug to the conversion shortlist that matches that article. */
+export function conversionKindForSlug(slug: string): ConversionPickKind {
+  if (slug.includes('whole-house')) return 'wholeHouse';
+  if (slug.includes('shower')) return 'shower';
+  if (slug.includes('refrigerator') || slug.includes('fridge') || slug.includes('faucet')) return 'faucet';
+  if (/pfas|pfoa/.test(slug)) return 'pfas';
+  return 'default';
 }
