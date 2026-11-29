@@ -3,6 +3,7 @@ import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { TOP_SHOWER } from '@/lib/blog-top-picks';
 import { ShowerGuideQuickAnswer, ShowerGuideQuickPicks } from '@/components/ShowerGuideQuickPicks';
+import { WC_DARK_CALLOUT_CLASS } from '@/lib/site-prose';
 
 const h2Style: React.CSSProperties = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '56px 0 18px', lineHeight: 1.3 };
 const h3Style: React.CSSProperties = { fontSize: 18, fontWeight: 700, color: '#e2e8f0', margin: '40px 0 14px' };
@@ -106,7 +107,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           up in chloramine-focused shower products. Whole-house catalytic carbon is the other chloramine tool when
           you want every tap treated.
         </p>
-        <div style={calloutStyle}>
+        <div className={WC_DARK_CALLOUT_CLASS} style={calloutStyle}>
           <strong style={strongStyle}>How to know which you have: </strong>
           Enter your ZIP on{' '}
           <a href="/" style={linkStyle}>
@@ -203,7 +204,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           separates renters from whole-home treatment.
         </p>
 
-        <div style={calloutStyle}>
+        <div className={WC_DARK_CALLOUT_CLASS} style={calloutStyle}>
           <strong style={strongStyle}>Still matching the filter to your water? </strong>
           <a href="/" style={linkStyle}>
             Check your ZIP report
