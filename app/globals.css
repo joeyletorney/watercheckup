@@ -2157,13 +2157,64 @@ button.wc-nav-badge-nsf:focus-visible {
   color: #cbd5e1 !important;
 }
 
-.wc-reading-prose div[style*='background: #0d2240'],
-.wc-reading-prose div[style*='background:#0d2240'],
-.wc-reading-prose div[style*='background: #ef4444'],
-.wc-reading-prose div[style*='background:#ef4444'] {
-  background: #f1f5f9 !important;
-  border-color: #cbd5e1 !important;
-  color: var(--wc-reading-text) !important;
+/*
+ * Dark navy callouts (#0d2240 / #071828) stay dark. Light-panel prose
+ * otherwise paints strong/a/li slate — near-invisible on navy.
+ * Match hex and rgb() (browsers may rewrite hex) plus .wc-dark-callout.
+ * Do not restyle translucent warn boxes (#ef444410).
+ */
+.wc-dark-callout,
+.wc-reading-prose :is(
+  .wc-dark-callout,
+  [style*='0d2240'],
+  [style*='071828'],
+  [style*='13, 34, 64'],
+  [style*='13,34,64'],
+  [style*='7, 24, 40'],
+  [style*='7,24,40']
+) {
+  color: #fff !important;
+}
+
+.wc-dark-callout :is(p, li, span, label, strong, b, em, i, small, h2, h3, h4, div, td, th, dt, dd),
+.wc-reading-prose :is(
+  .wc-dark-callout,
+  [style*='0d2240'],
+  [style*='071828'],
+  [style*='13, 34, 64'],
+  [style*='13,34,64'],
+  [style*='7, 24, 40'],
+  [style*='7,24,40']
+) :is(p, li, span, label, strong, b, em, i, small, h2, h3, h4, div, td, th, dt, dd) {
+  color: #fff !important;
+}
+
+.wc-dark-callout a:not(.wc-buy-cta, .wc-product-purchase, .wc-blog-top-picks__btn, .wc-cost-buy, .wc-shop-buy, .wc-reading-cta__btn),
+.wc-reading-prose :is(
+  .wc-dark-callout,
+  [style*='0d2240'],
+  [style*='071828'],
+  [style*='13, 34, 64'],
+  [style*='13,34,64'],
+  [style*='7, 24, 40'],
+  [style*='7,24,40']
+) a:not(.wc-buy-cta, .wc-product-purchase, .wc-blog-top-picks__btn, .wc-cost-buy, .wc-shop-buy, .wc-reading-cta__btn) {
+  color: #7dd3fc !important;
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+}
+
+.wc-dark-callout a:not(.wc-buy-cta):hover,
+.wc-reading-prose :is(
+  .wc-dark-callout,
+  [style*='0d2240'],
+  [style*='071828'],
+  [style*='13, 34, 64'],
+  [style*='13,34,64'],
+  [style*='7, 24, 40'],
+  [style*='7,24,40']
+) a:not(.wc-buy-cta):hover {
+  color: #e0f2fe !important;
 }
 
 .wc-reading-panel .wc-reading-faq h2,

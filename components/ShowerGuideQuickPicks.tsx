@@ -1,6 +1,7 @@
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { BlogTopPicks } from '@/components/BlogTopPicks';
 import { getTopPicksForSegment } from '@/lib/blog-top-picks';
+import { WC_DARK_CALLOUT_CLASS } from '@/lib/site-prose';
 
 const PAGE = '/blog/best-shower-filter-2026';
 
@@ -18,7 +19,7 @@ const QUICK_ANSWER_STYLE = {
 /** Honest one-screen answer — shown before product cards. */
 export function ShowerGuideQuickAnswer() {
   return (
-    <div style={QUICK_ANSWER_STYLE}>
+    <div className={WC_DARK_CALLOUT_CLASS} style={QUICK_ANSWER_STYLE}>
       <strong style={{ color: '#e2e8f0', fontWeight: 700 }}>Quick answer. </strong>
       Shower filters can reduce <strong style={{ color: '#e2e8f0', fontWeight: 700 }}>free chlorine</strong> when
       they use KDF or carbon media. <strong style={{ color: '#e2e8f0', fontWeight: 700 }}>Vitamin C</strong> reduces

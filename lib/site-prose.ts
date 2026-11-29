@@ -3,6 +3,12 @@ import type { CSSProperties } from 'react';
 /** ~1in gap between major page sections (matches --wc-section-gap in globals.css). */
 export const WC_SECTION_GAP_PX = 96;
 
+/**
+ * Navy callouts inside light article panels (`.wc-reading-prose`).
+ * Pair with `.wc-dark-callout` so strong/em/links stay white on `#0d2240`.
+ */
+export const WC_DARK_CALLOUT_CLASS = 'wc-dark-callout';
+
 /** Shared dark-theme prose + section spacing for static guide pages. */
 export const siteProse = {
   section: { marginBottom: WC_SECTION_GAP_PX } as CSSProperties,
