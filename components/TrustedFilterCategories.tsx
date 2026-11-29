@@ -35,8 +35,7 @@ function certLine(certs?: string[]) {
     .join(' · ');
 }
 
-function brandSiteLabel(brand: string): string {
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
+function brandSiteLabel(): string {
   return 'Brand site →';
 }
 
@@ -58,7 +57,7 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
           background: 'rgba(245,158,11,0.08)',
         }}
       >
-        Often out of stock — {brandSiteLabel(p.brand)}
+        Often out of stock — {brandSiteLabel()}
       </a>
     ) : (
       <span style={{ fontSize: 12, fontWeight: 700, color: '#f59e0b' }}>Often out of stock — check brand site</span>
@@ -105,7 +104,7 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         rel="noopener noreferrer sponsored"
         className="wc-buy-cta"
       >
-        {brandSiteLabel(p.brand)}
+        {brandSiteLabel()}
       </AffiliateLink>
     );
   }
@@ -147,7 +146,7 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         rel="noopener noreferrer"
         className="wc-buy-cta"
       >
-        {brandSiteLabel(p.brand)}
+        {brandSiteLabel()}
       </a>
     );
   }

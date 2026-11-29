@@ -27,6 +27,7 @@ import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { isDedicatedWaterCitySlug } from '@/lib/dedicated-water-city-routes';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { buildCityPageMetadata } from '@/lib/city-seo-metadata';
 import { computeCityWaterScore, concernLevelFromScore, getCityKeyFinding } from '@/lib/city-water-score';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
@@ -113,7 +114,7 @@ const RO_PICKS = [
 ];
 
 const PITCHER_PICKS = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: 'https://clearlyfiltered.com/products/clean-water-pitcher', amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20', badge: 'BEST FOR PFAS & LEAD' },
+  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: amazonDpUrl('B0DFC22BHT'), badge: 'BEST FOR PFAS & LEAD' },
   { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: 'https://www.amazon.com/dp/B07C3P2RZP?tag=watercheckup-20', badge: 'BEST VALUE' },
   { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'REMOVES TDS' },
 ];

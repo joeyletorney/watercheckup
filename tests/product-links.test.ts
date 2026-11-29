@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { normalizeAmazonUrl, AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '../lib/amazon-affiliate';
+import { readdirSync, readFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
+import { amazonDpUrl, normalizeAmazonUrl, AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '../lib/amazon-affiliate';
 import { PRODUCTS } from '../lib/home-products-catalog';
-import { WATERDROP_DIRECT_BY_ID, resolveAffiliateAmazonUrl } from '../lib/waterdrop-buy';
+import { WATERDROP_DIRECT_BY_ID, clearlyFilteredAmazonUrl, resolveAffiliateAmazonUrl } from '../lib/waterdrop-buy';
 import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 
 test('legacy PD1000 remaps keep the Amazon ASIN for old URLs, but the catalog button uses the brand PDP', () => {
@@ -67,4 +68,49 @@ test('discontinued or mismatched Waterdrop Amazon alternatives are not offered',
     assert.equal(product.amazon, '');
     assert.ok(WATERDROP_DIRECT_BY_ID[id]?.includes('/products/'));
   }
+});
+
+test('Clearly Filtered catalog and helpers use the verified Amazon pitcher ASIN', () => {
+  const pitcher = PRODUCTS.find(p => p.id === 9);
+  assert.equal(pitcher?.amazon, amazonDpUrl('B0DFC22BHT'));
+  assert.equal(pitcher?.brandLink, undefined);
+  assert.equal(clearlyFilteredAmazonUrl(), amazonDpUrl('B0DFC22BHT'));
+  assert.equal(new URL(clearlyFilteredAmazonUrl()).searchParams.get('tag'), AMAZON_ASSOCIATE_TAG);
+});
+
+const SOURCE_SKIP = new Set(['node_modules', '.git', '.next', 'dist']);
+const SOURCE_EXT = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.html', '.json', '.md', '.example']);
+const THIS_TEST = 'product-links.test.ts';
+const RENDERED_LINK_RE = /(?:href\s*=\s*['"`]|url\s*[:=]\s*['"`]|link\s*[:=]\s*['"`]|directLink\s*[:=]\s*['"`]|brandLink\s*[:=]\s*['"`]|source\s*[:=]\s*['"`]|costSource\s*[:=]\s*['"`]|https?:\/\/)[^'"`\s>]*/gi;
+
+function walkRenderableSource(dir: string, acc: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (SOURCE_SKIP.has(entry.name)) continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkRenderableSource(path, acc);
+      continue;
+    }
+    if (entry.name === THIS_TEST) continue;
+    if (entry.name.startsWith('.env') || SOURCE_EXT.has(extname(entry.name))) acc.push(path);
+  }
+  return acc;
+}
+
+test('clearlyfiltered.com never appears in a rendered source link', () => {
+  const root = new URL('..', import.meta.url).pathname;
+  const banned = /clearlyfiltered\.com/i;
+  const hits = new Set<string>();
+  for (const file of walkRenderableSource(root)) {
+    const src = readFileSync(file, 'utf8');
+    Array.from(src.matchAll(RENDERED_LINK_RE)).forEach((match) => {
+      if (banned.test(match[0])) hits.add(`${file}: ${match[0]}`);
+    });
+    src.split('\n').forEach((line, i) => {
+      if (banned.test(line) && /https?:\/\/|href\s*=|url\s*[:=]|link\s*[:=]|brandLink|directLink|GUIDE_SOURCES/.test(line)) {
+        hits.add(`${file}:${i + 1}: ${line.trim()}`);
+      }
+    });
+  }
+  assert.equal(hits.size, 0, `clearlyfiltered.com still appears in rendered links:\n${Array.from(hits).join('\n')}`);
 });

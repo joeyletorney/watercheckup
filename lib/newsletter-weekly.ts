@@ -1,4 +1,4 @@
-import { AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
+import { AMAZON_ASSOCIATE_TAG, amazonDpUrl, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
 import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
 
 export { EARLY_2027_ISSUE_OVERRIDES };
@@ -57,7 +57,7 @@ export const ISSUES: Issue[] = [
     action: "Check if your ZIP has lead violations on record",
     products: [
       { name: "Aquasana Under-Sink Filter System", tag: "NSF 42, 53 & 401 · solid carbon block", why: "Certified to remove lead, PFAS, chlorine, and pharmaceuticals. Solid carbon block design is highly effective for lead — more so than granular carbon.", search: "Aquasana under-sink water filter system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF 53 · removes lead 99.5%+", why: "One of the few pitcher filters independently certified to remove lead. Also removes PFAS, chlorine, and hundreds of other contaminants.", search: "Clearly Filtered Water Pitcher" },
+      { name: "Clearly Filtered Water Pitcher", tag: "NSF 53 · removes lead 99.5%+", why: "One of the few pitcher filters independently certified to remove lead. Also removes PFAS, chlorine, and hundreds of other contaminants.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
       { name: "ZeroWater 5-Stage Pitcher", tag: "NSF 53 · reduces lead & chromium", why: "5-stage ion exchange filtration brings TDS (total dissolved solids) to near zero. NSF 53 certified for lead and chromium reduction. Includes a free TDS meter.", search: "ZeroWater 5 stage pitcher filter" },
       { name: "PUR PLUS Faucet Mount Filter", tag: "NSF 53 · easy installation", why: "Mounts directly to your faucet and is NSF 53 certified for lead reduction. One of the most affordable certified options — no pitcher needed.", search: "PUR PLUS faucet mount water filter" },
     ],
@@ -76,7 +76,7 @@ export const ISSUES: Issue[] = [
       { name: "Waterdrop G3 Tankless RO System", tag: "Tankless design · fast flow rate", why: "Modern tankless design with no bulky storage tank. NSF 58 certified, removes PFAS and lead, and has a 3:1 pure-to-drain ratio — much less water waste than traditional RO systems.", search: "Waterdrop G3 tankless reverse osmosis system" },
       { name: "APEC Water ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes PFAS, lead, arsenic", why: "A top-rated under-sink RO system that removes PFAS, lead, arsenic, nitrates, and hundreds of other contaminants. RO is the gold standard for PFAS — no pitcher filter comes close.", search: "APEC ROES-50 reverse osmosis system" },
       { name: "iSpring RCC7 Under-Sink RO System", tag: "NSF 58 · 5-stage filtration", why: "A reliable and widely reviewed 5-stage RO system at a lower price point. Removes PFAS, lead, nitrates, arsenic, and fluoride. Good value for comprehensive protection.", search: "iSpring RCC7 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF 244 · removes PFAS 99%+", why: "The most effective pitcher filter for PFAS removal, independently tested to remove PFOA, PFOS, and other PFAS compounds by 99%+. A no-installation option for renters.", search: "Clearly Filtered Water Pitcher PFAS" },
+      { name: "Clearly Filtered Water Pitcher", tag: "NSF 244 · removes PFAS 99%+", why: "The most effective pitcher filter for PFAS removal, independently tested to remove PFOA, PFOS, and other PFAS compounds by 99%+. A no-installation option for renters.", search: "Clearly Filtered Water Pitcher PFAS", url: amazonDpUrl('B0DFC22BHT') },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes DBPs completely", why: "For those who want the most thorough protection, RO removes virtually all disinfection byproducts. This is the most complete solution if DBPs are a concern in your area.", search: "APEC ROES-50 reverse osmosis system" },
       { name: "Aquasana Countertop Water Filter", tag: "NSF 42 & 53 · no installation needed", why: "Sits on your counter and connects to your faucet. Certified to reduce chlorine, chloramine, DBPs, lead, and PFAS. A strong mid-range option with no under-sink installation required.", search: "Aquasana countertop water filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Removes 99%+ chlorine & DBPs", why: "Independently tested to remove THMs and HAAs along with lead, PFAS, and fluoride. One of the most comprehensive pitcher filters on the market.", search: "Clearly Filtered Water Pitcher" },
+      { name: "Clearly Filtered Water Pitcher", tag: "Removes 99%+ chlorine & DBPs", why: "Independently tested to remove THMs and HAAs along with lead, PFAS, and fluoride. One of the most comprehensive pitcher filters on the market.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
       { name: "Brita Longlast+ Filter Pitcher", tag: "NSF 42 & 53 · reduces chlorine & DBPs", why: "The Longlast+ cartridge is NSF 53 certified and reduces chlorine, chloramine, and DBPs. Lasts 6 months vs. 2 for standard filters — better value and more effective.", search: "Brita Longlast+ pitcher filter" },
     ],
   },
@@ -126,7 +126,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Waterdrop G3 Tankless RO System", tag: "Sub-micron membrane · blocks microplastics", why: "RO membranes block particles down to 0.0001 microns — far smaller than microplastics. The G3's tankless design also means no stagnant water sitting in a storage tank.", search: "Waterdrop G3 tankless reverse osmosis system" },
       { name: "Berkey Travel Water Filter", tag: "Gravity filter · removes microplastics & bacteria", why: "Berkey's black filter elements remove microplastics, bacteria, viruses, and heavy metals without electricity or water pressure. Works anywhere — no installation required.", search: "Berkey Travel Water Filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Tested for microplastic reduction", why: "Independently tested to reduce microplastics along with PFAS, lead, and fluoride. One of the most thoroughly tested pitcher filters available.", search: "Clearly Filtered Water Pitcher microplastics" },
+      { name: "Clearly Filtered Water Pitcher", tag: "Tested for microplastic reduction", why: "Independently tested to reduce microplastics along with PFAS, lead, and fluoride. One of the most thoroughly tested pitcher filters available.", search: "Clearly Filtered Water Pitcher microplastics", url: amazonDpUrl('B0DFC22BHT') },
       { name: "LifeStraw Home Pitcher", tag: "Hollow fiber + carbon · removes microplastics", why: "Uses hollow fiber membrane filtration to physically block microplastics and bacteria, plus activated carbon for chlorine and taste. A solid pitcher option that goes beyond standard carbon-only filters.", search: "LifeStraw Home water filter pitcher" },
     ],
   },
@@ -178,7 +178,7 @@ export const ISSUES: Issue[] = [
       { name: "Waterdrop G3 Tankless RO System", tag: "Modern design · low water waste", why: "A premium tankless RO system with a 3:1 pure-to-drain ratio and fast flow rate. NSF certified and a good fit for households that want RO performance in a sleeker package.", search: "Waterdrop G3 tankless reverse osmosis system" },
       { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · most comprehensive filtration", why: "The highest level of protection available for home use. Removes virtually everything — lead, PFAS, nitrates, arsenic, microplastics, and DBPs. Best choice if your water has multiple concerns.", search: "APEC ROES-50 reverse osmosis system" },
       { name: "Aquasana 3-Stage Under-Sink Filter", tag: "NSF 42, 53 & 401 · broad-spectrum", why: "Certified for lead, PFAS, chlorine, and pharmaceuticals. A strong middle ground — more effective than a pitcher, easier than a full RO system, and doesn't waste water.", search: "Aquasana 3-stage under-sink water filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Best pitcher for comprehensive protection", why: "Removes 270+ contaminants including lead, PFAS, fluoride, and DBPs. The most thorough pitcher filter if you want real protection without any installation.", search: "Clearly Filtered Water Pitcher" },
+      { name: "Clearly Filtered Water Pitcher", tag: "Best pitcher for comprehensive protection", why: "Removes 270+ contaminants including lead, PFAS, fluoride, and DBPs. The most thorough pitcher filter if you want real protection without any installation.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
     ],
   },
   {
@@ -262,7 +262,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Waterdrop G3 Tankless RO System", tag: "Removes fluoride · modern design", why: "RO effectively removes fluoride along with PFAS, lead, nitrates, and arsenic. The G3's tankless design is one of the most space-efficient RO systems available.", search: "Waterdrop G3 tankless reverse osmosis fluoride" },
       { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes fluoride", why: "A proven under-sink RO system that removes fluoride to near-undetectable levels. One of the most trusted RO systems for comprehensive contaminant removal.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF certified · reduces fluoride 99%+", why: "One of the very few pitcher filters independently certified to remove fluoride. Most pitchers do not remove fluoride — this one does, along with PFAS, lead, and DBPs.", search: "Clearly Filtered Water Pitcher fluoride" },
+      { name: "Clearly Filtered Water Pitcher", tag: "NSF certified · reduces fluoride 99%+", why: "One of the very few pitcher filters independently certified to remove fluoride. Most pitchers do not remove fluoride — this one does, along with PFAS, lead, and DBPs.", search: "Clearly Filtered Water Pitcher fluoride", url: amazonDpUrl('B0DFC22BHT') },
       { name: "Home Master TMAFC-ERP RO System", tag: "RO + remineralization · removes fluoride", why: "Removes fluoride through RO then adds beneficial minerals back in. A good choice for those who want fluoride reduction without losing all the minerals in their water.", search: "Home Master TMAFC-ERP reverse osmosis remineralization" },
     ],
   },
@@ -279,7 +279,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Waterdrop G3 Tankless RO System", tag: "Best tap water upgrade · replaces bottles", why: "The most complete replacement for bottled water. Produces clean, great-tasting water at a fraction of the cost — and without the plastic waste or microplastic contamination.", search: "Waterdrop G3 tankless reverse osmosis system" },
       { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · cleaner than most bottled water", why: "Under-sink RO produces water cleaner than the vast majority of bottled water brands at about $0.01 per gallon vs. $1-2 per bottle.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "No installation · removes 270+ contaminants", why: "A highly effective pitcher filter that removes more contaminants than most bottled water. Easy entry point for switching away from single-use plastic bottles.", search: "Clearly Filtered Water Pitcher" },
+      { name: "Clearly Filtered Water Pitcher", tag: "No installation · removes 270+ contaminants", why: "A highly effective pitcher filter that removes more contaminants than most bottled water. Easy entry point for switching away from single-use plastic bottles.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
       { name: "Berkey Travel Water Filter", tag: "Gravity filter · great for on the go", why: "For those who rely on bottled water when traveling or during emergencies, a Berkey provides clean water anywhere without plastic waste.", search: "Berkey Travel Water Filter" },
     ],
   },

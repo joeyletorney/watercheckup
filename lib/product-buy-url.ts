@@ -12,7 +12,7 @@ import {
 
 export type ProductBuyLink = { href: string; label: string; destination: 'direct' | 'amazon' };
 
-/** Pick the best affiliate URL for a product card (Clearly Filtered → Amazon while direct approval is pending). */
+/** Pick the best affiliate URL for a product card (Clearly Filtered always goes to Amazon). */
 export function resolveProductBuyLink(input: {
   name: string;
   brand?: string;

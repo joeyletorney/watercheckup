@@ -23,6 +23,7 @@ import { PLACE_TESTING_GUIDES } from "@/lib/place-water-testing";
 import { HowToTestYourWater } from "@/components/HowToTestYourWater";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
+import { amazonDpUrl } from "@/lib/amazon-affiliate";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -91,8 +92,8 @@ const PITCHER_PICKS = [
     price: "~$90",
     reason:
       "NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.",
-    link: "https://clearlyfiltered.com/products/clean-water-pitcher",
-    amazon: "https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20",
+    link: amazonDpUrl("B0DFC22BHT"),
+    amazon: amazonDpUrl("B0DFC22BHT"),
     badge: "BEST FOR PFAS & LEAD",
   },
   {

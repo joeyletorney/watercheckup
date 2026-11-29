@@ -13,7 +13,6 @@ function showBuyDirectBrand(brand: string) {
 
 function directBuyLabel(brand: string) {
   if (brand === 'Waterdrop') return 'Buy Direct →';
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
   return 'Buy Direct →';
 }
 
