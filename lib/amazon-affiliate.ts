@@ -25,16 +25,29 @@ export function amazonDpUrl(asin: string, tag = AMAZON_ASSOCIATE_TAG): string {
   return `https://www.amazon.com/dp/${asin.trim().toUpperCase()}?tag=${tag}`;
 }
 
-/** Rewrite /dp/ and /gp/product/ links to current ASINs; leaves search URLs unchanged. */
+const AMAZON_HOST = /(^|\.)amazon\.com$/i;
+
+/** Force tag=watercheckup-20 on amazon.com URLs. Leaves non-Amazon hrefs unchanged. */
+export function withAmazonAssociateTag(href: string): string {
+  try {
+    const url = new URL(href);
+    if (!AMAZON_HOST.test(url.hostname)) return href;
+    url.searchParams.set('tag', AMAZON_ASSOCIATE_TAG);
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
+/** Rewrite /dp/ and /gp/product/ links to current ASINs and always apply watercheckup-20. */
 export function normalizeAmazonUrl(url: string | undefined): string | undefined {
   if (!url || !/amazon\./i.test(url)) return url;
-  if (/\/s\?/i.test(url)) return url;
+  const tagged = withAmazonAssociateTag(url);
+  if (/\/s\?/i.test(tagged)) return tagged;
 
-  const asin = extractAmazonAsin(url);
-  if (!asin) return url;
+  const asin = extractAmazonAsin(tagged);
+  if (!asin) return tagged;
 
   const fixed = AMAZON_ASIN_REMAP[asin] ?? asin;
-  const tagMatch = url.match(/[?&]tag=([^&]+)/i);
-  const tag = tagMatch?.[1] ?? AMAZON_ASSOCIATE_TAG;
-  return amazonDpUrl(fixed, tag);
+  return amazonDpUrl(fixed);
 }

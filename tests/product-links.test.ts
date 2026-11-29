@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeAmazonUrl, AMAZON_ASSOCIATE_TAG } from '../lib/amazon-affiliate';
+import { normalizeAmazonUrl, AMAZON_ASSOCIATE_TAG, withAmazonAssociateTag } from '../lib/amazon-affiliate';
 import { PRODUCTS } from '../lib/home-products-catalog';
 import { WATERDROP_DIRECT_BY_ID, resolveAffiliateAmazonUrl } from '../lib/waterdrop-buy';
 import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
@@ -9,7 +9,10 @@ import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 test('legacy PD1000 remaps keep the Amazon ASIN for old URLs, but the catalog button uses the brand PDP', () => {
   const original = 'https://www.amazon.com/dp/B083DFW1QS?tag=watercheckup-20';
   assert.equal(normalizeAmazonUrl(original), 'https://www.amazon.com/dp/B0BK8ZRY2K?tag=watercheckup-20');
-  assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B0BK8ZRY2K?tag=custom-20'), 'https://www.amazon.com/dp/B0BK8ZRY2K?tag=custom-20');
+  assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B0BK8ZRY2K?tag=custom-20'), 'https://www.amazon.com/dp/B0BK8ZRY2K?tag=watercheckup-20');
+  assert.equal(normalizeAmazonUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
+  assert.equal(withAmazonAssociateTag('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
+  assert.equal(withAmazonAssociateTag('https://watercheckup.com/quiz'), 'https://watercheckup.com/quiz');
   const pd1000 = PRODUCTS.find(p => p.id === 27);
   assert.equal(pd1000?.amazon, '');
   assert.equal(pd1000?.brandLink, 'https://www.frizzlife.com/products/pd1000-tam4');

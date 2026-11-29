@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import { NextRequest } from 'next/server';
 import {
+  AMAZON_TAG,
   buildWeeklyHtml,
   getCurrentIssue,
   HOLIDAY_DEC7,
@@ -10,7 +13,9 @@ import {
   ISSUES,
   weeksSinceEpoch,
 } from '../lib/newsletter-weekly';
+import { AMAZON_ASSOCIATE_TAG } from '../lib/amazon-affiliate';
 import { GET } from '../app/api/newsletter/weekly/route';
+import { POST as subscribe } from '../app/api/newsletter/subscribe/route';
 
 function monday(isoDate: string): Date {
   return new Date(`${isoDate}T14:00:00.000Z`);
@@ -139,5 +144,104 @@ test('GET preview=2026-11-30 returns HTML without sending mail', async () => {
     else process.env.CRON_SECRET = originalSecret;
     if (originalKey === undefined) delete process.env.BREVO_API_KEY;
     else process.env.BREVO_API_KEY = originalKey;
+  }
+});
+
+const AMAZON_URL_RE = /https?:\/\/(?:www\.)?amazon\.com[^"'>\s]*/gi;
+const RETIRED_AMAZON_TAGS = /watercheck20-20|watercheck-20|watercheckup20-20/;
+
+function amazonUrlsIn(html: string): string[] {
+  return Array.from(html.matchAll(AMAZON_URL_RE)).map((match) => match[0].replace(/&amp;/g, '&'));
+}
+
+function assertCorrectAmazonTag(href: string, label: string) {
+  assert.doesNotMatch(href, RETIRED_AMAZON_TAGS, `${label} still has a retired Amazon tag: ${href}`);
+  const url = new URL(href);
+  assert.equal(url.searchParams.get('tag'), AMAZON_ASSOCIATE_TAG, `${label} is missing tag=${AMAZON_ASSOCIATE_TAG}: ${href}`);
+}
+
+test('every Amazon URL in newsletter content uses tag=watercheckup-20', () => {
+  assert.equal(AMAZON_TAG, 'watercheckup-20');
+  assert.equal(AMAZON_ASSOCIATE_TAG, 'watercheckup-20');
+
+  const issues = [...ISSUES, HOLIDAY_NOV30, HOLIDAY_DEC7];
+  for (const issue of issues) {
+    const html = buildWeeklyHtml(issue, 'reader@example.com');
+    const urls = amazonUrlsIn(html);
+    assert.ok(urls.length > 0, `${issue.subject} has no Amazon URLs`);
+    for (const href of urls) {
+      assertCorrectAmazonTag(href, issue.subject);
+    }
+  }
+
+  const rewritten = buildWeeklyHtml({
+    ...ISSUES[0],
+    products: [{
+      ...ISSUES[0].products[0],
+      url: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20',
+    }],
+    sections: [{
+      ...ISSUES[0].sections[0],
+      buttons: [
+        { label: 'Amazon', url: 'https://www.amazon.com/dp/B0HDPNZ65Y?tag=watercheck-20' },
+      ],
+    }],
+  }, 'reader@example.com');
+  assert.doesNotMatch(rewritten, RETIRED_AMAZON_TAGS);
+  for (const href of amazonUrlsIn(rewritten)) {
+    assertCorrectAmazonTag(href, 'injected retired tag');
+  }
+});
+
+test('welcome and alert emails do not ship a retired Amazon tag', async () => {
+  const sendSrc = readFileSync(new URL('../app/api/send/route.ts', import.meta.url), 'utf8');
+  assert.match(sendSrc, /AMAZON_ASSOCIATE_TAG/);
+  assert.doesNotMatch(sendSrc, /AMAZON_AFFILIATE_TAG/);
+  assert.doesNotMatch(sendSrc, RETIRED_AMAZON_TAGS);
+  assert.match(sendSrc, /amazon\.com\/dp\/\$\{p\.asin\}\?tag=\$\{TAG\}/);
+
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.BREVO_API_KEY;
+  const requests: { url: string; body: { htmlContent?: string } }[] = [];
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  globalThis.fetch = async (input, init) => {
+    requests.push({ url: String(input), body: JSON.parse(String(init?.body || '{}')) });
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    const welcome = await subscribe(new NextRequest('http://localhost/api/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'tag-check@example.com', source: 'weekly-newsletter' }),
+    }));
+    assert.equal(welcome.status, 200);
+    const mail = requests.find((r) => r.url.endsWith('/smtp/email'))?.body.htmlContent || '';
+    assert.ok(mail);
+    assert.doesNotMatch(mail, RETIRED_AMAZON_TAGS);
+    for (const href of amazonUrlsIn(mail)) {
+      assertCorrectAmazonTag(href, 'welcome email');
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+  }
+});
+
+function walkSourceFiles(dir: string, acc: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === 'node_modules' || entry.name === '.git' || entry.name === '.next' || entry.name === 'tests') continue;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) walkSourceFiles(path, acc);
+    else if (/\.(ts|tsx|js|jsx)$/.test(extname(entry.name))) acc.push(path);
+  }
+  return acc;
+}
+
+test('production source does not hardcode a retired Amazon Associates tag', () => {
+  const root = new URL('..', import.meta.url).pathname;
+  for (const file of walkSourceFiles(root)) {
+    const src = readFileSync(file, 'utf8');
+    assert.doesNotMatch(src, /tag=watercheck20-20|tag=watercheck-20|['"`]watercheck20-20['"`]|['"`]watercheck-20['"`]/, file);
   }
 });
