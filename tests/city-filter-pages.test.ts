@@ -68,6 +68,16 @@ test('filter picks use existing catalog destinations with Amazon tag or Waterdro
       if (pick.destination === 'amazon') {
         assert.equal(url.searchParams.get('tag'), AMAZON_ASSOCIATE_TAG);
       }
+      if (pick.brand === 'Frizzlife') {
+        assert.equal(pick.destination, 'direct');
+        if (url.hostname === 'www.awin1.com') {
+          assert.equal(url.searchParams.get('awinaffid'), '2847509');
+          assert.match(url.searchParams.get('ued') ?? '', /frizzlife\.com\/products\//);
+        } else {
+          assert.equal(url.hostname, 'www.frizzlife.com');
+          assert.equal(url.searchParams.get('utm_source'), 'watercheckup');
+        }
+      }
     }
   }
 });

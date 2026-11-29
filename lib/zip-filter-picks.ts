@@ -1,5 +1,6 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 
 export type ZipFilterPick = {
   key: string;
@@ -97,8 +98,10 @@ const PRODUCTS = {
   frizzlife: {
     key: 'frizzlife',
     name: 'Frizzlife SK99-NEW',
+    brand: 'Frizzlife',
     price: 'Check current price',
     amazon: amazonDpUrl('B08NDYVZV5'),
+    directLink: FRIZZLIFE_SK99_URL,
     reasonDefault:
       'Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.',
   },

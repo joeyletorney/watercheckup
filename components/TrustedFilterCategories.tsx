@@ -13,6 +13,7 @@ import {
   resolveAffiliateAmazonUrl,
   waterdropDirectUrl,
 } from '@/lib/waterdrop-buy';
+import { frizzlifeUrlForName, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 
 export type TrustedFilterProduct = {
@@ -79,6 +80,25 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         className="wc-buy-cta"
       >
         Waterdrop.com →
+      </AffiliateLink>
+    );
+  }
+
+  const frizzlifeDirect = isFrizzlifeBrand(p.brand) ? frizzlifeUrlForName(p.name, p.brandLink) : undefined;
+  if (frizzlifeDirect) {
+    return (
+      <AffiliateLink
+        href={frizzlifeDirect}
+        product={p.name}
+        brand={p.brand}
+        destination="direct"
+        page="trusted-picks"
+        productId={String(p.id)}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        className="wc-buy-cta"
+      >
+        Frizzlife.com →
       </AffiliateLink>
     );
   }

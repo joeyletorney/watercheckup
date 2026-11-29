@@ -30,6 +30,24 @@ test('Amazon preference never promotes missing, mismatched, unverified or search
   assert.equal(homeShoppingProduct(999), undefined);
 });
 
+test('FrizzLife models prefer Awin manufacturer links over Amazon', () => {
+  const sk99 = resolveProductBuyLink({
+    name: 'Frizzlife SK99-NEW',
+    brand: 'Frizzlife',
+    amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20',
+  });
+  assert.equal(sk99.destination, 'direct');
+  assert.equal(sk99.label, 'Check price at FrizzLife →');
+  const url = new URL(sk99.href);
+  if (url.hostname === 'www.awin1.com') {
+    assert.equal(url.searchParams.get('awinaffid'), '2847509');
+    assert.equal(url.searchParams.get('ued'), 'https://www.frizzlife.com/products/sk99-new');
+  } else {
+    assert.equal(url.hostname, 'www.frizzlife.com');
+    assert.equal(url.searchParams.get('utm_source'), 'watercheckup');
+  }
+});
+
 test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', () => {
   const g3 = resolveProductBuyLink({ name: 'Waterdrop G3P600', brand: 'Waterdrop', amazon: 'https://www.amazon.com/dp/B07P1XFYJP', directLink: 'https://www.waterdropfilter.com/' });
   assert.equal(g3.destination, 'direct');

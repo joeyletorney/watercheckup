@@ -50,7 +50,7 @@ const ROWS: Row[] = [
   },
   {
     product: 'Frizzlife SK99-NEW (under-sink carbon)',
-    nsf53: 'Yes — IAPMO to NSF/ANSI 42, 53, and 372',
+    nsf53: 'Yes — IAPMO to NSF/ANSI 42 and 53 on the current product page',
     pfas: 'Not NSF 58; not claimed as PFAS-certified here',
     price: '~$126',
     yearly: 'Catalog ~$60/year',
@@ -188,7 +188,7 @@ export function LeadGuideArticle() {
       <h2>Best water filter for lead and chlorine</h2>
       <p>
         Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. Products in the table that carry both include G3P600, AquaTru
-        Classic, Frizzlife SK99-NEW (IAPMO 42/53/372), Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name
+        Classic, Frizzlife SK99-NEW (IAPMO 42/53), Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name
         42 and 53. A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city systems) is a
         separate 42 claim — check the sheet.
       </p>

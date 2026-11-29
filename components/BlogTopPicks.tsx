@@ -59,9 +59,10 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
         {visible.map((pick, i) => {
           const preferredAmazon = preferredAmazonPurchaseUrl(pick.amazon);
           const brandHref = pick.link && !preferredAmazonPurchaseUrl(pick.link) ? pick.link : undefined;
-          const preferWaterdropDirect = pick.brand === 'Waterdrop' && !!brandHref;
+          const preferManufacturerDirect =
+            (pick.brand === 'Waterdrop' || /frizzlife/i.test(pick.brand)) && !!brandHref;
           const showDirect =
-            preferWaterdropDirect ||
+            preferManufacturerDirect ||
             (!preferredAmazon &&
               !isAmazonSearch(pick.amazon) &&
               !!brandHref &&
@@ -72,6 +73,8 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
           const directLabel =
             pick.brand === 'Waterdrop'
               ? 'Check price at Waterdrop →'
+              : /frizzlife/i.test(pick.brand)
+                ? 'Check price at FrizzLife →'
               : isClearlyFilteredBrand(pick.brand)
                 ? 'Check price on Amazon →'
                 : 'Check manufacturer price →';

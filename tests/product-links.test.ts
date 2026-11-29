@@ -6,6 +6,8 @@ import { amazonDpUrl, normalizeAmazonUrl, AMAZON_ASSOCIATE_TAG, withAmazonAssoci
 import { PRODUCTS } from '../lib/home-products-catalog';
 import { WATERDROP_DIRECT_BY_ID, clearlyFilteredAmazonUrl, resolveAffiliateAmazonUrl } from '../lib/waterdrop-buy';
 import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
+import { resolveProductBuyLink } from '../lib/product-buy-url';
+import { FRIZZLIFE_DEST } from '../lib/frizzlife-links';
 
 test('legacy PD1000 remaps keep the Amazon ASIN for old URLs, but the catalog button uses the brand PDP', () => {
   const original = 'https://www.amazon.com/dp/B083DFW1QS?tag=watercheckup-20';
@@ -51,6 +53,23 @@ test('every catalog card has a real destination after brand routing', () => {
       assert.equal(new URL(href!).searchParams.get('tag'), AMAZON_ASSOCIATE_TAG);
     }
     if (p.brand === 'Waterdrop') assert.equal(new URL(href!).searchParams.get('ref'), 'anbyjkqb');
+    if (p.brand === 'Frizzlife') {
+      const buy = resolveProductBuyLink({
+        name: p.name,
+        brand: p.brand,
+        amazon: p.amazon,
+        directLink: 'brandLink' in p ? p.brandLink : undefined,
+      });
+      const dest = new URL(buy.href);
+      assert.equal(buy.destination, 'direct');
+      if (dest.hostname === 'www.awin1.com') {
+        assert.equal(dest.searchParams.get('awinaffid'), '2847509');
+        assert.ok(Object.values(FRIZZLIFE_DEST).includes(dest.searchParams.get('ued') as typeof FRIZZLIFE_DEST[keyof typeof FRIZZLIFE_DEST]));
+      } else {
+        assert.equal(dest.hostname, 'www.frizzlife.com');
+        assert.equal(dest.searchParams.get('utm_source'), 'watercheckup');
+      }
+    }
   }
 });
 

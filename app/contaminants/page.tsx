@@ -14,7 +14,7 @@ const CONTAMINANTS = [
     what: 'A toxic heavy metal that leaches into drinking water primarily from aging lead service lines, lead solder (common in homes built before 1986), and brass fixtures. Lead does not come from the water source itself — it enters the water after it leaves the treatment plant.',
     sources: ['Lead service lines connecting homes to the main water supply', 'Lead solder used in plumbing before 1986', 'Brass faucets and fixtures', 'Corroded indoor plumbing in older homes'],
     healthEffects: ['Irreversible brain and nervous system damage in children', 'Reduced IQ, learning disabilities, and behavioral problems', 'Kidney and cardiovascular damage in adults', 'Developmental delays and growth problems in infants', 'No safe level of exposure has ever been established'],
-    removes: ['Reverse Osmosis — removes >99%', 'NSF/ANSI 53 certified carbon block filters', 'NSF/ANSI 58 certified RO systems', 'Distillation'],
+    removes: ['Reverse Osmosis — removes >99%', 'NSF/ANSI 53 certified carbon block filters', 'NSF/ANSI 58 certified RO systems', 'Distillation', 'Frizzlife SK99-NEW — IAPMO NSF/ANSI 42/53 carbon (confirm the live lead claim); Waterdrop G3P600 remains the NSF 58 RO top pick'],
     color: '#ef4444', icon: '☠️',
   },
   {
@@ -23,7 +23,7 @@ const CONTAMINANTS = [
     what: 'Per- and polyfluoroalkyl substances (PFAS) are a group of over 12,000 man-made chemicals used in non-stick cookware coatings, firefighting foam (AFFF), food packaging, stain-resistant fabrics, and industrial processes. They earned the name "forever chemicals" because they don\'t break down in the environment or the human body.',
     sources: ['Military bases and airports using firefighting foam (AFFF)', 'Industrial facilities and chemical plants', 'Non-stick cookware and food packaging manufacturing', 'Landfills receiving PFAS-containing products', 'Agricultural use of PFAS-contaminated sludge as fertilizer'],
     healthEffects: ['Kidney and testicular cancer', 'Thyroid disease and hormone disruption', 'Immune system suppression (reduced vaccine effectiveness)', 'High cholesterol and cardiovascular disease', 'Developmental problems in children and infants', 'Liver damage'],
-    removes: ['Reverse Osmosis — removes >99%', 'Granular Activated Carbon (GAC) — removes 60–90%', 'High-pressure membrane filtration', 'Waterdrop G3P600 & iSpring RCC7AK specifically tested for PFAS'],
+    removes: ['Reverse Osmosis — removes >99%', 'Granular Activated Carbon (GAC) — removes 60–90%', 'High-pressure membrane filtration', 'Waterdrop G3P600 & iSpring RCC7AK specifically tested for PFAS', 'Frizzlife PD1000-TAM4 — alternative tankless RO; tested to NSF/ANSI 42/53/58 methods, not an NSF 58 listing'],
     color: '#f97316', icon: '🧪',
   },
   {
@@ -32,7 +32,7 @@ const CONTAMINANTS = [
     what: 'Chlorine is intentionally added to municipal water supplies as a disinfectant to kill bacteria, viruses, and other pathogens. While essential for public health, residual chlorine in tap water causes taste and odor issues and reacts with organic matter to form harmful disinfection byproducts (DBPs) like trihalomethanes (THMs).',
     sources: ['Water treatment plants (intentional disinfection)', 'Residual chlorine in distribution pipes', 'Reaction with naturally occurring organic matter in source water'],
     healthEffects: ['Strong taste and odor complaints', 'Skin and eye irritation (especially in showers)', 'Hair damage and dryness from shower exposure', 'Formation of THMs and HAAs (potential carcinogens) as byproducts', 'Respiratory irritation from chlorine vapor in hot showers'],
-    removes: ['Activated Carbon filters — removes >95%', 'Reverse Osmosis', 'Whole-house carbon filters (Aquasana Rhino, iSpring WGB32B)', 'Shower filters (AquaBliss SF100, Aquasana AQ-4100)', 'Catalytic carbon for chloramine'],
+    removes: ['Activated Carbon filters — removes >95%', 'Reverse Osmosis', 'Whole-house carbon filters (Aquasana Rhino, iSpring WGB32B)', 'Frizzlife SK99-NEW under-sink carbon (IAPMO NSF/ANSI 42/53) — not a whole-house carbon tank', 'Shower filters (AquaBliss SF100, Aquasana AQ-4100)', 'Catalytic carbon for chloramine'],
     color: '#f59e0b', icon: '🔵',
   },
   {

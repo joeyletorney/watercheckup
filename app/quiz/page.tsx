@@ -13,11 +13,12 @@ import { trackEvent } from '@/lib/track-event';
 import { getQuizRecommendation as getRec, type QuizPick as AltPick } from '@/lib/quiz-recommendations';
 
 function showBuyDirectForBrand(brand: string) {
-  return brand === 'Waterdrop';
+  return brand === 'Waterdrop' || brand === 'Frizzlife';
 }
 
 function directBuyLabelForBrand(brand: string) {
   if (brand === 'Waterdrop') return 'Waterdrop.com →';
+  if (brand === 'Frizzlife') return 'Frizzlife.com →';
   return 'Buy Direct →';
 }
 
@@ -118,7 +119,7 @@ export default function QuizPage() {
   const renderAltRows = (alts: AltPick[], keyPrefix: string) =>
     alts.map((alt, i) => {
       const preferredAmazon = preferredAmazonPurchaseUrl(alt.amazon);
-      const showDirect = !preferredAmazon && showBuyDirectForBrand(alt.brand);
+      const showDirect = alt.brand === 'Frizzlife' || (!preferredAmazon && showBuyDirectForBrand(alt.brand));
       return (
         <div key={`${keyPrefix}-${i}`} style={{ padding: '14px 16px', background: i === 0 ? 'rgba(8,145,178,0.08)' : 'rgba(255,255,255,0.02)', borderRadius: 10, border: i === 0 ? '1px solid rgba(8,145,178,0.3)' : '1px solid #0f2336' }}>
           {alt.categoryLabel && <div style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1.5, color: '#22d3ee', marginBottom: 6 }}>{alt.categoryLabel}</div>}

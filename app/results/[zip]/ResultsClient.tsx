@@ -954,6 +954,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             },
             {
               name: "Frizzlife SK99-NEW",
+              brand: "Frizzlife",
               badge: "DIRECT-CONNECT CARBON",
               price: "Check current price",
               reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",

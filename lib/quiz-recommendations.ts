@@ -1,3 +1,5 @@
+import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+
 /** Recommendations describe fit, never diagnose a household's water. */
 export type QuizPick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge: string; evidence?: string; certs?: string[]; categoryLabel?: string; outOfStock?: boolean };
 export type QuizRecommendation = { title: string; tagline: string; why: string; badge: string; badgeColor: string; alts: QuizPick[]; altsWholeHouse?: QuizPick[] };
@@ -21,6 +23,13 @@ const undersink: QuizPick = {
   link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
   evidence: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system',
   amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20', badge: 'KITCHEN INSTALL',
+};
+const sk99: QuizPick = {
+  product: 'Frizzlife SK99-NEW', brand: 'Frizzlife', price: 'Check current price',
+  reason: 'Budget under-sink carbon on the existing faucet. IAPMO NSF/ANSI 42 and 53 on the product page — not reverse osmosis. Confirm the exact cartridge’s listed reduction claims.',
+  link: FRIZZLIFE_SK99_URL,
+  evidence: 'https://www.frizzlife.com/products/sk99-new',
+  amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20', badge: 'BUDGET UNDER-SINK',
 };
 export function getQuizRecommendation(answers: Record<string, string>): QuizRecommendation {
   const well = answers.source === 'well';
@@ -50,6 +59,6 @@ export function getQuizRecommendation(answers: Record<string, string>): QuizReco
     title: primary.product, badge: renter ? 'NO PLUMBING' : 'KITCHEN OPTION', badgeColor: '#0891b2',
     tagline: primary === pitcher ? 'Start with a pitcher for taste and odor. Compare countertop RO if you also need its documented reduction claims.' : renter ? 'One primary option and one alternative that need no plumbing changes.' : 'A kitchen option, with a no-plumbing alternative.',
     why: `For ${concern}, verify the exact model and replacement cartridge’s listed claim; a standard number alone does not establish every contaminant reduction. Verify your concern before buying.`,
-    alts: [primary, alternative],
+    alts: renter || primary === pitcher ? [primary, alternative] : [primary, alternative, sk99],
   };
 }
