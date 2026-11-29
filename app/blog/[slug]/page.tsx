@@ -2,6 +2,7 @@ import { Children, isValidElement, type ReactNode } from 'react';
 import { BlogNextSteps } from '@/components/BlogNextSteps';
 import { articleNextSteps, isShoppingGuide } from '@/lib/blog-next-steps';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { conversionKindForSlug } from '@/lib/conversion-picks';
 import { BlogCommercialComparison } from '@/components/BlogCommercialComparison';
 import { COMMERCIAL_GUIDES } from '../commercial-guide-data';
 import { LeadGuideTopPick } from '../lead-guide-content';
@@ -223,7 +224,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
                 page={`/blog/${params.slug}`}
                 headingId="wc-guide-next-mid"
                 tone="light"
-                picks={params.slug.includes('whole-house') ? 'wholeHouse' : 'default'}
+                picks={conversionKindForSlug(params.slug)}
               />
             ) : null}
             </>
@@ -269,7 +270,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
             page={`/blog/${params.slug}`}
             headingId="wc-guide-next-end"
             tone="light"
-            picks={params.slug.includes('whole-house') ? 'wholeHouse' : 'default'}
+            picks={conversionKindForSlug(params.slug)}
           />
         ) : null}
 

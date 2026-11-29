@@ -26,12 +26,20 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
+    name: 'Clearly Filtered Pitcher',
+    badge: 'BEST BUDGET PICK',
+    price: '~$90',
+    why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
+    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    best: true,
+  },
+  {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR PHOENIX',
     price: '~$399',
     why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF 42/53/58 certified.",
     link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
-    best: true,
+    best: false,
   },
   {
     name: 'SpringWell Salt-Based Softener',
@@ -39,14 +47,6 @@ const FILTERS = [
     price: '~$799',
     why: "Essential for Phoenix's extreme hardness (288 mg/L). Protects pipes, appliances, and water heater from scale. Pair with RO for drinking water.",
     link: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
-    best: false,
-  },
-  {
-    name: 'Clearly Filtered Pitcher',
-    badge: 'BEST NO-INSTALL',
-    price: '~$90',
-    why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
-    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
     best: false,
   },
 ];
@@ -186,9 +186,9 @@ export default function PhoenixWaterPage() {
             </div>
           ))}
         </div>
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-mid" />
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-mid" picks="pfas" />
         <CityFAQ slug="phoenix" faqs={phoenixFAQs} />
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" />
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" />
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>

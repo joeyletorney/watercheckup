@@ -1,7 +1,8 @@
 import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { TopPickRow } from '@/app/blog/post-types';
-import { getBlogTopPicksHeading } from '@/lib/blog-top-picks';
+import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-picks';
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
@@ -20,14 +21,13 @@ type Props = {
 
 export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = false }: Props) {
   const available = picks.filter((p, i) => !p.outOfStock && !unavailablePurchase(p.product, p.amazon) && picks.findIndex(other => other.product === p.product) === i);
-  const budget = [...available].sort((a, b) =>
-    (Number(a.price.replace(/[^0-9.]/g, '')) || Infinity) -
-    (Number(b.price.replace(/[^0-9.]/g, '')) || Infinity))[0];
+  const budgetOrdered = orderPicksBudgetFirst(available);
+  const budget = budgetOrdered[0];
   const renter = available.find(p => /countertop|pitcher|no.install/i.test(`${p.product} ${p.badge}`));
   const homeowner = available.find(p => /under.sink|under.counter/i.test(`${p.product} ${p.badge}`));
   const visible = preserveOrder
     ? available.slice(0, 3)
-    : Array.from(new Set([budget, renter, homeowner, ...available].filter((p): p is TopPickRow => !!p))).slice(0, 3);
+    : Array.from(new Set([budget, renter, homeowner, ...budgetOrdered].filter((p): p is TopPickRow => !!p))).slice(0, 3);
   const skipped = picks.filter(p => p.outOfStock || unavailablePurchase(p.product, p.amazon)).length;
   const tabLabel = getBlogTopPicksHeading(visible.length);
 
@@ -37,7 +37,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
         <div className="wc-blog-top-picks__tab">TOP PICKS</div>
         <p className="wc-blog-top-picks__empty-msg">
           Product links are being updated. Use the{' '}
-          <a href="/quiz">filter quiz</a> or <a href="/">ZIP report</a> to compare options and evidence.
+          <Link href="/quiz">filter quiz</Link> or <Link href="/">ZIP report</Link> to compare options and evidence.
         </p>
       </div>
     );

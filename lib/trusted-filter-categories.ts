@@ -34,7 +34,7 @@ export const TRUSTED_FILTER_CATEGORIES: TrustedFilterCategory[] = [
     label: 'Best under-counter',
     accent: '#67e8f9',
     summary: 'Under-sink carbon (non-RO) — NSF 53 lead & PFAS, no tank',
-    productIds: [23, 24, 25],
+    productIds: [24, 23, 25],
   },
   {
     id: 'renters',
@@ -42,7 +42,7 @@ export const TRUSTED_FILTER_CATEGORIES: TrustedFilterCategory[] = [
     label: 'Best for renters',
     accent: '#06b6d4',
     summary: 'No drilling — countertop, pitcher, plug-in',
-    productIds: [6, 31, 9, 10, 11],
+    productIds: [10, 11, 9, 31, 6],
   },
   {
     id: 'whole-house',
@@ -50,7 +50,7 @@ export const TRUSTED_FILTER_CATEGORIES: TrustedFilterCategory[] = [
     label: 'Best whole-house',
     accent: '#34d399',
     summary: 'Every tap and shower — carbon & sediment',
-    productIds: [32, 19, 33, 48],
+    productIds: [48, 19, 34, 33, 32],
   },
   {
     id: 'shower',

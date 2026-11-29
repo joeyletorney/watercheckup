@@ -9,6 +9,7 @@ import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data'
 import { PFAS_PAGE_FAQS } from '@/lib/faq-pfas';
 import { PFAS_SEO_DESCRIPTION, PFAS_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 
 export const metadata: Metadata = {
@@ -74,16 +75,15 @@ type FilterPick = {
 const FILTERS: FilterPick[] = [
   {
     rank: 1,
-    name: 'Waterdrop G3P600 Under-Sink RO',
-    brand: 'Waterdrop',
-    price: '~$399',
-    removal: '>99%',
-    badge: 'EDITORS PICK',
-    badgeColor: '#0891b2',
-    why: 'Reverse osmosis is the gold standard for PFAS removal — the only residential technology proven to remove PFAS at >99%. The G3P600 is NSF 58 certified, tankless, 600 GPD, and removes PFOA, PFOS, GenX, and all 6 EPA-regulated PFAS compounds.',
-    cert: 'NSF/ANSI 42, 53, 58, 372',
-    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    name: 'Clearly Filtered 10-Cup Pitcher',
+    brand: 'Clearly Filtered',
+    price: '~$90',
+    removal: '>99.9%',
+    badge: budgetPickBadgeForProductId(9),
+    badgeColor: '#059669',
+    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Best no-install option for renters or anyone who can\'t install an under-sink system.',
+    cert: 'NSF/ANSI 42, 372 (lab tests cover broader claims)',
+    amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20',
   },
   {
     rank: 2,
@@ -100,15 +100,16 @@ const FILTERS: FilterPick[] = [
   },
   {
     rank: 3,
-    name: 'Clearly Filtered 10-Cup Pitcher',
-    brand: 'Clearly Filtered',
-    price: '~$90',
-    removal: '>99.9%',
-    badge: 'BEST PITCHER',
-    badgeColor: '#059669',
-    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Best no-install option for renters or anyone who can\'t install an under-sink system.',
-    cert: 'NSF/ANSI 42, 372 (lab tests cover broader claims)',
-    amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20',
+    name: 'Waterdrop G3P600 Under-Sink RO',
+    brand: 'Waterdrop',
+    price: '~$399',
+    removal: '>99%',
+    badge: 'STRONGEST REMOVAL',
+    badgeColor: '#0891b2',
+    why: 'Reverse osmosis is the gold standard for PFAS removal — the only residential technology proven to remove PFAS at >99%. The G3P600 is NSF 58 certified, tankless, 600 GPD, and removes PFOA, PFOS, GenX, and all 6 EPA-regulated PFAS compounds.',
+    cert: 'NSF/ANSI 42, 53, 58, 372',
+    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
+    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
   },
 ];
 

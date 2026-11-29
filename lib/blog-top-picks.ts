@@ -1,5 +1,12 @@
 import type { TopPickRow } from '@/app/blog/post-types';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
+import {
+  applyBudgetBadge,
+  inferBudgetConcern,
+  listedOrCatalogPrice,
+  pickAddressesConcern,
+  promoteBudgetFirst,
+} from '@/lib/budget-picks';
 import { attachProductImages } from '@/lib/filter-product-images';
 import { WATERDROP_G3P600_URL, WATERDROP_PT07_URL } from '@/lib/waterdrop-buy';
 import {
@@ -53,7 +60,29 @@ const SEGMENT_SUBTITLES: Record<BlogPickSegment, string> = {
   compareK19: 'Head-to-head — Waterdrop K19-S vs AquaTru Classic countertop RO',
 };
 
+export function orderPicksBudgetFirst(
+  picks: TopPickRow[],
+  concern?: 'pfas' | 'lead' | 'ro' | 'general',
+): TopPickRow[] {
+  const resolved = concern ?? inferBudgetConcern(picks);
+  const ordered = promoteBudgetFirst(picks, {
+    name: (p) => p.product,
+    price: (p) => listedOrCatalogPrice(p.price, p.product),
+    suitable: (p) => pickAddressesConcern(p, resolved),
+  });
+  return applyBudgetBadge(ordered);
+}
+
 export const TOP_LEAD: TopPickRow[] = [
+  {
+    product: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    price: '~$23',
+    reason: 'NSF/ANSI 42 & 53 for lead. Includes TDS meter — best budget pitcher.',
+    link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
+    amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
+    badge: 'PITCHER',
+  },
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
@@ -117,15 +146,6 @@ export const TOP_LEAD: TopPickRow[] = [
     link: 'https://www.aquasana.com/under-sink-water-filters/claryum-3-stage-max-flow/chrome-100391705.html',
     amazon: `https://www.amazon.com/dp/B0FN9Y9JSP?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
-  },
-  {
-    product: 'ZeroWater 10-Cup Pitcher',
-    brand: 'ZeroWater',
-    price: '~$23',
-    reason: 'NSF/ANSI 42 & 53 for lead. Includes TDS meter — best budget pitcher.',
-    link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
-    amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
-    badge: 'PITCHER',
   },
   {
     product: 'PUR PLUS 11-Cup Pitcher',
@@ -286,21 +306,21 @@ export const TOP_COUNTERTOP: TopPickRow[] = [
 
 export const TOP_PITCHER: TopPickRow[] = [
   {
-    product: 'Clearly Filtered 10-Cup Pitcher',
-    brand: 'Clearly Filtered',
-    price: '~$90',
-    reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
-    link: amazonDpUrl('B0DFC22BHT'),
-    amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
-    badge: 'PITCHER',
-  },
-  {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
     price: '~$23',
     reason: 'NSF 42/53 — lead, chromium, arsenic; TDS to zero; includes meter.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
+    badge: 'PITCHER',
+  },
+  {
+    product: 'Clearly Filtered 10-Cup Pitcher',
+    brand: 'Clearly Filtered',
+    price: '~$90',
+    reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
+    link: amazonDpUrl('B0DFC22BHT'),
+    amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
     badge: 'PITCHER',
   },
   {
@@ -324,6 +344,16 @@ export const TOP_PITCHER: TopPickRow[] = [
 ];
 
 export const TOP_WHOLE_HOUSE: TopPickRow[] = [
+  {
+    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
+    brand: 'Frizzlife',
+    price: 'Check current price',
+    reason:
+      'Reusable 40/100 micron spin-down sediment pre-filter with a pressure gauge. Captures sand, rust, and debris at the main line — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems, not a substitute for them.',
+    link: FRIZZLIFE_JG40_URL,
+    amazon: '',
+    badge: 'SEDIMENT PRE-FILTER',
+  },
   {
     product: 'Aquasana Whole House WH-1000-B',
     brand: 'Aquasana',
@@ -360,16 +390,6 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
     amazon: '',
     badge: 'WHOLE HOUSE',
   },
-  {
-    product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
-    brand: 'Frizzlife',
-    price: 'Check current price',
-    reason:
-      'Reusable 40/100 micron spin-down sediment pre-filter with a pressure gauge. Captures sand, rust, and debris at the main line — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems, not a substitute for them.',
-    link: FRIZZLIFE_JG40_URL,
-    amazon: '',
-    badge: 'SEDIMENT PRE-FILTER',
-  },
 ];
 
 export const TOP_SHOWER: TopPickRow[] = [
@@ -381,7 +401,7 @@ export const TOP_SHOWER: TopPickRow[] = [
       'Calcium sulfite, redox (KDF-style) media, activated carbon, plus vitamin C, tourmaline, and zeolite. About $28 on Amazon (sale; brand about $37). Not a softener, not NSF/ANSI 177, and not a chloramine specialist — confirm fit.',
     link: 'https://aquabliss.com/products/sf100-shower-filter',
     amazon: `https://www.amazon.com/dp/B01MUBU0YC?tag=${AMAZON}`,
-    badge: 'BUDGET CHLORINE',
+    badge: 'BEST BUDGET PICK',
   },
   {
     product: 'AquaTru Shower Filter',
@@ -407,21 +427,21 @@ export const TOP_SHOWER: TopPickRow[] = [
 
 export const TOP_FAUCET: TopPickRow[] = [
   {
-    product: 'PUR PLUS Vertical Faucet Filter (Stainless Steel)',
-    brand: 'PUR',
-    price: '~$60',
-    reason: 'NSF 42/53 — lead, arsenic, mercury; one-click on/off; no permanent install.',
-    link: 'https://www.pur.com/shop/faucet-systems/',
-    amazon: `https://www.amazon.com/dp/B009V9K6BY?tag=${AMAZON}`,
-    badge: 'FAUCET',
-  },
-  {
     product: 'Brita Elite Advanced Faucet Filter',
     brand: 'Brita',
     price: '~$30',
     reason: 'NSF 42/53 — lead, chlorine, chloramine; 3-way diverter; tool-free attach.',
     link: 'https://www.brita.com/faucet-systems/',
     amazon: `https://www.amazon.com/dp/B00006IV0P?tag=${AMAZON}`,
+    badge: 'FAUCET',
+  },
+  {
+    product: 'PUR PLUS Vertical Faucet Filter (Stainless Steel)',
+    brand: 'PUR',
+    price: '~$60',
+    reason: 'NSF 42/53 — lead, arsenic, mercury; one-click on/off; no permanent install.',
+    link: 'https://www.pur.com/shop/faucet-systems/',
+    amazon: `https://www.amazon.com/dp/B009V9K6BY?tag=${AMAZON}`,
     badge: 'FAUCET',
   },
 ];
@@ -562,6 +582,15 @@ const MAX_PICKS = 10;
 export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
   'best-water-filter-pitcher-2025': [
     {
+      product: 'ZeroWater 10-Cup Pitcher',
+      brand: 'ZeroWater',
+      price: '~$23',
+      reason: 'NSF 42/53 — lead, chromium, arsenic; TDS meter included. Budget pitcher with a certified lead claim.',
+      link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
+      amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
+      badge: 'BUDGET NSF 53',
+    },
+    {
       product: 'Brita Elite OB06 in a compatible pitcher',
       brand: 'Brita',
       price: 'Check current price',
@@ -581,27 +610,8 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
       badge: 'BROADER LAB TESTS',
     },
-    {
-      product: 'ZeroWater 10-Cup Pitcher',
-      brand: 'ZeroWater',
-      price: '~$23',
-      reason: 'NSF 42/53 — lead, chromium, arsenic; TDS meter included. Budget pitcher with a certified lead claim.',
-      link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
-      amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
-      badge: 'BUDGET NSF 53',
-    },
   ],
   'best-ro-system-for-pfas-removal': [
-    {
-      product: 'Waterdrop G3P600',
-      brand: 'Waterdrop',
-      price: '~$399',
-      reason:
-        'Tankless under-sink RO — NSF 42/53/58/372. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
-      link: WATERDROP_RO,
-      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
-      badge: 'BEST OVERALL',
-    },
     {
       product: 'APEC ROES-50',
       brand: 'APEC',
@@ -611,6 +621,16 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       link: `https://www.amazon.com/dp/B00I0ZGOZM?tag=${AMAZON}`,
       amazon: `https://www.amazon.com/dp/B00I0ZGOZM?tag=${AMAZON}`,
       badge: 'BEST BUDGET',
+    },
+    {
+      product: 'Waterdrop G3P600',
+      brand: 'Waterdrop',
+      price: '~$399',
+      reason:
+        'Tankless under-sink RO — NSF 42/53/58/372. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
+      link: WATERDROP_RO,
+      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      badge: 'BEST OVERALL',
     },
     {
       product: 'AquaTru Classic Countertop RO',
@@ -623,16 +643,6 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     },
   ],
   'best-under-sink-water-filter': [
-    {
-      product: 'Waterdrop G3P600',
-      brand: 'Waterdrop',
-      price: '~$399',
-      reason:
-        'Tankless under-sink RO — NSF 42/53/58/372. Best overall when PFAS, lead, or dissolved solids are the concern.',
-      link: WATERDROP_RO,
-      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
-      badge: 'BEST OVERALL',
-    },
     {
       product: 'Frizzlife SK99-NEW',
       brand: 'Frizzlife',
@@ -653,6 +663,16 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       amazon: `https://www.amazon.com/dp/B076S1W5QY?tag=${AMAZON}`,
       badge: 'DIRECT-CONNECT CARBON',
     },
+    {
+      product: 'Waterdrop G3P600',
+      brand: 'Waterdrop',
+      price: '~$399',
+      reason:
+        'Tankless under-sink RO — NSF 42/53/58/372. Best overall when PFAS, lead, or dissolved solids are the concern.',
+      link: WATERDROP_RO,
+      amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON}`,
+      badge: 'BEST OVERALL',
+    },
   ],
 };
 
@@ -660,8 +680,21 @@ export function hasExplicitTopPicks(slug: string): boolean {
   return Boolean(GUIDE_TOP3_OVERRIDES[slug]?.length);
 }
 
+const SEGMENT_BUDGET_CONCERN: Partial<Record<BlogPickSegment, 'pfas' | 'lead' | 'ro' | 'general'>> = {
+  pfas: 'pfas',
+  ro: 'pfas',
+  lead: 'lead',
+  compareG3: 'ro',
+  compareK19: 'ro',
+  distillerRo: 'ro',
+};
+
 export function getTopPicksForSegment(segment: BlogPickSegment): TopPickRow[] {
-  return attachProductImages((PICKS_BY_SEGMENT[segment] ?? TOP_RO).slice(0, MAX_PICKS));
+  const picks = orderPicksBudgetFirst(
+    (PICKS_BY_SEGMENT[segment] ?? TOP_RO).slice(0, MAX_PICKS),
+    SEGMENT_BUDGET_CONCERN[segment],
+  );
+  return attachProductImages(picks);
 }
 
 export function resolveBlogTopPicks(
@@ -670,11 +703,11 @@ export function resolveBlogTopPicks(
   badge?: string
 ): TopPickRow[] {
   const override = GUIDE_TOP3_OVERRIDES[slug];
-  if (override?.length) return attachProductImages(override.slice(0, MAX_PICKS));
+  if (override?.length) return attachProductImages(orderPicksBudgetFirst(override.slice(0, MAX_PICKS)));
   const segment =
     BLOG_SLUG_PICK_SEGMENT[slug] ?? (badge ? inferSegmentFromBadge(badge) : undefined);
   if (segment) return getTopPicksForSegment(segment);
-  if (postPicks?.length) return attachProductImages(postPicks.slice(0, MAX_PICKS));
+  if (postPicks?.length) return attachProductImages(orderPicksBudgetFirst(postPicks.slice(0, MAX_PICKS)));
   return getTopPicksForSegment('ro');
 }
 

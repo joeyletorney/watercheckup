@@ -14,6 +14,7 @@ import {
 import { LEAD_PAGE_FAQS } from '@/lib/faq-lead';
 import { LEAD_SEO_DESCRIPTION, LEAD_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 
 export const metadata: Metadata = {
@@ -90,15 +91,14 @@ type FilterPick = {
 const FILTERS: FilterPick[] = [
   {
     rank: 1,
-    name: 'Waterdrop G3P600 Under-Sink RO',
-    brand: 'Waterdrop',
-    price: '~$399',
-    badge: 'STRONGEST REMOVAL',
-    badgeColor: '#0891b2',
-    why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
-    cert: 'NSF/ANSI 42, 53, 58, 372',
-    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    name: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    price: '~$23',
+    badge: budgetPickBadgeForProductId(10),
+    badgeColor: '#059669',
+    why: 'NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. No-install pitcher with a TDS meter — the first easy-yes option when lead is the concern.',
+    cert: 'NSF/ANSI 42, 53',
+    amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   },
   {
     rank: 2,
@@ -122,6 +122,18 @@ const FILTERS: FilterPick[] = [
     cert: "Check exact model performance data",
     amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
     directLink: FRIZZLIFE_SK99_URL,
+  },
+  {
+    rank: 4,
+    name: 'Waterdrop G3P600 Under-Sink RO',
+    brand: 'Waterdrop',
+    price: '~$399',
+    badge: 'STRONGEST REMOVAL',
+    badgeColor: '#0891b2',
+    why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
+    cert: 'NSF/ANSI 42, 53, 58, 372',
+    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
+    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
   },
 ];
 

@@ -27,11 +27,11 @@ export function generateMetadata(): Metadata {
 
 const FILTER_PICKS = [
   {
-    name: 'Waterdrop G3P600 Reverse Osmosis',
-    badge: 'BEST FOR HOUSTON WATER',
-    price: '~$399',
-    why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF 42/53/58 certified. The right choice for Houston's high PFAS and arsenic levels.",
-    dp: 'B07P1XFYJP',
+    name: 'Clearly Filtered Pitcher',
+    badge: 'BEST BUDGET PICK',
+    price: '~$90',
+    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS and arsenic figures are published lab tests, not NSF listings. Good no-install option for renters.',
+    dp: 'B0DFC22BHT',
     best: true,
   },
   {
@@ -44,11 +44,11 @@ const FILTER_PICKS = [
     best: false,
   },
   {
-    name: 'Clearly Filtered Pitcher',
-    badge: 'BEST NO-INSTALL',
-    price: '~$90',
-    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS and arsenic figures are published lab tests, not NSF listings. Good no-install option for renters.',
-    dp: 'B0DFC22BHT',
+    name: 'Waterdrop G3P600 Reverse Osmosis',
+    badge: 'STRONGEST REMOVAL',
+    price: '~$399',
+    why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF 42/53/58 certified. The right choice for Houston's high PFAS and arsenic levels.",
+    dp: 'B07P1XFYJP',
     best: false,
   },
 ] as const;
@@ -225,7 +225,7 @@ export default function HoustonWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-mid" />
+        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-mid" picks="pfas" />
 
         <CityFAQ slug="houston" faqs={houstonFAQs} />
 
@@ -266,7 +266,7 @@ export default function HoustonWaterPage() {
           </a>
         </div>
 
-        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-end" />
+        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-end" picks="pfas" />
 
         <FounderCityAttribution />
 

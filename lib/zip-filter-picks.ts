@@ -1,5 +1,6 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
-import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
+import { clearlyFilteredAmazonUrl, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 
 export type ZipFilterPick = {
@@ -110,8 +111,17 @@ const PRODUCTS = {
     name: 'Clearly Filtered Pitcher',
     brand: 'Clearly Filtered',
     price: '~$90',
-    amazon: amazonDpUrl('B0DFC22BHT'),
+    amazon: clearlyFilteredAmazonUrl(),
     reasonDefault: 'Pitcher option without plumbing changes. Verify the exact cartridge’s published reduction claims and replacement schedule.',
+  },
+  zeroWater: {
+    key: 'zeroWater',
+    name: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    price: '~$23',
+    amazon: amazonDpUrl('B0DWTTYTQN'),
+    reasonDefault:
+      'NSF/ANSI 42 and 53 pitcher for lead, chromium, and arsenic. No install; includes a TDS meter. Filter life shortens as incoming dissolved solids rise.',
   },
 } as const;
 
@@ -153,23 +163,49 @@ export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number)
     guideLabel: guide.label,
   });
 
-  if (flags.needsRO) {
-    return [
-      withMeta(PRODUCTS.waterdrop, { badge: 'TOP PICK FOR YOUR WATER', reason: roTopReason(flags), highlight: true }),
-      withMeta(PRODUCTS.frizzlife, { badge: 'DIRECT-CONNECT CARBON', reason: PRODUCTS.frizzlife.reasonDefault, highlight: false }),
-      withMeta(PRODUCTS.pitcher, { badge: 'BEST NO-INSTALL', reason: PRODUCTS.pitcher.reasonDefault, highlight: false }),
-    ];
-  }
-
-  return [
-    withMeta(PRODUCTS.pitcher, { badge: 'TOP PICK FOR YOUR WATER', reason: pitcherTopReason(flags), highlight: true }),
+  const premium = [
     withMeta(PRODUCTS.waterdrop, {
       badge: 'MAXIMUM COVERAGE',
-      reason: flags.hasHardness
+      reason: flags.needsRO ? roTopReason(flags) : flags.hasHardness
         ? 'Adds RO-level removal for PFAS and dissolved solids if you want extra margin beyond what EPA shows today. Hardness at every tap still needs whole-home treatment.'
         : 'Adds RO-level removal for PFAS and DBPs if you want extra margin beyond what EPA shows today.',
       highlight: false,
     }),
     withMeta(PRODUCTS.frizzlife, { badge: 'DIRECT-CONNECT CARBON', reason: PRODUCTS.frizzlife.reasonDefault, highlight: false }),
+  ];
+
+  if (flags.hasPfas) {
+    return [
+      withMeta(PRODUCTS.pitcher, {
+        badge: budgetPickBadgeForProductId(9),
+        reason: PRODUCTS.pitcher.reasonDefault,
+        highlight: true,
+      }),
+      ...premium,
+    ];
+  }
+
+  if (flags.hasLead || flags.needsRO) {
+    return [
+      withMeta(PRODUCTS.zeroWater, {
+        badge: budgetPickBadgeForProductId(10),
+        reason: flags.hasLead
+          ? 'NSF/ANSI 42 and 53 for lead — the budget no-install pick when this ZIP’s records flag lead. Confirm the live listing before you buy.'
+          : PRODUCTS.zeroWater.reasonDefault,
+        highlight: true,
+      }),
+      ...premium,
+      withMeta(PRODUCTS.pitcher, { badge: 'BEST NO-INSTALL · LAB-TESTED PFAS', reason: PRODUCTS.pitcher.reasonDefault, highlight: false }),
+    ];
+  }
+
+  return [
+    withMeta(PRODUCTS.zeroWater, {
+      badge: budgetPickBadgeForProductId(10),
+      reason: pitcherTopReason(flags),
+      highlight: true,
+    }),
+    withMeta(PRODUCTS.pitcher, { badge: 'BROADER LAB TESTS', reason: PRODUCTS.pitcher.reasonDefault, highlight: false }),
+    ...premium,
   ];
 }

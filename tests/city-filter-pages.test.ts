@@ -193,7 +193,9 @@ test('San Diego filter analysis keeps PFAS that the 18-row city table drops', ()
   assert.equal(page.concerns.hasPfas, true);
   assert.ok(page.certs.some((c) => c.code === 'NSF P473'));
   assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58'));
-  assert.match(page.picks[0]!.product, /G3P600/);
+  assert.match(page.picks[0]!.product, /Clearly Filtered/);
+  assert.match(page.picks[0]!.badge, /BEST BUDGET PICK/);
+  assert.ok(page.picks.some((p) => /G3P600/.test(p.product)));
 });
 
 test('unknown or data-less slugs do not mint a filter page', () => {

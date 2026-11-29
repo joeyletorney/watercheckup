@@ -175,6 +175,7 @@ export default function SanAntonioWaterPage() {
           heading="Check your ZIP, then a hardness/PFAS filter"
           intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter. A ZIP report is not a tap test."
           zipSearch={<WaterSearch variant="compact" idPrefix="wc-san-antonio" />}
+          picks="pfas"
         />
 
         <PriorityCityEditorial slug="san-antonio" />
@@ -431,7 +432,7 @@ export default function SanAntonioWaterPage() {
           </div>
         </div>
 
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-mid" />
+        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-mid" picks="pfas" />
 
         <div id="faq">
           <CityFAQ slug="san-antonio" faqs={sanAntonioFAQs} />
@@ -526,7 +527,7 @@ export default function SanAntonioWaterPage() {
           </div>
         </div>
 
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-end" />
+        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-end" picks="pfas" />
 
         <FounderCityAttribution />
 

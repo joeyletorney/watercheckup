@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { AffiliateLink } from './AffiliateLink';
+import { BUDGET_PICK_BADGE, catalogPriceRangeLabel, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import { TRUSTED_FILTER_CATEGORIES } from '@/lib/trusted-filter-categories';
 import {
   clearlyFilteredAmazonUrl,
@@ -294,7 +295,9 @@ export function TrustedFilterCategories({ productsById }: Props) {
                                   border: `1px solid ${cat.accent}40`,
                                 }}
                               >
-                                TOP PICK
+                                {shouldLabelAsBudgetPick({ price: p.price, name: p.name })
+                                  ? `${BUDGET_PICK_BADGE}${catalogPriceRangeLabel(p.price) ? ` · ${catalogPriceRangeLabel(p.price)}` : ''}`
+                                  : 'TOP PICK'}
                               </span>
                             ) : null}
                             {p.catLabel ? (
