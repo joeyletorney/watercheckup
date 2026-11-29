@@ -1,5 +1,6 @@
 import { AMAZON_ASSOCIATE_TAG, amazonDpUrl, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
 import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
+import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL, tapScoreUrl } from '@/lib/simplelab-links';
 
 export { EARLY_2027_ISSUE_OVERRIDES };
 
@@ -160,7 +161,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Safe Home COMPLETE Water Quality Test Kit", tag: "Tests 200+ contaminants", why: "One of the most comprehensive DIY water test kits available. Tests for 200+ parameters including heavy metals, pesticides, bacteria, and PFAS. Results from a certified lab in about a week.", search: "Safe Home COMPLETE water quality test kit" },
       { name: "WaterCheck by National Testing Laboratories", tag: "City water test · 93 contaminants", why: "A well-established lab testing service covering 93 contaminants including lead, nitrates, bacteria, and disinfection byproducts. Comes with a detailed interpretation guide.", search: "WaterCheck National Testing Laboratories city water test" },
-      { name: "Tap Score Advanced City Water Test", tag: "Lab-certified · 111 contaminants", why: "Send a water sample to a certified lab and get a detailed report with contaminant levels and personalized filter recommendations. The best way to know exactly what's in your specific tap water.", search: "Tap Score Advanced City Water Test" },
+      { name: "Tap Score Advanced City Water Test", tag: "Lab-certified · 111 contaminants", why: "Send a water sample to a certified lab and get a detailed report with contaminant levels and personalized filter recommendations. The best way to know exactly what's in your specific tap water.", search: "Tap Score Advanced City Water Test", url: SIMPLELAB_CITY_TESTS_URL, cta: "Compare Tap Score panels →" },
       { name: "Varify 17-in-1 Water Test Strips", tag: "Instant results · quick screening", why: "Not as thorough as lab testing, but useful for a quick screen of your water's pH, hardness, chlorine, lead, and nitrate levels. Good starting point before investing in a lab test or filter.", search: "Varify 17 in 1 water test strips" },
     ],
   },
@@ -226,7 +227,7 @@ export const ISSUES: Issue[] = [
     ],
     action: "Find a certified lab to test your well water",
     products: [
-      { name: "Tap Score Well Water Test — Advanced", tag: "Lab-certified · 100+ well contaminants", why: "A comprehensive lab test specifically designed for well water. Tests for bacteria, nitrates, arsenic, heavy metals, PFAS, and dozens of other common well contaminants. Results in about a week.", search: "Tap Score well water advanced test" },
+      { name: "Tap Score Well Water Test — Advanced", tag: "Lab-certified · 100+ well contaminants", why: "A comprehensive lab test specifically designed for well water. Tests for bacteria, nitrates, arsenic, heavy metals, PFAS, and dozens of other common well contaminants. Results in about a week.", search: "Tap Score well water advanced test", url: SIMPLELAB_WELL_TESTS_URL, cta: "Compare Tap Score well tests →" },
       { name: "Safe Home WELL Water Quality Test Kit", tag: "200+ parameters · certified lab", why: "One of the most thorough well water test kits available. Covers bacteria, metals, pesticides, VOCs, and more. Good choice for a first-time comprehensive baseline test.", search: "Safe Home well water quality test kit" },
       { name: "APEC ROES-50 Reverse Osmosis System", tag: "Broad-spectrum well water filtration", why: "RO handles the wide range of contaminants common in well water — arsenic, nitrates, bacteria byproducts, iron, and PFAS. A reliable under-sink solution for well households.", search: "APEC ROES-50 reverse osmosis system" },
       { name: "Berkey Travel Water Filter", tag: "Gravity filter · no electricity needed", why: "For well households without reliable power, Berkey filters work without electricity or water pressure. Removes bacteria, heavy metals, and many chemical contaminants.", search: "Berkey Travel Water Filter well water" },
@@ -295,7 +296,7 @@ export const ISSUES: Issue[] = [
     action: "Check if your region is high-risk for radon in water",
     products: [
       { name: "National Radon Hotline Water Test Kit", tag: "EPA-certified · radon in water test", why: "A certified lab test specifically for radon in water. If you're on well water in New England, Appalachia, or the Mountain West, this is a critical test to run.", search: "radon in water test kit certified lab" },
-      { name: "Tap Score Well Water Advanced Test", tag: "Comprehensive well test including radon", why: "Tap Score's advanced well water panel includes radon along with arsenic, bacteria, metals, and PFAS. A thorough baseline test for well water households.", search: "Tap Score well water advanced test radon" },
+      { name: "Tap Score Well Water Advanced Test", tag: "Comprehensive well test including radon", why: "Tap Score's advanced well water panel includes radon along with arsenic, bacteria, metals, and PFAS. A thorough baseline test for well water households.", search: "Tap Score well water advanced test radon", url: SIMPLELAB_WELL_TESTS_URL, cta: "Compare Tap Score well tests →" },
       { name: "Safe Home WELL Water Quality Test Kit", tag: "200+ parameters · includes radioactivity", why: "One of the most comprehensive well water test kits available. Includes testing for radioactive contaminants alongside bacteria, metals, and chemical contaminants.", search: "Safe Home well water quality test kit" },
       { name: "Varify 17-in-1 Water Test Strips", tag: "Quick screening before lab testing", why: "A low-cost first step to check your water's basic parameters. Use before investing in a full lab radon test to understand your overall water quality picture.", search: "Varify 17 in 1 water test strips" },
     ],
@@ -495,13 +496,17 @@ export function getCurrentIssue(now: Date = new Date()): Issue {
   return ISSUES[idx];
 }
 
+function outboundHref(href: string): string {
+  return tapScoreUrl(withAmazonAssociateTag(href));
+}
+
 function formatInline(text: string): string {
   return text
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(
       /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
       (_match, label: string, href: string) =>
-        `<a href="${withAmazonAssociateTag(href)}" style="color:#0891b2;font-weight:600;text-decoration:underline">${label}</a>`
+        `<a href="${outboundHref(href)}" style="color:#0891b2;font-weight:600;text-decoration:underline">${label}</a>`
     );
 }
 
@@ -513,14 +518,14 @@ function blocksHtml(text: string, style: string): string {
 }
 
 function productUrl(product: Product): string {
-  if (product.url) return withAmazonAssociateTag(product.url);
+  if (product.url) return outboundHref(product.url);
   return `https://www.amazon.com/s?k=${encodeURIComponent(product.search)}&tag=${AMAZON_TAG}`;
 }
 
 function buttonsHtml(buttons: IssueLink[]): string {
   if (!buttons.length) return '';
   const links = buttons.map((b) => (
-    `<a href="${withAmazonAssociateTag(b.url)}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:6px;color:#0f172a;text-decoration:none;font-size:12px;font-weight:700;margin:0 8px 8px 0">${b.label} →</a>`
+    `<a href="${outboundHref(b.url)}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:6px;color:#0f172a;text-decoration:none;font-size:12px;font-weight:700;margin:0 8px 8px 0">${b.label} →</a>`
   )).join('');
   return `<div style="margin-top:12px">${links}</div>`;
 }

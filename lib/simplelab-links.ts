@@ -14,30 +14,53 @@
  *
  * Find `awinmid`: Awin → Advertisers → open SimpleLab / Tap Score → programme details or URL often shows the merchant ID.
  *
- * If nothing is set, home/well fall back to mytapscore.com + utm_source=watercheckup;
- * city tests fall back to the default Awin deep link below (override with env if needed).
+ * If nothing is set, home/well/city fall back to Awin deep links with advertiser 92253
+ * and publisher 2847509 (override with env if needed).
  */
 
-const FALLBACK_HOME =
-  'https://mytapscore.com/?utm_source=watercheckup';
-const FALLBACK_WELL =
-  'https://mytapscore.com/collections/well-water-tests?utm_source=watercheckup';
-/** Default Awin click URL → Tap Score city-water-tests collection (WaterCheckup publisher). */
-const FALLBACK_CITY_TESTS =
-  'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&ued=https%3A%2F%2Fmytapscore.com%2Fcollections%2Fcity-water-tests';
+/** Awin advertiser ID for SimpleLab / Tap Score. */
+export const AWIN_SIMPLELAB_MERCHANT_ID_DEFAULT = '92253';
+/** WaterCheckup Awin publisher ID. */
+export const AWIN_PUBLISHER_ID_DEFAULT = '2847509';
 
 const DEST_HOME = 'https://mytapscore.com/';
 const DEST_WELL = 'https://mytapscore.com/collections/well-water-tests';
 const DEST_CITY_TESTS = 'https://mytapscore.com/collections/city-water-tests';
 
-function buildAwinDeepLink(destination: string): string | null {
-  const aff = process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID?.trim();
-  const mid = process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID?.trim();
-  if (!aff || !mid) return null;
-  if (!/^\d+$/.test(aff) || !/^\d+$/.test(mid)) return null;
+function awinCreadUrl(destination: string, mid: string, aff: string): string {
   const ued = encodeURIComponent(destination);
   return `https://www.awin1.com/cread.php?awinmid=${mid}&awinaffid=${aff}&ued=${ued}`;
 }
+
+function awinId(envValue: string | undefined, fallback: string): string {
+  const value = envValue?.trim();
+  if (value && /^\d+$/.test(value)) return value;
+  return fallback;
+}
+
+/** Build an Awin deep link. Uses env IDs when set, otherwise 92253 / 2847509. */
+export function buildAwinDeepLink(destination: string): string {
+  const aff = awinId(process.env.NEXT_PUBLIC_AWIN_PUBLISHER_ID, AWIN_PUBLISHER_ID_DEFAULT);
+  const mid = awinId(process.env.NEXT_PUBLIC_AWIN_SIMPLELAB_MERCHANT_ID, AWIN_SIMPLELAB_MERCHANT_ID_DEFAULT);
+  return awinCreadUrl(destination, mid, aff);
+}
+
+const FALLBACK_HOME = awinCreadUrl(
+  DEST_HOME,
+  AWIN_SIMPLELAB_MERCHANT_ID_DEFAULT,
+  AWIN_PUBLISHER_ID_DEFAULT,
+);
+const FALLBACK_WELL = awinCreadUrl(
+  DEST_WELL,
+  AWIN_SIMPLELAB_MERCHANT_ID_DEFAULT,
+  AWIN_PUBLISHER_ID_DEFAULT,
+);
+/** Default Awin click URL → Tap Score city-water-tests collection (WaterCheckup publisher). */
+const FALLBACK_CITY_TESTS = awinCreadUrl(
+  DEST_CITY_TESTS,
+  AWIN_SIMPLELAB_MERCHANT_ID_DEFAULT,
+  AWIN_PUBLISHER_ID_DEFAULT,
+);
 
 function resolveUrl(
   explicit: string | undefined,
@@ -46,7 +69,43 @@ function resolveUrl(
 ): string {
   const full = explicit?.trim();
   if (full) return full;
-  return buildAwinDeepLink(destination) ?? fallback;
+  return buildAwinDeepLink(destination) || fallback;
+}
+
+function hostnameOf(href: string): string | null {
+  try {
+    return new URL(href).hostname.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+function tapScoreDestination(href: string): string | null {
+  const dest = href.trim();
+  if (!dest) return null;
+  const host = hostnameOf(dest);
+  if (!host) return null;
+  if (host === 'mytapscore.com') return dest;
+  if (host === 'awin1.com') {
+    try {
+      const ued = new URL(dest).searchParams.get('ued')?.trim();
+      if (ued && hostnameOf(ued) === 'mytapscore.com') return ued;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
+/**
+ * Wrap any mytapscore.com URL in the Awin deep link. Leaves non-Tap Score URLs
+ * unchanged (including Amazon). Already-wrapped Awin deep links are rebuilt with
+ * the current publisher / advertiser IDs so they are not double-wrapped.
+ */
+export function tapScoreUrl(destination: string): string {
+  const target = tapScoreDestination(destination);
+  if (!target) return destination;
+  return buildAwinDeepLink(target);
 }
 
 export const SIMPLELAB_HOME_URL = resolveUrl(

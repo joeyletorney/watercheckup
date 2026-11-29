@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
 import { sendGa4ServerEvent } from '@/lib/ga4-server';
 import { getSiteNotifyEmail } from '@/lib/site-notify-email';
+import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const BREVO = 'https://api.brevo.com/v3';
@@ -135,6 +136,12 @@ export async function POST(req: NextRequest) {
       </div>
 
       <a href="https://watercheckup.com" style="display:inline-block;padding:12px 20px;background:#0891b2;border-radius:8px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700">Run my free water report →</a>
+
+      <div style="margin-top:24px;padding:14px 16px;background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:6px">
+        <div style="font-size:14px;font-weight:700;color:#7c3aed;margin-bottom:4px">Want a lab test of your tap?</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;margin-bottom:10px">A Tap Score mail-in panel measures PFAS, lead, nitrates, bacteria, and 100+ contaminants at your faucet.</div>
+        <a href="${tapScoreUrl('https://mytapscore.com/collections/city-water-tests')}" style="display:inline-block;padding:8px 14px;background:#7c3aed;border-radius:6px;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700">Compare Tap Score city tests →</a>
+      </div>
 
       <div style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.6">
         You're receiving this because you subscribed at watercheckup.com. We send one email per week, no spam. <a href="https://watercheckup.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email.trim())}" style="color:#94a3b8">Unsubscribe</a>

@@ -5,6 +5,10 @@ import {
   WATERDROP_G3P600_URL,
 } from '@/lib/waterdrop-buy';
 import type { Issue, IssueLink } from '@/lib/newsletter-weekly';
+import { tapScoreUrl } from '@/lib/simplelab-links';
+
+const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-water-tests');
+const TAP_SCORE_WELL_URL = tapScoreUrl('https://mytapscore.com/collections/well-water-tests');
 
 const LETTER_SIGNOFF = `Thanks for being here.
 
@@ -255,12 +259,14 @@ If your report shows a concern, and you rent or can't touch the plumbing, a coun
 Reply with your ZIP code and I'll personally tell you what I'd look at in your report.`,
       buttons: [
         { label: 'AquaTru Classic countertop RO (Amazon)', url: AQUATRU_CLASSIC_URL },
+        { label: 'Tap Score well water test (mail-in lab)', url: TAP_SCORE_WELL_URL },
+        { label: 'Tap Score city water test (mail-in lab)', url: TAP_SCORE_CITY_URL },
         { label: 'Boil-water advisories: what to do', url: 'https://watercheckup.com/blog/boil-water-advisory-what-to-do-and-how-long' },
         { label: 'Nitrate in well water: infants and pregnancy', url: 'https://watercheckup.com/blog/nitrate-in-well-water-infants-and-pregnancy' },
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. This is general information, not medical advice. Ask your pediatrician about water, fluoride, and formula. Prices change; confirm on the product page.',
+  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon or Tap Score links above, at no extra cost to you. This is general information, not medical advice. Ask your pediatrician about water, fluoride, and formula. Prices change; confirm on the product page.',
 });
 
 /** #7 — Monday 2027-01-25 */
@@ -363,12 +369,13 @@ Check your ZIP code at [watercheckup.com](https://watercheckup.com) for your sup
 Reply with what you smell or see and I'll tell you where I'd start.`,
       buttons: [
         { label: 'Waterdrop WHF3T-PG, 3-stage whole-house filter (Waterdrop, our referral link)', url: WATERDROP_WHF3T_URL },
+        { label: 'Tap Score well water test (mail-in lab)', url: TAP_SCORE_WELL_URL },
         { label: 'Best whole-house water filters', url: 'https://watercheckup.com/blog/best-whole-house-water-filter' },
         { label: 'Private well water testing 101', url: 'https://watercheckup.com/blog/private-well-water-testing-101' },
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop link above, at no extra cost to you. Prices change. Always confirm the live price and the exact model on the product page before you order.',
+  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Tap Score links above, at no extra cost to you. Prices change. Always confirm the live price and the exact model on the product page before you order.',
 });
 
 /** #10 — Monday 2027-02-15 */

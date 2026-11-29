@@ -3,6 +3,7 @@ import type { Post } from './post-types';
 import { commercialPost } from './commercial-guide-data';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
+import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -545,7 +546,9 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Certified lab test kits:'),
-        ' State radon programs often offer subsidized testing. The National Radon Hotline (1-800-SOS-RADON) can direct you to certified labs in your state. Many well water testing services (Tap Score, National Testing Laboratories) offer radon add-ons.'
+        ' State radon programs often offer subsidized testing. The National Radon Hotline (1-800-SOS-RADON) can direct you to certified labs in your state. Many well water testing services (',
+        React.createElement('a', { href: tapScoreUrl('https://mytapscore.com/collections/well-water-tests'), target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Tap Score'),
+        ', National Testing Laboratories) offer radon add-ons.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Combined well water panels:'),

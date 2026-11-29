@@ -2,6 +2,7 @@ import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
+import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -198,6 +199,16 @@ export const EXTRA_POSTS: Record<string, Post> = {
         <p style={pStyle}>
           Pick treatment based on <strong style={strongStyle}>documented results</strong>. For example, nitrates often require RO or distillation; bacteria usually points to disinfection/UV and fixing the source of contamination; acidic pH may need neutralization — but the right fix depends on the full chemistry.
         </p>
+
+        <div style={{ margin: '32px 0', padding: '18px 22px', background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.25)', borderRadius: 10 }}>
+          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: '#a78bfa', marginBottom: 8 }}>🧪 CERTIFIED WELL PANEL</div>
+          <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 }}>
+            Tap Score mail-in well panels cover bacteria, nitrates, metals, PFAS, and other well-specific contaminants — results in about a week with guidance on what to treat.
+          </p>
+          <a href={tapScoreUrl('https://mytapscore.com/collections/well-water-tests')} target="_blank" rel="noopener noreferrer sponsored" data-product="Tap Score Well Water Test" style={{ display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
+            Tap Score Well Water Test — from $99 →
+          </a>
+        </div>
 
         <div style={calloutStyle}>
           <strong style={strongStyle}>City water vs. well: </strong>
