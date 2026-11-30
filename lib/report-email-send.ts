@@ -12,6 +12,11 @@ const BREVO_SMTP = 'https://api.brevo.com/v3/smtp/email';
 const DEDUPE_NS = 'wc-report-email';
 const DEDUPE_TTL_SEC = 24 * 60 * 60;
 
+/** Verified Brevo sender (joe@letorney.com). BREVO_FROM_EMAIL may override. */
+export const REPORT_EMAIL_FROM_DEFAULT = 'joe@letorney.com';
+export const REPORT_EMAIL_FROM_NAME_DEFAULT = 'Joe The Water Pro';
+export const REPORT_EMAIL_REPLY_TO = 'joe@letorney.com';
+
 const g = globalThis as unknown as { __wcReportEmailSent?: Map<string, number> };
 if (!g.__wcReportEmailSent) g.__wcReportEmailSent = new Map();
 
@@ -113,14 +118,15 @@ export async function sendZipReportEmail(opts: {
       cityHint: opts.city,
     });
 
-    const senderEmail = process.env.BREVO_FROM_EMAIL?.trim() || 'hello@watercheckup.com';
-    const senderName = process.env.BREVO_FROM_NAME?.trim() || 'Joe Letorney, WaterCheckup';
+    const senderEmail = process.env.BREVO_FROM_EMAIL?.trim() || REPORT_EMAIL_FROM_DEFAULT;
+    const senderName = process.env.BREVO_FROM_NAME?.trim() || REPORT_EMAIL_FROM_NAME_DEFAULT;
 
     const res = await fetch(BREVO_SMTP, {
       method: 'POST',
       headers: { 'api-key': opts.apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         sender: { name: senderName, email: senderEmail },
+        replyTo: { email: REPORT_EMAIL_REPLY_TO, name: senderName },
         to: [{ email }],
         subject: built.subject,
         htmlContent: built.html,

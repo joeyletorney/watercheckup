@@ -13,7 +13,14 @@ import {
   selectFlaggedFindings,
   type ReportEmailSnapshot,
 } from '../lib/report-email';
-import { markReportEmailSent, sendZipReportEmail, setReportSnapshotLoaderForTests } from '../lib/report-email-send';
+import {
+  markReportEmailSent,
+  REPORT_EMAIL_FROM_DEFAULT,
+  REPORT_EMAIL_FROM_NAME_DEFAULT,
+  REPORT_EMAIL_REPLY_TO,
+  sendZipReportEmail,
+  setReportSnapshotLoaderForTests,
+} from '../lib/report-email-send';
 
 const root = process.cwd();
 
@@ -209,7 +216,13 @@ test('sendZipReportEmail posts HTML + text to Brevo SMTP and skips repeats withi
     assert.match(String(mail.htmlContent), /Clearly Filtered Pitcher/);
     assert.match(String(mail.textContent), /Joe The Water Pro/);
     assert.deepEqual(mail.tags, ['report-email']);
-    assert.equal((mail.sender as { email: string }).email, 'hello@watercheckup.com');
+    assert.equal(REPORT_EMAIL_FROM_DEFAULT, 'joe@letorney.com');
+    assert.equal(REPORT_EMAIL_FROM_NAME_DEFAULT, 'Joe The Water Pro');
+    assert.equal(REPORT_EMAIL_REPLY_TO, 'joe@letorney.com');
+    assert.equal((mail.sender as { email: string; name: string }).email, 'joe@letorney.com');
+    assert.equal((mail.sender as { email: string; name: string }).name, 'Joe The Water Pro');
+    assert.equal((mail.replyTo as { email: string }).email, 'joe@letorney.com');
+    assert.doesNotMatch(JSON.stringify(mail), /hello@watercheckup\.com/);
     assert.doesNotMatch(JSON.stringify(mail), /test-placeholder/);
 
     const second = await sendZipReportEmail({
@@ -224,6 +237,43 @@ test('sendZipReportEmail posts HTML + text to Brevo SMTP and skips repeats withi
     globalThis.fetch = originalFetch;
     if (originalKey === undefined) delete process.env.BREVO_API_KEY;
     else process.env.BREVO_API_KEY = originalKey;
+  }
+});
+
+test('BREVO_FROM_EMAIL overrides the joe@letorney.com default; reply-to stays joe@letorney.com', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.BREVO_API_KEY;
+  const originalFrom = process.env.BREVO_FROM_EMAIL;
+  const originalName = process.env.BREVO_FROM_NAME;
+  const smtpBodies: Record<string, unknown>[] = [];
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  process.env.BREVO_FROM_EMAIL = 'override@example.com';
+  process.env.BREVO_FROM_NAME = 'watercheckup';
+  globalThis.fetch = async (input, init) => {
+    if (String(input).includes('/smtp/email')) smtpBodies.push(JSON.parse(String(init?.body || '{}')));
+    return new Response(JSON.stringify({ messageId: 'abc' }), { status: 201 });
+  };
+  try {
+    const result = await sendZipReportEmail({
+      apiKey: 'test-placeholder',
+      email: 'sa-from-override@example.com',
+      zip: '78205',
+      report: SAN_ANTONIO,
+    });
+    assert.equal(result, 'sent');
+    const sender = smtpBodies[0]?.sender as { email: string; name: string };
+    const replyTo = smtpBodies[0]?.replyTo as { email: string };
+    assert.equal(sender.email, 'override@example.com');
+    assert.equal(sender.name, 'watercheckup');
+    assert.equal(replyTo.email, 'joe@letorney.com');
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+    if (originalFrom === undefined) delete process.env.BREVO_FROM_EMAIL;
+    else process.env.BREVO_FROM_EMAIL = originalFrom;
+    if (originalName === undefined) delete process.env.BREVO_FROM_NAME;
+    else process.env.BREVO_FROM_NAME = originalName;
   }
 });
 
@@ -297,6 +347,9 @@ test('zip-report subscribe sends the report email, not the generic welcome, and 
     assert.doesNotMatch(String(mail.subject), /Welcome to the WaterCheckup weekly newsletter/);
     assert.match(String(mail.htmlContent || mail.textContent), /78205/);
     assert.match(String(mail.htmlContent), /Clearly Filtered Pitcher/);
+    assert.equal((mail.sender as { email: string; name: string }).email, 'joe@letorney.com');
+    assert.equal((mail.sender as { email: string; name: string }).name, 'Joe The Water Pro');
+    assert.equal((mail.replyTo as { email: string }).email, 'joe@letorney.com');
   } finally {
     setReportSnapshotLoaderForTests(null);
     globalThis.fetch = originalFetch;
@@ -315,6 +368,11 @@ test('report page copy is honest and subscribe no longer has the report-email TO
   assert.match(subscribeSrc, /sendZipReportEmail/);
   assert.doesNotMatch(subscribeSrc, /TODO\(report-email\)/);
   assert.match(subscribeSrc, /CITY:/);
+  const sendSrc = readFileSync(join(root, 'lib/report-email-send.ts'), 'utf8');
+  assert.match(sendSrc, /REPORT_EMAIL_FROM_DEFAULT = 'joe@letorney\.com'/);
+  assert.match(sendSrc, /REPORT_EMAIL_FROM_NAME_DEFAULT = 'Joe The Water Pro'/);
+  assert.match(sendSrc, /replyTo:/);
+  assert.doesNotMatch(sendSrc, /hello@watercheckup\.com/);
   const weekly = readFileSync(join(root, 'app/api/newsletter/weekly/route.ts'), 'utf8');
   assert.match(weekly, /buildWeeklyHtml/);
 });
