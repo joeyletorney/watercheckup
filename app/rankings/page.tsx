@@ -69,6 +69,14 @@ export default function RankingsPage() {
           bottom.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 20px' }}>
+          For a citable national snapshot — PFAS over 4 ppt, lead 90th percentiles, hardness, and Massachusetts
+          rows — see the{' '}
+          <Link prefetch href="/state-of-tap-water-2026" style={{ color: '#22d3ee', fontWeight: 700 }}>
+            State of U.S. Tap Water 2026
+          </Link>{' '}
+          study.
+        </p>
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 20px' }}>
           Looking for a short list? See the{' '}
           <Link prefetch href="/best-cities" style={{ color: '#22d3ee', fontWeight: 700 }}>
             10 best cities for tap water
@@ -227,6 +235,7 @@ export default function RankingsPage() {
         <RankingRelatedLinks
           title="Related city lists"
           links={[
+            { href: '/state-of-tap-water-2026', label: 'State of U.S. Tap Water 2026', desc: 'Citable annual study with sample sizes and a suggested citation' },
             { href: '/worst-cities', label: 'Worst drinking water by city', desc: 'Lowest Water Safety Scores among tracked metros' },
             { href: '/best-cities', label: '10 best cities for tap water', desc: 'Highest Water Safety Scores' },
             { href: '/worst-states', label: 'Worst states', desc: 'States ranked by share of cities at risk' },

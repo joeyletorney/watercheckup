@@ -53,6 +53,7 @@ const card: React.CSSProperties = {
 };
 
 const STORY_ANGLES = [
+  { href: '/state-of-tap-water-2026', label: 'State of U.S. Tap Water 2026', detail: 'Citable annual study: UCMR5 PFAS over 4 ppt, lead 90th percentiles, hardness, and Massachusetts rows — with sample sizes and a suggested citation.' },
   { href: '/rankings', label: 'Best tap water by city', detail: 'City-level safety scores from EPA-linked records.' },
   { href: '/worst-cities', label: 'Worst cities (safety score)', detail: 'Lowest-scoring cities in the current snapshot.' },
   { href: '/worst-lead', label: 'Lead pipe risk cities', detail: 'Lead-service-line and LCR risk lists.' },
@@ -155,8 +156,13 @@ export default function PressPage() {
 
         <h2 style={h2}>Story angles and data journalists can use</h2>
         <p style={p}>
-          These pages are live, cite EPA-linked snapshots, and are meant for reporting — not as a substitute for the
-          primary EPA files.
+          Start with the{' '}
+          <Link href="/state-of-tap-water-2026" style={{ color: '#67e8f9', fontWeight: 800 }}>
+            State of U.S. Tap Water 2026
+          </Link>{' '}
+          study — headline stats, ranked tables, a suggested citation, and this media kit. The other pages below
+          are live, cite EPA-linked snapshots, and are meant for reporting — not as a substitute for the primary
+          EPA files.
         </p>
         {STORY_ANGLES.map((item) => (
           <div key={item.href} style={card}>

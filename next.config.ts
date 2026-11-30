@@ -93,6 +93,11 @@ const nextConfig: NextConfig = {
         destination: '/blog/waterdrop-g3p600-vs-aquasana-smartflow',
         permanent: true,
       },
+      {
+        source: '/report/2026',
+        destination: '/state-of-tap-water-2026',
+        permanent: true,
+      },
       ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
         source: `/water/${abbr}`,
         destination: `/water/state/${slug}`,

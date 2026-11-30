@@ -23,7 +23,7 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '': '2026-11-28',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
-  '/press': '2026-11-29',
+  '/press': '2026-11-30',
   '/widget': '2026-11-29',
   '/contact': '2026-11-15',
   '/privacy': '2026-06-01',
@@ -49,7 +49,8 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/well': '2026-11-28',
   '/pfas': '2026-11-28',
   '/lead': '2026-11-28',
-  '/rankings': '2026-11-28',
+  '/rankings': '2026-11-30',
+  '/state-of-tap-water-2026': '2026-11-30',
   '/water-hardness': '2026-11-19',
   '/best-water-filter': '2026-11-28',
 };

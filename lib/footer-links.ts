@@ -37,6 +37,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: 'Rankings & issues',
     links: [
+      { href: '/state-of-tap-water-2026', label: 'State of U.S. Tap Water 2026' },
       { href: '/worst', label: 'Rankings hub' },
       { href: '/worst-cities', label: 'Worst cities (safety score)' },
       { href: '/best-cities', label: 'Best cities' },
