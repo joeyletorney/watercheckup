@@ -1016,15 +1016,14 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
       {/* ── EMAIL MY REPORT ── */}
       <div style={{ marginTop: 72, padding: '24px 24px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 14 }}>
-        {/* TODO(report-email): transactional copy of this ZIP report is not sent yet. */}
         <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
-        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Get my report + filter tips by email</div>
+        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
         <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          Save this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) and get weekly filter guidance. We do not email a copy of the full report yet — this is the same newsletter list, with your ZIP stored so we can send the report later.
+          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings, the matching filter pick, and a link back to the full report. You also join the weekly newsletter list.
         </p>
         {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
         {alertSent ? (
-          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>You&apos;re on the list. Watch for weekly filter tips for ZIP {zip}.</div>
+          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>Check your inbox — we emailed your report summary for ZIP {zip}.</div>
         ) : (
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <input

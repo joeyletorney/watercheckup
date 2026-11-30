@@ -98,7 +98,8 @@ test('newsletter signup sends newsletter_signup plus sign_up and generate_lead w
     assert.doesNotMatch(source, /window\.gtag\?\.?\(/);
   }
   assert.match(subscribe, /best-effort/);
-  assert.match(subscribe, /TODO\(report-email\)/);
+  assert.match(subscribe, /sendZipReportEmail/);
+  assert.doesNotMatch(subscribe, /TODO\(report-email\)/);
   assert.match(subscribe, /CITY:/);
   assert.doesNotMatch(subscribe, /Email could not be sent/);
 });
