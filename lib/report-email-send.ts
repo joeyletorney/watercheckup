@@ -5,12 +5,43 @@
  */
 
 import { sendGa4ServerEvent } from '@/lib/ga4-server';
-import { buildReportEmail, type ReportEmailSnapshot } from '@/lib/report-email';
+import {
+  buildReportEmail,
+  type ReportEmailSnapshot,
+  type ReportEmailViolationCoverage,
+} from '@/lib/report-email';
 import { lookupWaterReport } from '@/lib/server-water-report';
 
 const BREVO_SMTP = 'https://api.brevo.com/v3/smtp/email';
 const DEDUPE_NS = 'wc-report-email';
 const DEDUPE_TTL_SEC = 24 * 60 * 60;
+/** Keep ZIP lookup well under the subscribe route's 30s maxDuration. */
+export const REPORT_EMAIL_LOOKUP_TIMEOUT_MS = 8_000;
+
+let lookupTimeoutMs = REPORT_EMAIL_LOOKUP_TIMEOUT_MS;
+
+/** Test-only: shorten (or restore) the ZIP-lookup timeout. */
+export function setReportEmailLookupTimeoutForTests(ms: number | null): void {
+  lookupTimeoutMs = ms == null ? REPORT_EMAIL_LOOKUP_TIMEOUT_MS : ms;
+}
+
+/** Resolve `promise` or `null` after `ms`. Late rejections are swallowed. */
+export async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), ms);
+  });
+  const wrapped = promise.then(
+    (value) => value,
+    () => null,
+  );
+  void promise.catch(() => {});
+  try {
+    return await Promise.race([wrapped, timeout]);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 /** Verified Brevo sender (joe@letorney.com). BREVO_FROM_EMAIL may override. */
 export const REPORT_EMAIL_FROM_DEFAULT = 'joe@letorney.com';
@@ -53,7 +84,16 @@ export async function markReportEmailSent(email: string, zip: string): Promise<v
   }
 }
 
-function asSnapshot(zip: string, body: Record<string, unknown>, cityHint?: string | null): ReportEmailSnapshot | null {
+function asViolationCoverage(value: unknown): ReportEmailViolationCoverage | null {
+  if (value === 'available' || value === 'cached' || value === 'unavailable') return value;
+  return null;
+}
+
+export function reportSnapshotFromLookupBody(
+  zip: string,
+  body: Record<string, unknown>,
+  cityHint?: string | null,
+): ReportEmailSnapshot | null {
   if (!body || body.error || body.lookupError) return null;
   const hasReport =
     typeof body.city === 'string' ||
@@ -74,14 +114,16 @@ function asSnapshot(zip: string, body: Record<string, unknown>, cityHint?: strin
     pfasAboveMcl: typeof body.pfasAboveMcl === 'number' ? body.pfasAboveMcl : null,
     contaminants,
     summary: typeof body.summary === 'string' ? body.summary : null,
+    violationCoverage: asViolationCoverage(body.violationCoverage),
   };
 }
 
 export async function loadReportSnapshot(zip: string, cityHint?: string | null): Promise<ReportEmailSnapshot | null> {
   try {
-    const response = await lookupWaterReport(zip);
+    const response = await withTimeout(lookupWaterReport(zip), lookupTimeoutMs);
+    if (!response) return null;
     const body = (await response.json()) as Record<string, unknown>;
-    return asSnapshot(zip, body, cityHint);
+    return reportSnapshotFromLookupBody(zip, body, cityHint);
   } catch {
     return null;
   }
@@ -110,7 +152,10 @@ export async function sendZipReportEmail(opts: {
   if (await wasReportEmailSentRecently(email, zip)) return 'skipped';
 
   try {
-    const snapshot = opts.report !== undefined ? opts.report : await snapshotLoader(zip, opts.city);
+    const snapshot =
+      opts.report !== undefined
+        ? opts.report
+        : await withTimeout(snapshotLoader(zip, opts.city), lookupTimeoutMs);
     const built = buildReportEmail({
       email,
       zip,

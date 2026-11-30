@@ -27,6 +27,8 @@ export type ReportEmailContaminant = {
   isPFAS?: boolean;
 };
 
+export type ReportEmailViolationCoverage = 'available' | 'cached' | 'unavailable';
+
 export type ReportEmailSnapshot = {
   zip: string;
   city?: string | null;
@@ -38,7 +40,34 @@ export type ReportEmailSnapshot = {
   pfasAboveMcl?: number | null;
   contaminants?: ReportEmailContaminant[] | null;
   summary?: string | null;
+  /** Same field as /results/[zip] — cached/unavailable means the score is not live-compliance. */
+  violationCoverage?: ReportEmailViolationCoverage | null;
 };
+
+export const HISTORICAL_VIOLATION_WARNING =
+  'Current EPA violation records could not be loaded. The grade uses historical UCMR5 and packaged samples and does not establish current compliance.';
+export const CACHED_VIOLATION_WARNING =
+  'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.';
+
+export function isHistoricalViolationCoverage(
+  coverage: ReportEmailSnapshot['violationCoverage'],
+): coverage is 'cached' | 'unavailable' {
+  return coverage === 'cached' || coverage === 'unavailable';
+}
+
+export function reportEmailAvailabilityWarning(
+  report: Pick<ReportEmailSnapshot, 'violationCoverage' | 'summary'> | null | undefined,
+): { kind: 'cached' | 'unavailable'; heading: string; body: string } | null {
+  if (!report || !isHistoricalViolationCoverage(report.violationCoverage)) return null;
+  const kind = report.violationCoverage;
+  const heading =
+    kind === 'cached'
+      ? 'Showing last successful EPA violation records'
+      : 'Historical records available; current compliance unverified';
+  const fromSummary = typeof report.summary === 'string' ? report.summary.trim() : '';
+  const body = fromSummary || (kind === 'cached' ? CACHED_VIOLATION_WARNING : HISTORICAL_VIOLATION_WARNING);
+  return { kind, heading, body };
+}
 
 export type ReportFinding = {
   name: string;
@@ -320,6 +349,7 @@ export function buildReportEmail(input: {
   const unsubUrl = unsubscribeUrl(input.email);
   const tapScoreHref = tapScoreUrl('https://mytapscore.com/collections/city-water-tests');
   const system = report.systemName ? String(report.systemName) : '';
+  const availability = loaded ? reportEmailAvailabilityWarning(report) : null;
 
   const html = renderHtml({
     subject,
@@ -335,6 +365,7 @@ export function buildReportEmail(input: {
     unsubUrl,
     tapScoreHref,
     loaded,
+    availability,
   });
   const text = renderText({
     subject,
@@ -350,6 +381,7 @@ export function buildReportEmail(input: {
     unsubUrl,
     tapScoreHref,
     loaded,
+    availability,
   });
   return { subject, html, text };
 }
@@ -366,6 +398,20 @@ function findingAccent(severity: ReportFinding['severity']): string {
   return '#0891b2';
 }
 
+function scoreHeadline(
+  score: number | null,
+  grade: string | null,
+  availability: { kind: 'cached' | 'unavailable' } | null,
+  html: boolean,
+): string {
+  if (score == null) return 'Open the full report for the current safety score.';
+  const gradeBit = grade ? ` · Grade ${html ? escapeHtml(grade) : grade}` : '';
+  const base = `Safety score ${score}/88${gradeBit}`;
+  if (!availability) return base;
+  if (availability.kind === 'cached') return `${base} (using last successful EPA records; not a live compliance check)`;
+  return `${base} (historical monitoring; current EPA violation records could not be verified)`;
+}
+
 function renderHtml(opts: {
   subject: string;
   city: string;
@@ -380,12 +426,10 @@ function renderHtml(opts: {
   unsubUrl: string;
   tapScoreHref: string;
   loaded: boolean;
+  availability: { kind: 'cached' | 'unavailable'; heading: string; body: string } | null;
 }): string {
   const place = opts.city ? `${escapeHtml(opts.city)} (${escapeHtml(opts.zip)})` : `ZIP ${escapeHtml(opts.zip)}`;
-  const scoreLine =
-    opts.score != null
-      ? `Safety score ${opts.score}/88${opts.grade ? ` · Grade ${escapeHtml(opts.grade)}` : ''}`
-      : 'Open the full report for the current safety score.';
+  const scoreLine = scoreHeadline(opts.score, opts.grade, opts.availability, true);
   const systemLine = opts.system ? escapeHtml(opts.system) : 'Listed public water system';
 
   const findingsHtml = opts.findings.length
@@ -443,6 +487,15 @@ function renderHtml(opts: {
       <div style="font-size:13px;color:#ffffff;margin-top:6px">${scoreLine}</div>
     </div>
 
+    ${
+      opts.availability
+        ? `<div style="margin:0 0 20px;padding:14px 16px;background:#fffbeb;border-left:4px solid #d97706;border-radius:6px">
+      <div style="font-size:14px;font-weight:700;color:#b45309;margin-bottom:4px">${escapeHtml(opts.availability.heading)}</div>
+      <div style="font-size:13px;color:#78350f;line-height:1.6">${escapeHtml(opts.availability.body)}</div>
+    </div>`
+        : ''
+    }
+
     <div style="font-size:15px;font-weight:700;color:#0f172a;margin-bottom:10px">Key findings</div>
     ${findingsHtml}
 
@@ -492,21 +545,24 @@ function renderText(opts: {
   unsubUrl: string;
   tapScoreHref: string;
   loaded: boolean;
+  availability: { kind: 'cached' | 'unavailable'; heading: string; body: string } | null;
 }): string {
   const place = opts.city ? `${opts.city} (${opts.zip})` : `ZIP ${opts.zip}`;
-  const scoreLine =
-    opts.score != null
-      ? `Safety score ${opts.score}/88${opts.grade ? ` · Grade ${opts.grade}` : ''}`
-      : 'Open the full report for the current safety score.';
+  const scoreLine = scoreHeadline(opts.score, opts.grade, opts.availability, false);
   const lines: string[] = [
     opts.subject,
     '',
     place,
     opts.system || 'Listed public water system',
     scoreLine,
-    '',
-    'KEY FINDINGS',
   ];
+  if (opts.availability) {
+    lines.push('');
+    lines.push(opts.availability.heading.toUpperCase());
+    lines.push(opts.availability.body);
+  }
+  lines.push('');
+  lines.push('KEY FINDINGS');
   if (opts.findings.length) {
     for (const f of opts.findings) {
       const vs = f.limitLabel ? `${f.valueLabel} vs ${f.limitLabel}` : f.valueLabel;

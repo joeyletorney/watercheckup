@@ -7,8 +7,11 @@ import { POST as subscribe } from '../app/api/newsletter/subscribe/route';
 import {
   buildReportEmail,
   buildReportEmailSubject,
+  CACHED_VIOLATION_WARNING,
+  HISTORICAL_VIOLATION_WARNING,
   matchedFilterPick,
   quizPageUrl,
+  reportEmailAvailabilityWarning,
   reportPageUrl,
   selectFlaggedFindings,
   type ReportEmailSnapshot,
@@ -17,9 +20,13 @@ import {
   markReportEmailSent,
   REPORT_EMAIL_FROM_DEFAULT,
   REPORT_EMAIL_FROM_NAME_DEFAULT,
+  REPORT_EMAIL_LOOKUP_TIMEOUT_MS,
   REPORT_EMAIL_REPLY_TO,
+  reportSnapshotFromLookupBody,
   sendZipReportEmail,
+  setReportEmailLookupTimeoutForTests,
   setReportSnapshotLoaderForTests,
+  withTimeout,
 } from '../lib/report-email-send';
 
 const root = process.cwd();
@@ -159,6 +166,75 @@ test('city HTML is escaped', () => {
   assert.match(subject, /Foo <script>/);
   assert.doesNotMatch(html, /<script>alert/);
   assert.match(html, /Foo &lt;script&gt;/);
+});
+
+test('historical and cached EPA fallbacks disclose in HTML and text and do not present a bare score', () => {
+  const historical: ReportEmailSnapshot = {
+    ...SAN_ANTONIO,
+    violationCoverage: 'unavailable',
+    summary: HISTORICAL_VIOLATION_WARNING,
+  };
+  const { html, text } = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '78205',
+    report: historical,
+  });
+  assert.match(html, /Historical records available; current compliance unverified/);
+  assert.match(html, /Current EPA violation records could not be loaded/);
+  assert.match(
+    html,
+    /Safety score 55\/88 · Grade C \(historical monitoring; current EPA violation records could not be verified\)/,
+  );
+  assert.match(text, /current EPA violation records could not be verified/);
+  assert.match(text, /Current EPA violation records could not be loaded/);
+
+  const cached = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '78205',
+    report: {
+      ...SAN_ANTONIO,
+      violationCoverage: 'cached',
+      summary: CACHED_VIOLATION_WARNING,
+    },
+  });
+  assert.match(cached.html, /Showing last successful EPA violation records/);
+  assert.match(cached.html, /using last successful EPA records; not a live compliance check/);
+  assert.match(cached.text, /A live refresh was unavailable/);
+
+  const live = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '78205',
+    report: { ...SAN_ANTONIO, violationCoverage: 'available' },
+  });
+  assert.doesNotMatch(live.html, /current compliance unverified/);
+  assert.doesNotMatch(live.html, /last successful EPA/);
+  assert.match(live.html, /Safety score 55\/88 · Grade C/);
+  assert.equal(reportEmailAvailabilityWarning({ violationCoverage: 'available' }), null);
+});
+
+test('lookup body keeps violationCoverage so the email can disclose historical fallbacks', () => {
+  const snap = reportSnapshotFromLookupBody('78205', {
+    city: 'San Antonio, TX',
+    score: 76,
+    grade: 'B',
+    summary: HISTORICAL_VIOLATION_WARNING,
+    violationCoverage: 'unavailable',
+    contaminants: [],
+  });
+  assert.equal(snap?.violationCoverage, 'unavailable');
+  assert.equal(snap?.score, 76);
+  assert.match(snap?.summary || '', /could not be loaded/);
+  assert.equal(reportSnapshotFromLookupBody('78205', { lookupError: 'down', score: 76 }), null);
+});
+
+test('withTimeout returns null when the work exceeds the budget', async () => {
+  assert.equal(await withTimeout(Promise.resolve('ok'), 50), 'ok');
+  assert.equal(await withTimeout(Promise.reject(new Error('nope')), 50), null);
+  const hang = new Promise<string>(() => {});
+  const started = Date.now();
+  assert.equal(await withTimeout(hang, 20), null);
+  assert.ok(Date.now() - started < 400);
+  assert.equal(REPORT_EMAIL_LOOKUP_TIMEOUT_MS, 8_000);
 });
 
 test('Waterdrop matched pick keeps ref=anbyjkqb and does not use Amazon', () => {
@@ -358,6 +434,76 @@ test('zip-report subscribe sends the report email, not the generic welcome, and 
   }
 });
 
+test('a hanging ZIP lookup times out and still sends the fallback report email', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.BREVO_API_KEY;
+  const smtpBodies: Record<string, unknown>[] = [];
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  setReportEmailLookupTimeoutForTests(25);
+  setReportSnapshotLoaderForTests(() => new Promise(() => {}));
+  globalThis.fetch = async (input, init) => {
+    if (String(input).includes('/smtp/email')) smtpBodies.push(JSON.parse(String(init?.body || '{}')));
+    return new Response(JSON.stringify({ messageId: 'abc' }), { status: 201 });
+  };
+  try {
+    const started = Date.now();
+    const result = await sendZipReportEmail({
+      apiKey: 'test-placeholder',
+      email: 'sa-lookup-timeout@example.com',
+      zip: '78205',
+      city: 'San Antonio, TX',
+    });
+    assert.equal(result, 'sent');
+    assert.ok(Date.now() - started < 1000, 'lookup timeout must not wait on the hanging EPA call');
+    assert.equal(smtpBodies.length, 1);
+    assert.match(String(smtpBodies[0]?.htmlContent), /could not attach the live snapshot/);
+    assert.match(String(smtpBodies[0]?.htmlContent), /\/results\/78205\?/);
+    assert.doesNotMatch(String(smtpBodies[0]?.htmlContent), /Clearly Filtered Pitcher/);
+  } finally {
+    setReportSnapshotLoaderForTests(null);
+    setReportEmailLookupTimeoutForTests(null);
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+  }
+});
+
+test('zip-report subscribe still succeeds when the ZIP lookup hangs past the timeout', async () => {
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.BREVO_API_KEY;
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  setReportEmailLookupTimeoutForTests(25);
+  setReportSnapshotLoaderForTests(() => new Promise(() => {}));
+  globalThis.fetch = async (input) => {
+    if (String(input).includes('/contacts')) return new Response('{}', { status: 200 });
+    if (String(input).includes('/smtp/email')) return new Response(JSON.stringify({ messageId: 'x' }), { status: 201 });
+    return new Response('{}', { status: 500 });
+  };
+  try {
+    const started = Date.now();
+    const res = await subscribe(new NextRequest('http://localhost/api/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'report-lookup-hang@example.com',
+        zip: '78205',
+        city: 'San Antonio, TX',
+        source: 'zip-report',
+      }),
+    }));
+    const body = await res.json();
+    assert.equal(res.status, 200, JSON.stringify(body));
+    assert.equal(body.success, true);
+    assert.ok(Date.now() - started < 2000);
+  } finally {
+    setReportSnapshotLoaderForTests(null);
+    setReportEmailLookupTimeoutForTests(null);
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+  }
+});
+
 test('report page copy is honest and subscribe no longer has the report-email TODO', () => {
   const results = readFileSync(join(root, 'app/results/[zip]/ResultsClient.tsx'), 'utf8');
   const subscribeSrc = readFileSync(join(root, 'app/api/newsletter/subscribe/route.ts'), 'utf8');
@@ -373,6 +519,9 @@ test('report page copy is honest and subscribe no longer has the report-email TO
   assert.match(sendSrc, /REPORT_EMAIL_FROM_NAME_DEFAULT = 'Joe The Water Pro'/);
   assert.match(sendSrc, /replyTo:/);
   assert.doesNotMatch(sendSrc, /hello@watercheckup\.com/);
+  assert.match(sendSrc, /REPORT_EMAIL_LOOKUP_TIMEOUT_MS = 8_000/);
+  assert.match(sendSrc, /withTimeout\(lookupWaterReport/);
+  assert.match(sendSrc, /violationCoverage/);
   const weekly = readFileSync(join(root, 'app/api/newsletter/weekly/route.ts'), 'utf8');
   assert.match(weekly, /buildWeeklyHtml/);
 });
