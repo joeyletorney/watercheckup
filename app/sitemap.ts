@@ -75,6 +75,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/pfas',         priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/lead',         priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/rankings',     priority: 0.9,  changeFreq: 'weekly'  as const },
+    { path: '/state-of-tap-water-2026', priority: 0.95, changeFreq: 'monthly' as const },
     { path: '/water-hardness', priority: 0.7, changeFreq: 'monthly' as const },
     { path: '/best-water-filter', priority: 0.86, changeFreq: 'weekly' as const },
   ].map(p => ({
