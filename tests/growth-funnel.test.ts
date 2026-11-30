@@ -77,9 +77,10 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
   assert.match(html, /Find the right filter in 60 seconds/);
   assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('📊 Report'));
   assert.ok(html.indexOf('Find the right filter in 60 seconds') < html.indexOf('📊 Report'));
-  assert.match(html, /Get my report \+ filter tips by email/);
-  assert.match(html, /do not email a copy of the full report yet/);
   assert.match(html, /Email me my report/);
+  assert.match(html, /email a summary of this ZIP/);
+  assert.doesNotMatch(html, /do not email a copy of the full report yet/);
+  assert.doesNotMatch(html, /Get my report \+ filter tips by email/);
   assert.doesNotMatch(html, /source=city/);
   assert.match(html, /quiz\?from=results&amp;zip=78205/);
   assert.match(html, /tag=watercheckup-20/);

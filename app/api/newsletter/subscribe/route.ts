@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
 import { sendGa4ServerEvent } from '@/lib/ga4-server';
+import { sendZipReportEmail } from '@/lib/report-email-send';
 import { getSiteNotifyEmail } from '@/lib/site-notify-email';
 import { tapScoreUrl } from '@/lib/simplelab-links';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const BREVO = 'https://api.brevo.com/v3';
+
+/** Report capture may load the cached ZIP snapshot before sending mail. */
+export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
   try {
@@ -150,11 +154,8 @@ export async function POST(req: NextRequest) {
     </div>
     </body></html>`;
 
-    // TODO(report-email): send a transactional copy of the ZIP report (city, score,
-    // top contaminants, quiz link). Not implemented — capture stores ZIP/CITY on the
-    // same Brevo list and the UI says we do not email the full report yet.
-
     const isReportCapture = normalizedSource === 'zip-report';
+    const zip5 = String(zip || '').replace(/\D/g, '').slice(0, 5);
     void sendGa4ServerEvent(isReportCapture ? 'report_email_signup' : 'newsletter_signup', {
       source: String(source || 'unknown').slice(0, 80),
       signup_source: String(source || 'unknown').slice(0, 80),
@@ -170,20 +171,29 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Welcome email is best-effort: the contact is already on the list. Failing the
+    // Mail is best-effort: the contact is already on the list. Failing the
     // HTTP response here used to skip the client-side newsletter_signup GA event.
     try {
-      await fetch(`${BREVO}/smtp/email`, {
-        method: 'POST',
-        headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sender: { name: senderName, email: senderEmail },
-          to: [{ email: email.trim() }],
-          bcc: [{ email: getSiteNotifyEmail() }],
-          subject: 'Welcome to the WaterCheckup weekly newsletter',
-          htmlContent: html,
-        }),
-      });
+      if (isReportCapture && /^\d{5}$/.test(zip5)) {
+        await sendZipReportEmail({
+          apiKey,
+          email: email.trim(),
+          zip: zip5,
+          city: typeof city === 'string' ? city : undefined,
+        });
+      } else {
+        await fetch(`${BREVO}/smtp/email`, {
+          method: 'POST',
+          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sender: { name: senderName, email: senderEmail },
+            to: [{ email: email.trim() }],
+            bcc: [{ email: getSiteNotifyEmail() }],
+            subject: 'Welcome to the WaterCheckup weekly newsletter',
+            htmlContent: html,
+          }),
+        });
+      }
     } catch {
       /* contact already saved */
     }
