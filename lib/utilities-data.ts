@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { USPS_STATE_NAMES } from "@/lib/us-state-names";
 
 export type UtilityCcrContent = {
   reportYear: number;
@@ -208,6 +209,22 @@ export function getUniqueUtilityStatesLowercase(): string[] {
     s.add(u.state.toLowerCase());
   }
   return Array.from(s).sort((a, b) => a.localeCompare(b, "en"));
+}
+
+const TERRITORY_CODES = new Set(["AS", "GU", "MP", "PR", "VI"]);
+
+/**
+ * State codes for the public sitemap. Uses the utilities-index meta when present
+ * (production build). Does not load the 400k-row catalog just to list states.
+ */
+export function getSitemapUtilityStateCodes(): string[] {
+  if (hasIndexShards()) {
+    return loadIndexMeta().states.map((s) => s.code.toLowerCase());
+  }
+  return Object.keys(USPS_STATE_NAMES)
+    .filter((code) => !TERRITORY_CODES.has(code))
+    .map((code) => code.toLowerCase())
+    .sort((a, b) => a.localeCompare(b, "en"));
 }
 
 export function getStateUtilityCount(stateLower: string): number {

@@ -21,6 +21,8 @@ import { withoutBrandSuffix } from "@/lib/serp-copy";
 import { cacheLife } from "next/cache";
 import { PLACE_TESTING_GUIDES } from "@/lib/place-water-testing";
 import { HowToTestYourWater } from "@/components/HowToTestYourWater";
+import { GetWaterTestedHere } from "@/components/GetWaterTestedHere";
+import { verifiedUtilityCcr } from "@/lib/official-reports";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
 import { amazonDpUrl } from "@/lib/amazon-affiliate";
@@ -271,6 +273,10 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           </h1>
           {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
 
+          {params.slug === "annapolis" ? (
+            <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
+          ) : null}
+
           <p style={{ fontSize: 15, color: "#cbd5e1", margin: "0 0 20px", lineHeight: 1.6 }}>
             {stLabel} · PWSID {u.pwsid}
             {u.primarySource ? ` · ${u.primarySource}` : ""}
@@ -503,7 +509,12 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           )}
         </div>
 
-        <UtilityCcrSection utilityName={u.name} isClaimed={u.isClaimed === true} ccr={u.ccr} />
+        <UtilityCcrSection
+          utilityName={u.name}
+          isClaimed={u.isClaimed === true}
+          ccr={u.ccr}
+          officialCcr={verifiedUtilityCcr(params.slug)}
+        />
 
         {PLACE_TESTING_GUIDES[params.slug] ? (
           <>

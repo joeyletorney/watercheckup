@@ -56,7 +56,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/water/gaithersburg': {
     title: 'Gaithersburg MD Water Quality & Testing (2026 Report)',
     description:
-      'Free Gaithersburg water quality report. Gaithersburg well water testing vs city, water testing Gaithersburg MD options, and filters for treatment.',
+      'Free Gaithersburg water quality report. Gaithersburg well water testing vs city: certified lab or mail-in. Water testing Gaithersburg MD options, filters.',
   },
   '/water/san-antonio': {
     title: 'San Antonio Water Quality: PFAS & Contamination 2026',
@@ -66,7 +66,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/water/baltimore': {
     title: 'Baltimore Water Testing: Free & Certified Options (2026)',
     description:
-      'City water testing in Baltimore MD: free ZIP snapshot, Ashburton Lab, Maryland certified labs, well vs city water, and cost ranges. Not a lab.',
+      'City water testing in Baltimore MD: certified lab or mail-in kit, Ashburton Lab, free ZIP snapshot. Not a lab; we do not sell tests.',
   },
   '/water/jersey-city': {
     title: 'Is Jersey City Tap Water Safe to Drink? 2026',
@@ -86,7 +86,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/utilities/md/annapolis': {
     title: 'Annapolis Well Water Testing: Certified Labs',
     description:
-      'Annapolis well water testing: city wells vs a private well, Maryland certified labs, costs, and a free ZIP report. WaterCheckup is not a lab.',
+      'Annapolis well water testing: certified lab or mail-in kit, city wells vs private well, Maryland labs. WaterCheckup is not a lab.',
   },
   '/utilities/md/maryland-city-anne-arundel-co': {
     title: 'City Water Testing Anne Arundel County (2026)',
@@ -152,6 +152,16 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
     title: 'Is Greensboro Townsend Water Safe? 2026 EPA Report',
     description:
       'Greensboro area public water system: violations snapshot, UCMR5 PFAS testing, population served & certified filter recommendations. Free report.',
+  },
+  '/well': {
+    title: 'How to Test Well Water: Certified Lab or Mail-In Kit',
+    description:
+      'Find an EPA-listed certified lab or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
+  },
+  '/blog/how-to-test-your-tap-water-mail-in-labs-explained': {
+    title: 'How to Test Tap Water: Certified Lab or Mail-In Kit',
+    description:
+      'Get a certified lab panel or a Tap Score mail-in kit. Filter-company free water testing is often a sales visit. We do not sell tests.',
   },
 };
 

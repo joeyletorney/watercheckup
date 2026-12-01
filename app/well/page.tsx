@@ -7,19 +7,22 @@ import { SIMPLELAB_WELL_TESTS_URL } from '@/lib/simplelab-links';
 import { isAmazonSearch } from '@/lib/product-availability';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
+import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 
 const HERO_IMAGE = '/lookingdownwell.jpg';
 const HERO_ALT = 'Looking down into a water well — private well water quality';
 
+const wellSerp = getCtrSerpOverride('/well')!;
+
 export const metadata: Metadata = {
-  title: 'Well Water Filter Guide 2026: Test First, Then Treat',
-  description:
-    'Private wells are not EPA-regulated. See common well contaminants — bacteria, arsenic, nitrates, iron, radon — and certified filters. Test before you treat.',
+  title: wellSerp.title,
+  description: wellSerp.description,
   alternates: { canonical: 'https://watercheckup.com/well' },
   openGraph: {
-    title: 'Well Water Filter Guide 2026: Test First, Then Treat',
-    description:
-      'Private wells are not EPA-regulated. See common well contaminants — bacteria, arsenic, nitrates, iron, radon — and certified filters. Test before you treat.',
+    title: wellSerp.title,
+    description: wellSerp.description,
     images: [{ url: 'https://watercheckup.com/api/og?city=Well+Water&score=&grade=&violations=', width: 1200, height: 630 }],
   },
 };
@@ -257,7 +260,7 @@ export default function WellWaterPage() {
               textShadow: '0 2px 12px rgba(0,0,0,0.4)',
             }}
           >
-            Well Water Quality Guide
+            How to test well water
           </h1>
           <p
             style={{
@@ -269,12 +272,14 @@ export default function WellWaterPage() {
               textShadow: '0 1px 8px rgba(0,0,0,0.35)',
             }}
           >
-            43 million Americans rely on private wells — is yours safe?
+            Certified lab or mail-in kit first — then match a filter to the result
           </p>
         </div>
       </section>
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px 100px' }}>
+
+        <GetWaterTestedHere variant="well" page="well" />
 
         <div className="well-intro-section" style={{ marginBottom: 96 }}>
           <Image
@@ -379,6 +384,7 @@ export default function WellWaterPage() {
           <span style={s.label}>TOP 5 WELL WATER FILTERS — EXPERT PICKS</span>
           <h2 style={s.h2}>The best certified filters for well water</h2>
           <p style={s.p}>Matched to the most common well water contaminants. All NSF certified. Waterdrop picks link to Waterdrop.com; other brands link to Amazon.</p>
+          <AffiliateDisclosure />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {PRODUCTS.map(p => (
               <div key={p.rank} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>

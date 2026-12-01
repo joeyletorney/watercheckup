@@ -6,16 +6,20 @@ import { SITE_ORIGIN } from '@/lib/site-url'
 import {
   CITY_FILTER_PAGE_LASTMOD,
   CITY_PAGE_LASTMOD,
+  CONTAMINANT_PAGE_LASTMOD,
   MD_UTILITY_GUIDE_LASTMOD,
   STATE_PAGE_LASTMOD,
+  TESTING_PAGE_LASTMOD,
+  UTILITIES_DATA_LASTMOD,
   staticPathLastmod,
 } from '@/lib/sitemap-dates'
 import { cityFilterPagePath, listCityFilterPageSlugs } from '@/lib/city-filter-pages'
+import { getSitemapUtilityParams, getSitemapUtilityStateCodes } from '@/lib/utilities-data'
+import { CONTAMINANT_HUB_LINKS } from '@/lib/contaminant-hub-links'
 
-/** Core + city + state + blog, plus a few MD utility pages that earn Search Console impressions.
+/** Core + city + state + blog, state utility indexes, and larger systems (sitemap-top.json).
  *  ZIP result pages stay out of the sitemap on purpose (~40K URLs, noindex).
- *  Bulk `/utilities/[state]/[slug]` system pages are not listed — only the three
- *  Maryland testing URLs that already earn impressions. */
+ *  Tiny systems are omitted; only the precomputed larger-system list is included. */
 
 export const dynamic = 'force-static'
 export const revalidate = 86400
@@ -78,6 +82,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/state-of-tap-water-2026', priority: 0.95, changeFreq: 'monthly' as const },
     { path: '/water-hardness', priority: 0.7, changeFreq: 'monthly' as const },
     { path: '/best-water-filter', priority: 0.86, changeFreq: 'weekly' as const },
+    { path: '/utilities',     priority: 0.7,  changeFreq: 'monthly' as const },
   ].map(p => ({
     url: `${base}${p.path}`,
     lastModified: staticPathLastmod(p.path),
@@ -119,17 +124,42 @@ function buildSitemap(): MetadataRoute.Sitemap {
     }
   })
 
+  const contaminantEntries = CONTAMINANT_HUB_LINKS.map((link) => ({
+    url: `${base}${link.href}`,
+    lastModified: CONTAMINANT_PAGE_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.78,
+  }))
+
+  const utilityStateEntries = getSitemapUtilityStateCodes().map((st) => ({
+    url: `${base}/utilities/${st}`,
+    lastModified: UTILITIES_DATA_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.55,
+  }))
+
+  const largeUtilityEntries = getSitemapUtilityParams().map((u) => ({
+    url: `${base}/utilities/${u.state}/${u.slug}`,
+    lastModified: UTILITIES_DATA_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.45,
+  }))
+
   const merged: MetadataRoute.Sitemap = [
     ...staticEntries,
     ...blogPostEntries,
     ...stateEntries,
     ...cityEntries,
     ...cityFilterEntries,
+    ...contaminantEntries,
+    ...utilityStateEntries,
+    ...largeUtilityEntries,
   ]
 
   const pinned: MetadataRoute.Sitemap = [
     { url: `${base}/water/san-antonio`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${base}/water/gaithersburg`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${base}/water/gaithersburg`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${base}/water/baltimore`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/water/houston`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/water/phoenix`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/water/sugar-land`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.95 },
@@ -140,7 +170,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { url: `${base}/blog/top-10-most-pfas-contaminated-cities`, lastModified: BLOG_POST_DATE_MODIFIED['top-10-most-pfas-contaminated-cities'], changeFrequency: 'weekly', priority: 0.92 },
     { url: `${base}/blog/san-antonio-water-quality`, lastModified: BLOG_POST_DATE_MODIFIED['san-antonio-water-quality'], changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/blog/pfas-in-san-antonio-water`, lastModified: BLOG_POST_DATE_MODIFIED['pfas-in-san-antonio-water'], changeFrequency: 'weekly', priority: 0.89 },
-    { url: `${base}/utilities/md/annapolis`, lastModified: MD_UTILITY_GUIDE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/utilities/md/annapolis`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/utilities/md/maryland-city-anne-arundel-co`, lastModified: MD_UTILITY_GUIDE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/utilities/md/town-of-chestertown`, lastModified: MD_UTILITY_GUIDE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/blog/best-water-filter-hard-water`, lastModified: BLOG_POST_DATE_MODIFIED['best-water-filter-hard-water'], changeFrequency: 'monthly', priority: 0.85 },

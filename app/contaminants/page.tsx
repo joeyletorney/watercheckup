@@ -1,8 +1,10 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
+import { CONTAMINANT_HUB_LINKS } from '@/lib/contaminant-hub-links';
 
 const HERO_IMAGE = '/watersplashingintoglass.jpg';
 const HERO_ALT = 'Water splashing into a glass — drinking water contaminants guide';
@@ -287,6 +289,35 @@ export default function ContaminantsPage() {
             What each contaminant is, where it comes from, what it does to your body, and exactly what removes it — based on data from 5 EPA databases and independent health research.
           </p>
         </div>
+
+        <section aria-labelledby="wc-contam-data-heading" style={{ marginBottom: 56 }}>
+          <h2 id="wc-contam-data-heading" style={{ fontSize: 20, fontWeight: 800, color: '#f1f5f9', margin: '0 0 8px' }}>
+            Nationwide monitoring data
+          </h2>
+          <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
+            These pages use packaged EPA files already in this repo — UCMR5 (April 2025 snapshot) and Lead and Copper
+            Rule 90th percentiles. We skip chemicals we cannot back with that data. Page updated Dec 2026.
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10 }}>
+            {CONTAMINANT_HUB_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                style={{
+                  display: 'block',
+                  padding: '14px 16px',
+                  background: '#0d2240',
+                  border: '1px solid #1a3a5c',
+                  borderRadius: 10,
+                  textDecoration: 'none',
+                }}
+              >
+                <div style={{ fontSize: 16, fontWeight: 800, color: '#67e8f9', marginBottom: 4 }}>{link.name}</div>
+                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5 }}>{link.blurb}</div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
         <div style={{ textAlign: 'center', marginBottom: 72 }}>
           <input

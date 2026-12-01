@@ -13,6 +13,7 @@ export const BLOG_UPDATED_DISPLAY: Record<string, string> = {
   '2026-11-03': 'Updated November 3, 2026',
   '2026-11-19': 'Updated November 19, 2026',
   '2026-11-21': 'Updated November 21, 2026',
+  '2026-12-01': 'Updated December 1, 2026',
 };
 
 /** slug → ISO dateModified (and visible Updated label). */
@@ -47,7 +48,7 @@ export const BLOG_POST_DATE_MODIFIED: Record<string, string> = {
   'best-whole-house-water-filter': '2026-11-01',
   'best-water-filter-for-lead-removal': '2026-11-01',
   'moving-to-new-city-water-quality-check': '2026-11-01',
-  'how-to-test-your-tap-water-mail-in-labs-explained': '2026-11-01',
+  'how-to-test-your-tap-water-mail-in-labs-explained': '2026-12-01',
   'top-10-cities-hardest-tap-water': '2026-11-01',
   'whole-house-water-filter-vs-under-sink-which-to-choose': '2026-11-01',
   'arsenic-in-well-water-epa-limit-and-treatment': '2026-11-01',

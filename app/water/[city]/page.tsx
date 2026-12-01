@@ -20,10 +20,10 @@ import { PRIORITY_CITY_H1, PRIORITY_CITY_SEO } from '@/lib/priority-city-seo';
 import { buildCityPageH1, citySeoDisplayName } from '@/lib/serp-copy';
 import { getPriorityCityIntroParagraphs } from '@/lib/priority-city-intros';
 import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
-import { AuthorByline } from '@/components/AuthorByline';
 import { CityDirectAnswer } from '@/components/CityDirectAnswer';
-import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
 import { CITY_PAGE_LASTMOD } from '@/lib/sitemap-dates';
+import { AuthorByline } from '@/components/AuthorByline';
+import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
 import { echoFacilityUrl, sdwisPublicReportUrl } from '@/lib/epa-data';
 import { OFFICIAL_LINKS } from '@/lib/water-data-meta';
 import { ArticleSchema } from '@/components/ArticleSchema';
@@ -69,6 +69,8 @@ import {
 } from '@/lib/city-water-testing';
 import { GAITHERSBURG_TREATMENT_SECTIONS, PLACE_TESTING_GUIDES } from '@/lib/place-water-testing';
 import { HowToTestYourWater } from '@/components/HowToTestYourWater';
+import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
+import { CityOfficialReport } from '@/components/CityOfficialReport';
 import { WellVsCityTesting } from '@/components/WellVsCityTesting';
 import { buildWellVsCityTestingGuide } from '@/lib/well-vs-city-testing';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
@@ -653,6 +655,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
 
           {slug === 'gaithersburg' && (
             <>
+              <GetWaterTestedHere variant="city" page="water-gaithersburg" maryland />
               <h2 style={{ fontSize: 20, fontWeight: 800, color: '#e2e8f0', margin: '0 0 18px', lineHeight: 1.3 }}>
                 Gaithersburg city and well water testing (WSSC Water)
               </h2>
@@ -684,6 +687,10 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 picks={conversionKind}
               />
             </>
+          )}
+
+          {slug === 'baltimore' && (
+            <GetWaterTestedHere variant="city" page="water-baltimore" maryland />
           )}
 
           {cd && getPriorityCityIntroParagraphs(slug) && <PriorityCityEditorial slug={slug} />}
@@ -1109,50 +1116,12 @@ export default async function CityPage(props: { params: Promise<{ city: string }
         </div>
         )}
 
-        {/* ── LEAD SERVICE LINE ── */}
-        <div style={{ marginBottom: 64, padding: '20px 22px', background: 'linear-gradient(135deg,#0a1e35,#071525)', border: '1px solid #1a3a5c', borderRadius: 14 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f59e0b', letterSpacing: 2, marginBottom: 10 }}>LEAD SERVICE LINE RISK</div>
-          <div style={{ fontSize: 17, fontWeight: 800, color: '#f1f5f9', marginBottom: 8 }}>Does your street have lead pipes?</div>
-          <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 22px' }}>
-            As of October 2024, all US public water systems must publish a public inventory of their lead service lines —
-            the pipes connecting the water main to your home. Even if your public water system water tests clean at the treatment plant,
-            lead can leach from these pipes into your tap. Homes built before 1986 are most at risk.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {(() => {
-              const custom = SERVICE_LINE_URLS[params.city];
-              const pwsid = cd?.pwsid;
-              return (
-                <>
-                  {custom && (
-                    <a href={custom.url} target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 9, textDecoration: 'none' }}>
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: '#fbbf24' }}>{custom.label} →</div>
-                        <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
-                          {custom.hasAddress ? 'Enter your address to check your exact service line material' : 'Lead pipe replacement info and local resources'}
-                        </div>
-                      </div>
-                    </a>
-                  )}
-                  {pwsid && (
-                    <a href={'https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/sdwis_fed_reports_public/service-line-inventory?pwsid=' + pwsid}
-                      target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 9, textDecoration: 'none' }}>
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: '#cbd5e1' }}>EPA Official Service Line Inventory →</div>
-                        <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>Federal LCRR inventory data for {cd?.system} · PWSID {pwsid}</div>
-                      </div>
-                    </a>
-                  )}
-                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4, lineHeight: 1.6 }}>
-                    💡 Homes built before 1986 may have lead solder or service lines. A filter certified NSF/ANSI 53 removes lead at the tap regardless of pipe material.
-                  </div>
-                </>
-              );
-            })()}
-          </div>
-        </div>
+        <CityOfficialReport
+          citySlug={slug}
+          systemName={cd?.system}
+          pwsid={cd?.pwsid}
+          serviceLine={SERVICE_LINE_URLS[params.city]}
+        />
 
         {slug === 'gaithersburg' && cd && (
           <NewsletterSignup
