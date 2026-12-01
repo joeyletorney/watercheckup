@@ -8,6 +8,7 @@ import { WaterSearch } from '@/components/WaterSearch';
 import { HomeStickyCta } from '@/components/HomeStickyCta';
 import { HOME_FAQS } from '@/lib/site-faq-schema';
 import { latestBlogLinks } from '@/lib/blog-hub-links';
+import { getEpaRecordsFreshnessLine, getPageUpdatedLine } from '@/lib/water-data-meta';
 
 /** Keep the homepage content on the server; only search, category selection and signup need browser code. */
 export default function HomeLanding() {
@@ -21,6 +22,7 @@ export default function HomeLanding() {
         <p>Check water quality by ZIP code — free water quality report, no signup.</p>
       </div>
       <WaterSearch autoFocusDesktop />
+      <p className="wc-home-data-date">{getEpaRecordsFreshnessLine()} · {getPageUpdatedLine()}</p>
       <Link href="/about/joe-letorney" className="wc-founder-intro wc-founder-intro--below-search">
         <Image src="/joe-letorney.jpeg" alt="" width={44} height={44} />
         <span><strong>Recommendations from a real Water Expert</strong><span>30 years in water treatment · Meet Joe →</span></span>

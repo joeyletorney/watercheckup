@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
-import { buildStateRankingRows, STATE_NAMES } from '@/lib/water-rankings';
+import { buildRankingsLeadStats, buildStateRankingRows } from '@/lib/water-rankings';
 import { buildWorstCitiesBySafetyScore } from '@/lib/city-rankings';
 import { SearchDemandCities } from '@/components/SearchDemandCities';
 import { RankingsTable } from './RankingsTable';
@@ -12,6 +12,8 @@ import { ConversionNextStep } from '@/components/ConversionNextStep';
 import { PriorityDiscoveryLinks } from '@/components/PriorityDiscoveryLinks';
 import { RankingRelatedLinks } from '@/components/RankingRelatedLinks';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { AuthorByline } from '@/components/AuthorByline';
+import { getDataUpdatedLine } from '@/lib/water-data-meta';
 
 const ctr = getCtrSerpOverride('/rankings');
 const rankingsTitle = ctr?.title ?? RANKINGS_SEO_TITLE;
@@ -33,13 +35,22 @@ export const metadata: Metadata = {
 
 const rankingsBreadcrumbLd = breadcrumbListJsonLd([
   { name: 'Home', path: '/' },
-  { name: 'Worst drinking water by city', path: '/rankings' },
+  { name: 'Worst tap water by state and city', path: '/rankings' },
 ]);
 
 export default function RankingsPage() {
   const { rows, statesWithGuidelinesConcern, worstCities } = buildStateRankingRows();
   const worstByScore = buildWorstCitiesBySafetyScore(20);
-  const trackedStates = rows.filter((r) => r.totalCities > 0).length;
+  const lead = buildRankingsLeadStats(rows, statesWithGuidelinesConcern);
+  const trackedStates = lead.trackedStates;
+  const worst10Lead = lead.worst10
+    .slice(0, 3)
+    .map((r) => {
+      const scoredLabel = r.scoredCities === 1 ? 'city page' : 'city pages';
+      return `${r.stateName} (${r.pctAtRisk}% of ${r.scoredCities} ${scoredLabel} with UCMR data)`;
+    })
+    .join('; ');
+  const dataUpdated = getDataUpdatedLine();
 
   return (
     <div style={{ minHeight: '100vh', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
@@ -58,15 +69,26 @@ export default function RankingsPage() {
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>
           NATIONAL COMPARISON · 50 STATES + DC
         </div>
-        <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.15, margin: '0 0 22px' }}>
-          Worst Drinking Water by City &amp; State (2026)
+        <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.15, margin: '0 0 12px' }}>
+          Worst Tap Water in the US by State and City (2026)
         </h1>
+        <AuthorByline />
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated}</p>
+        <p style={{ fontSize: 16, color: '#e2e8f0', lineHeight: 1.75, margin: '0 0 14px' }}>
+          In this dataset, {lead.statesWithGuidelinesConcern} of {lead.trackedStates} states with a WaterCheckup city
+          page have at least one tracked city over an EPA PFAS limit or with an MCL comparison flag.{' '}
+          {lead.citiesAtRisk} of {lead.totalTrackedCities} tracked cities are at risk. Highest at-risk shares include{' '}
+          {worst10Lead}. Several of those states have only 1–2 city pages, so that is a small sample.
+        </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
-          Compare the <strong style={{ color: '#e2e8f0' }}>worst drinking water by city</strong> and the best, state by
-          state. The table below defaults to best rank first — the lowest share of tracked cities with UCMR5 data flagged
-          over an EPA limit or an active PFAS MCL violation (same bar as our state and city reports). Sort any column to
-          reverse the view and see the worst drinking water cities first. States without a city guide yet appear at the
-          bottom.
+          Grades are based only on the city pages WaterCheckup tracks, not every water system in each state. States with
+          1–2 tracked cities ({lead.smallSampleStates} in this table) are a small sample.
+        </p>
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
+          Compare the <strong style={{ color: '#e2e8f0' }}>worst tap water by state and city</strong> in the table
+          below. It defaults to worst-first — the highest share of tracked cities with UCMR5 data flagged over an EPA
+          limit or an MCL comparison flag. Sort any column to reverse the view. States without a city guide yet appear
+          at the bottom.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 20px' }}>
           For a citable national snapshot — PFAS over 4 ppt, lead 90th percentiles, hardness, and Massachusetts
@@ -112,10 +134,47 @@ export default function RankingsPage() {
 
         <ConversionNextStep page="/rankings" headingId="wc-rankings-next-mid" />
 
+        <div
+          style={{
+            marginBottom: 28,
+            padding: '18px 22px',
+            background: '#071828',
+            border: '1px solid #1a3a5c',
+            borderRadius: 12,
+          }}
+        >
+          <div style={{ fontSize: 13, fontWeight: 700, color: '#f87171', letterSpacing: 1.5, marginBottom: 10 }}>
+            WORST 10 STATES IN THIS DATASET
+          </div>
+          <ol style={{ margin: 0, paddingLeft: 22, color: '#cbd5e1', fontSize: 14, lineHeight: 1.7 }}>
+            {lead.worst10.map((r) => (
+              <li key={r.stateAbbr}>
+                {r.totalCities > 0 ? (
+                  <Link prefetch href={`/water/state/${r.stateSlug}`} style={{ color: '#f1f5f9', fontWeight: 700 }}>
+                    {r.stateName}
+                  </Link>
+                ) : (
+                  r.stateName
+                )}
+                {' — '}
+                {r.pctAtRisk}% of {r.scoredCities} city {r.scoredCities === 1 ? 'page' : 'pages'} with UCMR
+                data ({r.citiesAtRisk} of {r.totalCities} tracked, grade {r.grade})
+              </li>
+            ))}
+          </ol>
+        </div>
+
         <div style={{ marginBottom: 14, fontSize: 13, color: '#a8b4c4' }}>
-          Click column headers to sort. Default: best rank (lowest % cities at risk) first.
+          Click column headers to sort. Default: worst first (highest % of UCMR-scored city pages at risk). RANK 1 is
+          the best grade in this table, so higher rank numbers appear first.
         </div>
         <RankingsTable rows={rows} />
+        <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.65, margin: '12px 0 0' }}>
+          *Cities safer counts only tracked cities with no UCMR5/MCL flag and a low concern profile. In this dataset
+          that count is 0 for every state — cities that are not at-risk but have medium or high concern, or that lack a
+          UCMR5 record, are not counted as safer. 0 does not mean every tracked city is at risk. Percent at risk uses
+          city pages with UCMR5 data as the denominator, not every tracked city and not every water system in the state.
+        </p>
 
         <div style={{ marginTop: 96 }}>
           <div

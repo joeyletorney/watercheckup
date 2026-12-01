@@ -21,6 +21,11 @@ import { buildCityPageH1, citySeoDisplayName } from '@/lib/serp-copy';
 import { getPriorityCityIntroParagraphs } from '@/lib/priority-city-intros';
 import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
 import { AuthorByline } from '@/components/AuthorByline';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
+import { CITY_PAGE_LASTMOD } from '@/lib/sitemap-dates';
+import { echoFacilityUrl, sdwisPublicReportUrl } from '@/lib/epa-data';
+import { OFFICIAL_LINKS } from '@/lib/water-data-meta';
 import { ArticleSchema } from '@/components/ArticleSchema';
 import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
@@ -568,7 +573,16 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const waterScore = cd ? computeCityWaterScore(cd, pfas) : null;
   const keyFinding = cd ? getCityKeyFinding(cd.urgency, cd.issues, pfas) : '';
 
+  const tapWaterSafeAnswer = buildTapWaterSafeFaqAnswer({
+    cityName: cd.name,
+    system: cd.system,
+    pwsid: pwsidResolved,
+    zip: cd.zip,
+    pfas,
+    waterProfile: cd.waterProfile,
+  });
   const faqSchema = buildFaqPageSchema([
+    { name: `Is ${cd.name} tap water safe to drink?`, text: tapWaterSafeAnswer },
     { name: `What does this ${cd.name} water report show?`, text: 'This report summarizes available historical supplier monitoring. It is not a household tap test or a determination of legal compliance. Confirm the supplier and review its current annual report.' },
     { name: `Does ${cd.name} water have PFAS?`, text: !pfas ? `There is no matching record for PWSID ${pwsidResolved} in this packaged snapshot; that gap does not establish detection or nondetection.` : `${pfas.compounds.length} compounds are listed in this historical snapshot for PWSID ${pwsidResolved}. Individual peaks do not determine compliance or describe current water at every tap.` },
     { name: 'How should I decide whether to test or filter?', text: 'Identify a documented concern. A certified laboratory can test your household tap or private well. For treatment, verify the exact model and cartridge’s certified reduction claims, capacity, and replacement interval.' },
@@ -612,6 +626,17 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               ?? buildCityPageH1(cd ? citySeoDisplayName(slug, cd.name) : cityName)}
           </h1>
 
+          {cd && (
+            <CityDirectAnswer
+              cityName={cd.name}
+              system={cd.system}
+              pwsid={pwsidResolved}
+              zip={cd.zip}
+              pfas={pfas}
+              waterProfile={cd.waterProfile}
+            />
+          )}
+
           {slug === 'gaithersburg' ? (
             <>
               <AuthorByline />
@@ -619,7 +644,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 headline={PRIORITY_CITY_H1.gaithersburg ?? 'Is Gaithersburg Tap Water Safe?'}
                 slug="gaithersburg"
                 datePublished="2026-01-01"
-                dateModified="2026-11-28"
+                dateModified={CITY_PAGE_LASTMOD}
               />
             </>
           ) : (
@@ -854,7 +879,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     cityName={cd.name}
                     stateCode={cd.state}
                     rows={contaminantRows}
-                    sourceNote="EPA UCMR5 PFAS plus utility/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
+                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Latest utility report rows are CCR/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
                   />
                 </>
               ) : null}
@@ -1045,6 +1070,19 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                   </div>
                 ))}
               </div>
+              <p style={{ fontSize: 13, color: '#94a3b8', margin: '14px 0 0', lineHeight: 1.6 }}>
+                <a href={sdwisPublicReportUrl(pwsid)} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  EPA SDWIS public report
+                </a>
+                {' · '}
+                <a href={echoFacilityUrl(pwsid)} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  EPA ECHO
+                </a>
+                {' · '}
+                <a href={OFFICIAL_LINKS.ccr} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  Consumer Confidence Report finder
+                </a>
+              </p>
             </div>
           </>
         ) : (

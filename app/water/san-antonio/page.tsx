@@ -20,6 +20,7 @@ import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { AdSenseSlot } from '@/components/AdSenseLoader';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -88,6 +89,14 @@ export default function SanAntonioWaterPage() {
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
           San Antonio Water Quality: Contamination, PFAS & Hardness
         </h1>
+        <CityDirectAnswer
+          cityName={CITIES['san-antonio'].name}
+          system={CITIES['san-antonio'].system}
+          pwsid={resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip)}
+          zip={CITIES['san-antonio'].zip}
+          pfas={getCityPfasData(resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip))}
+          waterProfile={CITIES['san-antonio'].waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <div
           style={{

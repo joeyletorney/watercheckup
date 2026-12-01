@@ -18,6 +18,7 @@ import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBloc
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -82,6 +83,14 @@ export default function HoustonWaterPage() {
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
           Is Houston Tap Water Safe?
         </h1>
+        <CityDirectAnswer
+          cityName={CITIES.houston.name}
+          system={CITIES.houston.system}
+          pwsid={resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip)}
+          zip={CITIES.houston.zip}
+          pfas={getCityPfasData(resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip))}
+          waterProfile={CITIES.houston.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>
           Houston Water · Trinity River / Lake Houston source · 2024–2026 data

@@ -28,8 +28,8 @@ function pfasRows(pfas: CityPfasSnapshot): ContaminantRow[] {
         limit: mcl,
         unit: 'ppt',
         severity,
-        note: 'EPA UCMR5 monitoring (2023–2025)',
-        source: 'EPA UCMR5',
+        note: 'Historical peak (UCMR)',
+        source: 'Historical peak (UCMR)',
         isPFAS: true,
         healthEffects:
           'For a documented PFAS concern, verify the exact filter model and cartridge’s certified PFAS reduction claims, capacity, and replacement interval. A standard number alone is not proof of every reduction claim.',
@@ -47,8 +47,8 @@ function hardnessRow(profile?: WaterProfile): ContaminantRow | null {
     limit: 150,
     unit: 'mg/L',
     severity,
-    note: profile?.source ? `From ${profile.source}` : 'CCR / utility average',
-    source: 'Consumer Confidence Report',
+    note: profile?.source ? `Latest utility report · ${profile.source}` : 'Latest utility report',
+    source: 'Latest utility report',
   };
 }
 

@@ -5,10 +5,11 @@ import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { StateRankingRowSerializable } from '@/lib/water-rankings';
 
-type SortKey = 'rank' | 'state' | 'grade' | 'atRisk' | 'safe' | 'worst';
+type SortKey = 'worstFirst' | 'rank' | 'state' | 'grade' | 'atRisk' | 'safe' | 'worst';
 
 const SORT_OPTIONS: { key: SortKey; label: string }[] = [
-  { key: 'rank', label: 'Rank' },
+  { key: 'worstFirst', label: 'Worst first' },
+  { key: 'rank', label: 'Best rank' },
   { key: 'state', label: 'State' },
   { key: 'grade', label: 'Grade' },
   { key: 'atRisk', label: 'Cities at risk' },
@@ -17,7 +18,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
 ];
 
 function defaultDir(key: SortKey): number {
-  return key === 'atRisk' || key === 'safe' ? -1 : 1;
+  return key === 'atRisk' || key === 'safe' || key === 'worstFirst' ? -1 : 1;
 }
 
 const thBase: CSSProperties = {
@@ -37,6 +38,10 @@ function compare(a: StateRankingRowSerializable, b: StateRankingRowSerializable,
   let va: string | number;
   let vb: string | number;
   switch (key) {
+    case 'worstFirst':
+      va = a.totalCities === 0 ? Number.NEGATIVE_INFINITY : a.pctAtRisk;
+      vb = b.totalCities === 0 ? Number.NEGATIVE_INFINITY : b.pctAtRisk;
+      break;
     case 'rank':
       va = a.rank;
       vb = b.rank;
@@ -80,8 +85,8 @@ function compare(a: StateRankingRowSerializable, b: StateRankingRowSerializable,
 }
 
 export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] }) {
-  const [sortKey, setSortKey] = useState<SortKey>('rank');
-  const [sortDir, setSortDir] = useState(1);
+  const [sortKey, setSortKey] = useState<SortKey>('worstFirst');
+  const [sortDir, setSortDir] = useState(-1);
 
   const sorted = useMemo(() => {
     const out = [...rows];
@@ -144,7 +149,7 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
             {header('STATE', 'state')}
             {header('GRADE', 'grade')}
             {header('CITIES AT RISK', 'atRisk')}
-            {header('CITIES SAFE', 'safe')}
+            {header('CITIES SAFER*', 'safe')}
             {header('WORST CONTAMINANT', 'worst')}
           </tr>
         </thead>

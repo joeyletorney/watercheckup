@@ -3,21 +3,57 @@ import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { CityRankingList } from '@/components/CityRankingList';
 import { RankingRelatedLinks } from '@/components/RankingRelatedLinks';
-import { buildBestCitiesBySafetyScore } from '@/lib/city-rankings';
+import { buildBestCitiesTieSummary } from '@/lib/city-rankings';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
-import { cacheLife } from 'next/cache'
+import { AuthorByline } from '@/components/AuthorByline';
+import { PageFaq } from '@/components/PageFaq';
+import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE } from '@/lib/serp-copy';
+import { getDataUpdatedLine } from '@/lib/water-data-meta';
+import { EPA_REFERENCE_LINKS } from '@/lib/epa-data';
 
 export const metadata: Metadata = {
-  title: '10 Best Cities for Tap Water Quality (2026 Safety Score)',
-  description:
-    'US cities with the highest Water Safety Scores on WaterCheckup — best composite grades from EPA UCMR5 and contaminant profiles among tracked metros.',
+  title: BEST_CITIES_SEO_TITLE,
+  description: BEST_CITIES_SEO_DESCRIPTION,
   alternates: { canonical: 'https://watercheckup.com/best-cities' },
+  openGraph: {
+    title: BEST_CITIES_SEO_TITLE,
+    description: BEST_CITIES_SEO_DESCRIPTION,
+  },
+  twitter: {
+    title: BEST_CITIES_SEO_TITLE,
+    description: BEST_CITIES_SEO_DESCRIPTION,
+  },
 };
 
 // // export const revalidate = 86400;
 
 export default async function BestCitiesPage() {
-  const cities = buildBestCitiesBySafetyScore(10);
+  const { topScore, tiedCount, examples, shown } = buildBestCitiesTieSummary(10);
+  const exampleList =
+    examples.length === 0
+      ? ''
+      : examples.length === 1
+        ? examples[0]
+        : examples.length === 2
+          ? `${examples[0]} and ${examples[1]}`
+          : `${examples[0]}, ${examples[1]}, and ${examples[2]}`;
+  const dataUpdated = getDataUpdatedLine();
+  const faqs = [
+    {
+      question: 'Which US city has the best tap water?',
+      answer: `No single city ranks alone in this dataset. ${tiedCount} tracked cities tie at the top Water Safety Score of ${topScore}/88, including ${exampleList}. Ties are listed together. Check your ZIP for your utility.`,
+    },
+    {
+      question: 'How do you score cities?',
+      answer:
+        'We use a 0–88 Water Safety Score from EPA UCMR5 PFAS monitoring and the contaminant profile on each city page. 88 is the best score in this index. It is not an EPA grade and not a test of your tap.',
+    },
+    {
+      question: "Is my city's water safe?",
+      answer:
+        'A high city score is a supplier-level snapshot, not a guarantee at your faucet. Plumbing can add lead after water leaves the plant. Enter your ZIP for a free report, then test your tap if you need an address-level answer.',
+    },
+  ];
 
   return (
     <div style={{ minHeight: '100vh', background: '#020918', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
@@ -28,9 +64,15 @@ export default async function BestCitiesPage() {
           <div style={{ fontSize: 13, fontWeight: 700, color: '#22d3ee', letterSpacing: 2, marginBottom: 10 }}>
             WATER SAFETY SCORE · 0–88
           </div>
-          <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-            10 best cities for tap water quality
+          <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 12px' }}>
+            Cities with the best tap water in the US (2026)
           </h1>
+          <AuthorByline />
+          <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated}</p>
+          <p style={{ fontSize: 16, color: '#e2e8f0', lineHeight: 1.8, margin: '0 0 14px' }}>
+            Several cities tie at the top score of {topScore}/88. {tiedCount} tracked cities share that score, including{' '}
+            {exampleList}. This page lists {shown.length} of those ties.
+          </p>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
             Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (88 =
             best possible — no municipal supply is perfect). &quot;Best&quot; here means fewer UCMR5 MCL flags and lighter
@@ -41,21 +83,33 @@ export default async function BestCitiesPage() {
             </Link>
             {' '}and the full{' '}
             <Link prefetch href="/rankings" style={{ color: '#22d3ee' }}>
-              best tap water by city rankings
+              worst tap water by state and city rankings
             </Link>
             .
           </p>
-          <p>Equal scores share a rank. Cities with the same score appear alphabetically. The concern label summarizes a topic in the city guide and may reflect information outside the score.</p>
+          <p style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.7, margin: '0 0 14px' }}>
+            Sources: EPA SDWIS and Consumer Confidence Reports, plus EPA UCMR5 monitoring, as used on WaterCheckup city
+            pages.{' '}
+            <a href={EPA_REFERENCE_LINKS.sdwisAbout} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9' }}>
+              EPA SDWIS
+            </a>
+            {' · '}
+            <a href={EPA_REFERENCE_LINKS.consumerConfidence} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9' }}>
+              EPA CCR
+            </a>
+          </p>
+          <p>Equal scores share a rank. Cities with the same score appear alphabetically. Notes summarize a topic in the city guide and may reflect information outside the score.</p>
           <ScoreGradeDisclaimer />
         </div>
 
         <CityRankingList
-          items={cities.map((c) => ({
-            rank: cities.findIndex(city => city.score === c.score) + 1,
+          items={shown.map((c) => ({
+            rank: 1,
+            rankLabel: 'Tied for #1',
             slug: c.slug,
             name: c.name,
             state: c.state,
-            subtitle: `${c.keyFinding} · ${c.population} residents`,
+            subtitle: `Notes: ${c.keyFinding} · ${c.population} residents`,
             badge: `Grade ${c.grade}`,
             badgeColor: c.gradeColor,
             rightLabel: `${c.score}/88`,
@@ -64,9 +118,11 @@ export default async function BestCitiesPage() {
           highlightTop={0}
         />
 
+        <PageFaq faqs={faqs} pageUrl="https://watercheckup.com/best-cities" />
+
         <RankingRelatedLinks
           links={[
-            { href: '/rankings', label: 'Best tap water by city', desc: '50-state table, best rank first' },
+            { href: '/rankings', label: 'Worst tap water by state and city', desc: '50-state table, worst first' },
             { href: '/worst-cities', label: 'Worst cities', desc: 'Lowest Water Safety Scores' },
             { href: '/water-hardness', label: 'Water hardness tool', desc: 'Hardness by ZIP and state' },
             { href: '/', label: 'Check your ZIP', desc: 'Your utility’s live EPA report' },

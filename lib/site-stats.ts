@@ -47,7 +47,7 @@ export const SITE_HERO_TAGLINE =
   'Free tap water report in seconds — Water Safety Score (0–88), PFAS, lead, hardness, and NSF filter picks for your ZIP.';
 
 export const SITE_HOME_META_DESCRIPTION =
-  'Check water quality by ZIP code. Free water quality report by ZIP code with PFAS, lead, and EPA data plus NSF filter picks. No signup.';
+  "Free water quality report by ZIP code. See your utility's EPA records for lead, PFAS, and violations. No signup. From a 30-year water treatment expert.";
 
 export const SITE_FOOTER_TAGLINE =
   'WaterCheckup — Free tap water reports by ZIP. Built by a real water expert, not a tech company.';

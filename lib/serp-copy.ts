@@ -163,12 +163,16 @@ export function buildStateSeoDescription(input: {
   return clipMeta(noChem, SERP_DESCRIPTION_MAX);
 }
 
-export const HOME_SEO_TITLE = 'Is My Tap Water Safe by ZIP Code? Free Report';
+export const HOME_SEO_TITLE = 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report';
 export const HOME_SEO_DESCRIPTION = SITE_HOME_META_DESCRIPTION;
 
-export const RANKINGS_SEO_TITLE = 'Worst Drinking Water by City & State (2026)';
+export const RANKINGS_SEO_TITLE = 'Worst Tap Water in the US by State and City (2026)';
 export const RANKINGS_SEO_DESCRIPTION =
-  'Worst drinking water by city and state in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.';
+  'See which states and cities have the worst tap water in 2026, based on EPA records. The list starts with the worst. Then check your ZIP for your utility.';
+
+export const BEST_CITIES_SEO_TITLE = 'Cities With the Best Tap Water in the US (2026)';
+export const BEST_CITIES_SEO_DESCRIPTION =
+  'See which US cities score highest for tap water in 2026, and how we ranked them. Ties are listed together. Check your own city by ZIP.';
 
 export const PFAS_SEO_TITLE = 'PFAS in Tap Water: EPA Limits & ZIP Check (2026)';
 export const PFAS_SEO_DESCRIPTION =
