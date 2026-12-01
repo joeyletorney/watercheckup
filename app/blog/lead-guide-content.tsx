@@ -15,7 +15,7 @@ type Row = {
 const ROWS: Row[] = [
   {
     product: 'Waterdrop G3P600 (under-sink RO)',
-    nsf53: 'Yes — NSF/ANSI 53 (NSF), with 42/58/372',
+    nsf53: 'Not listed — NSF/ANSI 42, 58, 372 per the manufacturer',
     pfas: 'NSF/ANSI 58 reverse osmosis',
     price: '~$539',
     yearly: 'Catalog ~$150/year',
@@ -179,8 +179,8 @@ export function LeadGuideArticle() {
       <h2>Best water filter certified to remove lead and PFAS</h2>
       <p>
         For lead plus PFAS, use a system with both a lead claim (NSF/ANSI 53 or IAPMO equivalent) and a PFAS-capable
-        listing — typically NSF/ANSI 58 reverse osmosis. Waterdrop G3P600 (NSF/ANSI 42, 58, 372 per the manufacturer) and AquaTru Classic (IAPMO
-        R&T to 42/53/58/372/401 on the Classic PDS) are the two current picks on this site that meet that split. Do not
+        listing — typically NSF/ANSI 58 reverse osmosis. AquaTru Classic (IAPMO
+        R&T to 42/53/58/372/401 on the Classic PDS) is the current pick on this site that meets that split. Waterdrop G3P600 is NSF/ANSI 42, 58, 372 per the manufacturer (NSF 58 for reverse osmosis); NSF 53 is not claimed here. Do not
         infer PFAS reduction from NSF/ANSI 372 or from a chlorine (42) claim. Public systems have until 2029 to meet the
         2024 PFAS MCLs; that deadline does not replace a tap filter in 2026.
       </p>

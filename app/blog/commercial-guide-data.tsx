@@ -77,7 +77,7 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
     title: 'Top-Rated Lead Filters (NSF 53) — Best Affordable Picks 2026',
     excerpt:
       'Top-rated NSF 53 lead and PFAS water filters — affordable 2026 picks, certified comparison, and buy links. G3P600 is the under-sink top pick.',
-    verdict: 'Top-rated pick for certified lead plus PFAS: Waterdrop G3P600 under-sink RO (NSF/ANSI 42, 58, and 372 per the manufacturer, about $539). Affordable lead-only starting points are ZeroWater 10-cup (about $23) and Brita Elite OB06. RO is not required for every lead concern.',
+    verdict: 'Top-rated under-sink RO pick: Waterdrop G3P600 (NSF/ANSI 42, 58, and 372 per the manufacturer, about $539). Affordable NSF 53 lead-only starting points are ZeroWater 10-cup (about $23) and Brita Elite OB06. RO is not required for every lead concern.',
     choices: [{
       merchant: { href: WATERDROP_G3P600_URL, label: 'Check price at Waterdrop →', brand: 'Waterdrop', sponsored: true },
       costSummary: 'About $539; catalog filter allowance about $150/year.',

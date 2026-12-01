@@ -159,7 +159,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The best filter for pregnant women'),
       React.createElement('p', { style: pStyle },
-        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFAS, nitrates, and DBPs in a single pass. Look for NSF 58 certification for PFAS removal and NSF 53 for lead. The Waterdrop G3P600 under-sink RO is about $539. Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
+        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFAS, nitrates, and DBPs in a single pass. Look for NSF 58 certification for PFAS removal and NSF 53 for lead. The Waterdrop G3P600 under-sink RO is about $539 (NSF/ANSI 42, 58, 372 per the manufacturer; NSF 53 is not claimed here). Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
       ),
       React.createElement('p', { style: pStyle },
         'For renters or those who cannot install under-sink systems, the AquaTru Classic countertop RO (~$475) requires no plumbing. Waterdrop K19-S is discontinued. A Clearly Filtered pitcher (~$110; NSF 42/372, lead figures from published lab tests) is another solid option if RO is not feasible. ZeroWater 10-cup is about $23 with NSF 42/53 lead listing.'

@@ -5,7 +5,7 @@ export const GUIDE_STARTING_POINTS: Record<string, { label: string; detail: stri
     { label: 'I want to reduce dissolved solids', detail: 'Compare ZeroWater and understand what the TDS meter measures.' },
   ],
   'best-water-filter-for-lead-removal': [
-    { label: 'I want the top-rated NSF 53 + PFAS pick', detail: 'Start with Waterdrop G3P600 under-sink RO.' },
+    { label: 'I want the under-sink RO / PFAS pick', detail: 'Start with Waterdrop G3P600 (NSF/ANSI 42, 58, 372 per the manufacturer).' },
     { label: 'I want an affordable pitcher', detail: 'Compare Brita Elite OB06 or ZeroWater with a specific lead-reduction claim.' },
     { label: 'I am considering countertop RO', detail: 'Review AquaTru Classic evidence, feed-water limits and ongoing costs.' },
   ],
