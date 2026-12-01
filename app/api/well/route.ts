@@ -169,7 +169,7 @@ const WELL_PRODUCTS = [
   {
     name: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: 90,
+    price: 110,
     rating: 4.7,
     reviews: 8200,
     cert: 'NSF/ANSI 42+372; broader reduction figures are published lab tests, not NSF listings',

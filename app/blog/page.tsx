@@ -267,7 +267,7 @@ const POST_BY_SLUG: Record<
   },
   'waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
-    excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+    excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy (~$539). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
     date: 'June 1, 2026',
     readTime: '8 min read',
     badge: 'Comparison',
@@ -275,7 +275,7 @@ const POST_BY_SLUG: Record<
   },
   'waterdrop-k19s-vs-aquatru-classic': {
     title: 'Waterdrop K19-S vs AquaTru Classic: Which Countertop RO Should You Buy?',
-    excerpt: 'K19-S is discontinued. AquaTru Classic (~$380) is the current plug-in countertop RO — certifications, tank size, and long-term filter costs compared.',
+    excerpt: 'K19-S is discontinued. AquaTru Classic (~$475) is the current plug-in countertop RO — certifications, tank size, and long-term filter costs compared.',
     date: 'June 1, 2026',
     readTime: '7 min read',
     badge: 'Comparison',
@@ -307,7 +307,7 @@ const POST_BY_SLUG: Record<
   },
   'best-under-sink-water-filter': {
     title: 'Best Under-Sink Water Filters 2026: What Actually Works',
-    excerpt: 'From $126 carbon filters to $399 RO systems — here\'s which under-sink filter you actually need based on what\'s in your water and which certifications matter.',
+    excerpt: 'From $126 carbon filters to $539 RO systems — here\'s which under-sink filter you actually need based on what\'s in your water and which certifications matter.',
     date: 'June 1, 2026',
     readTime: '10 min read',
     badge: 'Filters',

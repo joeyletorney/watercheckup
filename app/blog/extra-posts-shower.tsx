@@ -71,7 +71,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
         <p style={pStyle}>
           A shower filter is one of the cheapest water-treatment gadgets you can buy, which is why the marketing is
           loud. This guide is the opposite of that: what the media can do at shower flow, which disinfectant your
-          city actually uses, and which problems belong on a different piece of equipment. EPA PFAS MCLs (2024, compliance 2029) and the Lead and Copper Rule Improvements (lead service line replacement within 10 years) are drinking-water rules — they do not make a shower cartridge remove PFAS or lead. Current picks: AquaBliss SF100 about $28, AquaTru Shower about $104, Sonaki SUF-100v about $83.
+          city actually uses, and which problems belong on a different piece of equipment. EPA PFAS MCLs (2024, compliance 2029) and the Lead and Copper Rule Improvements (lead service line replacement within 10 years) are drinking-water rules — they do not make a shower cartridge remove PFAS or lead. Current picks: AquaBliss SF100 about $28, AquaTru Shower about $149, Sonaki SUF-100v about $83.
         </p>
 
         <ShowerGuideQuickPicks />
@@ -138,7 +138,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           shower conditions, not drinking-water health claims. AquaTru’s shower filter uses a copper-zinc alloy
           (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T
           certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim).
-          About $104 on Amazon or $149 from the brand. Cartridge life is about 90 days; the replacement is about
+          About $149 — check current price. Cartridge life is about 90 days; the replacement is about
           $39.95. It is not a softener.
         </p>
         <h3 style={h3Style}>Vitamin C for chloramine: Sonaki SUF-100v</h3>

@@ -32,7 +32,7 @@ const DEFAULT_PICKS: ConversionPick[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    reason: 'Tankless under-sink RO with NSF 42/53/58/372 listings.',
+    reason: 'Tankless under-sink RO with NSF/ANSI 42, 58, 372 per the manufacturer listings.',
     href: WATERDROP_G3P600_URL,
     destination: 'direct',
   },

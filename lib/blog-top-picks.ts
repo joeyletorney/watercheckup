@@ -86,9 +86,9 @@ export const TOP_LEAD: TopPickRow[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    price: '~$399',
+    price: '~$539',
     reason:
-      'Tankless under-sink RO — NSF 42/53/58/372. Removes 99%+ lead and PFAS; smart faucet TDS display.',
+      'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Removes 99%+ lead and PFAS; smart faucet TDS display.',
     link: WATERDROP_RO,
     amazon: '',
     badge: 'UNDER-SINK RO',
@@ -171,7 +171,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    price: '~$399',
+    price: '~$539',
     reason: 'Tankless under-sink RO — NSF 58. Removes 99%+ PFAS, lead, and arsenic; smart TDS faucet.',
     link: WATERDROP_RO,
     amazon: '',
@@ -225,7 +225,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'AquaTru Classic',
     brand: 'AquaTru',
-    price: '~$380',
+    price: '~$475',
     reason: 'Countertop NSF 42/53/58/401 — PFAS, nitrates, fluoride; no plumbing.',
     link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier',
     amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON}`,
@@ -243,7 +243,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$90',
+    price: '~$110',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
     link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
@@ -317,7 +317,7 @@ export const TOP_PITCHER: TopPickRow[] = [
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$90',
+    price: '~$110',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
     link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
@@ -384,7 +384,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
   {
     product: 'Waterdrop WHF3T-PG',
     brand: 'Waterdrop',
-    price: '~$270',
+    price: '~$370',
     reason: 'NSF/ANSI 372 (lead-free materials); chlorine reduction is manufacturer / third-party lab data. Transparent housings + pressure gauge.',
     link: 'https://www.waterdropfilter.com/products/whole-house-water-filter-for-tap-water-wd-whf3t-pg?ref=anbyjkqb',
     amazon: '',
@@ -406,9 +406,9 @@ export const TOP_SHOWER: TopPickRow[] = [
   {
     product: 'AquaTru Shower Filter',
     brand: 'AquaTru',
-    price: '~$104',
+    price: '~$149',
     reason:
-      'Copper-zinc alloy (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim). About $104 on Amazon or $149 from the brand. Cartridge about 90 days; replacement about $39.95. Not a softener.',
+      'Copper-zinc alloy (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim). About $149 — check current price. Cartridge about 90 days; replacement about $39.95. Not a softener.',
     link: 'https://aquatru.com/products/aquatru-shower',
     amazon: `https://www.amazon.com/dp/B0FLHFTGYD?tag=${AMAZON}`,
     badge: 'IAPMO NSF 177',
@@ -603,7 +603,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Clearly Filtered 10-Cup Pitcher',
       brand: 'Clearly Filtered',
-      price: '~$90',
+      price: '~$110',
       reason:
         'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
       link: amazonDpUrl('B0DFC22BHT'),
@@ -615,7 +615,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'APEC ROES-50',
       brand: 'APEC',
-      price: '~$145',
+      price: '~$180',
       reason:
         '5-stage under-sink RO with tank. NSF/ANSI 58 and 372 on the current Amazon listing. Budget workhorse from this guide.',
       link: `https://www.amazon.com/dp/B00I0ZGOZM?tag=${AMAZON}`,
@@ -625,9 +625,9 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$399',
+      price: '~$539',
       reason:
-        'Tankless under-sink RO — NSF 42/53/58/372. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
+        'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
       link: WATERDROP_RO,
       amazon: '',
       badge: 'BEST OVERALL',
@@ -635,7 +635,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'AquaTru Classic Countertop RO',
       brand: 'AquaTru',
-      price: '~$380',
+      price: '~$475',
       reason: 'Countertop NSF 42/53/58/401 — no plumbing. No-install RO for renters from this guide.',
       link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier',
       amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON}`,
@@ -656,7 +656,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$399',
+      price: '~$539',
       reason:
         'Add under-sink NSF 58 RO when the city report lists PFAS, nitrate, fluoride, or high TDS. Fridge cartridges are not RO.',
       link: WATERDROP_RO,
@@ -697,9 +697,9 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$399',
+      price: '~$539',
       reason:
-        'Tankless under-sink RO — NSF 42/53/58/372. Best overall when PFAS, lead, or dissolved solids are the concern.',
+        'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Best overall when PFAS, lead, or dissolved solids are the concern.',
       link: WATERDROP_RO,
       amazon: '',
       badge: 'BEST OVERALL',

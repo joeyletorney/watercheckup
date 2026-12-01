@@ -73,13 +73,16 @@ test('every catalog card has a real destination after brand routing', () => {
   }
 });
 
-test('catalog prices and names match the November 2026 product audit', () => {
-  assert.equal(PRODUCTS.find(p => p.id === 47)?.price, 399);
+test('catalog prices and names match the December 2026 product audit', () => {
+  assert.equal(PRODUCTS.find(p => p.id === 47)?.price, 539);
+  assert.deepEqual(PRODUCTS.find(p => p.id === 47)?.cert, ['NSF/ANSI 42', 'NSF/ANSI 58', 'NSF/ANSI 372']);
   assert.equal(PRODUCTS.find(p => p.id === 10)?.price, 23);
-  assert.equal(PRODUCTS.find(p => p.id === 31)?.price, 380);
+  assert.equal(PRODUCTS.find(p => p.id === 31)?.price, 475);
   assert.equal(PRODUCTS.find(p => p.id === 13)?.price, 60);
   assert.equal(PRODUCTS.find(p => p.id === 20)?.name, 'AquaBliss SF100 Daily Revitalize');
+  assert.equal(PRODUCTS.find(p => p.id === 9)?.price, 110);
   assert.deepEqual(PRODUCTS.find(p => p.id === 9)?.cert, ['NSF/ANSI 42', 'NSF/ANSI 372']);
+  assert.equal(PRODUCTS.find(p => p.id === 34)?.price, 370);
   assert.deepEqual(PRODUCTS.find(p => p.id === 34)?.cert, ['NSF/ANSI 372']);
   assert.equal(PRODUCTS.find(p => p.id === 37)?.cert?.includes('NSF/ANSI 55 Class B'), false);
 });

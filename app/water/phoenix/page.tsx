@@ -29,7 +29,7 @@ const FILTERS = [
   {
     name: 'Clearly Filtered Pitcher',
     badge: 'BEST BUDGET PICK',
-    price: '~$90',
+    price: '~$110',
     why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
     link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
     best: true,
@@ -37,8 +37,8 @@ const FILTERS = [
   {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR PHOENIX',
-    price: '~$399',
-    why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF 42/53/58 certified.",
+    price: '~$539',
+    why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF/ANSI 42, 58, 372 per the manufacturer.",
     link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },

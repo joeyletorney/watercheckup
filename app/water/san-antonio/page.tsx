@@ -33,7 +33,7 @@ const FILTER_PICKS = [
   {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR SA WATER',
-    price: '~$399',
+    price: '~$539',
     why: 'Removes 99%+ PFAS, radium, arsenic, sodium, and hardness minerals. NSF 58 certified. Tankless design fits under most SA kitchen sinks. Handles the full SA contaminant profile.',
     directLink: WATERDROP_G3P600_URL,
     best: true,
@@ -49,7 +49,7 @@ const FILTER_PICKS = [
   {
     name: 'Clearly Filtered Pitcher',
     badge: 'BEST NO-INSTALL OPTION',
-    price: '~$90',
+    price: '~$110',
     why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, radium, and arsenic figures are published lab tests, not NSF listings. Best no-install option for renters in San Antonio.',
     dp: 'B0DFC22BHT',
     best: false,

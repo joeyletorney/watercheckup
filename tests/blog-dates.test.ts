@@ -85,5 +85,5 @@ test('hard-water standalone page visible date matches Oct 3 mix and JSON-LD', ()
   const source = readFileSync(join(process.cwd(), 'app/blog/best-water-filter-hard-water/page.tsx'), 'utf8');
   assert.match(source, /Updated October 3, 2026/);
   assert.match(source, /dateModified: DATE_MODIFIED/);
-  assert.match(source, /AquaTru Classic about \$380/);
+  assert.match(source, /AquaTru Classic about \$475/);
 });

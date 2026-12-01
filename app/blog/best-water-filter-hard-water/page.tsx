@@ -70,7 +70,7 @@ export default function BestFilterHardWaterPage() {
         dissolved solids at one tap. Softeners exchange calcium and magnesium throughout the house. Conditioners aim to
         reduce scale without removing hardness ions. Pick by the job, not the search phrase.
       </p>
-      <p style={{ fontSize: 13 }}>Updated October 3, 2026 · Official source review · Some site links may be affiliate links. Softener kits are check-current-price; drinking-water RO (AquaTru Classic about $380) does not soften showers.</p>
+      <p style={{ fontSize: 13 }}>Updated October 3, 2026 · Official source review · Some site links may be affiliate links. Softener kits are check-current-price; drinking-water RO (AquaTru Classic about $475) does not soften showers.</p>
       <BlogCommercialComparison slug={SLUG} />
       <CommercialGuideArticle slug={SLUG} />
       <PageFaq faqs={HARD_WATER_FAQS} pageUrl={`https://watercheckup.com/blog/${SLUG}`} />

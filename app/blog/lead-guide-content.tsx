@@ -17,14 +17,14 @@ const ROWS: Row[] = [
     product: 'Waterdrop G3P600 (under-sink RO)',
     nsf53: 'Yes — NSF/ANSI 53 (NSF), with 42/58/372',
     pfas: 'NSF/ANSI 58 reverse osmosis',
-    price: '~$399',
+    price: '~$539',
     yearly: 'Catalog ~$150/year',
   },
   {
     product: 'AquaTru Classic (countertop RO)',
     nsf53: 'Yes — IAPMO R&T to NSF/ANSI 53 (plus 42/58/372/401)',
     pfas: 'NSF/ANSI 58; NSF/ANSI 401 on the Classic PDS',
-    price: '~$380',
+    price: '~$475',
     yearly: '$129.83/year (official filter math)',
   },
   {
@@ -94,10 +94,10 @@ export function LeadGuideTopPick() {
         QUICK ANSWER · TOP-RATED NSF 53 LEAD AND PFAS PICK
       </p>
       <p style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
-        Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 53 and 58).
+        Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 58; 42 and 372 per the manufacturer).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
-        Catalog snapshot: ZeroWater about $23; G3P600 about $399 with a catalog filter allowance about $150/year.
+        Catalog snapshot: ZeroWater about $23; G3P600 about $539 with a catalog filter allowance about $150/year.
         Brita Elite OB06 in a compatible pitcher is the other budget NSF 53 route. A standard 372 “lead-free materials”
         mark is not lead removal. We did not laboratory-test these products; claims below are from NSF/IAPMO/WQA-style
         listings or the manufacturer’s current sheet as cited in this guide.
@@ -179,7 +179,7 @@ export function LeadGuideArticle() {
       <h2>Best water filter certified to remove lead and PFAS</h2>
       <p>
         For lead plus PFAS, use a system with both a lead claim (NSF/ANSI 53 or IAPMO equivalent) and a PFAS-capable
-        listing — typically NSF/ANSI 58 reverse osmosis. Waterdrop G3P600 (NSF 42/53/58/372) and AquaTru Classic (IAPMO
+        listing — typically NSF/ANSI 58 reverse osmosis. Waterdrop G3P600 (NSF/ANSI 42, 58, 372 per the manufacturer) and AquaTru Classic (IAPMO
         R&T to 42/53/58/372/401 on the Classic PDS) are the two current picks on this site that meet that split. Do not
         infer PFAS reduction from NSF/ANSI 372 or from a chlorine (42) claim. Public systems have until 2029 to meet the
         2024 PFAS MCLs; that deadline does not replace a tap filter in 2026.
@@ -187,9 +187,9 @@ export function LeadGuideArticle() {
 
       <h2>Best water filter for lead and chlorine</h2>
       <p>
-        Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. Products in the table that carry both include G3P600, AquaTru
+        Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. Products in the table that carry both include AquaTru
         Classic, Frizzlife SK99-NEW (IAPMO 42/53), Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name
-        42 and 53. A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city systems) is a
+        42 and 53. G3P600 is NSF/ANSI 42, 58, and 372 per the manufacturer. A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city systems) is a
         separate 42 claim — check the sheet.
       </p>
 

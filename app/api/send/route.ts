@@ -73,8 +73,8 @@ export async function POST(req: NextRequest) {
 
     const products = [
       { name: 'iSpring RCC7AK', price: '$190', cert: 'NSF/ANSI 58', removes: 'Lead >98.9%, PFAS >96%, Fluoride >97%', asin: 'B005LJ8EXU' },
-      { name: 'APEC ROES-50',   price: '$145', cert: 'WQA Gold Seal', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM' },
-      { name: 'Waterdrop G3P600', price: '$399', cert: 'NSF 42+53+58+372', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
+      { name: 'APEC ROES-50',   price: '~$180', cert: 'NSF/ANSI 372 & 58', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM' },
+      { name: 'Waterdrop G3P600', price: '~$539', cert: 'NSF/ANSI 42, 58, 372 per the manufacturer', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
     ];
 
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8">

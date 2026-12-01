@@ -85,7 +85,7 @@ test('shower filter SERP copy and affiliate picks keep tracking fields', () => {
   assert.doesNotMatch(aquaBliss.reason, /no vitamin C|without vitamin C/i);
   assert.equal(new URL(aquaBliss.amazon).pathname, '/dp/B01MUBU0YC');
 
-  assert.equal(aquaTru.price, '~$104');
+  assert.equal(aquaTru.price, '~$149');
   assert.equal(aquaTru.badge, 'IAPMO NSF 177');
   assert.match(
     aquaTru.reason,
