@@ -1,0 +1,156 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { test } from 'node:test';
+import { CITIES } from '../app/water/[city]/cities-data';
+import { CityFAQ } from '../components/CityFAQ';
+import { buildBestCitiesTieSummary } from '../lib/city-rankings';
+import { buildCityDirectAnswer, buildTapWaterSafeFaqAnswer } from '../lib/city-short-answer';
+import { resolveCityPwsid } from '../lib/city-pwsid';
+import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE, HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, RANKINGS_SEO_DESCRIPTION, RANKINGS_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
+import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { getCityPfasData } from '../lib/ucmr5-city-pfas';
+import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getSdwisCatalogMonthYear } from '../lib/water-data-meta';
+import { buildRankingsLeadStats, buildStateRankingRows } from '../lib/water-rankings';
+import { listCityFilterPageSlugs } from '../lib/city-filter-pages';
+import { jerseyCityFAQs } from '../lib/faq-jersey-city';
+import sitemap from '../app/sitemap';
+
+const root = process.cwd();
+
+function source(rel: string) {
+  return readFileSync(join(root, rel), 'utf8');
+}
+
+test('Dec 2026 SERP copy matches approved titles and stays within limits', () => {
+  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State and City (2026)');
+  assert.equal(CTR_SERP_OVERRIDES['/rankings'].title, RANKINGS_SEO_TITLE);
+  assert.ok(RANKINGS_SEO_TITLE.length <= SERP_TITLE_MAX);
+  assert.ok(RANKINGS_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
+  assert.match(RANKINGS_SEO_DESCRIPTION, /list starts with the worst/i);
+
+  assert.equal(BEST_CITIES_SEO_TITLE, 'Cities With the Best Tap Water in the US (2026)');
+  assert.ok(BEST_CITIES_SEO_TITLE.length <= SERP_TITLE_MAX);
+  assert.ok(BEST_CITIES_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
+  assert.match(BEST_CITIES_SEO_DESCRIPTION, /Ties are listed together/);
+
+  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report');
+  assert.ok(HOME_SEO_TITLE.length <= SERP_TITLE_MAX);
+  assert.equal(
+    HOME_SEO_DESCRIPTION,
+    "Free water quality report by ZIP code. See your utility's EPA records for lead, PFAS, and violations. No signup. From a 30-year water treatment expert.",
+  );
+  assert.ok(HOME_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
+});
+
+test('rankings default to worst-first and compute the short answer from existing rows', () => {
+  const table = source('app/rankings/RankingsTable.tsx');
+  assert.match(table, /useState<SortKey>\('worstFirst'\)/);
+  assert.match(table, /useState\(-1\)/);
+
+  const page = source('app/rankings/page.tsx');
+  assert.match(page, /Worst Tap Water in the US by State and City \(2026\)/);
+  assert.match(page, /AuthorByline/);
+  assert.match(page, /WORST 10 STATES IN THIS DATASET/);
+  assert.match(page, /href="\/state-of-tap-water-2026"/);
+  assert.match(page, /Grades are based only on the city pages WaterCheckup tracks/);
+  assert.match(source('app/rankings/RankingsTable.tsx'), /CITIES SAFER/);
+
+  const { rows, statesWithGuidelinesConcern } = buildStateRankingRows();
+  const lead = buildRankingsLeadStats(rows, statesWithGuidelinesConcern);
+  assert.equal(lead.trackedStates, rows.filter((r) => r.totalCities > 0).length);
+  assert.equal(lead.worst10.length, 10);
+  assert.ok(lead.worst10[0]!.pctAtRisk >= lead.worst10[9]!.pctAtRisk);
+  assert.ok(lead.smallSampleStates > 0);
+  assert.equal(lead.worst10.every((r) => r.grade !== '—'), true);
+  assert.match(page, /city pages with UCMR5 data as the denominator/);
+  const connecticut = lead.worst10.find((r) => r.stateAbbr === 'CT');
+  if (connecticut) {
+    assert.equal(connecticut.citiesAtRisk, 1);
+    assert.equal(connecticut.totalCities, 2);
+    assert.equal(connecticut.scoredCities, 1);
+    assert.equal(connecticut.pctAtRisk, 100);
+  }
+});
+
+test('best-cities page names the 88/88 tie instead of ten separate #1 labels', () => {
+  const summary = buildBestCitiesTieSummary(10);
+  assert.equal(summary.topScore, 88);
+  assert.ok(summary.tiedCount > 10);
+  assert.equal(summary.shown.length, 10);
+  assert.equal(summary.shown.every((row) => row.score === 88), true);
+  assert.ok(summary.examples.includes('Albuquerque'));
+
+  const page = source('app/best-cities/page.tsx');
+  assert.match(page, /Tied for #1/);
+  assert.match(page, /Notes:/);
+  assert.match(page, /Which US city has the best tap water\?/);
+  assert.match(page, /AuthorByline/);
+  assert.match(page, /FAQPage|PageFaq/);
+  assert.doesNotMatch(page, /10 Best Cities for Tap Water Quality/);
+});
+
+test('homepage keeps the H1 and shows the real EPA records freshness line', () => {
+  assert.equal(getSdwisCatalogMonthYear(), 'May 2026');
+  assert.equal(getEpaRecordsFreshnessLine(), 'EPA records through April 2025, checked May 2026');
+  assert.equal(getDataUpdatedLine(), 'Updated April 2025');
+
+  const home = source('app/HomeLanding.tsx');
+  assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
+  assert.match(home, /getEpaRecordsFreshnessLine/);
+  assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
+});
+
+test('city short answers are data-driven and do not use unverified Jersey City 2025 CCR figures', () => {
+  const slug = 'jersey-city';
+  const city = CITIES[slug];
+  const pwsid = resolveCityPwsid(slug, city.pwsid, city.zip);
+  const pfas = getCityPfasData(pwsid);
+  const answer = buildCityDirectAnswer({
+    cityName: city.name,
+    system: city.system,
+    pwsid,
+    zip: city.zip,
+    pfas,
+    waterProfile: city.waterProfile,
+  });
+  assert.match(answer.paragraph, /surface water/i);
+  assert.match(answer.paragraph, /historical peak \(UCMR/i);
+  assert.match(answer.paragraph, /PFOA 9\.2 ppt/);
+  assert.match(answer.paragraph, /PFOS 7\.7 ppt/);
+  assert.match(answer.paragraph, /Utility report average/);
+  assert.match(answer.caveat, /test your tap/i);
+  assert.match(answer.sdwisUrl, /NJ0906001/);
+  assert.match(answer.echoUrl, /echo\.epa\.gov/);
+  assert.doesNotMatch(answer.paragraph, /Boonton|Split Rock|5\.6 ppb|4\.4 ppt|5\.1 ppt/);
+
+  const faq = buildTapWaterSafeFaqAnswer({
+    cityName: city.name,
+    system: city.system,
+    pwsid,
+    zip: city.zip,
+    pfas,
+    waterProfile: city.waterProfile,
+  });
+  assert.doesNotMatch(faq, /This historical report cannot verify/);
+  assert.match(faq, /test your tap/i);
+
+  const html = renderToStaticMarkup(createElement(CityFAQ, { slug, faqs: jerseyCityFAQs }));
+  assert.doesNotMatch(html, /This historical report cannot verify/);
+  assert.match(html, /PFOA 9\.2 ppt/);
+});
+
+test('city template and filter-page count stay intact', () => {
+  const cityPage = source('app/water/[city]/page.tsx');
+  assert.match(cityPage, /CityDirectAnswer/);
+  assert.match(cityPage, /Historical peak \(UCMR\)/);
+  assert.match(cityPage, /sdwisPublicReportUrl/);
+  assert.equal(listCityFilterPageSlugs().length, 144);
+
+  const map = sitemap();
+  const filterUrls = map.filter((row) => row.url.includes('/best-water-filter/'));
+  assert.equal(filterUrls.length, 144);
+  assert.ok(map.some((row) => row.url.endsWith('/water/jersey-city')));
+});

@@ -66,7 +66,7 @@ test('Gaithersburg testing copy links WSSC CCR and the MDE certified lab list', 
   assert.match(testing, /municipal water testing in Gaithersburg/i);
   assert.match(testing, /Maryland Department of the Environment/);
   assert.match(testing, /240-777-0311/);
-  assert.match(cityPage, /dateModified="2026-11-28"/);
+  assert.match(cityPage, /dateModified=\{CITY_PAGE_LASTMOD\}/);
   assert.match(cityPage, /GAITHERSBURG_TREATMENT_SECTIONS/);
 
   assert.equal(WSSC_WATER_QUALITY_REPORT_URL, 'https://www.wsscwater.com/waterquality');
@@ -85,11 +85,11 @@ test('Gaithersburg testing copy links WSSC CCR and the MDE certified lab list', 
 });
 
 test('homepage ZIP-code SERP copy and FAQ schema match GSC queries', () => {
-  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Report');
+  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report');
   assert.match(HOME_SEO_TITLE, /tap water safe by ZIP code/i);
   assert.ok(HOME_SEO_TITLE.length <= SERP_TITLE_MAX);
-  assert.match(HOME_SEO_DESCRIPTION, /check water quality by ZIP code/i);
   assert.match(HOME_SEO_DESCRIPTION, /water quality report by ZIP code/i);
+  assert.match(HOME_SEO_DESCRIPTION, /no signup/i);
   assert.ok(HOME_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
 
   const home = readFileSync(join(process.cwd(), 'app/HomeLanding.tsx'), 'utf8');
@@ -105,6 +105,7 @@ test('homepage ZIP-code SERP copy and FAQ schema match GSC queries', () => {
   assert.equal(SITE_FAQ_SCHEMA['@type'], 'FAQPage');
   assert.equal(SITE_FAQ_SCHEMA.mainEntity.length, HOME_FAQS.length);
   assert.match(home, /Free water quality report by ZIP code/);
+  assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /href="\/rankings"/);
   assert.match(home, /href="\/worst-cities"/);
   assert.match(home, /Popular guides/);
@@ -184,7 +185,7 @@ test('hard-water guide uses filter phrases and distinguishes softeners', () => {
 test('rankings lists cities with descriptive tap-water-report anchors', () => {
   const source = readFileSync(join(process.cwd(), 'app/rankings/page.tsx'), 'utf8');
   assert.match(source, /tap water quality report/);
-  assert.match(source, /Worst Drinking Water by City/);
+  assert.match(source, /Worst Tap Water in the US by State and City/);
   assert.match(source, /href="\/worst-cities"/);
   assert.match(source, /href="\/best-cities"/);
   const demand = readFileSync(join(process.cwd(), 'components/SearchDemandCities.tsx'), 'utf8');

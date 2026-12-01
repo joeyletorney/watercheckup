@@ -13,7 +13,7 @@ import {
   waterStateAbbrRedirects,
 } from '../lib/legacy-water-redirects';
 import { CITIES } from '../app/water/[city]/cities-data';
-import { STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
+import { CITY_PAGE_LASTMOD, STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
 import { shouldIndexUtility, shouldIndexUtilityDirectoryPage } from '../lib/utility-indexability';
 import nextConfig from '../next.config';
 import { loadUtilitiesPayload } from '../lib/utilities-data';
@@ -104,7 +104,7 @@ test('sitemap lastmod is a real content date, not Date.now, and omits bulk utili
   const joe = map.find((row) => row.url.endsWith('/about/joe-letorney'));
   const alerts = map.find((row) => row.url.endsWith('/blog/drinking-water-alerts-november-2026'));
   assert.equal(String(home?.lastModified ?? ''), STATIC_PATH_LASTMOD['']);
-  assert.equal(String(honolulu?.lastModified ?? ''), '2026-11-28');
+  assert.equal(String(honolulu?.lastModified ?? ''), CITY_PAGE_LASTMOD);
   assert.equal(String(lead?.lastModified ?? ''), STATIC_PATH_LASTMOD['/lead']);
   assert.equal(String(joe?.lastModified ?? ''), STATIC_PATH_LASTMOD['/about/joe-letorney']);
   assert.equal(String(alerts?.lastModified ?? ''), '2026-11-21');

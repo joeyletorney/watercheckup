@@ -49,6 +49,28 @@ export function buildBestCitiesBySafetyScore(limit = 10): CityScoreRow[] {
     .slice(0, limit);
 }
 
+export type BestCitiesTieSummary = {
+  topScore: number;
+  tiedCount: number;
+  examples: string[];
+  shown: CityScoreRow[];
+};
+
+/** How many tracked cities share the highest score — scoring method unchanged. */
+export function buildBestCitiesTieSummary(limit = 10): BestCitiesTieSummary {
+  const all = buildAllCityScoreRows();
+  const topScore = Math.max(0, ...all.map((row) => row.score));
+  const tied = all
+    .filter((row) => row.score === topScore)
+    .sort((a, b) => a.name.localeCompare(b.name));
+  return {
+    topScore,
+    tiedCount: tied.length,
+    examples: tied.slice(0, 3).map((row) => row.name),
+    shown: tied.slice(0, limit),
+  };
+}
+
 const LEAD_ISSUE_RE = /lead|service line|lsl/i;
 
 /** Cities with lead called out in profiles — sorted by safety score (lowest first). */

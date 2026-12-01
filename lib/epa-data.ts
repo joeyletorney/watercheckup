@@ -35,6 +35,11 @@ export function sdwisPublicReportUrl(pwsid: string): string {
   return `https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH::::::PWSID:${id}`;
 }
 
+/** EPA ECHO facility page for a PWSID (same pattern already used on city reports). */
+export function echoFacilityUrl(pwsid: string): string {
+  return `https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(pwsid.trim())}`;
+}
+
 /** Internal shortcut page (optional embed / deep link). */
 export function internalSdwisPath(pwsid: string): string {
   return `/epa/sdwis/${encodeURIComponent(pwsid.trim())}`;

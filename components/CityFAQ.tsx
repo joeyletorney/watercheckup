@@ -3,6 +3,7 @@ import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { getUcmrSnapshotLabel } from '@/lib/water-data-meta';
 import { historicalPfasAnswer } from '@/lib/city-report-evidence';
+import { buildTapWaterSafeFaqAnswer, isTapWaterSafetyQuestion } from '@/lib/city-short-answer';
 type FAQItem = {
   question: string;
   answer: string;
@@ -19,9 +20,22 @@ type Props = {
  */
 export function CityFAQ({ slug, faqs }: Props) {
   const city = CITIES[slug];
-  const pfas = city ? getCityPfasData(resolveCityPwsid(slug, city.pwsid, city.zip)) : null;
+  const pwsid = city ? resolveCityPwsid(slug, city.pwsid, city.zip) : '';
+  const pfas = city ? getCityPfasData(pwsid) : null;
   const evidenceFaqs = faqs.map(faq => {
-    if (/tap water safe to drink/i.test(faq.question)) return { ...faq, answer: 'This historical report cannot verify current drinking-water compliance or conditions at your tap. Read your supplier’s current Consumer Confidence Report and active notices. Building plumbing can affect water after it leaves the supplier; use a certified laboratory when you need a household-specific answer.' };
+    if (city && isTapWaterSafetyQuestion(faq.question)) {
+      return {
+        ...faq,
+        answer: buildTapWaterSafeFaqAnswer({
+          cityName: city.name,
+          system: city.system,
+          pwsid,
+          zip: city.zip,
+          pfas,
+          waterProfile: city.waterProfile,
+        }),
+      };
+    }
     if (city && /is there PFAS/i.test(faq.question)) return { ...faq, answer: historicalPfasAnswer(pfas, getUcmrSnapshotLabel()) };
     if (/have lead pipes/i.test(faq.question)) return { ...faq, answer: 'Lead service lines or household plumbing can affect water at the tap. Check your supplier’s service-line inventory and current annual report. Supplier-wide historical measurements cannot verify the plumbing or lead level in an individual home; use a certified laboratory for household testing.' };
     return faq;

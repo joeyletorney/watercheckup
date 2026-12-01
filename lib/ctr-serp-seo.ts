@@ -104,9 +104,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Lead in tap water by city in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city’s pipes and filters.',
   },
   '/rankings': {
-    title: 'Worst Drinking Water by City & State (2026)',
+    title: 'Worst Tap Water in the US by State and City (2026)',
     description:
-      'Worst drinking water by city and state in 2026, ranked from EPA PFAS data. Compare best and worst U.S. cities, then check your ZIP code for free.',
+      'See which states and cities have the worst tap water in 2026, based on EPA records. The list starts with the worst. Then check your ZIP for your utility.',
   },
   '/water/stamford': {
     title: 'Is Stamford Tap Water Safe? 2026 Report',

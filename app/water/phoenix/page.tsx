@@ -16,6 +16,7 @@ import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBloc
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -77,6 +78,14 @@ export default function PhoenixWaterPage() {
         </nav>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>Is Phoenix Tap Water Safe?</h1>
+        <CityDirectAnswer
+          cityName={CITIES.phoenix.name}
+          system={CITIES.phoenix.system}
+          pwsid={resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip)}
+          zip={CITIES.phoenix.zip}
+          pfas={getCityPfasData(resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip))}
+          waterProfile={CITIES.phoenix.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>Phoenix Water Services · Colorado River / Salt River Project · 2024–2026 data</p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database</p>

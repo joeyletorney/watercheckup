@@ -134,10 +134,40 @@ export type StateRankingRowSerializable = {
   gradeColor: string;
   pctAtRisk: number;
   totalCities: number;
+  scoredCities: number;
   citiesAtRisk: number;
   citiesSafe: number;
   worstContaminant: string;
 };
+
+export type RankingsLeadStats = {
+  trackedStates: number;
+  totalTrackedCities: number;
+  statesWithGuidelinesConcern: number;
+  citiesAtRisk: number;
+  smallSampleStates: number;
+  worst10: StateRankingRowSerializable[];
+};
+
+/** First-screen numbers from the existing state table — does not change grades. */
+export function buildRankingsLeadStats(
+  rows: StateRankingRowSerializable[],
+  statesWithGuidelinesConcern: number,
+): RankingsLeadStats {
+  const withData = rows.filter((r) => r.totalCities > 0);
+  const graded = withData.filter((r) => r.grade !== '—');
+  const worst10 = [...graded]
+    .sort((a, b) => b.pctAtRisk - a.pctAtRisk || b.citiesAtRisk - a.citiesAtRisk || a.stateName.localeCompare(b.stateName))
+    .slice(0, 10);
+  return {
+    trackedStates: withData.length,
+    totalTrackedCities: withData.reduce((n, r) => n + r.totalCities, 0),
+    statesWithGuidelinesConcern,
+    citiesAtRisk: withData.reduce((n, r) => n + r.citiesAtRisk, 0),
+    smallSampleStates: withData.filter((r) => r.totalCities <= 2).length,
+    worst10,
+  };
+}
 
 export function buildStateRankingRows(): {
   rows: StateRankingRowSerializable[];
@@ -168,6 +198,7 @@ export function buildStateRankingRows(): {
       gradeColor,
       pctAtRisk: Math.round(pctAtRisk * 10) / 10,
       totalCities,
+      scoredCities,
       citiesAtRisk,
       citiesSafe,
       worstContaminant,
@@ -192,6 +223,7 @@ export function buildStateRankingRows(): {
     grade: '—',
     gradeColor: '#64748b',
     pctAtRisk: 0,
+    scoredCities: 0,
     worstContaminant: '—',
   }));
 

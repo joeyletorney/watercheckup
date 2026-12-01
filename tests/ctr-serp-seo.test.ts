@@ -50,7 +50,7 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   assert.match(gaithersburg.title, /2026 report/i);
 
   const rankings = CTR_SERP_OVERRIDES['/rankings'];
-  assert.match(rankings.title, /worst drinking water by city/i);
+  assert.match(rankings.title, /worst tap water in the us/i);
   assert.match(rankings.title, /state/i);
 
   const worst = CTR_SERP_OVERRIDES['/worst-lead'];

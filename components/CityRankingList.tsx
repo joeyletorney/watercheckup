@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 export type CityRankingListItem = {
   rank?: number;
+  rankLabel?: string;
   slug: string;
   name: string;
   state: string;
@@ -23,6 +24,7 @@ export function CityRankingList({ items, startRank = 1, highlightTop = 5 }: Prop
     <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 64, marginBottom: 64 }}>
       {items.map((item, i) => {
         const rank = item.rank ?? startRank + i;
+        const rankText = item.rankLabel ?? `#${rank}`;
         const color = item.badgeColor ?? '#94a3b8';
         const isTop = i < highlightTop;
         return (
@@ -40,14 +42,15 @@ export function CityRankingList({ items, startRank = 1, highlightTop = 5 }: Prop
             >
               <div
                 style={{
-                  fontSize: isTop ? 22 : 17,
+                  fontSize: item.rankLabel ? 12 : isTop ? 22 : 17,
                   fontWeight: 900,
                   color: isTop ? color : '#94a3b8',
-                  minWidth: 32,
+                  minWidth: item.rankLabel ? 78 : 32,
                   textAlign: 'center',
+                  lineHeight: 1.2,
                 }}
               >
-                #{rank}
+                {rankText}
               </div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>

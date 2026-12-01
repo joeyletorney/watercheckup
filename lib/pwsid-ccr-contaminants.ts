@@ -45,7 +45,7 @@ function toContaminantRows(rows: StoredRow[]): ContaminantRow[] {
     unit: r.unit,
     severity: r.severity,
     note: r.note,
-    source: r.source ?? 'Public water system CCR / state monitoring',
+    source: 'Latest utility report',
   }));
 }
 

@@ -15,6 +15,8 @@ import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBloc
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -42,10 +44,21 @@ const FILTERS = [
   },
 ];
 
+const sugarLandCity = CITIES['sugar-land'];
+const sugarLandPwsid = resolveCityPwsid('sugar-land', sugarLandCity.pwsid, sugarLandCity.zip);
+const sugarLandPfas = getCityPfasData(sugarLandPwsid);
+
 const FAQS = [
   {
     q: 'Is Sugar Land tap water safe to drink?',
-    a: 'This historical monitoring report does not establish current compliance. EPA UCMR5 data shows a 672 ppt peak of 6:2 FTS and a PFOA peak of 4.1 ppt; a peak is not an official compliance finding. For households concerned about forever chemicals, NSF 58 reverse osmosis at the kitchen tap is the most reliable fix.',
+    a: buildTapWaterSafeFaqAnswer({
+      cityName: sugarLandCity.name,
+      system: sugarLandCity.system,
+      pwsid: sugarLandPwsid,
+      zip: sugarLandCity.zip,
+      pfas: sugarLandPfas,
+      waterProfile: sugarLandCity.waterProfile,
+    }),
   },
   {
     q: 'What does 672 ppt PFAS mean for Sugar Land?',
@@ -89,6 +102,14 @@ export default function SugarLandWaterPage() {
         </nav>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>Is Sugar Land Tap Water Safe?</h1>
+        <CityDirectAnswer
+          cityName={sugarLandCity.name}
+          system={sugarLandCity.system}
+          pwsid={sugarLandPwsid}
+          zip={sugarLandCity.zip}
+          pfas={sugarLandPfas}
+          waterProfile={sugarLandCity.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>City of Sugar Land Water Utility · Brazos River / groundwater · UCMR5 2023–2025</p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: EPA UCMR5 (PWSID TX0790005) · EPA SDWIS · Public water system CCR</p>

@@ -60,19 +60,19 @@ test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', 
   assert.equal(fairfax.openGraph?.title, fairfax.title);
   assert.equal(fairfax.openGraph?.description, fairfax.description);
 
-  assert.equal(RANKINGS_SEO_TITLE, 'Worst Drinking Water by City & State (2026)');
+  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State and City (2026)');
   assert.ok(RANKINGS_SEO_TITLE.length <= SERP_TITLE_MAX);
-  assert.match(RANKINGS_SEO_DESCRIPTION, /worst drinking water by city/i);
-  assert.match(RANKINGS_SEO_DESCRIPTION, /ZIP code/i);
+  assert.match(RANKINGS_SEO_DESCRIPTION, /worst tap water/i);
+  assert.match(RANKINGS_SEO_DESCRIPTION, /ZIP/i);
   assert.ok(RANKINGS_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
 
-  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Report');
+  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report');
   assert.ok(HOME_SEO_TITLE.length <= SERP_TITLE_MAX);
   assert.match(HOME_SEO_DESCRIPTION, /no signup/i);
   assert.match(HOME_SEO_DESCRIPTION, /ZIP code/i);
   assert.match(HOME_SEO_DESCRIPTION, /PFAS/i);
   assert.match(HOME_SEO_DESCRIPTION, /lead/i);
-  assert.match(HOME_SEO_DESCRIPTION, /filter/i);
+  assert.match(HOME_SEO_DESCRIPTION, /30-year water treatment expert/i);
   assert.ok(HOME_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
 
   const virginia = buildStateSeoTitle('Virginia');

@@ -4,7 +4,7 @@
  */
 
 /** City report Article schema + last editorial pass on city pages. */
-export const CITY_PAGE_LASTMOD = '2026-11-28';
+export const CITY_PAGE_LASTMOD = '2026-12-01';
 
 /** State hub pages share city-report data; last city editorial pass. */
 export const STATE_PAGE_LASTMOD = '2026-11-28';
@@ -20,7 +20,7 @@ export const UTILITIES_DATA_LASTMOD = '2026-05-16';
  * Dates follow the last meaningful content commit for that route.
  */
 export const STATIC_PATH_LASTMOD: Record<string, string> = {
-  '': '2026-11-28',
+  '': '2026-12-01',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
   '/press': '2026-11-30',
@@ -42,14 +42,14 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/worst-violations': '2026-11-19',
   '/worst-states': '2026-11-19',
   '/worst-cities': '2026-11-28',
-  '/best-cities': '2026-11-28',
+  '/best-cities': '2026-12-01',
   '/worst-hardness': '2026-11-19',
   '/worst-pfas-cities': '2026-11-19',
   '/pfoa-at-epa-limit': '2026-11-19',
   '/well': '2026-11-28',
   '/pfas': '2026-11-28',
   '/lead': '2026-11-28',
-  '/rankings': '2026-11-30',
+  '/rankings': '2026-12-01',
   '/state-of-tap-water-2026': '2026-11-30',
   '/water-hardness': '2026-11-19',
   '/best-water-filter': '2026-11-28',
