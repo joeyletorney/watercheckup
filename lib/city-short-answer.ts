@@ -77,10 +77,16 @@ export function lcrLeadPpb(pwsid: string): number | null {
   return Math.round(leadMg * 1000 * 100) / 100;
 }
 
-export function sourceTypeFromZip(zip: string): string | null {
-  const src = getZipSupplier(zip)?.src?.trim().toUpperCase();
-  if (!src) return null;
-  return SOURCE_TYPE_LABEL[src] ?? null;
+/**
+ * ZIP lookup prefers the largest nearby system and can attach a school or
+ * county utility to a city page. Only use the ZIP source code when that row
+ * is the same PWSID the city page is reporting.
+ */
+export function sourceTypeFromZip(zip: string, pwsid?: string): string | null {
+  const row = getZipSupplier(zip);
+  if (!row?.src) return null;
+  if (pwsid && row.p?.trim().toUpperCase() !== pwsid.trim().toUpperCase()) return null;
+  return SOURCE_TYPE_LABEL[row.src.trim().toUpperCase()] ?? null;
 }
 
 function canonicalPfasName(raw: string): string {
@@ -127,7 +133,7 @@ export function buildCityDirectAnswer(input: {
   waterProfile?: WaterProfile;
 }): CityDirectAnswerModel {
   const ucmrSnapshotLabel = getUcmrSnapshotLabel();
-  const sourceType = sourceTypeFromZip(input.zip);
+  const sourceType = sourceTypeFromZip(input.zip, input.pwsid);
   const leadPpb = lcrLeadPpb(input.pwsid);
   const ucmrPfas = (input.pfas?.compounds ?? [])
     .filter(([, ppt]) => ppt > 0)

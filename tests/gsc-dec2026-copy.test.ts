@@ -142,6 +142,36 @@ test('city short answers are data-driven and do not use unverified Jersey City 2
   assert.match(html, /PFOA 9\.2 ppt/);
 });
 
+test('city short answers do not borrow another supplier source type from ZIP lookup', () => {
+  for (const slug of ['greensboro', 'west-palm-beach'] as const) {
+    const city = CITIES[slug];
+    const pwsid = resolveCityPwsid(slug, city.pwsid, city.zip);
+    const answer = buildCityDirectAnswer({
+      cityName: city.name,
+      system: city.system,
+      pwsid,
+      zip: city.zip,
+      pfas: getCityPfasData(pwsid),
+      waterProfile: city.waterProfile,
+    });
+    assert.equal(answer.sourceType, null);
+    assert.doesNotMatch(answer.paragraph, /groundwater/i);
+    assert.match(answer.paragraph, new RegExp(city.system.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+
+  const jersey = CITIES['jersey-city'];
+  const jerseyPwsid = resolveCityPwsid('jersey-city', jersey.pwsid, jersey.zip);
+  const jerseyAnswer = buildCityDirectAnswer({
+    cityName: jersey.name,
+    system: jersey.system,
+    pwsid: jerseyPwsid,
+    zip: jersey.zip,
+    pfas: getCityPfasData(jerseyPwsid),
+    waterProfile: jersey.waterProfile,
+  });
+  assert.equal(jerseyAnswer.sourceType, 'surface water');
+});
+
 test('city template and filter-page count stay intact', () => {
   const cityPage = source('app/water/[city]/page.tsx');
   assert.match(cityPage, /CityDirectAnswer/);
