@@ -68,7 +68,7 @@ export default async function BestCitiesPage() {
             Cities with the best tap water in the US (2026)
           </h1>
           <AuthorByline />
-          <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated} · EPA UCMR5 snapshot</p>
+          <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated}</p>
           <p style={{ fontSize: 16, color: '#e2e8f0', lineHeight: 1.8, margin: '0 0 14px' }}>
             Several cities tie at the top score of {topScore}/88. {tiedCount} tracked cities share that score, including{' '}
             {exampleList}. This page lists {shown.length} of those ties.

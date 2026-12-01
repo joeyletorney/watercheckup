@@ -12,7 +12,8 @@ import { resolveCityPwsid } from '../lib/city-pwsid';
 import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE, HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, RANKINGS_SEO_DESCRIPTION, RANKINGS_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
-import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getSdwisCatalogMonthYear } from '../lib/water-data-meta';
+import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
+import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
 import { buildRankingsLeadStats, buildStateRankingRows } from '../lib/water-rankings';
 import { listCityFilterPageSlugs } from '../lib/city-filter-pages';
 import { jerseyCityFAQs } from '../lib/faq-jersey-city';
@@ -93,14 +94,37 @@ test('best-cities page names the 88/88 tie instead of ten separate #1 labels', (
 });
 
 test('homepage keeps the H1 and shows the real EPA records freshness line', () => {
+  assert.equal(UTILITIES_DATA_LASTMOD, '2026-05-16');
   assert.equal(getSdwisCatalogMonthYear(), 'May 2026');
-  assert.equal(getEpaRecordsFreshnessLine(), 'EPA records through April 2025, checked May 2026');
-  assert.equal(getDataUpdatedLine(), 'Updated April 2025');
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'April 2025');
+  assert.equal(getUcmrSnapshotLabel(), 'April 2025');
+  assert.equal(
+    getUcmrVintageLine(),
+    'EPA UCMR5 PFAS testing 2023–2025 (packaged snapshot, April 2025)',
+  );
+  assert.equal(getPageUpdatedLine(), 'Page updated Dec 2026');
+  assert.equal(
+    getEpaRecordsFreshnessLine(),
+    'EPA UCMR5 snapshot April 2025 · live SDWIS/ECHO records checked when you look up a ZIP',
+  );
+  assert.equal(
+    getDataUpdatedLine(),
+    'Page updated Dec 2026 · EPA UCMR5 PFAS testing 2023–2025 (packaged snapshot, April 2025)',
+  );
+  assert.doesNotMatch(getEpaRecordsFreshnessLine(), /Nov 2026|records through Nov/i);
+  assert.doesNotMatch(getDataUpdatedLine(), /Nov 2026/);
 
   const home = source('app/HomeLanding.tsx');
   assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
+  assert.match(home, /getPageUpdatedLine/);
   assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
+  assert.doesNotMatch(home, /Nov 2026/);
+  assert.doesNotMatch(source('app/rankings/page.tsx'), /Nov 2026/);
+  assert.doesNotMatch(source('app/best-cities/page.tsx'), /Nov 2026/);
+  assert.match(source('app/rankings/page.tsx'), /getDataUpdatedLine/);
+  assert.match(source('app/best-cities/page.tsx'), /getDataUpdatedLine/);
+  assert.match(source('components/CityDirectAnswer.tsx'), /getDataUpdatedLine/);
 });
 
 test('city short answers are data-driven and do not use unverified Jersey City 2025 CCR figures', () => {
