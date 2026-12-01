@@ -24,6 +24,7 @@ import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
 import { EPA_REFERENCE_LINKS } from '../lib/epa-data';
 import { UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
 import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL } from '../lib/simplelab-links';
+import { shouldIndexUtility } from '../lib/utility-indexability';
 
 const root = process.cwd();
 function source(rel: string) {
@@ -169,4 +170,28 @@ test('sitemap includes the utilities hub, state indexes, and not every tiny syst
   assert.match(sitemapSource, /getSitemapUtilityParams/);
   assert.match(sitemapSource, /getSitemapUtilityStateCodes/);
   assert.doesNotMatch(sitemapSource, /UTILITIES_DATA_LASTMOD = '/);
+
+  const noindexSitemapSlugs = [
+    'mdwasa-palmetto-country-club-fl4131617',
+    'little-river-marina-ga0730032',
+    'goose-creek-golf-club',
+    'university-of-utah',
+    'parrish-mobile-home-park',
+    'robinson-creek-campground',
+    'mayfair-mall',
+    'university-of-arizona',
+    'university-of-south-florida',
+    'university-of-central-florida',
+  ];
+  for (const slug of noindexSitemapSlugs) {
+    assert.equal(
+      map.some((row) => row.url.endsWith(`/utilities/${slug}`) || row.url.endsWith(`/${slug}`)),
+      false,
+      `${slug} is noindex and must not be in the sitemap`,
+    );
+  }
+  assert.equal(
+    shouldIndexUtility({ name: 'MAYFAIR MALL', populationServed: 50500, slug: 'mayfair-mall' }),
+    false,
+  );
 });

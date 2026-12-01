@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { USPS_STATE_NAMES } from "@/lib/us-state-names";
+import { shouldIndexUtility } from "@/lib/utility-indexability";
 
 export type UtilityCcrContent = {
   reportYear: number;
@@ -48,7 +49,15 @@ const LEGACY_SRC = path.join(process.cwd(), "data", "utilities.json");
 let legacyPayload: UtilitiesPayload | null = null;
 let indexMeta: IndexMeta | null = null;
 const stateCache = new Map<string, StateCache>();
-let sitemapTopCache: { state: string; slug: string }[] | null = null;
+type SitemapTopRow = {
+  state: string;
+  slug: string;
+  name?: string;
+  populationServed?: number | null;
+  pwsType?: string | null;
+};
+
+let sitemapTopCache: SitemapTopRow[] | null = null;
 let prerenderTopCache: { state: string; slug: string }[] | null = null;
 
 function hasIndexShards(): boolean {
@@ -157,10 +166,10 @@ export function getAllUtilityStaticParams(): { state: string; slug: string }[] {
   }));
 }
 
-function loadSitemapTopParams(): { state: string; slug: string }[] {
+function loadSitemapTopParams(): SitemapTopRow[] {
   if (sitemapTopCache) return sitemapTopCache;
   const p = path.join(INDEX_DIR, "sitemap-top.json");
-  sitemapTopCache = JSON.parse(fs.readFileSync(p, "utf8")) as { state: string; slug: string }[];
+  sitemapTopCache = JSON.parse(fs.readFileSync(p, "utf8")) as SitemapTopRow[];
   return sitemapTopCache;
 }
 
@@ -185,7 +194,10 @@ export function getSitemapUtilityParams(limit?: number): { state: string; slug: 
   if (!fs.existsSync(p)) return [];
   try {
     const raw = loadSitemapTopParams();
-    const filtered = raw.filter(isProductionSitemapUtility);
+    const filtered = raw.filter(isSitemapIndexableUtility).map((u) => ({
+      state: u.state,
+      slug: u.slug,
+    }));
     return limit ? filtered.slice(0, limit) : filtered;
   } catch {
     return [];
@@ -198,6 +210,18 @@ function isProductionSitemapUtility({ slug }: { slug: string }): boolean {
   if (s.startsWith("test") || s.includes("-test-") || s.includes("test-")) return false;
   if (s.includes("hypothetical")) return false;
   return true;
+}
+
+/** Drop pages whose metadata is noindex (casinos, campuses, campgrounds, etc.). */
+function isSitemapIndexableUtility(row: SitemapTopRow): boolean {
+  if (!isProductionSitemapUtility(row)) return false;
+  if (!row.name) return true;
+  return shouldIndexUtility({
+    name: row.name,
+    populationServed: row.populationServed ?? 0,
+    slug: row.slug,
+    pwsType: row.pwsType,
+  });
 }
 
 export function getUniqueUtilityStatesLowercase(): string[] {

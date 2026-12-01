@@ -123,6 +123,8 @@ test('sitemap lastmod is a real content date, not Date.now, and omits bulk utili
   assert.ok(systemPages.length >= 3);
   assert.ok(systemPages.length <= 1600, `sitemap listed ${systemPages.length} utility system pages`);
   assert.equal(map.some((row) => row.url.includes('/results/')), false);
+  assert.equal(map.some((row) => row.url.endsWith('/mayfair-mall')), false);
+  assert.equal(map.some((row) => row.url.endsWith('/university-of-utah')), false);
 });
 
 test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and Maryland', () => {
