@@ -628,6 +628,13 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               ?? buildCityPageH1(cd ? citySeoDisplayName(slug, cd.name) : cityName)}
           </h1>
 
+          {slug === 'gaithersburg' && (
+            <GetWaterTestedHere variant="city" page="water-gaithersburg" maryland />
+          )}
+          {slug === 'baltimore' && (
+            <GetWaterTestedHere variant="city" page="water-baltimore" maryland />
+          )}
+
           {cd && (
             <CityDirectAnswer
               cityName={cd.name}
@@ -655,7 +662,6 @@ export default async function CityPage(props: { params: Promise<{ city: string }
 
           {slug === 'gaithersburg' && (
             <>
-              <GetWaterTestedHere variant="city" page="water-gaithersburg" maryland />
               <h2 style={{ fontSize: 20, fontWeight: 800, color: '#e2e8f0', margin: '0 0 18px', lineHeight: 1.3 }}>
                 Gaithersburg city and well water testing (WSSC Water)
               </h2>
@@ -687,10 +693,6 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 picks={conversionKind}
               />
             </>
-          )}
-
-          {slug === 'baltimore' && (
-            <GetWaterTestedHere variant="city" page="water-baltimore" maryland />
           )}
 
           {cd && getPriorityCityIntroParagraphs(slug) && <PriorityCityEditorial slug={slug} />}
