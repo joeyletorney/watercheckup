@@ -51,7 +51,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
     description:
-      'Aquasana vs Waterdrop in 2026: G3P600 is the current buy (~$539). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+      'Aquasana vs Waterdrop in 2026: G3P600 is the current RO buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
   },
   '/water/gaithersburg': {
     title: 'Gaithersburg MD Water Quality & Testing (2026 Report)',

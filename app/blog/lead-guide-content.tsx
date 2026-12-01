@@ -17,14 +17,14 @@ const ROWS: Row[] = [
     product: 'Waterdrop G3P600 (under-sink RO)',
     nsf53: 'Not listed — NSF/ANSI 42, 58, 372 per the manufacturer',
     pfas: 'NSF/ANSI 58 reverse osmosis',
-    price: '~$539',
+    price: 'Check current price',
     yearly: 'Catalog ~$150/year',
   },
   {
     product: 'AquaTru Classic (countertop RO)',
     nsf53: 'Yes — IAPMO R&T to NSF/ANSI 53 (plus 42/58/372/401)',
     pfas: 'NSF/ANSI 58; NSF/ANSI 401 on the Classic PDS',
-    price: '~$475',
+    price: 'Check current price',
     yearly: '$129.83/year (official filter math)',
   },
   {
@@ -38,7 +38,7 @@ const ROWS: Row[] = [
     product: 'ZeroWater 10-cup pitcher',
     nsf53: 'Yes — NSF/ANSI 42 and 53 (lead, chromium, arsenic on listings)',
     pfas: 'Manufacturer lab results discuss PFOA/PFOS; not treated here as NSF 58/P473',
-    price: '~$23',
+    price: 'Check current price',
     yearly: 'Check cartridge packs (catalog ~$100/year)',
   },
   {
@@ -52,21 +52,21 @@ const ROWS: Row[] = [
     product: 'Frizzlife SK99-NEW (under-sink carbon)',
     nsf53: 'Yes — IAPMO to NSF/ANSI 42 and 53 on the current product page',
     pfas: 'Not NSF 58; not claimed as PFAS-certified here',
-    price: '~$126',
+    price: 'Check current price',
     yearly: 'Catalog ~$60/year',
   },
   {
     product: 'Frizzlife MK99 (under-sink carbon)',
     nsf53: 'Yes — NSF/ANSI 53 for lead (plus 42)',
     pfas: 'Not NSF 58',
-    price: 'Check current price (catalog ~$70)',
+    price: 'Check current price',
     yearly: 'Catalog ~$45/year',
   },
   {
     product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
     nsf53: 'NSF/ANSI 42, 53, and 401 on manufacturer listings — confirm the exact SKU',
     pfas: 'NSF/ANSI 401 on listings; not NSF 58 RO',
-    price: '~$170',
+    price: 'Check current price',
     yearly: 'Check current carbon replacements',
   },
   {
@@ -97,7 +97,7 @@ export function LeadGuideTopPick() {
         Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 58; 42 and 372 per the manufacturer).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
-        Catalog snapshot: ZeroWater about $23; G3P600 about $539 with a catalog filter allowance about $150/year.
+        Check current prices. G3P600 catalog filter allowance is about $150/year.
         Brita Elite OB06 in a compatible pitcher is the other budget NSF 53 route. A standard 372 “lead-free materials”
         mark is not lead removal. We did not laboratory-test these products; claims below are from NSF/IAPMO/WQA-style
         listings or the manufacturer’s current sheet as cited in this guide.
@@ -169,7 +169,7 @@ export function LeadGuideArticle() {
 
       <h2>Best affordable lead water filter</h2>
       <p>
-        The lowest documented pitcher price in this comparison is ZeroWater’s 10-cup (about $23) with NSF/ANSI 42 and 53
+        The lowest-cost pitcher in this comparison is ZeroWater’s 10-cup with NSF/ANSI 42 and 53
         listings for lead. Brita Elite OB06 is the other budget route: you pay for the Elite cartridge, not a generic
         Original cartridge, and the yearly filter allowance on Brita’s published pack prices is $65.98 at one gallon per
         day. Under-sink, Frizzlife MK99 is the catalog’s lower-priced NSF 53 carbon option; confirm the live price. Cheap

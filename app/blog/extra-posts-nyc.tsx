@@ -9,7 +9,7 @@ const TOP_3_PITCHER = [
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$110',
+    price: 'Check current price',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Ideal for NYC renters without under-sink install.',
     link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
@@ -27,7 +27,7 @@ const TOP_3_PITCHER = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    price: '~$23',
+    price: 'Check current price',
     reason: 'NSF 42/53 certified for lead and chromium. Includes TDS meter — useful in NYC where source water is already low-TDS.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`,
@@ -39,7 +39,7 @@ const TOP_3_RO = [
   {
     product: 'Waterdrop G3P600 RO',
     brand: 'Waterdrop',
-    price: '~$539',
+    price: 'Check current price',
     reason: 'Tankless RO removes 99%+ PFAS, lead, and DBPs. Strong choice for NYC homeowners who control their plumbing.',
     link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     amazon: '',
@@ -48,7 +48,7 @@ const TOP_3_RO = [
     {
     product: 'Waterdrop G3P600 RO',
     brand: 'Waterdrop',
-    price: '~$539',
+    price: 'Check current price',
     reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS, lead, and DBPs. Best value for NYC homeowners.',
     link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
     amazon: '',
@@ -114,7 +114,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
         { style: pStyle },
         'New Yorkers love to brag about their tap water — and for good reason. Much of it travels from the ',
         React.createElement('strong', { style: strongStyle }, 'Catskill and Delaware watersheds'),
-        ', protected land with minimal industrial runoff. NYCDEP treats and delivers water that routinely ranks among the best of any large U.S. city. Building pipes are the 2026 issue: the EPA Lead and Copper Rule Improvements require systems to replace lead service lines within 10 years, but that does not measure lead already leaching from apartment plumbing. Renters can still use a Clearly Filtered pitcher (~$110) or ZeroWater 10-cup (~$23).',
+        ', protected land with minimal industrial runoff. NYCDEP treats and delivers water that routinely ranks among the best of any large U.S. city. Building pipes are the 2026 issue: the EPA Lead and Copper Rule Improvements require systems to replace lead service lines within 10 years, but that does not measure lead already leaching from apartment plumbing. Renters can still use a Clearly Filtered pitcher or ZeroWater 10-cup. Check current prices.',
       ),
       React.createElement(
         'p',

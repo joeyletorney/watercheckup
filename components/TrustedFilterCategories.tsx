@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { AffiliateLink } from './AffiliateLink';
-import { BUDGET_PICK_BADGE, catalogPriceRangeLabel, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
+import { BUDGET_PICK_BADGE, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import { TRUSTED_FILTER_CATEGORIES } from '@/lib/trusted-filter-categories';
 import {
   clearlyFilteredAmazonUrl,
@@ -296,7 +296,7 @@ export function TrustedFilterCategories({ productsById }: Props) {
                                 }}
                               >
                                 {shouldLabelAsBudgetPick({ price: p.price, name: p.name })
-                                  ? `${BUDGET_PICK_BADGE}${catalogPriceRangeLabel(p.price) ? ` · ${catalogPriceRangeLabel(p.price)}` : ''}`
+                                  ? BUDGET_PICK_BADGE
                                   : 'TOP PICK'}
                               </span>
                             ) : null}
@@ -313,8 +313,8 @@ export function TrustedFilterCategories({ productsById }: Props) {
                           </div>
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                          <div style={{ fontSize: 18, fontWeight: 900, color: '#f59e0b', marginBottom: 8 }}>
-                            {[11, 25, 27, 39, 40, 42, 43].includes(p.id) ? "Check current price" : `~$${p.price}`}
+                          <div style={{ fontSize: 13, fontWeight: 800, color: '#f59e0b', marginBottom: 8 }}>
+                            Check current price
                           </div>
                           <PickBuyButtons p={p} />
                         </div>

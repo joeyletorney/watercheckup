@@ -8,18 +8,18 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$539', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$110', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
+  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
 
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
 ];
 const TOP_3_PITCHER = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$110', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
+  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
   { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
 ];
 
 
@@ -159,14 +159,14 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The best filter for pregnant women'),
       React.createElement('p', { style: pStyle },
-        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFAS, nitrates, and DBPs in a single pass. Look for NSF 58 certification for PFAS removal and NSF 53 for lead. The Waterdrop G3P600 under-sink RO is about $539 (NSF/ANSI 42, 58, 372 per the manufacturer; NSF 53 is not claimed here). Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
+        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFAS, nitrates, and DBPs in a single pass. Look for NSF 58 certification for PFAS removal and NSF 53 for lead. The Waterdrop G3P600 under-sink RO is NSF/ANSI 42, 58, 372 per the manufacturer; NSF 53 is not claimed here. Check current price. Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
       ),
       React.createElement('p', { style: pStyle },
-        'For renters or those who cannot install under-sink systems, the AquaTru Classic countertop RO (~$475) requires no plumbing. Waterdrop K19-S is discontinued. A Clearly Filtered pitcher (~$110; NSF 42/372, lead figures from published lab tests) is another solid option if RO is not feasible. ZeroWater 10-cup is about $23 with NSF 42/53 lead listing.'
+        'For renters or those who cannot install under-sink systems, the AquaTru Classic countertop RO requires no plumbing. Waterdrop K19-S is discontinued. A Clearly Filtered pitcher (NSF 42/372, lead figures from published lab tests) is another solid option if RO is not feasible. ZeroWater 10-cup has an NSF 42/53 lead listing. Check current prices.'
       ),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Bottom line: '),
-        'Check your city\'s water report at watercheckup.com first. If your system shows lead, nitrates, PFAS, or high DBPs -- and many do -- a certified RO system is the most important $300 you will spend during your pregnancy.'
+        'Check your city\'s water report at watercheckup.com first. If your system shows lead, nitrates, PFAS, or high DBPs -- and many do -- a certified RO system is the most important filter purchase you will make during your pregnancy.'
       ),
     ),
   },
@@ -204,24 +204,24 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, 'Waterdrop G3P600 -- Best overall'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 is tankless, meaning no bulky reservoir under your sink. At 600 gallons per day it runs fast -- no waiting. NSF 58 certified, removes PFAS, lead, nitrates, arsenic, and chloramine byproducts. Typically runs around $539 and installs in under an hour with no plumber needed. This is what most WaterCheckup users end up with.'
+        'The G3P600 is tankless, meaning no bulky reservoir under your sink. At 600 gallons per day it runs fast -- no waiting. NSF 58 certified, removes PFAS, lead, nitrates, arsenic, and chloramine byproducts. Check current price. It installs in under an hour with no plumber needed. This is what most WaterCheckup users end up with.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'APEC ROES-50 -- Best budget pick'),
       React.createElement('p', { style: pStyle },
-        'APEC has been making RO systems since 1989 and the ROES-50 is their flagship under-sink unit. It uses a tank rather than tankless design -- bulkier but extremely reliable. NSF/ANSI 372 and 58 on the current Amazon listing, about $180 — check current price. If you want a proven workhorse at lower cost, this is it. The 2024 PFAS MCLs (compliance due 2029) are why NSF 58 still belongs on the spec sheet.'
+        'APEC has been making RO systems since 1989 and the ROES-50 is their flagship under-sink unit. It uses a tank rather than tankless design -- bulkier but extremely reliable. NSF/ANSI 372 and 58 on the current Amazon listing — check current price. If you want a proven workhorse at lower cost, this is it. The 2024 PFAS MCLs (compliance due 2029) are why NSF 58 still belongs on the spec sheet.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'iSpring RCC7AK -- Best for remineralization'),
       React.createElement('p', { style: pStyle },
-        'RO strips everything including beneficial minerals, which can make water taste flat. The iSpring RCC7AK adds an alkaline remineralization stage that puts calcium and magnesium back in. NSF/ANSI 58 certified, currently around $190. Good choice if you find straight RO water tastes off.'
+        'RO strips everything including beneficial minerals, which can make water taste flat. The iSpring RCC7AK adds an alkaline remineralization stage that puts calcium and magnesium back in. NSF/ANSI 58 certified. Check current price. Good choice if you find straight RO water tastes off.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Best countertop RO for renters'),
 
       React.createElement('h3', { style: h3Style }, 'AquaTru Classic Countertop RO -- No installation required'),
       React.createElement('p', { style: pStyle },
-        'No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. About $475. Waterdrop K19-S is discontinued; this is the current no-install RO we list. Performance is close to full under-sink RO for drinking and cooking.'
+        'No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. Check current price. Waterdrop K19-S is discontinued; this is the current no-install RO we list. Performance is close to full under-sink RO for drinking and cooking.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What RO does NOT remove'),
@@ -231,7 +231,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Start here: '),
-        'Check watercheckup.com for your city first. If your PFAS levels are below the EPA action level, a Clearly Filtered pitcher ($110) may be sufficient. If you are above EPA limits or have children at home, move straight to a certified RO system.'
+        'Check watercheckup.com for your city first. If your PFAS levels are below the EPA action level, a Clearly Filtered pitcher may be sufficient. Check current price. If you are above EPA limits or have children at home, move straight to a certified RO system.'
       ),
     ),
   },
@@ -291,7 +291,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Step 3: What to buy for the first 30 days'),
       React.createElement('p', { style: pStyle },
-        'While you are getting settled and figuring out your water situation, a countertop RO like AquaTru Classic (~$475) is the lowest-friction option -- no installation, sits on the counter, plugs in like an appliance. Waterdrop K19-S is discontinued. Once you know what you are dealing with, you can decide whether to upgrade to an under-sink G3P600 (~$539). Check whether the new city has already posted 2024-rule PFAS monitoring; systems have until 2029 to meet those MCLs.'
+        'While you are getting settled and figuring out your water situation, a countertop RO like AquaTru Classic is the lowest-friction option -- no installation, sits on the counter, plugs in like an appliance. Waterdrop K19-S is discontinued. Once you know what you are dealing with, you can decide whether to upgrade to an under-sink G3P600. Check current prices. Check whether the new city has already posted 2024-rule PFAS monitoring; systems have until 2029 to meet those MCLs.'
       ),
       React.createElement('p', { style: pStyle },
         'If you are moving somewhere with hard water (Southwest, Texas, Nevada), a shower filter with KDF media can reduce chlorine feel at the head — it does not soften hardness. See the ',
@@ -466,7 +466,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
         React.createElement('strong', { style: strongStyle }, 'most often'),
         ' produce very hard tap water. It is ',
         React.createElement('strong', { style: strongStyle }, 'not'),
-        ' a milligram-for-milligram national public water system leaderboard: your exact ZIP, well field, and seasonal blend can differ from a neighbor. Always read your Consumer Confidence Report or run a home hardness strip if you need a number for sizing a softener. Softener kits in the catalog are check-current-price (Fleck 5600SXT, Aquasure Harmony); drinking-water RO is separate — Waterdrop G3P600 about $539. A shower filter still does not soften hardness.'
+        ' a milligram-for-milligram national public water system leaderboard: your exact ZIP, well field, and seasonal blend can differ from a neighbor. Always read your Consumer Confidence Report or run a home hardness strip if you need a number for sizing a softener. Softener kits in the catalog are check-current-price (Fleck 5600SXT, Aquasure Harmony); drinking-water RO is separate — Waterdrop G3P600. A shower filter still does not soften hardness.'
       ),
 
       React.createElement('p', { style: pStyle },

@@ -77,7 +77,7 @@ export const TOP_LEAD: TopPickRow[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    price: '~$23',
+    price: 'Check current price',
     reason: 'NSF/ANSI 42 & 53 for lead. Includes TDS meter — best budget pitcher.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
@@ -86,7 +86,7 @@ export const TOP_LEAD: TopPickRow[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    price: '~$539',
+    price: 'Check current price',
     reason:
       'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Removes 99%+ lead and PFAS; smart faucet TDS display.',
     link: WATERDROP_RO,
@@ -123,7 +123,7 @@ export const TOP_LEAD: TopPickRow[] = [
   {
     product: 'Frizzlife SK99-NEW',
     brand: 'Frizzlife',
-    price: '~$126',
+    price: 'Check current price',
     reason: 'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect under-sink carbon without RO waste water. Confirm the live listing’s reduction claims.',
     link: FRIZZLIFE_SK99_URL,
     amazon: '',
@@ -141,7 +141,7 @@ export const TOP_LEAD: TopPickRow[] = [
   {
     product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
     brand: 'Aquasana',
-    price: '~$170',
+    price: 'Check current price',
     reason: 'Three-stage under-sink carbon — NSF 42, 53, and 401 on listings; no RO waste.',
     link: 'https://www.aquasana.com/under-sink-water-filters/claryum-3-stage-max-flow/chrome-100391705.html',
     amazon: `https://www.amazon.com/dp/B0FN9Y9JSP?tag=${AMAZON}`,
@@ -171,7 +171,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    price: '~$539',
+    price: 'Check current price',
     reason: 'Tankless under-sink RO — NSF 58. Removes 99%+ PFAS, lead, and arsenic; smart TDS faucet.',
     link: WATERDROP_RO,
     amazon: '',
@@ -225,7 +225,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'AquaTru Classic',
     brand: 'AquaTru',
-    price: '~$475',
+    price: 'Check current price',
     reason: 'Countertop NSF 42/53/58/401 — PFAS, nitrates, fluoride; no plumbing.',
     link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier',
     amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON}`,
@@ -243,7 +243,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$110',
+    price: 'Check current price',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
     link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
@@ -252,7 +252,7 @@ export const TOP_PFAS: TopPickRow[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    price: '~$23',
+    price: 'Check current price',
     reason: 'NSF 42/53 — budget pitcher; TDS meter included.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
@@ -271,7 +271,7 @@ export const TOP_UNDERSINK: TopPickRow[] = [
   {
     product: 'Frizzlife SK99-NEW',
     brand: 'Frizzlife',
-    price: '~$126',
+    price: 'Check current price',
     reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58.',
     link: FRIZZLIFE_SK99_URL,
     amazon: '',
@@ -290,7 +290,7 @@ export const TOP_UNDERSINK: TopPickRow[] = [
   {
     product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
     brand: 'Aquasana',
-    price: '~$170',
+    price: 'Check current price',
     reason: 'Three-stage carbon under-sink — NSF 42/53/401 without RO waste.',
     link: 'https://www.aquasana.com/under-sink-water-filters/claryum-3-stage-max-flow/chrome-100391705.html',
     amazon: `https://www.amazon.com/dp/B0FN9Y9JSP?tag=${AMAZON}`,
@@ -308,7 +308,7 @@ export const TOP_PITCHER: TopPickRow[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    price: '~$23',
+    price: 'Check current price',
     reason: 'NSF 42/53 — lead, chromium, arsenic; TDS to zero; includes meter.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
@@ -317,7 +317,7 @@ export const TOP_PITCHER: TopPickRow[] = [
   {
     product: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$110',
+    price: 'Check current price',
     reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
     link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON}`,
@@ -366,7 +366,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
   {
     product: 'iSpring WGB32B 3-Stage',
     brand: 'iSpring',
-    price: '~$359',
+    price: 'Check current price',
     reason: 'Popular DIY whole-house sediment + dual carbon — NSF 42; strong value entry point.',
     link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20',
     amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON}`,
@@ -375,7 +375,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
   {
     product: 'Express Water WH300SCKS',
     brand: 'Express Water',
-    price: '~$500',
+    price: 'Check current price',
     reason: 'NSF-certified filters — pressure gauges included; chloramine and chlorine at every tap.',
     link: 'https://www.expresswater.com/products/heavy-metal-whole-house',
     amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON}`,
@@ -384,7 +384,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
   {
     product: 'Waterdrop WHF3T-PG',
     brand: 'Waterdrop',
-    price: '~$370',
+    price: 'Check current price',
     reason: 'NSF/ANSI 372 (lead-free materials); chlorine reduction is manufacturer / third-party lab data. Transparent housings + pressure gauge.',
     link: 'https://www.waterdropfilter.com/products/whole-house-water-filter-for-tap-water-wd-whf3t-pg?ref=anbyjkqb',
     amazon: '',
@@ -396,9 +396,9 @@ export const TOP_SHOWER: TopPickRow[] = [
   {
     product: 'AquaBliss SF100 Daily Revitalize',
     brand: 'AquaBliss',
-    price: '~$28',
+    price: 'Check current price',
     reason:
-      'Calcium sulfite, redox (KDF-style) media, activated carbon, plus vitamin C, tourmaline, and zeolite. About $28 on Amazon (sale; brand about $37). Not a softener, not NSF/ANSI 177, and not a chloramine specialist — confirm fit.',
+      'Calcium sulfite, redox (KDF-style) media, activated carbon, plus vitamin C, tourmaline, and zeolite. Check current price. Not a softener, not NSF/ANSI 177, and not a chloramine specialist — confirm fit.',
     link: 'https://aquabliss.com/products/sf100-shower-filter',
     amazon: `https://www.amazon.com/dp/B01MUBU0YC?tag=${AMAZON}`,
     badge: 'BEST BUDGET PICK',
@@ -406,9 +406,9 @@ export const TOP_SHOWER: TopPickRow[] = [
   {
     product: 'AquaTru Shower Filter',
     brand: 'AquaTru',
-    price: '~$149',
+    price: 'Check current price',
     reason:
-      'Copper-zinc alloy (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim). About $149 — check current price. Cartridge about 90 days; replacement about $39.95. Not a softener.',
+      'Copper-zinc alloy (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim). Check current price. Cartridge about 90 days; replacement about $39.95. Not a softener.',
     link: 'https://aquatru.com/products/aquatru-shower',
     amazon: `https://www.amazon.com/dp/B0FLHFTGYD?tag=${AMAZON}`,
     badge: 'IAPMO NSF 177',
@@ -416,9 +416,9 @@ export const TOP_SHOWER: TopPickRow[] = [
   {
     product: 'Sonaki Vitamin C Inline Shower Filter SUF-100v',
     brand: 'Sonaki',
-    price: '~$83',
+    price: 'Check current price',
     reason:
-      'Vitamin C (ascorbic acid) inline filter, model SUF-100v (VitaPure 100). About $83 on Amazon or $79 from the brand. Cartridge life 4–6 weeks. Not NSF/ANSI 177 certified. Confirm shower-arm fit.',
+      'Vitamin C (ascorbic acid) inline filter, model SUF-100v (VitaPure 100). Check current price. Cartridge life 4–6 weeks. Not NSF/ANSI 177 certified. Confirm shower-arm fit.',
     link: 'https://www.sonaki.com/products/sonaki-inline-vitamin-c-shower-filter',
     amazon: `https://www.amazon.com/dp/B01BLO3FAU?tag=${AMAZON}`,
     badge: 'CHLORAMINE',
@@ -429,7 +429,7 @@ export const TOP_FAUCET: TopPickRow[] = [
   {
     product: 'Brita Elite Advanced Faucet Filter',
     brand: 'Brita',
-    price: '~$30',
+    price: 'Check current price',
     reason: 'NSF 42/53 — lead, chlorine, chloramine; 3-way diverter; tool-free attach.',
     link: 'https://www.brita.com/faucet-systems/',
     amazon: `https://www.amazon.com/dp/B00006IV0P?tag=${AMAZON}`,
@@ -438,7 +438,7 @@ export const TOP_FAUCET: TopPickRow[] = [
   {
     product: 'PUR PLUS Vertical Faucet Filter (Stainless Steel)',
     brand: 'PUR',
-    price: '~$60',
+    price: 'Check current price',
     reason: 'NSF 42/53 — lead, arsenic, mercury; one-click on/off; no permanent install.',
     link: 'https://www.pur.com/shop/faucet-systems/',
     amazon: `https://www.amazon.com/dp/B009V9K6BY?tag=${AMAZON}`,
@@ -450,7 +450,7 @@ export const TOP_WELL: TopPickRow[] = [
   {
     product: 'HQUA-OWS-12 UV Sterilizer',
     brand: 'HQUA',
-    price: '~$200',
+    price: 'Check current price',
     reason: 'UV sterilizer for private-well bacteria, viruses, and cysts; no chemicals. NSF/ANSI 55 listing not confirmed.',
     link: 'https://www.hquatech.com/products/uv-water-sterilizer/hqua-ows-12/',
     amazon: `https://www.amazon.com/dp/B01N2YMU3O?tag=${AMAZON}`,
@@ -459,7 +459,7 @@ export const TOP_WELL: TopPickRow[] = [
   {
     product: 'iSpring WCFM500K Iron & Sulfur',
     brand: 'iSpring',
-    price: '~$1,870',
+    price: 'Check current price',
     reason: 'Whole-house media for iron, manganese, and rotten-egg sulfur on well water.',
     link: 'https://www.ispringwatersystems.com',
     amazon: `https://www.amazon.com/gp/product/B08TMZYYQY?tag=${AMAZON}`,
@@ -501,7 +501,7 @@ export const TOP_DISTILLER_RO: TopPickRow[] = [
   {
     product: 'CO-Z 4L Stainless Distiller',
     brand: 'CO-Z',
-    price: '~$119',
+    price: 'Check current price',
     reason: 'Countertop steam distillation — near-zero TDS; strong value vs premium distillers.',
     link: 'https://www.amazon.com/dp/B078GHJ921?tag=watercheckup-20',
     amazon: `https://www.amazon.com/dp/B078GHJ921?tag=${AMAZON}`,
@@ -584,7 +584,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'ZeroWater 10-Cup Pitcher',
       brand: 'ZeroWater',
-      price: '~$23',
+      price: 'Check current price',
       reason: 'NSF 42/53 — lead, chromium, arsenic; TDS meter included. Budget pitcher with a certified lead claim.',
       link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
       amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON}`,
@@ -603,7 +603,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Clearly Filtered 10-Cup Pitcher',
       brand: 'Clearly Filtered',
-      price: '~$110',
+      price: 'Check current price',
       reason:
         'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.',
       link: amazonDpUrl('B0DFC22BHT'),
@@ -615,7 +615,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'APEC ROES-50',
       brand: 'APEC',
-      price: '~$180',
+      price: 'Check current price',
       reason:
         '5-stage under-sink RO with tank. NSF/ANSI 58 and 372 on the current Amazon listing. Budget workhorse from this guide.',
       link: `https://www.amazon.com/dp/B00I0ZGOZM?tag=${AMAZON}`,
@@ -625,7 +625,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$539',
+      price: 'Check current price',
       reason:
         'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
       link: WATERDROP_RO,
@@ -635,7 +635,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'AquaTru Classic Countertop RO',
       brand: 'AquaTru',
-      price: '~$475',
+      price: 'Check current price',
       reason: 'Countertop NSF 42/53/58/401 — no plumbing. No-install RO for renters from this guide.',
       link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier',
       amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON}`,
@@ -656,7 +656,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$539',
+      price: 'Check current price',
       reason:
         'Add under-sink NSF 58 RO when the city report lists PFAS, nitrate, fluoride, or high TDS. Fridge cartridges are not RO.',
       link: WATERDROP_RO,
@@ -666,7 +666,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Brita Elite Advanced Faucet Filter',
       brand: 'Brita',
-      price: '~$30',
+      price: 'Check current price',
       reason: 'Fallback if the fridge has no dispenser. NSF 42/53 faucet mount — still not reverse osmosis.',
       link: 'https://www.brita.com/faucet-systems/',
       amazon: `https://www.amazon.com/dp/B00006IV0P?tag=${AMAZON}`,
@@ -677,7 +677,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Frizzlife SK99-NEW',
       brand: 'Frizzlife',
-      price: '~$126',
+      price: 'Check current price',
       reason:
         'IAPMO certified to NSF/ANSI 42 and 53. Direct-connect carbon — no RO drain. Best budget under-sink when you do not need RO.',
       link: FRIZZLIFE_SK99_URL,
@@ -697,7 +697,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
     {
       product: 'Waterdrop G3P600',
       brand: 'Waterdrop',
-      price: '~$539',
+      price: 'Check current price',
       reason:
         'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Best overall when PFAS, lead, or dissolved solids are the concern.',
       link: WATERDROP_RO,
@@ -735,11 +735,9 @@ export function resolveBlogTopPicks(
 ): TopPickRow[] {
   const override = GUIDE_TOP3_OVERRIDES[slug];
   if (override?.length) {
-    const ordered =
-      slug === 'refrigerator-water-filters-what-they-actually-remove'
-        ? override.slice(0, MAX_PICKS)
-        : orderPicksBudgetFirst(override.slice(0, MAX_PICKS));
-    return attachProductImages(ordered);
+    // Keep the article’s authored Top 3. Budget reorder needs listed/catalog dollars
+    // we no longer display, and would reshuffle products that are not in the catalog.
+    return attachProductImages(override.slice(0, MAX_PICKS));
   }
   const segment =
     BLOG_SLUG_PICK_SEGMENT[slug] ?? (badge ? inferSegmentFromBadge(badge) : undefined);
