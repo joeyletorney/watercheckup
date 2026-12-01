@@ -3,6 +3,7 @@ import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { tapScoreUrl } from '@/lib/simplelab-links';
+import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -199,6 +200,7 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
     topPicks: TOP_3_RO,
     content: (
       <>
+        <GetWaterTestedHere variant="mail-in" page="blog-how-to-test-your-tap-water-mail-in-labs-explained" headingLevel="h2" />
         <p style={pStyle}>
           If you drink from a <strong style={strongStyle}>public water system</strong>, your CCR is the baseline. If you want to know what is at <em>your faucet</em> — especially for lead — you need sampling that matches the question.
         </p>

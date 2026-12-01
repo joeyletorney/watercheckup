@@ -174,7 +174,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
   baltimore: {
     title: 'Baltimore Water Testing: Free & Certified Options (2026)',
     description:
-      'City water testing in Baltimore MD: free ZIP snapshot, Ashburton Lab, Maryland certified labs, well vs city water, and cost ranges. Not a lab.',
+      'City water testing in Baltimore MD: certified lab or mail-in kit, Ashburton Lab, free ZIP snapshot. Not a lab; we do not sell tests.',
   },
   tampa: {
     title: 'Tampa Tap Water 2026 — PFAS & Chloramine',

@@ -64,7 +64,7 @@ export function buildStateHardnessTable(): StateHardnessRow[] {
         stateName,
         stateSlug,
         avgPpm: null,
-        classification: "—",
+        classification: "No record found",
         citiesTested: 0,
       };
     }
@@ -105,3 +105,35 @@ export function getAverageHardnessForState(stateAbbr: string): { avgPpm: number 
 }
 
 export { findCitySlugByZip };
+
+export type CityHardnessRow = {
+  slug: string;
+  name: string;
+  state: string;
+  ppm: number;
+  classification: string;
+  source: string;
+};
+
+/** City CCR hardness values already stored on city guides — not UCMR5, not a guess. */
+export function buildCityHardnessTable(): CityHardnessRow[] {
+  const rows: CityHardnessRow[] = [];
+  for (const slug of WATER_CITY_SLUGS) {
+    const cd = CITIES[slug];
+    if (!cd) continue;
+    const ppm = cd.waterProfile?.hardness;
+    const source = cd.waterProfile?.source;
+    if (typeof ppm !== "number" || !Number.isFinite(ppm) || ppm < 0) continue;
+    if (!source) continue;
+    rows.push({
+      slug,
+      name: cd.name,
+      state: cd.state,
+      ppm,
+      classification: analyzeHardnessMgL(ppm).label,
+      source,
+    });
+  }
+  rows.sort((a, b) => b.ppm - a.ppm || a.name.localeCompare(b.name));
+  return rows;
+}

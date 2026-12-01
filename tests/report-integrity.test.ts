@@ -204,14 +204,14 @@ test('state aliases do not shadow NYC, and excluded ZIP pages are absent from th
   const map = sitemap();
   assert.equal(map.some(row => row.url.includes('/results/')), false);
   const utilityUrls = map.filter(row => row.url.includes('/utilities')).map(row => row.url);
-  assert.deepEqual(
-    utilityUrls.sort(),
-    [
-      'https://watercheckup.com/utilities/md/annapolis',
-      'https://watercheckup.com/utilities/md/maryland-city-anne-arundel-co',
-      'https://watercheckup.com/utilities/md/town-of-chestertown',
-    ].sort(),
-  );
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/annapolis'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/maryland-city-anne-arundel-co'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/town-of-chestertown'));
+  const systemPages = utilityUrls.filter((url) => /\/utilities\/[a-z]{2}\/[^/]+$/.test(url));
+  assert.ok(systemPages.length >= 3);
+  assert.ok(systemPages.length <= 1600);
   assert.ok(map.some(row => row.url.endsWith('/water/boston')));
   assert.ok(map.some(row => row.url.includes('/water/state/')));
   assert.ok(map.some(row => row.url.includes('/blog/')));

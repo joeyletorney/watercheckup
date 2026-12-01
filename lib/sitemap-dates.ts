@@ -6,6 +6,12 @@
 /** City report Article schema + last editorial pass on city pages. */
 export const CITY_PAGE_LASTMOD = '2026-12-01';
 
+/** Editorial pass on testing-first-screen pages (well, mail-in, selected city reports). */
+export const TESTING_PAGE_LASTMOD = '2026-12-01';
+
+/** First publish of /contaminants/[name] nationwide data pages. */
+export const CONTAMINANT_PAGE_LASTMOD = '2026-12-01';
+
 /** State hub pages share city-report data; last city editorial pass. */
 export const STATE_PAGE_LASTMOD = '2026-11-28';
 
@@ -31,7 +37,7 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/water': '2026-11-28',
   '/methodology': '2026-11-18',
   '/faq': '2026-11-28',
-  '/contaminants': '2026-06-05',
+  '/contaminants': '2026-12-01',
   '/blog': '2026-11-21',
   '/quiz': '2026-11-23',
   '/worst': '2026-11-19',
@@ -46,12 +52,12 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/worst-hardness': '2026-11-19',
   '/worst-pfas-cities': '2026-11-19',
   '/pfoa-at-epa-limit': '2026-11-19',
-  '/well': '2026-11-28',
+  '/well': '2026-12-01',
   '/pfas': '2026-11-28',
   '/lead': '2026-11-28',
   '/rankings': '2026-12-01',
   '/state-of-tap-water-2026': '2026-11-30',
-  '/water-hardness': '2026-11-19',
+  '/water-hardness': '2026-12-01',
   '/best-water-filter': '2026-11-28',
 };
 

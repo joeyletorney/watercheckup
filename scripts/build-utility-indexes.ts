@@ -6,6 +6,7 @@ import * as fs from "fs";
 import * as path from "path";
 
 import type { UtilityJsonRecord } from "../lib/utilities-data";
+import { shouldIndexUtility } from "../lib/utility-indexability";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "data", "utilities.json");
@@ -84,11 +85,14 @@ function main() {
     return true;
   };
   const sitemapTop = topByPop
-    .filter((u) => isProductionSlug(u.slug))
+    .filter((u) => isProductionSlug(u.slug) && shouldIndexUtility(u))
     .slice(0, SITEMAP_TOP_N)
     .map((u) => ({
       state: u.state.toLowerCase(),
       slug: u.slug,
+      name: u.name,
+      populationServed: u.populationServed ?? 0,
+      pwsType: u.pwsType ?? null,
     }));
   const prerenderTop = topByPop.slice(0, PRERENDER_TOP_N).map((u) => ({
     state: u.state.toLowerCase(),
