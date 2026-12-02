@@ -26,8 +26,8 @@ import { UTILITIES_DATA_LASTMOD } from '@/lib/sitemap-dates';
 import { SITE_ORIGIN, siteUrl } from '@/lib/site-url';
 import { AUTHOR_PAGE_URL } from '@/lib/site-stats';
 import { getZipSupplier, ZIP_SUPPLIER_OVERRIDES } from '@/lib/zip-supplier';
+import { getLcrLead, lcrLeadPpb } from '@/lib/lcr-lead';
 import ucmr5Raw from '@/lib/ucmr5.json';
-import lcrDataRaw from '@/lib/lcr-data.json';
 import zipLookupRaw from '@/lib/zip-lookup.json';
 
 export const STATE_OF_TAP_WATER_2026_PATH = '/state-of-tap-water-2026';
@@ -49,7 +49,6 @@ export const NEW_ENGLAND_STATES = ['MA', 'NH', 'ME', 'VT', 'CT', 'RI'] as const;
 const PFOA_PFOS_MCL_PPT = EPA_REGULATED_PFAS_MCL_PPT.PFOA;
 
 const UCMR5 = ucmr5Raw as Record<string, unknown>;
-const LCR = lcrDataRaw as Record<string, { lead?: number; copper?: number }>;
 const ZIP_LOOKUP = zipLookupRaw as Record<string, { p: string; n: string; c?: string; s?: string; pop: number; src: string }>;
 
 export type PfasSystemRow = {
@@ -83,6 +82,8 @@ export type CityLeadRow = {
   name: string;
   state: string;
   leadPpb: number;
+  display: string;
+  source: string;
   href: string;
 };
 
@@ -263,12 +264,6 @@ function systemHref(
 function ppt(compounds: [string, number, number, number][] | undefined, name: string): number | null {
   const row = compounds?.find(([n]) => n === name);
   return row ? row[1] : null;
-}
-
-function lcrLeadPpb(pwsid: string): number | null {
-  const leadMg = LCR[pwsid]?.lead;
-  if (leadMg == null || !Number.isFinite(leadMg) || leadMg < 0) return null;
-  return Math.round(leadMg * 1000 * 100) / 100;
 }
 
 export function formatCount(n: number): string {
@@ -457,15 +452,17 @@ function buildStudy(): StateOfTapWater2026 {
         citiesPfoaOrPfosOver4 += 1;
       }
     }
-    const leadPpb = lcrLeadPpb(pwsid);
-    if (leadPpb != null) {
+    const lead = getLcrLead(pwsid);
+    if (lead != null) {
       citiesWithLcr += 1;
-      if (leadPpb > EPA_LEAD_ACTION_LEVEL_UGL) citiesLeadOver15 += 1;
+      if (lead.leadPpb > EPA_LEAD_ACTION_LEVEL_UGL) citiesLeadOver15 += 1;
       leadRows.push({
         slug,
         name: cd.name,
         state: cd.state,
-        leadPpb,
+        leadPpb: lead.leadPpb,
+        display: lead.display,
+        source: lead.source,
         href: `/water/${slug}`,
       });
     }
@@ -558,9 +555,9 @@ function buildStudy(): StateOfTapWater2026 {
     {
       id: 'pfas-any-mcl',
       value: `${formatCount(ucmr5.anyRegulatedOverMcl)} / ${formatCount(ucmr5.systemCount)}`,
-      label: 'Systems above any regulated PFAS MCL comparison',
-      detail: `${formatPct(ucmr5.anyRegulatedOverMcl, ucmr5.systemCount)} had at least one of PFOA, PFOS, PFNA, PFHxS, or HFPO-DA above its April 2024 MCL. ${formatCount(ucmr5.anyPfasDetection)} systems (${formatPct(ucmr5.anyPfasDetection, ucmr5.systemCount)}) had any reportable PFAS detection.`,
-      source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}); MCL comparisons from the April 2024 PFAS NPDWR.`,
+      label: "Systems above at least one of EPA's 2024 PFAS limits",
+      detail: `${formatPct(ucmr5.anyRegulatedOverMcl, ucmr5.systemCount)} had at least one of EPA's 2024 PFAS limits (PFOA, PFOS, PFNA, PFHxS, or HFPO-DA). PFOA and PFOS limits of ${PFOA_PFOS_MCL_PPT} ppt stand. EPA has proposed — not finalized as of 1 December 2026 — rescinding the 10 ppt limits for PFHxS, PFNA, and HFPO-DA. ${formatCount(ucmr5.anyPfasDetection)} systems (${formatPct(ucmr5.anyPfasDetection, ucmr5.systemCount)}) had any reportable PFAS detection.`,
+      source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}); comparisons to EPA's 2024 PFAS limits. Three of those five limits are proposed for rescission.`,
     },
     {
       id: 'pfas-cities',
@@ -573,20 +570,20 @@ function buildStudy(): StateOfTapWater2026 {
       id: 'lead-cities',
       value: `${formatCount(cityStats.leadOver15)} / ${formatCount(cityStats.withLcr)}`,
       label: `Tracked city guides with LCR 90th-percentile lead above ${EPA_LEAD_ACTION_LEVEL_UGL} ppb`,
-      detail: `Every city guide has an LCR snapshot row. The packaged file stores lead in mg/L at 0.01 mg/L (10 ppb) resolution — a 10 ppb value is not a precise household tap result.`,
-      source: 'EPA LCR 90th-percentile snapshot, matched to city-guide PWSIDs.',
+      detail: `City-guide PWSIDs use a verified overlay (utility CCR or EPA Envirofacts latest PB90) when we have one. Remaining packaged-file rows are still 0.01 mg/L (10 ppb) resolution and are not a precise household tap result.`,
+      source: 'Verified overlays (utility CCR or EPA Envirofacts latest PB90); otherwise EPA LCR snapshot, matched to city-guide PWSIDs.',
     },
     {
       id: 'lead-cws',
       value: `${formatCount(lcr.zipMappedCwsOver15)} / ${formatCount(lcr.zipMappedCwsCount)}`,
       label: `ZIP-mapped community systems (pop ≥ ${formatCount(LCR_CWS_MIN_POPULATION)}) above the ${EPA_LEAD_ACTION_LEVEL_UGL} ppb lead action level`,
-      detail: `${formatPct(lcr.zipMappedCwsOver15, lcr.zipMappedCwsCount)} of named systems in the ZIP map with a plausible LCR 90th percentile (≤ ${formatCount(LCR_PLAUSIBLE_MAX_PPB)} ppb). ${formatCount(lcr.excludedImplausible)} rows above ${formatCount(LCR_PLAUSIBLE_MAX_PPB)} ppb were excluded as likely unit errors.`,
-      source: 'Packaged LCR snapshot plus ZIP-to-supplier map; community-system floor 3,300 served.',
+      detail: `${formatPct(lcr.zipMappedCwsOver15, lcr.zipMappedCwsCount)} of named systems in the ZIP map with a plausible LCR 90th percentile (≤ ${formatCount(LCR_PLAUSIBLE_MAX_PPB)} ppb). ${formatCount(lcr.excludedImplausible)} rows above ${formatCount(LCR_PLAUSIBLE_MAX_PPB)} ppb were excluded as likely unit errors. Overlaid city-guide PWSIDs use the verified 90th percentile; other ZIP-map rows still use the packaged snapshot.`,
+      source: 'Verified city-guide overlays where present; otherwise packaged LCR snapshot plus ZIP-to-supplier map; community-system floor 3,300 served.',
     },
     {
       id: 'ma-pfas',
       value: `${formatCount(ma?.systemsOverMcl ?? 0)} / ${formatCount(ma?.systemsSampled ?? 0)}`,
-      label: 'Massachusetts UCMR5 systems above a regulated PFAS MCL comparison',
+      label: "Massachusetts UCMR5 systems above at least one of EPA's 2024 PFAS limits",
       detail: `${formatPct(ma?.systemsOverMcl ?? 0, ma?.systemsSampled ?? 0)} of Massachusetts systems in the packaged UCMR5 file. New England overall: ${formatCount(neOver)} / ${formatCount(neSampled)} (${formatPct(neOver, neSampled)}).`,
       source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}), PWSID prefix MA / New England.`,
     },
@@ -705,7 +702,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
     ],
     measurementTechnique: [
       `EPA UCMR5 packaged snapshot (${study.ucmr5SnapshotLabel})`,
-      'EPA LCR 90th-percentile snapshot (mg/L stored at 0.01 mg/L resolution)',
+      'EPA LCR 90th-percentile snapshot (mg/L stored at 0.01 mg/L resolution), with city-guide CCR/Envirofacts overlays where verified',
       'Separately sourced utility CCR hardness on WaterCheckup city guides',
     ],
   };

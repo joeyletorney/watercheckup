@@ -10,12 +10,9 @@ import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { getZipSupplier } from '@/lib/zip-supplier';
 import { getUcmrSnapshotLabel, OFFICIAL_LINKS } from '@/lib/water-data-meta';
 import type { ContaminantRow } from '@/lib/water-contaminants';
-import lcrDataRaw from '@/lib/lcr-data.json';
+import { getLcrLead, LCR_LEAD_RESOLUTION_PPB, lcrLeadPpb } from '@/lib/lcr-lead';
 
-const LCR = lcrDataRaw as Record<string, { lead?: number; copper?: number }>;
-
-/** Packaged LCR file stores lead in mg/L at 0.01 mg/L (10 ppb) resolution. */
-export const LCR_LEAD_RESOLUTION_PPB = 10;
+export { LCR_LEAD_RESOLUTION_PPB, lcrLeadPpb };
 
 const SOURCE_TYPE_LABEL: Record<string, string> = {
   SW: 'surface water',
@@ -69,12 +66,6 @@ function formatPpt(n: number): string {
 
 function formatPpb(n: number): string {
   return Number.isInteger(n) ? String(n) : String(Math.round(n * 10) / 10);
-}
-
-export function lcrLeadPpb(pwsid: string): number | null {
-  const leadMg = LCR[pwsid]?.lead;
-  if (leadMg == null || !Number.isFinite(leadMg) || leadMg < 0) return null;
-  return Math.round(leadMg * 1000 * 100) / 100;
 }
 
 /**
@@ -134,7 +125,8 @@ export function buildCityDirectAnswer(input: {
 }): CityDirectAnswerModel {
   const ucmrSnapshotLabel = getUcmrSnapshotLabel();
   const sourceType = sourceTypeFromZip(input.zip, input.pwsid);
-  const leadPpb = lcrLeadPpb(input.pwsid);
+  const lead = getLcrLead(input.pwsid);
+  const leadPpb = lead?.leadPpb ?? null;
   const ucmrPfas = (input.pfas?.compounds ?? [])
     .filter(([, ppt]) => ppt > 0)
     .map(([name, ppt, , over]) => ({
@@ -152,14 +144,17 @@ export function buildCityDirectAnswer(input: {
     : `${input.cityName} tap water is supplied by ${input.system}.`;
   parts.push(sourceClause);
 
-  if (leadPpb != null) {
+  if (lead && leadPpb != null) {
     const vsAction =
       leadPpb > EPA_LEAD_ACTION_LEVEL_UGL
         ? `above the ${EPA_LEAD_ACTION_LEVEL_UGL} ppb action level`
         : `below the ${EPA_LEAD_ACTION_LEVEL_UGL} ppb action level`;
-    parts.push(
-      `Lead (EPA LCR 90th percentile in this snapshot): ${formatPpb(leadPpb)} ppb, ${vsAction}. This file stores lead at ${LCR_LEAD_RESOLUTION_PPB} ppb resolution, so it is not a precise household tap result.`,
-    );
+    const figure = lead.display === 'ND' ? 'ND' : `${formatPpb(leadPpb)} ppb`;
+    const resolution =
+      lead.kind === 'packaged'
+        ? ` This file stores lead at ${LCR_LEAD_RESOLUTION_PPB} ppb resolution, so it is not a precise household tap result.`
+        : '';
+    parts.push(`Lead (90th percentile; ${lead.source}): ${figure}, ${vsAction}.${resolution}`);
   }
 
   if (ucmrPfas.length) {

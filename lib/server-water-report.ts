@@ -10,6 +10,7 @@ import {
 } from '@/lib/water-lookup-cache';
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
+import { getLcrLead } from '@/lib/lcr-lead';
 import {
   getZipSupplier,
   isLookupableZip,
@@ -857,12 +858,12 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     );
 
     // Add lead/copper from static LCR dataset if not already found from live API
+    const lcrLead = getLcrLead(pwsid);
     const lcrStatic = LCR_DATA[pwsid];
-    if (lcrStatic) {
-      const leadMg = lcrStatic.lead;
-      if (leadMg != null && Number.isFinite(leadMg) && leadMg >= 0 && !contaminants.find(c => c.name === 'Lead')) {
-        const val = +(leadMg * 1000).toFixed(2); // mg/L to ppb
-        const displayVal = val; // show minimum detectable level if zero
+    if (lcrLead || lcrStatic) {
+      if (lcrLead && !contaminants.find(c => c.name === 'Lead')) {
+        const val = lcrLead.leadPpb;
+        const displayVal = val;
         const ctx = HEALTH_CONTEXT['Lead'];
         const ewgG = EWG_GUIDELINES['Lead'];
         contaminants.push({
@@ -871,8 +872,8 @@ export async function lookupWaterReport(zip: string, refresh = false) {
           limit: 15,
           unit: 'ppb',
           severity: displayVal > 15 ? 'high' : displayVal > 5 ? 'moderate' : 'low',
-          note: `EPA LCR 90th percentile — SDWA national dataset`,
-          source: 'EPA SDWA LCR',
+          note: `Lead 90th percentile — ${lcrLead.source}`,
+          source: lcrLead.kind === 'packaged' ? 'EPA SDWA LCR' : lcrLead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
           healthEffects: ctx?.effects,
           healthSources: ctx?.sources,
           epaAction: ctx?.epa_action,
@@ -881,7 +882,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
           ewgTimesOver: ewgG && val > 0 ? +(val / ewgG.limit).toFixed(1) : null,
         });
       }
-      const copperMg = lcrStatic.copper;
+      const copperMg = lcrStatic?.copper;
       if (copperMg != null && Number.isFinite(copperMg) && copperMg > 0 && !contaminants.find(c => c.name === 'Copper')) {
         const val = +(copperMg * 1000).toFixed(2); // mg/L to ppb
         const ctx = HEALTH_CONTEXT['Copper'];

@@ -17,6 +17,7 @@ import { decodePfasMonitoring } from '@/lib/pfas-monitoring';
 import { UCMR5_SNAPSHOT_LABEL_DEFAULT } from '@/lib/water-data-meta';
 import { CONTAMINANT_PAGE_LASTMOD } from '@/lib/sitemap-dates';
 import { ZIP_SUPPLIER_OVERRIDES } from '@/lib/zip-supplier';
+import { getLcrLead } from '@/lib/lcr-lead';
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import zipLookupRaw from '@/lib/zip-lookup.json';
@@ -128,11 +129,11 @@ function systemHref(
 }
 
 function lcrLeadPpb(pwsid: string): number | null {
-  const leadMg = LCR[pwsid]?.lead;
-  if (leadMg == null || !Number.isFinite(leadMg) || leadMg <= 0) return null;
-  const ppb = Math.round(leadMg * 1000 * 100) / 100;
-  if (ppb > LCR_PLAUSIBLE_MAX_PPB) return null;
-  return ppb;
+  const rec = getLcrLead(pwsid);
+  if (!rec) return null;
+  if (rec.kind === 'packaged' && rec.leadPpb > LCR_PLAUSIBLE_MAX_PPB) return null;
+  if (rec.leadPpb <= 0) return null;
+  return rec.leadPpb;
 }
 
 const PFAS_PAGES: Record<Exclude<ContaminantPageSlug, 'lead'>, { analyte: string; mcl: number }> = {
@@ -155,9 +156,9 @@ export const CONTAMINANT_PAGES: Record<ContaminantPageSlug, ContaminantPageDef> 
     title: 'Lead in U.S. Tap Water: Highest LCR 90th Percentiles',
     description:
       'Systems with the highest packaged EPA Lead and Copper Rule 90th-percentile lead results, plus the action level and how to test your tap.',
-    snapshotLabel: 'Packaged EPA LCR 90th-percentile snapshot',
+    snapshotLabel: 'EPA LCR 90th-percentile snapshot, with city-guide overlays',
     snapshotNote:
-      'The packaged file does not include a collection or publication date. Values are 90th-percentile tap-sample results in mg/L, shown here as ppb (µg/L). Rows above 1,000 ppb are omitted as likely unit errors. A 90th percentile is not the result at your kitchen tap.',
+      'The packaged file does not include a collection or publication date. Named city-guide PWSIDs use a verified overlay (utility CCR or EPA Envirofacts latest PB90) when we have one. Other values are 90th-percentile tap-sample results in mg/L, shown here as ppb (µg/L). Rows above 1,000 ppb are omitted as likely unit errors. A 90th percentile is not the result at your kitchen tap.',
     unit: 'ppb',
     legalLimitLabel: `${EPA_LEAD_ACTION_LEVEL_UGL} ppb action level (MCLG ${EPA_LEAD_MCLG_UGL})`,
     legalLimitDetail: `EPA’s Maximum Contaminant Level Goal for lead is ${EPA_LEAD_MCLG_UGL} µg/L — no safe exposure level. The Lead and Copper Rule uses a ${EPA_LEAD_ACTION_LEVEL_UGL} µg/L (ppb) action level on the 90th percentile of system-wide tap samples, not every household. The 2024 Lead and Copper Rule Improvements lowers that action level to ${EPA_LCRI_ACTION_LEVEL_UGL} µg/L.`,

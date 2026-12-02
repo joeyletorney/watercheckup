@@ -250,9 +250,10 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>Top 10 tracked cities for regulated PFAS</h2>
         <p style={p}>
-          WaterCheckup city guides whose UCMR5 record has at least one PFOA, PFOS, PFNA, PFHxS, or HFPO-DA
-          result above its April 2024 MCL comparison. Ranked by number of those flags, then peak regulated
-          ppt. Full list:{' '}
+          WaterCheckup city guides whose UCMR5 record has at least one of EPA&apos;s 2024 PFAS limits
+          (PFOA, PFOS, PFNA, PFHxS, or HFPO-DA). PFOA and PFOS 4 ppt limits stand; the 10 ppt limits for
+          PFHxS, PFNA, and HFPO-DA are proposed for rescission (not final as of 1 December 2026). Ranked by
+          number of those flags, then peak regulated ppt. Full list:{' '}
           <Link prefetch href="/worst-pfas-cities" style={link}>
             PFAS MCL cities
           </Link>
@@ -288,7 +289,7 @@ export default function StateOfTapWater2026Page() {
           .
         </p>
         <StudyTable
-          caption={`n = ${formatCount(study.ucmr5.systemCount)} UCMR5 systems. Ranked by the highest PFOA, PFOS, PFNA, PFHxS, or HFPO-DA result above its MCL comparison.`}
+          caption={`n = ${formatCount(study.ucmr5.systemCount)} UCMR5 systems. Ranked by the highest PFOA, PFOS, PFNA, PFHxS, or HFPO-DA result above its 2024 limit.`}
           headers={['Rank', 'System', 'PWSID', 'Compound', 'ppt', '× MCL']}
         >
           {study.topPfasSystems.map((row) => (
@@ -314,10 +315,11 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>Top 10 tracked cities by lead 90th percentile</h2>
         <p style={p}>
-          EPA Lead and Copper Rule 90th-percentile lead from the packaged snapshot (stored in mg/L, shown
-          in ppb). Sampling is at a limited set of high-risk homes, not every tap. Action level{' '}
-          {study.lcr.actionLevelPpb} ppb; LCRI action level {study.lcr.lcriActionLevelPpb} ppb. Values are
-          at 0.01 mg/L (10 ppb) resolution. Lead-pipe profile list:{' '}
+          EPA Lead and Copper Rule 90th-percentile lead. City-guide PWSIDs use a verified overlay (utility
+          CCR or EPA Envirofacts latest PB90) when we have one; other rows still come from the packaged
+          snapshot (stored in mg/L, shown in ppb, 0.01 mg/L / 10 ppb resolution). Sampling is at a limited
+          set of high-risk homes, not every tap. Action level {study.lcr.actionLevelPpb} ppb; LCRI action
+          level {study.lcr.lcriActionLevelPpb} ppb. Lead-pipe profile list:{' '}
           <Link prefetch href="/worst-lead" style={link}>
             lead risk cities
           </Link>
@@ -325,7 +327,7 @@ export default function StateOfTapWater2026Page() {
         </p>
         <StudyTable
           caption={`n = ${formatCount(study.cities.withLcr)} city guides with an LCR row. ${formatCount(study.cities.leadOver15)} are above ${study.lcr.actionLevelPpb} ppb.`}
-          headers={['Rank', 'City', 'Lead 90th (ppb)', 'vs 15 ppb AL']}
+          headers={['Rank', 'City', 'Lead 90th (ppb)', 'vs 15 ppb AL', 'Source']}
         >
           {study.topLeadCities.map((row) => (
             <tr key={row.slug}>
@@ -335,8 +337,9 @@ export default function StateOfTapWater2026Page() {
                   {row.name}, {row.state}
                 </Link>
               </Td>
-              <Td nowrap>{row.leadPpb}</Td>
+              <Td nowrap>{row.display}</Td>
               <Td nowrap>{row.leadPpb > study.lcr.actionLevelPpb ? 'Above' : row.leadPpb === study.lcr.actionLevelPpb ? 'At' : 'Below'}</Td>
+              <Td>{row.source}</Td>
             </tr>
           ))}
         </StudyTable>
@@ -371,13 +374,13 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>State-level UCMR5 PFAS</h2>
         <p style={p}>
-          Share of packaged UCMR5 systems in each state with at least one regulated PFAS above its MCL
-          comparison. Table is limited to states with 20 or more sampled systems. This is not a grade of
-          every community water system in the state — only systems in the UCMR5 file.
+          Share of packaged UCMR5 systems in each state with at least one of EPA&apos;s 2024 PFAS limits.
+          Table is limited to states with 20 or more sampled systems. This is not a grade of every
+          community water system in the state — only systems in the UCMR5 file.
         </p>
         <StudyTable
-          caption={`National UCMR5 n = ${formatCount(study.ucmr5.systemCount)}. Ranked by percent of sampled systems over a regulated PFAS MCL comparison.`}
-          headers={['State', 'Sampled', 'Over MCL', '%']}
+          caption={`National UCMR5 n = ${formatCount(study.ucmr5.systemCount)}. Ranked by percent of sampled systems over at least one of EPA's 2024 PFAS limits.`}
+          headers={['State', 'Sampled', 'Over a 2024 limit', '%']}
         >
           {study.topStatesByPfasShare.map((row) => (
             <tr key={row.state}>
@@ -407,7 +410,7 @@ export default function StateOfTapWater2026Page() {
         <p style={p}>
           Massachusetts UCMR5: {formatCount(study.massachusetts.ucmr5OverMcl)} of{' '}
           {formatCount(study.massachusetts.ucmr5Sampled)} systems ({formatPct(study.massachusetts.ucmr5OverMcl, study.massachusetts.ucmr5Sampled)}){' '}
-          had a regulated PFAS result above its MCL comparison. New England (MA, NH, ME, VT, CT, RI):{' '}
+          had at least one result above EPA&apos;s 2024 PFAS limits. New England (MA, NH, ME, VT, CT, RI):{' '}
           {formatCount(study.newEngland.ucmr5OverMcl)} of {formatCount(study.newEngland.ucmr5Sampled)} (
           {formatPct(study.newEngland.ucmr5OverMcl, study.newEngland.ucmr5Sampled)}).
         </p>
@@ -456,8 +459,8 @@ export default function StateOfTapWater2026Page() {
               <Td>
                 {row.hasUcmr5
                   ? row.regulatedOverMcl > 0
-                    ? `${row.regulatedOverMcl} regulated compound(s) above MCL comparison`
-                    : 'Record present; no regulated compound above MCL comparison'
+                    ? `${row.regulatedOverMcl} compound(s) above a 2024 PFAS limit`
+                    : 'Record present; no compound above a 2024 PFAS limit'
                   : 'No packaged UCMR5 row'}
               </Td>
               <Td nowrap>{row.leadPpb == null ? '—' : `${row.leadPpb} ppb`}</Td>
@@ -466,8 +469,8 @@ export default function StateOfTapWater2026Page() {
         </StudyTable>
 
         <StudyTable
-          caption="New England UCMR5 systems over a regulated PFAS MCL comparison."
-          headers={['State', 'Sampled', 'Over MCL', '%']}
+          caption="New England UCMR5 systems over at least one of EPA's 2024 PFAS limits."
+          headers={['State', 'Sampled', 'Over a 2024 limit', '%']}
         >
           {study.newEngland.states.map((row) => (
             <tr key={row.state}>
@@ -496,8 +499,9 @@ export default function StateOfTapWater2026Page() {
           <li>
             <strong style={{ color: '#f1f5f9' }}>EPA UCMR5</strong> (2023–2025 monitoring; packaged snapshot
             labeled {study.ucmr5SnapshotLabel}): {formatCount(study.ucmr5.systemCount)} public water systems
-            in the packaged EPA UCMR5 snapshot. Compound peaks are decoded with the same April 2024 MCL
-            comparisons used on city reports (PFOA/PFOS 4 ppt; PFNA, PFHxS, HFPO-DA 10 ppt). A value{' '}
+            in the packaged EPA UCMR5 snapshot. Compound peaks are decoded against EPA&apos;s 2024 PFAS limits
+            used on city reports (PFOA/PFOS 4 ppt, which stand; PFNA, PFHxS, HFPO-DA 10 ppt, which EPA has
+            proposed — not finalized as of 1 December 2026 — to rescind). A value{' '}
             <em>equal</em> to the MCL is not counted as above it.{' '}
             <a href={EPA_REFERENCE_LINKS.ucmr} target="_blank" rel="noreferrer" style={link}>
               EPA UCMR
@@ -506,7 +510,8 @@ export default function StateOfTapWater2026Page() {
           </li>
           <li>
             <strong style={{ color: '#f1f5f9' }}>EPA LCR 90th percentile</strong>: packaged EPA Lead and Copper Rule
-            snapshot, lead stored as mg/L and converted to ppb (× 1,000). Resolution is 0.01 mg/L (10 ppb). The
+            snapshot, lead stored as mg/L and converted to ppb (× 1,000), except city-guide PWSIDs with a verified
+            overlay (utility CCR or EPA Envirofacts latest PB90). Packaged-file resolution is 0.01 mg/L (10 ppb). The
             ZIP-mapped community-system count keeps systems serving at least {formatCount(study.lcr.minPopulation)}{' '}
             people and drops {formatCount(study.lcr.excludedImplausible)} rows above {formatCount(study.lcr.plausibleMaxPpb)} ppb
             as likely unit errors. SDWIS catalog date used on this site: {study.sdwisCatalogDate}.{' '}
