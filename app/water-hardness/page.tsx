@@ -311,9 +311,13 @@ export default function WaterHardnessPage() {
               {stateRows.map((r) => (
                 <tr key={r.abbr} style={{ borderBottom: "1px solid #0f2336" }}>
                   <td style={{ padding: "11px 14px" }}>
-                    <Link prefetch href={`/water/state/${r.stateSlug}`} style={{ color: "#f1f5f9", fontWeight: 700, textDecoration: "none" }}>
-                      {r.stateName}
-                    </Link>
+                    {r.hasStateHub ? (
+                      <Link prefetch href={`/water/state/${r.stateSlug}`} style={{ color: "#f1f5f9", fontWeight: 700, textDecoration: "none" }}>
+                        {r.stateName}
+                      </Link>
+                    ) : (
+                      <span style={{ color: "#f1f5f9", fontWeight: 700 }}>{r.stateName}</span>
+                    )}
                   </td>
                   <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>
                     {r.avgPpm != null ? r.avgPpm : "No record found"}
@@ -326,7 +330,7 @@ export default function WaterHardnessPage() {
           </table>
         </div>
 
-        <h2 style={{ ...sectionTitle, marginTop: 44 }}>City CCR hardness in this repo</h2>
+        <h2 style={{ ...sectionTitle, marginTop: 44 }}>City CCR hardness values</h2>
         <p style={{ ...pStyle, marginBottom: 16 }}>
           Each row is a hardness number already stored on a city water-profile, with the CCR label from that profile. If
           a city is missing, there is no record here — we do not fill a regional average.

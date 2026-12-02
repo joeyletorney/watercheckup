@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
+import { echoFacilityUrl } from '@/lib/epa-data';
 import { getUcmrVintageLine } from '@/lib/water-data-meta';
 
 /** A short answer before grades, editorial copy, or shopping recommendations. */
@@ -21,7 +22,7 @@ export function ReportEvidenceSummary({ supplier, pwsid, hardness }: {
     {hardness != null && <p style={{ color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 10px' }}>Taste and scale: the separately sourced utility profile lists hardness at {hardness} mg/L as CaCO₃. Hardness does not reduce the health-related index.</p>}
     <p style={{ color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 10px' }}>Your next step: read the supplier’s current annual report. If you need an answer about your household plumbing or private well, use a certified laboratory test. Choose a filter only for a documented concern and verify the exact model’s reduction claims.</p>
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-      <a href={`https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(pwsid)}`} target="_blank" rel="noreferrer" style={{ color: '#67e8f9' }}>Official EPA system record</a>
+      <a href={echoFacilityUrl(pwsid)} target="_blank" rel="noreferrer" style={{ color: '#67e8f9' }}>Official EPA system record</a>
       <Link href="/utilities" style={{ color: '#67e8f9' }}>Different supplier? Find your system</Link>
       <Link href="/methodology" style={{ color: '#67e8f9' }}>Sources and limitations</Link>
     </div>

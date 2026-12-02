@@ -489,6 +489,12 @@ export default function AboutPage() {
         </div>
 
         <UserTestimonials compact />
+        <p style={{ ...p, marginTop: 28, marginBottom: 0, textAlign: 'center' }}>
+          <Link prefetch href="/" style={{ color: '#67e8f9', fontWeight: 700 }}>
+            Check your ZIP
+          </Link>
+          {' for a free tap-water snapshot.'}
+        </p>
       </main>
     </div>
   );

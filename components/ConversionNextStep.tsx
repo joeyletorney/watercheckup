@@ -70,8 +70,8 @@ export function ConversionNextStep({
         ))}
       </div>
       <p className="wc-next-step-affiliate">
-        As an Amazon Associate I earn from qualifying purchases. Waterdrop links use ref anbyjkqb. Confirm the
-        live listing, model, and certification before buying.
+        As an Amazon Associate I earn from qualifying purchases. We may earn a commission if you buy through
+        links on this page, at no extra cost to you. Confirm the live listing, model, and certification before buying.
       </p>
     </section>
   );

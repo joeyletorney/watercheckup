@@ -489,14 +489,14 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>Methodology</h2>
         <p style={p}>
-          Every headline number on this page is counted from files already in the WaterCheckup repository.
+          Every headline number on this page is counted from the EPA files WaterCheckup already packages.
           No modeled national estimates are added.
         </p>
         <ul style={{ margin: '0 0 22px', paddingLeft: 20, color: '#cbd5e1', lineHeight: 1.75, fontSize: 15 }}>
           <li>
             <strong style={{ color: '#f1f5f9' }}>EPA UCMR5</strong> (2023–2025 monitoring; packaged snapshot
             labeled {study.ucmr5SnapshotLabel}): {formatCount(study.ucmr5.systemCount)} public water systems
-            in <code>lib/ucmr5.json</code>. Compound peaks are decoded with the same April 2024 MCL
+            in the packaged EPA UCMR5 snapshot. Compound peaks are decoded with the same April 2024 MCL
             comparisons used on city reports (PFOA/PFOS 4 ppt; PFNA, PFHxS, HFPO-DA 10 ppt). A value{' '}
             <em>equal</em> to the MCL is not counted as above it.{' '}
             <a href={EPA_REFERENCE_LINKS.ucmr} target="_blank" rel="noreferrer" style={link}>
@@ -505,11 +505,11 @@ export default function StateOfTapWater2026Page() {
             .
           </li>
           <li>
-            <strong style={{ color: '#f1f5f9' }}>EPA LCR 90th percentile</strong>: <code>lib/lcr-data.json</code>,
-            lead stored as mg/L and converted to ppb (× 1,000). Resolution is 0.01 mg/L (10 ppb). The
+            <strong style={{ color: '#f1f5f9' }}>EPA LCR 90th percentile</strong>: packaged EPA Lead and Copper Rule
+            snapshot, lead stored as mg/L and converted to ppb (× 1,000). Resolution is 0.01 mg/L (10 ppb). The
             ZIP-mapped community-system count keeps systems serving at least {formatCount(study.lcr.minPopulation)}{' '}
             people and drops {formatCount(study.lcr.excludedImplausible)} rows above {formatCount(study.lcr.plausibleMaxPpb)} ppb
-            as likely unit errors. SDWIS catalog date in this repo: {study.sdwisCatalogDate}.{' '}
+            as likely unit errors. SDWIS catalog date used on this site: {study.sdwisCatalogDate}.{' '}
             <a href={EPA_REFERENCE_LINKS.leadInfo} target="_blank" rel="noreferrer" style={link}>
               EPA lead in drinking water
             </a>
@@ -517,7 +517,7 @@ export default function StateOfTapWater2026Page() {
           </li>
           <li>
             <strong style={{ color: '#f1f5f9' }}>City guides</strong>: {formatCount(study.cities.guideCount)}{' '}
-            curated reports under <code>/water/[city]</code>. Hardness comes from utility CCR profiles on
+            curated city reports on this site. Hardness comes from utility CCR profiles on
             those pages, not UCMR5.
           </li>
           <li>

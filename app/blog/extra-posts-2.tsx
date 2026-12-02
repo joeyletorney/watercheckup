@@ -290,14 +290,14 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h2 style={h2Style}>Certified replacements vs knockoff cartridges</h2>
         <p style={pStyle}>
-          “Fits Samsung / LG / GE” is a housing claim, not a reduction claim. Buy a replacement whose model number you can find in the NSF directory (or the manufacturer’s current performance sheet). Knockoff packs that omit a listing, reuse another model’s claims, or only say “comparable to” the OEM number are a fit-and-hope purchase. Waterdrop publishes NSF 42/53 (and on some Plus models 401) fridge replacements; match the OEM number on your old cartridge, then confirm the Waterdrop model in the directory. Amazon links use tag=watercheckup-20; Waterdrop’s fridge collection uses ref=anbyjkqb.
+          “Fits Samsung / LG / GE” is a housing claim, not a reduction claim. Buy a replacement whose model number you can find in the NSF directory (or the manufacturer’s current performance sheet). Knockoff packs that omit a listing, reuse another model’s claims, or only say “comparable to” the OEM number are a fit-and-hope purchase. Waterdrop publishes NSF 42/53 (and on some Plus models 401) fridge replacements; match the OEM number on your old cartridge, then confirm the Waterdrop model in the directory. We may earn a commission if you buy through links on this page, at no extra cost to you.
         </p>
         <p style={pStyle}>
           A faucet-mount filter (Brita Elite Advanced or PUR PLUS Vertical — both NSF 42/53 in the catalog; check current prices) is a fallback when the fridge has no dispenser or the ice line is not worth a certified cartridge. It is still not reverse osmosis.
         </p>
         <h2 style={h2Style}>Start with the cartridge, not the faucet</h2>
         <p style={pStyle}>
-          If you already have a fridge dispenser, replace that cartridge with a listed model first. Example: Waterdrop Plus WDP-F05 (LT500P-style) is sold as NSF 401, 53, and 42 — still confirm the live listing for your exact pack, and still not NSF 58. Check current price on Amazon (tag watercheckup-20). Then decide whether RO is needed from the city report.
+          If you already have a fridge dispenser, replace that cartridge with a listed model first. Example: Waterdrop Plus WDP-F05 (LT500P-style) is sold as NSF 401, 53, and 42 — still confirm the live listing for your exact pack, and still not NSF 58. Check current price on Amazon. Then decide whether RO is needed from the city report.
         </p>
       </>
     ),

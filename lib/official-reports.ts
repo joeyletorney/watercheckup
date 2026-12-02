@@ -25,5 +25,5 @@ export function verifiedUtilityCcr(slug: string): { href: string; label: string 
   return VERIFIED_UTILITY_CCR[slug];
 }
 
-/** Internal CCR finder (embeds EPA’s tool). Prefer epa.gov/ccr as the public landing page. */
+/** Internal CCR finder (opens EPA’s tool on EPA.gov). Prefer epa.gov/ccr as the public landing page. */
 export const INTERNAL_CCR_FINDER_PATH = '/epa/ccr-finder';
