@@ -106,7 +106,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                     ) : null}
                   </div>
                   <div className="wc-blog-top-picks__meta">
-                    {pick.brand} · {/WH-1000-B|MWT3|PD1000|PUR PLUS 11-Cup|Epic Smart Shield|Fleck|Aquasure|AFWFilters/.test(pick.product) ? "Check current price" : pick.price}
+                    {pick.brand} · Check current price
                   </div>
                   <div className="wc-blog-top-picks__reason">{!preserveOrder && pick === budget ? 'Lowest listed upfront cost among these options. ' : !preserveOrder && pick === renter ? 'No permanent plumbing changes; compare its tank or cartridge capacity. ' : !preserveOrder && pick === homeowner ? 'Under-sink option for a homeowner who can install a dedicated system. ' : ''}Compare the exact model and cartridge’s current contaminant-reduction listing, rated capacity, and annual replacement cost before buying.</div>
                 </div>

@@ -338,7 +338,7 @@ Before you buy anything, take two minutes and check your ZIP at [watercheckup.co
       color: '#0891b2',
       title: '1. Waterdrop G3P600 — under-sink tankless RO',
       body: 'This is the system people on our site click most, and it’s the one I’d start with for most homes that want serious drinking and cooking water. Tankless, 600 gallons a day, NSF/ANSI 42, 58, and 372, with a faucet that shows TDS so you can see the system working.',
-      price: '**Price I saw this morning:** $399, marked down from $539, both on Waterdrop’s site and on Amazon. Waterdrop’s G3 series page also showed a copyable code, **WDG3P600** — enter it at checkout if the $399 isn’t already applied.',
+      price: '**Price I saw this morning:** $439, marked down from $539, on Waterdrop’s site with a $100-off checkout code. Waterdrop’s G3 series page also showed a copyable code, **WDG3P600** — enter it at checkout if the $439 isn’t already applied.',
       buttons: [
         { label: 'Waterdrop, with our referral link', url: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb' },
         { label: 'Amazon', url: 'https://www.amazon.com/dp/B0HDPNZ65Y?tag=watercheckup-20' },
@@ -378,7 +378,7 @@ Before you buy anything, take two minutes and check your ZIP at [watercheckup.co
       color: '#7c3aed',
       title: '5. AquaTru Classic — no plumbing, countertop RO',
       body: 'Renting, or you just don’t want to cut into the sink? AquaTru Classic is a plug-in countertop reverse-osmosis system, independently certified to NSF standards for a long list of contaminants, including PFAS, lead, and fluoride.',
-      price: '**Prices I saw this morning:** AquaTru’s own site was back at the regular **$475**. On Amazon, the Classic was **$380**, marked down from $475. The smaller Carafe was **$300**, marked down from $375, also on Amazon.',
+      price: '**Prices I saw this morning:** AquaTru’s own site and Amazon both showed the Classic at **$475**. The smaller Carafe was **$300**, marked down from $375, also on Amazon. Confirm the live price.',
       buttons: [
         { label: 'Amazon, AquaTru Classic', url: 'https://www.amazon.com/dp/B0F2GRXV71?tag=watercheckup-20' },
         { label: 'Amazon, AquaTru Carafe', url: 'https://www.amazon.com/dp/B0BT4FYHFJ?tag=watercheckup-20' },
@@ -415,7 +415,7 @@ Start where I always start: two minutes at [watercheckup.com](https://watercheck
       color: '#0891b2',
       title: '1. Waterdrop G3P600 — under-sink tankless RO',
       body: 'The one I’d start with for most homes that want serious drinking and cooking water.',
-      price: '**Price I saw recently:** $399, marked down from $539, both on Waterdrop’s site and on Amazon. Waterdrop’s G3 series page also showed a copyable code, **WDG3P600** — enter it at checkout if the $399 isn’t already applied. Confirm the live price on the checkout page.',
+      price: '**Price I saw recently:** $439, marked down from $539, on Waterdrop’s site with a $100-off checkout code. Waterdrop’s G3 series page also showed a copyable code, **WDG3P600** — enter it at checkout if the $439 isn’t already applied. Confirm the live price on the checkout page.',
       buttons: [
         { label: 'Waterdrop, with our referral link', url: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb' },
         { label: 'Amazon', url: 'https://www.amazon.com/dp/B0HDPNZ65Y?tag=watercheckup-20' },
@@ -455,7 +455,7 @@ Start where I always start: two minutes at [watercheckup.com](https://watercheck
       color: '#7c3aed',
       title: '5. AquaTru Classic — no plumbing, and the one I’d wrap',
       body: 'Renting, buying for parents, or you just don’t want to cut into the sink? A countertop RO is the gift that actually gets used. AquaTru Classic plugs in. No plumber required.',
-      price: '**Prices I saw recently:** AquaTru’s own site was back at the regular **$475**. On Amazon, the Classic was **$380**, marked down from $475. The smaller Carafe was **$300**, marked down from $375, also on Amazon. Confirm those on the product page.',
+      price: '**Prices I saw recently:** AquaTru’s own site and Amazon both showed the Classic at **$475**. The smaller Carafe was **$300**, marked down from $375, also on Amazon. Confirm those on the product page.',
       buttons: [
         { label: 'Amazon, AquaTru Classic', url: 'https://www.amazon.com/dp/B0F2GRXV71?tag=watercheckup-20' },
         { label: 'Amazon, AquaTru Carafe', url: 'https://www.amazon.com/dp/B0BT4FYHFJ?tag=watercheckup-20' },

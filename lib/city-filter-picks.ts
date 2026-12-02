@@ -206,7 +206,7 @@ function reasonForProduct(
             : 'this city\'s measured dissolved-contaminant profile';
     return {
       badge: 'KITCHEN RO',
-      reason: `Waterdrop G3P600 is listed to NSF/ANSI 42, 53, 58, and 372. For ${cityName} it is the under-sink pick because this system's measured profile includes ${summary || focus}. Confirm the exact G3P600 reduction claims for ${focus}.`,
+      reason: `Waterdrop G3P600 is listed to NSF/ANSI 42, 58, and 372 per the manufacturer. For ${cityName} it is the under-sink pick because this system's measured profile includes ${summary || focus}. Confirm the exact G3P600 reduction claims for ${focus}.`,
     };
   }
   if (id === PRODUCT_IDS.aquatruClassic) {

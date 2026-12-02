@@ -77,7 +77,7 @@ test('shower filter SERP copy and affiliate picks keep tracking fields', () => {
   assert.ok(sonaki);
   assert.match(aquaBliss.product, /SF100 Daily Revitalize/);
   assert.doesNotMatch(aquaBliss.product, /High Output/);
-  assert.equal(aquaBliss.price, '~$28');
+  assert.equal(aquaBliss.price, 'Check current price');
   assert.match(aquaBliss.reason, /calcium sulfite/i);
   assert.match(aquaBliss.reason, /vitamin C/i);
   assert.match(aquaBliss.reason, /Not a softener/);
@@ -85,7 +85,7 @@ test('shower filter SERP copy and affiliate picks keep tracking fields', () => {
   assert.doesNotMatch(aquaBliss.reason, /no vitamin C|without vitamin C/i);
   assert.equal(new URL(aquaBliss.amazon).pathname, '/dp/B01MUBU0YC');
 
-  assert.equal(aquaTru.price, '~$104');
+  assert.equal(aquaTru.price, 'Check current price');
   assert.equal(aquaTru.badge, 'IAPMO NSF 177');
   assert.match(
     aquaTru.reason,
@@ -98,7 +98,7 @@ test('shower filter SERP copy and affiliate picks keep tracking fields', () => {
   assert.match(aquaTru.reason, /Not a softener/);
   assert.equal(new URL(aquaTru.amazon).pathname, '/dp/B0FLHFTGYD');
 
-  assert.equal(sonaki.price, '~$83');
+  assert.equal(sonaki.price, 'Check current price');
   assert.equal(sonaki.link, 'https://www.sonaki.com/products/sonaki-inline-vitamin-c-shower-filter');
   assert.equal(new URL(sonaki.amazon).pathname, '/dp/B01BLO3FAU');
   assert.match(sonaki.reason, /4–6 weeks|4-6 weeks/);

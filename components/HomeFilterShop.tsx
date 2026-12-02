@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AffiliateLink } from './AffiliateLink';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
-import { BUDGET_PICK_BADGE, catalogNumericPrice, catalogPriceRangeLabel, liveCatalogProduct, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
+import { BUDGET_PICK_BADGE, catalogNumericPrice, liveCatalogProduct, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import type { HomeShoppingCategory, HomeShoppingProduct } from '@/lib/home-shopping';
 
 function ProductPhoto({ product }: { product: HomeShoppingProduct }) {
@@ -45,7 +45,7 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
         const catalog = liveCatalogProduct(pick.id);
         const price = catalogNumericPrice(catalog);
         const budgetLabel = idx === 0 && shouldLabelAsBudgetPick({ price, cat: catalog?.cat, name: product.name })
-          ? `${BUDGET_PICK_BADGE}${catalogPriceRangeLabel(price) ? ` · ${catalogPriceRangeLabel(price)}` : ''}`
+          ? BUDGET_PICK_BADGE
           : null;
         return <article className="wc-shop-card" key={pick.id}>
           <ProductPhoto key={product.id} product={product} />

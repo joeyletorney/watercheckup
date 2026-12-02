@@ -32,7 +32,7 @@ const DEFAULT_PICKS: ConversionPick[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    reason: 'Tankless under-sink RO with NSF 42/53/58/372 listings.',
+    reason: 'Tankless under-sink RO with NSF/ANSI 42, 58, 372 per the manufacturer listings.',
     href: WATERDROP_G3P600_URL,
     destination: 'direct',
   },
@@ -120,7 +120,7 @@ const FAUCET_PICKS: ConversionPick[] = [
   {
     product: 'Brita Elite Advanced Faucet Filter',
     brand: 'Brita',
-    reason: 'NSF 42/53 faucet mount for lead and chlorine. Tool-free attach — a fridge-filter alternative under $50.',
+    reason: 'NSF 42/53 faucet mount for lead and chlorine. Tool-free attach — a budget fridge-filter alternative.',
     href: amazonDpUrl('B00006IV0P'),
     destination: 'amazon',
     badge: budgetPickBadgeForProductId(14),

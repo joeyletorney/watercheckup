@@ -71,7 +71,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
         <p style={pStyle}>
           A shower filter is one of the cheapest water-treatment gadgets you can buy, which is why the marketing is
           loud. This guide is the opposite of that: what the media can do at shower flow, which disinfectant your
-          city actually uses, and which problems belong on a different piece of equipment. EPA PFAS MCLs (2024, compliance 2029) and the Lead and Copper Rule Improvements (lead service line replacement within 10 years) are drinking-water rules — they do not make a shower cartridge remove PFAS or lead. Current picks: AquaBliss SF100 about $28, AquaTru Shower about $104, Sonaki SUF-100v about $83.
+          city actually uses, and which problems belong on a different piece of equipment. EPA PFAS MCLs (2024, compliance 2029) and the Lead and Copper Rule Improvements (lead service line replacement within 10 years) are drinking-water rules — they do not make a shower cartridge remove PFAS or lead. Current picks: AquaBliss SF100, AquaTru Shower, Sonaki SUF-100v. Check current prices.
         </p>
 
         <ShowerGuideQuickPicks />
@@ -128,8 +128,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           sulfite, redox (KDF-style) media, activated carbon, plus vitamin C, tourmaline, and zeolite in a housing
           that screws onto a standard shower arm. The redox and carbon mix is aimed at{' '}
           <strong style={strongStyle}>free chlorine</strong> at shower flow. It includes some vitamin C, but it is
-          not a chloramine specialist. It is not a softener, and no NSF/ANSI 177 certification is claimed. About $28
-          on Amazon (sale; brand about $37). Universal-fit claims still fail on some handheld hoses and unusual
+          not a chloramine specialist. It is not a softener, and no NSF/ANSI 177 certification is claimed. Check current price on Amazon or the brand site. Universal-fit claims still fail on some handheld hoses and unusual
           threads — check the listing.
         </p>
         <h3 style={h3Style}>IAPMO R&T / NSF/ANSI 177: AquaTru Shower</h3>
@@ -138,7 +137,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           shower conditions, not drinking-water health claims. AquaTru’s shower filter uses a copper-zinc alloy
           (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T
           certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim).
-          About $104 on Amazon or $149 from the brand. Cartridge life is about 90 days; the replacement is about
+          Check current price. Cartridge life is about 90 days; the replacement is about
           $39.95. It is not a softener.
         </p>
         <h3 style={h3Style}>Vitamin C for chloramine: Sonaki SUF-100v</h3>
@@ -146,7 +145,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           Ascorbic acid reduces both free chlorine and chloramine. That is why vitamin C cartridges are the honest
           shower-filter answer when your CCR says chloramine. The Sonaki Vitamin C Inline Shower Filter, model
           SUF-100v (VitaPure 100), is the chloramine pick here. Cartridge life is 4–6 weeks, so budget replacements.
-          It is not NSF/ANSI 177 certified. About $83 on Amazon or $79 from the brand. Confirm thread size.
+          It is not NSF/ANSI 177 certified. Check current price. Confirm thread size.
         </p>
 
         <h2 style={h2Style}>Hard water: a shower filter is not a softener</h2>

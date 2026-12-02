@@ -59,7 +59,7 @@ const RO_PICKS = [
   {
     product: "Waterdrop G3P600 RO",
     brand: "Waterdrop",
-    price: "~$399",
+    price: "Check current price",
     reason:
       "Tankless 600 GPD, removes 99%+ PFAS & lead, 10-stage filtration. Smart faucet TDS display.",
     link: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb",
@@ -92,7 +92,7 @@ const PITCHER_PICKS = [
   {
     product: "Clearly Filtered 10-Cup Pitcher",
     brand: "Clearly Filtered",
-    price: "~$90",
+    price: "Check current price",
     reason:
       "NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.",
     link: amazonDpUrl("B0DFC22BHT"),
@@ -112,7 +112,7 @@ const PITCHER_PICKS = [
   {
     product: "ZeroWater 10-Cup Pitcher",
     brand: "ZeroWater",
-    price: "~$23",
+    price: "Check current price",
     reason:
       "Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.",
     link: "https://zerowater.com/collections/water-filter-pitchers-dispensers",

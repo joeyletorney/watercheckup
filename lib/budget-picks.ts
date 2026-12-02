@@ -49,15 +49,13 @@ export function parseListedPrice(label: string | undefined | null): number | und
   return Number.isFinite(n) && n > 0 ? n : undefined;
 }
 
-/** Catalog snapshot only — do not treat as a live street price. */
-export function catalogPriceRangeLabel(price: number | undefined): string | undefined {
-  if (price == null || !Number.isFinite(price)) return undefined;
-  return `catalog ~$${Math.round(price)}`;
+/** Catalog snapshot only — do not treat as a live street price. Dollar amounts are not shown. */
+export function catalogPriceRangeLabel(_price: number | undefined): string | undefined {
+  return undefined;
 }
 
-export function budgetPickBadge(price?: number): string {
-  const range = catalogPriceRangeLabel(price);
-  return range ? `${BUDGET_PICK_BADGE} · ${range}` : BUDGET_PICK_BADGE;
+export function budgetPickBadge(_price?: number): string {
+  return BUDGET_PICK_BADGE;
 }
 
 export function budgetPickBadgeForProductId(id: number): string {
