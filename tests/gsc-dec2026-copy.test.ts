@@ -96,20 +96,20 @@ test('best-cities page names the 88/88 tie instead of ten separate #1 labels', (
 test('homepage keeps the H1 and shows the real EPA records freshness line', () => {
   assert.equal(UTILITIES_DATA_LASTMOD, '2026-05-16');
   assert.equal(getSdwisCatalogMonthYear(), 'May 2026');
-  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'April 2025');
-  assert.equal(getUcmrSnapshotLabel(), 'April 2025');
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'August 2026');
+  assert.equal(getUcmrSnapshotLabel(), 'August 2026');
   assert.equal(
     getUcmrVintageLine(),
-    'EPA UCMR5 PFAS testing 2023–2025 (packaged snapshot, April 2025)',
+    'EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
   );
   assert.equal(getPageUpdatedLine(), 'Page updated Dec 2026');
   assert.equal(
     getEpaRecordsFreshnessLine(),
-    'EPA UCMR5 snapshot April 2025 · live SDWIS/ECHO records checked when you look up a ZIP',
+    'EPA UCMR5 final dataset August 2026 · live SDWIS/ECHO records checked when you look up a ZIP',
   );
   assert.equal(
     getDataUpdatedLine(),
-    'Page updated Dec 2026 · EPA UCMR5 PFAS testing 2023–2025 (packaged snapshot, April 2025)',
+    'Page updated Dec 2026 · EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
   );
   assert.doesNotMatch(getEpaRecordsFreshnessLine(), /Nov 2026|records through Nov/i);
   assert.doesNotMatch(getDataUpdatedLine(), /Nov 2026/);

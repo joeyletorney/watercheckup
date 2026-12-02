@@ -85,8 +85,8 @@ test('UCMR5 peaks are not labeled MCL violations on city and state pages', () =>
 
 test("study PFAS headline counts keep the numbers and name EPA's 2024 limits", () => {
   const study = getStateOfTapWater2026();
-  assert.equal(study.ucmr5.pfoaOrPfosOver4, 1693);
-  assert.equal(study.ucmr5.anyRegulatedOverMcl, 1717);
+  assert.equal(study.ucmr5.pfoaOrPfosOver4, 1711);
+  assert.equal(study.ucmr5.anyRegulatedOverMcl, 1734);
   const any = study.headlines.find((h) => h.id === 'pfas-any-mcl');
   assert.ok(any);
   assert.match(any.label, /at least one of EPA's 2024 PFAS limits/);

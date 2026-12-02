@@ -129,7 +129,7 @@ test('approved SERP titles match owner copy; H1/body titles stay on the page', (
   assert.match(pitcher, /\/blog\/best-water-filter-pitcher-2025/);
   assert.equal(
     CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'].title,
-    'Best Water Filter Pitchers 2026: Lab-Tested Picks',
+    'Best Water Filter Pitchers 2026: Lead & PFAS Claims Compared',
   );
 
   for (const [path, copy] of Object.entries(CTR_SERP_OVERRIDES)) {

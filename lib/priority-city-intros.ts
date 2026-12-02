@@ -16,7 +16,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'For Gaithersburg households, the practical split is lead at the tap (building-side risk) versus PFAS and DBPs (utility-side monitoring signals). NSF 53 carbon blocks handle lead in pitchers and faucet filters; PFAS removal requires NSF 58 reverse osmosis or NSF P473-certified pitchers. Under-sink RO covers all three for families staying in the home long term.',
   ],
   'new-york': [
-    'New York City receives water from NYCDEP’s New York City System, PWSID NY7003493. This packaged PFAS snapshot has no entry for that supplier. We do not substitute measurements from another New York water system. Check NYCDEP’s current annual report for the latest monitoring results.',
+    'New York City receives water from NYCDEP’s New York City System, PWSID NY7003493. This UCMR5 snapshot lists no reportable PFAS detections for this supplier. That does not prove every compound is absent or that a household tap was tested. Check NYCDEP’s current annual report for the latest monitoring results.',
     'Your building’s service line and interior plumbing can affect lead at the tap. A utility report describes a system, not every apartment. If the pipe material is unknown or you need an address-level answer, start with the city’s service-line resources and a certified laboratory test.',
     'A filter is an optional next step matched to a documented concern. Verify the exact model and cartridge’s certified reduction claim, capacity, and replacement schedule before buying.',
   ],
@@ -67,7 +67,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   ],
   boston: [
     'Greater Boston is served by the Massachusetts Water Resources Authority — Quabbin and Wachusett reservoir water that is among the best-treated municipal supplies in the US. MWRA\'s challenge is not source contamination; it is aging service lines and home plumbing in America\'s oldest housing stock.',
-    'Lead solder was legal until 1986. Boston\'s triple-deckers and Victorian homes are full of it. MWRA adds corrosion control, but pregnant households should still filter or test. This packaged UCMR5 snapshot has no matching PFAS record for this supplier — missing coverage does not establish detection or nondetection. Lead remains the primary urban Boston concern.',
+    'Lead solder was legal until 1986. Boston\'s triple-deckers and Victorian homes are full of it. MWRA adds corrosion control, but pregnant households should still filter or test. This UCMR5 snapshot lists no reportable PFAS detections for this supplier. That does not prove every compound is absent or that a household tap was tested. Lead remains the primary urban Boston concern.',
     'If you are on MWRA water, start with a lab test or ZIP report, then choose filtration matched to results. RO is powerful but not mandatory for every Boston address the way it is in PFAS-hot cities like Miami or Houston.',
   ],
   milwaukee: [

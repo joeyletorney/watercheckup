@@ -82,7 +82,7 @@ test('first-screen testing block cites verified EPA/MDE labs and existing Tap Sc
 test('contaminant data pages are a small set backed by repo files, not invented counts', () => {
   assert.deepEqual([...CONTAMINANT_PAGE_SLUGS].sort(), ['lead', 'pfhxs', 'pfna', 'pfoa', 'pfos'].sort());
   assert.equal(CONTAMINANT_HUB_LINKS.length, 5);
-  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'April 2025');
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'August 2026');
   for (const slug of CONTAMINANT_PAGE_SLUGS) {
     const page = getContaminantPage(slug)!;
     const rows = getContaminantOccurrences(slug);
@@ -90,8 +90,8 @@ test('contaminant data pages are a small set backed by repo files, not invented 
     assert.ok(rows.length <= 15, slug);
     assert.doesNotMatch(`${page.snapshotLabel} ${page.snapshotNote}`, /Nov(ember)? 2026/);
     if (page.kind === 'pfas') {
-      assert.match(page.snapshotLabel, /April 2025/);
-      assert.match(page.snapshotNote, /April 2025/);
+      assert.match(page.snapshotLabel, /August 2026/);
+      assert.match(page.snapshotNote, /August 2026/);
       assert.ok(page.epaSources.some((s) => s.href === EPA_REFERENCE_LINKS.pfasNpdwr));
     } else {
       assert.match(page.snapshotLabel, /LCR/);

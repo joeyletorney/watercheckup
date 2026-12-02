@@ -1,6 +1,6 @@
 /**
  * Small set of /contaminants/[slug] pages backed by packaged nationwide data.
- * PFAS rows come from lib/ucmr5.json (April 2025 snapshot). Lead rows come from
+ * PFAS rows come from lib/ucmr5.json (EPA final UCMR5 dataset, August 2026). Lead rows come from
  * lib/lcr-data.json (90th-percentile mg/L). Skip any chemical without that data.
  */
 
@@ -185,7 +185,7 @@ function pfasDef(slug: Exclude<ContaminantPageSlug, 'lead'>): ContaminantPageDef
     symbol: analyte,
     kind: 'pfas',
     title: `${analyte} in U.S. Tap Water: Highest UCMR5 Results`,
-    description: `Public water systems with the highest packaged UCMR5 ${analyte} results (April 2025 snapshot), the EPA ${mcl} ppt MCL, and how to test.`,
+    description: `Public water systems with the highest packaged UCMR5 ${analyte} results (EPA final dataset, ${UCMR5_SNAPSHOT_LABEL_DEFAULT}), the EPA ${mcl} ppt MCL, and how to test.`,
     snapshotLabel: `EPA UCMR5 packaged snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT})`,
     snapshotNote: `UCMR5 is a packaged monitoring snapshot labeled ${UCMR5_SNAPSHOT_LABEL_DEFAULT} on this site. Peaks are historical detections, not a current compliance finding at your tap.`,
     unit: 'ppt',

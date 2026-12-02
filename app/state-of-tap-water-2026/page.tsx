@@ -190,9 +190,9 @@ export default function StateOfTapWater2026Page() {
         </h1>
         <p style={{ ...p, fontSize: 17 }}>
           A citable snapshot of U.S. tap water as packaged in WaterCheckup: EPA UCMR5 PFAS monitoring
-          ({study.ucmr5SnapshotLabel}), Lead and Copper Rule 90th-percentile results, and hardness from
-          city-guide Consumer Confidence Reports. Totals are computed at build time from those files — not
-          estimated, and not a test of any household tap.
+          (EPA final dataset, {study.ucmr5SnapshotLabel}; sample results through June 2026), Lead and Copper
+          Rule 90th-percentile results, and hardness from city-guide Consumer Confidence Reports. Totals are
+          computed at build time from those files — not estimated, and not a test of any household tap.
         </p>
         <p style={{ fontSize: 14, color: '#94a3b8', margin: '0 0 28px', lineHeight: 1.6 }}>
           {AUTHOR_REVIEW_BYLINE}. {AUTHOR_FORMER_WQA_CREDENTIAL}. Published {study.datePublished}. Permalink:{' '}
@@ -215,7 +215,8 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>Headline findings</h2>
         <p style={p}>
-          Sample sizes are shown with every figure. UCMR5 n = {formatCount(study.ucmr5.systemCount)} systems.
+          Sample sizes are shown with every figure. UCMR5 n = {formatCount(study.ucmr5.systemCount)} sampled
+          systems (any result in EPA&apos;s final dataset).
           City guides n = {formatCount(study.cities.guideCount)}. ZIP-mapped community systems in the LCR
           count n = {formatCount(study.lcr.zipMappedCwsCount)}.
         </p>
@@ -280,7 +281,7 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>Top 10 UCMR5 systems by peak regulated PFAS</h2>
         <p style={p}>
-          Highest single regulated-compound reading among {formatCount(study.ucmr5.systemCount)} packaged
+          Highest single regulated-compound reading among {formatCount(study.ucmr5.systemCount)} sampled
           UCMR5 systems. The citable identifier is the EPA PWSID. ZIP-map names can attach a system to a
           nearby ZIP; they are a convenience label, not a legal name. Compound-by-compound cards:{' '}
           <Link prefetch href="/worst-pfas" style={link}>
@@ -289,7 +290,7 @@ export default function StateOfTapWater2026Page() {
           .
         </p>
         <StudyTable
-          caption={`n = ${formatCount(study.ucmr5.systemCount)} UCMR5 systems. Ranked by the highest PFOA, PFOS, PFNA, PFHxS, or HFPO-DA result above its 2024 limit.`}
+          caption={`n = ${formatCount(study.ucmr5.systemCount)} sampled UCMR5 systems. Ranked by the highest PFOA, PFOS, PFNA, PFHxS, or HFPO-DA result above its 2024 limit.`}
           headers={['Rank', 'System', 'PWSID', 'Compound', 'ppt', '× MCL']}
         >
           {study.topPfasSystems.map((row) => (
@@ -374,12 +375,13 @@ export default function StateOfTapWater2026Page() {
 
         <h2 style={h2}>State-level UCMR5 PFAS</h2>
         <p style={p}>
-          Share of packaged UCMR5 systems in each state with at least one of EPA&apos;s 2024 PFAS limits.
-          Table is limited to states with 20 or more sampled systems. This is not a grade of every
-          community water system in the state — only systems in the UCMR5 file.
+          Share of sampled UCMR5 systems in each state with at least one of EPA&apos;s 2024 PFAS limits.
+          Rankings use the {formatCount(study.qualifyingStateCount)} states and territories with at least
+          20 sampled systems; the table shows the 12 highest shares from that pool. This is not a grade of
+          every community water system in the state — only systems in the UCMR5 file.
         </p>
         <StudyTable
-          caption={`National UCMR5 n = ${formatCount(study.ucmr5.systemCount)}. Ranked by percent of sampled systems over at least one of EPA's 2024 PFAS limits.`}
+          caption={`National UCMR5 n = ${formatCount(study.ucmr5.systemCount)} sampled systems. Top 12 of ${formatCount(study.qualifyingStateCount)} states and territories with at least 20 sampled systems, ranked by percent over at least one of EPA's 2024 PFAS limits.`}
           headers={['State', 'Sampled', 'Over a 2024 limit', '%']}
         >
           {study.topStatesByPfasShare.map((row) => (
@@ -497,9 +499,10 @@ export default function StateOfTapWater2026Page() {
         </p>
         <ul style={{ margin: '0 0 22px', paddingLeft: 20, color: '#cbd5e1', lineHeight: 1.75, fontSize: 15 }}>
           <li>
-            <strong style={{ color: '#f1f5f9' }}>EPA UCMR5</strong> (2023–2025 monitoring; packaged snapshot
-            labeled {study.ucmr5SnapshotLabel}): {formatCount(study.ucmr5.systemCount)} public water systems
-            in the packaged EPA UCMR5 snapshot. Compound peaks are decoded against EPA&apos;s 2024 PFAS limits
+            <strong style={{ color: '#f1f5f9' }}>EPA UCMR5</strong> (2023–2025 monitoring; EPA final dataset
+            released {study.ucmr5SnapshotLabel}, sample results through June 2026): {formatCount(study.ucmr5.systemCount)}{' '}
+            public water systems with any UCMR5 result (sampled), including systems with no reportable
+            detections. Compound peaks are decoded against EPA&apos;s 2024 PFAS limits
             used on city reports (PFOA/PFOS 4 ppt, which stand; PFNA, PFHxS, HFPO-DA 10 ppt, which EPA has
             proposed — not finalized as of 1 December 2026 — to rescind). A value{' '}
             <em>equal</em> to the MCL is not counted as above it.{' '}

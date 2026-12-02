@@ -202,6 +202,8 @@ export type StateOfTapWater2026 = {
   topLeadCities: CityLeadRow[];
   topHardnessCities: CityHardnessRow[];
   topStatesByPfasShare: StatePfasRow[];
+  /** States/territories in USPS_STATE_NAMES with at least 20 sampled UCMR5 systems. */
+  qualifyingStateCount: number;
 };
 
 type ZipName = { name: string; zip: string; pop: number };
@@ -511,7 +513,10 @@ function buildStudy(): StateOfTapWater2026 {
   }
 
   const allStateRows = buildStateRows(sampledByState, overByState, cityStates);
-  const topStatesByPfasShare = allStateRows.filter((row) => row.systemsSampled >= 20).slice(0, 12);
+  const qualifyingStateRows = allStateRows.filter(
+    (row) => row.systemsSampled >= 20 && USPS_STATE_NAMES[row.state] != null,
+  );
+  const topStatesByPfasShare = qualifyingStateRows.slice(0, 12);
   const newEnglandStates = NEW_ENGLAND_STATES.map((abbr) => allStateRows.find((row) => row.state === abbr)).filter(
     (row): row is StatePfasRow => row != null,
   );
@@ -549,15 +554,15 @@ function buildStudy(): StateOfTapWater2026 {
       id: 'pfas-4ppt',
       value: `${formatCount(ucmr5.pfoaOrPfosOver4)} / ${formatCount(ucmr5.systemCount)}`,
       label: 'UCMR5 systems with PFOA or PFOS above 4 ppt',
-      detail: `${formatPct(ucmr5.pfoaOrPfosOver4, ucmr5.systemCount)} of packaged UCMR5 systems. PFOA > 4 ppt: ${formatCount(ucmr5.pfoaOver4)}; PFOS > 4 ppt: ${formatCount(ucmr5.pfosOver4)}. Values exactly at 4 ppt are not counted as above the MCL.`,
-      source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}); comparison to April 2024 PFOA/PFOS MCL of ${PFOA_PFOS_MCL_PPT} ppt.`,
+      detail: `${formatPct(ucmr5.pfoaOrPfosOver4, ucmr5.systemCount)} of sampled UCMR5 systems (any result in EPA's final dataset). PFOA > 4 ppt: ${formatCount(ucmr5.pfoaOver4)}; PFOS > 4 ppt: ${formatCount(ucmr5.pfosOver4)}. Values exactly at 4 ppt are not counted as above the MCL.`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026); comparison to April 2024 PFOA/PFOS MCL of ${PFOA_PFOS_MCL_PPT} ppt.`,
     },
     {
       id: 'pfas-any-mcl',
       value: `${formatCount(ucmr5.anyRegulatedOverMcl)} / ${formatCount(ucmr5.systemCount)}`,
       label: "Systems above at least one of EPA's 2024 PFAS limits",
       detail: `${formatPct(ucmr5.anyRegulatedOverMcl, ucmr5.systemCount)} had at least one of EPA's 2024 PFAS limits (PFOA, PFOS, PFNA, PFHxS, or HFPO-DA). PFOA and PFOS limits of ${PFOA_PFOS_MCL_PPT} ppt stand. EPA has proposed — not finalized as of 1 December 2026 — rescinding the 10 ppt limits for PFHxS, PFNA, and HFPO-DA. ${formatCount(ucmr5.anyPfasDetection)} systems (${formatPct(ucmr5.anyPfasDetection, ucmr5.systemCount)}) had any reportable PFAS detection.`,
-      source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}); comparisons to EPA's 2024 PFAS limits. Three of those five limits are proposed for rescission.`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026); comparisons to EPA's 2024 PFAS limits. Three of those five limits are proposed for rescission.`,
     },
     {
       id: 'pfas-cities',
@@ -584,8 +589,8 @@ function buildStudy(): StateOfTapWater2026 {
       id: 'ma-pfas',
       value: `${formatCount(ma?.systemsOverMcl ?? 0)} / ${formatCount(ma?.systemsSampled ?? 0)}`,
       label: "Massachusetts UCMR5 systems above at least one of EPA's 2024 PFAS limits",
-      detail: `${formatPct(ma?.systemsOverMcl ?? 0, ma?.systemsSampled ?? 0)} of Massachusetts systems in the packaged UCMR5 file. New England overall: ${formatCount(neOver)} / ${formatCount(neSampled)} (${formatPct(neOver, neSampled)}).`,
-      source: `EPA UCMR5 snapshot (${UCMR5_SNAPSHOT_LABEL_DEFAULT}), PWSID prefix MA / New England.`,
+      detail: `${formatPct(ma?.systemsOverMcl ?? 0, ma?.systemsSampled ?? 0)} of Massachusetts systems sampled in UCMR5. New England overall: ${formatCount(neOver)} / ${formatCount(neSampled)} (${formatPct(neOver, neSampled)}).`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026), PWSID prefix MA / New England.`,
     },
   ];
 
@@ -621,6 +626,7 @@ function buildStudy(): StateOfTapWater2026 {
     topLeadCities,
     topHardnessCities,
     topStatesByPfasShare,
+    qualifyingStateCount: qualifyingStateRows.length,
   };
 }
 
@@ -701,7 +707,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       'Hardness as CaCO3 (mg/L)',
     ],
     measurementTechnique: [
-      `EPA UCMR5 packaged snapshot (${study.ucmr5SnapshotLabel})`,
+      `EPA UCMR5 final dataset (${study.ucmr5SnapshotLabel}; sample results through June 2026)`,
       'EPA LCR 90th-percentile snapshot (mg/L stored at 0.01 mg/L resolution), with city-guide CCR/Envirofacts overlays where verified',
       'Separately sourced utility CCR hardness on WaterCheckup city guides',
     ],

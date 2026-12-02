@@ -10,7 +10,7 @@ export const CITY_PAGE_LASTMOD = '2026-12-01';
 export const TESTING_PAGE_LASTMOD = '2026-12-01';
 
 /** First publish of /contaminants/[name] nationwide data pages. */
-export const CONTAMINANT_PAGE_LASTMOD = '2026-12-01';
+export const CONTAMINANT_PAGE_LASTMOD = '2026-12-02';
 
 /** State hub pages share city-report data; last city editorial pass. */
 export const STATE_PAGE_LASTMOD = '2026-11-28';
@@ -26,18 +26,18 @@ export const UTILITIES_DATA_LASTMOD = '2026-05-16';
  * Dates follow the last meaningful content commit for that route.
  */
 export const STATIC_PATH_LASTMOD: Record<string, string> = {
-  '': '2026-12-01',
+  '': '2026-12-02',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
-  '/press': '2026-11-30',
+  '/press': '2026-12-02',
   '/widget': '2026-11-29',
   '/contact': '2026-11-15',
   '/privacy': '2026-06-01',
   '/terms': '2026-06-01',
   '/water': '2026-11-28',
-  '/methodology': '2026-11-18',
-  '/faq': '2026-11-28',
-  '/contaminants': '2026-12-01',
+  '/methodology': '2026-12-02',
+  '/faq': '2026-12-02',
+  '/contaminants': '2026-12-02',
   '/blog': '2026-11-21',
   '/quiz': '2026-11-23',
   '/worst': '2026-11-19',
@@ -46,17 +46,17 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/worst-water': '2026-11-19',
   '/worst-lead': '2026-11-19',
   '/worst-violations': '2026-11-19',
-  '/worst-states': '2026-11-19',
+  '/worst-states': '2026-12-02',
   '/worst-cities': '2026-11-28',
   '/best-cities': '2026-12-01',
   '/worst-hardness': '2026-11-19',
   '/worst-pfas-cities': '2026-11-19',
   '/pfoa-at-epa-limit': '2026-11-19',
   '/well': '2026-12-01',
-  '/pfas': '2026-11-28',
+  '/pfas': '2026-12-02',
   '/lead': '2026-11-28',
   '/rankings': '2026-12-01',
-  '/state-of-tap-water-2026': '2026-11-30',
+  '/state-of-tap-water-2026': '2026-12-02',
   '/water-hardness': '2026-12-01',
   '/best-water-filter': '2026-11-28',
 };
