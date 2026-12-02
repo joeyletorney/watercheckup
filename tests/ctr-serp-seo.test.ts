@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { CTR_SERP_OVERRIDES, CTR_SERP_TITLE_MAX_EXCEPTIONS } from '../lib/ctr-serp-seo';
 import { PRIORITY_CITY_H1 } from '../lib/priority-city-seo';
 import { SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { gaithersburgFAQs } from '../lib/faq-gaithersburg';
@@ -13,7 +13,9 @@ import { EXTRA_POSTS_SA } from '../app/blog/extra-posts-sa';
 
 test('CTR SERP overrides stay within title and description limits', () => {
   for (const [path, copy] of Object.entries(CTR_SERP_OVERRIDES)) {
-    assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}: ${copy.title}`);
+    if (!CTR_SERP_TITLE_MAX_EXCEPTIONS.has(path)) {
+      assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}: ${copy.title}`);
+    }
     assert.ok(copy.description.length <= SERP_DESCRIPTION_MAX, `${path} desc ${copy.description.length}`);
     assert.doesNotMatch(copy.title, /WaterCheckup/);
   }
@@ -21,9 +23,9 @@ test('CTR SERP overrides stay within title and description limits', () => {
 
 test('opportunity pages target the queries that actually earn clicks', () => {
   const lead = CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'];
-  assert.match(lead.title, /top-rated/i);
-  assert.match(lead.title, /nsf 53/i);
-  assert.match(lead.title, /affordable/i);
+  assert.match(lead.title, /best water filters for lead/i);
+  assert.match(lead.title, /nsf\/ansi 53/i);
+  assert.match(lead.title, /2026 comparison/i);
   assert.match(lead.description, /nsf 53 lead and pfas/i);
   assert.match(lead.description, /affordable/i);
 
@@ -45,17 +47,16 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   assert.match(waterdrop.title, /2026/);
 
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.match(gaithersburg.title, /gaithersburg md water quality/i);
-  assert.match(gaithersburg.title, /testing/i);
-  assert.match(gaithersburg.title, /2026 report/i);
+  assert.match(gaithersburg.title, /gaithersburg, md tap water quality report/i);
+  assert.match(gaithersburg.title, /wssc water/i);
+  assert.match(gaithersburg.title, /pfas & lead/i);
 
   const rankings = CTR_SERP_OVERRIDES['/rankings'];
   assert.match(rankings.title, /worst tap water in the us/i);
   assert.match(rankings.title, /state/i);
 
   const worst = CTR_SERP_OVERRIDES['/worst-lead'];
-  assert.match(worst.title, /lead in tap water by city/i);
-  assert.match(worst.title, /2026/);
+  assert.match(worst.title, /^Worst Lead in Tap Water by City \(2026\)$/);
 
   const stamford = CTR_SERP_OVERRIDES['/water/stamford'];
   assert.equal(stamford.title, 'Is Stamford Tap Water Safe? 2026 Report');

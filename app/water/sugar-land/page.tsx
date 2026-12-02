@@ -17,6 +17,9 @@ import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { CityDirectAnswer } from '@/components/CityDirectAnswer';
 import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -200,8 +203,9 @@ export default function SugarLandWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={f.link.includes('amazon.com') ? 'amazon' : 'direct'} page="water/sugar-land" city="sugar-land" href={f.link} target="_blank" rel="noopener noreferrer sponsored" style={{ display: 'inline-block', padding: '8px 16px', background: f.best ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', border: f.best ? 'none' : '1px solid #1a3a5c', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
-                  {f.link.includes('amazon.com') ? 'Check price on Amazon →' : 'Check price at Waterdrop →'}
+                  {merchantViewLabelForProduct(f.name, f.link)}
                 </AffiliateLink>
               </div>
             </div>

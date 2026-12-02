@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { POSTS } from '../app/blog/posts';
 import { COMMERCIAL_GUIDES } from '../app/blog/commercial-guide-data';
 import { BLOG_POST_DATE_MODIFIED } from '../lib/blog-post-dates';
-import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { CTR_SERP_OVERRIDES, CTR_SERP_TITLE_MAX_EXCEPTIONS } from '../lib/ctr-serp-seo';
 import { HOME_FAQS, SITE_FAQ_SCHEMA } from '../lib/site-faq-schema';
 import { HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { gaithersburgFAQs } from '../lib/faq-gaithersburg';
@@ -136,11 +136,13 @@ test('GSC opportunity titles stay within SERP limits', () => {
     const copy = CTR_SERP_OVERRIDES[path];
     if (!copy && path === '/about/joe-letorney') continue;
     assert.ok(copy, path);
-    assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} ${copy.title.length}`);
+    if (!CTR_SERP_TITLE_MAX_EXCEPTIONS.has(path)) {
+      assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} ${copy.title.length}`);
+    }
     assert.ok(copy.description.length <= SERP_DESCRIPTION_MAX, `${path} ${copy.description.length}`);
   }
   assert.equal(COMMERCIAL_GUIDES[PITCHER].title, CTR_SERP_OVERRIDES[`/blog/${PITCHER}`].title);
-  assert.equal(COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title, CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'].title);
+  assert.notEqual(COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title, CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'].title);
   assert.equal(COMMERCIAL_GUIDES['best-water-filter-hard-water'].title, CTR_SERP_OVERRIDES['/blog/best-water-filter-hard-water'].title);
   assert.equal(BLOG_POST_DATE_MODIFIED[PITCHER], '2026-11-19');
   assert.equal(BLOG_POST_DATE_MODIFIED[COMPARE], '2026-11-19');

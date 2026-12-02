@@ -26,7 +26,7 @@ function source(rel: string) {
 test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep affiliate tags', () => {
   const pfas = buildZipFilterPicks({ pfasCount: 2, openViolations: 0, score: 40, contaminants: [{ name: 'PFOA' }] }, 40);
   assert.equal(pfas[0].name, 'Clearly Filtered Pitcher');
-  assert.match(pfas[0].badge, /BEST BUDGET PICK/);
+  assert.match(pfas[0].badge, /Best budget/);
   assert.equal(pfas[0].guideHref, '/pfas');
   assert.match(pfas[0].amazon, /tag=watercheckup-20/);
   assert.ok(pfas.some((p) => p.name === 'Waterdrop G3P600 RO' && /ref=anbyjkqb/.test(p.directLink || '')));
@@ -35,7 +35,7 @@ test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep af
   assert.equal(lead.hasLead, true);
   const leadPicks = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
   assert.equal(leadPicks[0].name, 'ZeroWater 10-Cup Pitcher');
-  assert.match(leadPicks[0].badge, /BEST BUDGET PICK/);
+  assert.match(leadPicks[0].badge, /Best budget/);
   assert.equal(leadPicks[0].guideHref, '/blog/best-water-filter-for-lead-removal');
 
   const hard = buildZipFilterPicks({

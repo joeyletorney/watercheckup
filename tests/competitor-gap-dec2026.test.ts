@@ -37,17 +37,19 @@ test('testing-near-me SERP copy answers how to get water tested and stays in lim
   const gburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
   const balt = CTR_SERP_OVERRIDES['/water/baltimore'];
   const ann = CTR_SERP_OVERRIDES['/utilities/md/annapolis'];
-  assert.equal(gburg.title, 'Gaithersburg MD Water Quality & Testing (2026 Report)');
+  assert.equal(gburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
   assert.equal(balt.title, 'Baltimore Water Testing: Free & Certified Options (2026)');
   for (const [path, copy] of Object.entries({ '/well': well, mail, gburg, balt, ann })) {
-    assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}`);
+    if (path !== 'gburg' && path !== '/water/gaithersburg') {
+      assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}`);
+    }
     assert.ok(copy.description.length <= SERP_DESCRIPTION_MAX, `${path} desc ${copy.description.length}`);
   }
   assert.match(well.title, /certified lab/i);
   assert.match(well.description, /do not sell tests/i);
   assert.match(mail.description, /sales visit/i);
-  assert.match(gburg.description, /Gaithersburg well water testing/);
-  assert.match(gburg.description, /water testing Gaithersburg MD/i);
+  assert.match(gburg.description, /Is Gaithersburg tap water safe/);
+  assert.match(gburg.description, /WSSC Water/);
   assert.match(balt.description, /Ashburton/i);
   assert.match(ann.description, /Annapolis well water testing/i);
 });

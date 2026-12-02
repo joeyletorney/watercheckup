@@ -2,8 +2,15 @@
 import Link from 'next/link';
 import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsHero';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
+import {
+  assignQualitativeBadges,
+  certClaimsForProductName,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
+import { merchantViewLabel } from '@/lib/product-buy-url';
 
 type Pick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge?: string; outOfStock?: boolean };
 
@@ -11,10 +18,14 @@ function showBuyDirectBrand(brand: string) {
   return brand === 'Waterdrop' || /frizzlife/i.test(brand);
 }
 
-function directBuyLabel(brand: string) {
-  if (brand === 'Waterdrop') return 'Buy Direct →';
-  if (/frizzlife/i.test(brand)) return 'Frizzlife.com →';
-  return 'Buy Direct →';
+function flagsFromLabel(label: string): FlaggedConcerns {
+  return {
+    hasPfas: /pfas/i.test(label),
+    hasLead: /lead/i.test(label),
+    hasHardness: /hard/i.test(label),
+    hasChlorine: /thm|dbp|chlorine|disinfect/i.test(label),
+    hasDbp: /thm|dbp|disinfect/i.test(label),
+  };
 }
 
 const UTM_SOURCE = 'watercheckup';
@@ -69,7 +80,13 @@ export default function TopPickBox({
 }) {
   const slug = citySlug ?? cityName.toLowerCase().replace(/\s+/g, '-');
   // Filter out any out-of-stock picks — next in line is automatically promoted to #1
-  const availablePicks = picks.filter(p => !p.outOfStock);
+  const availablePicks = assignQualitativeBadges(
+    picks.filter(p => !p.outOfStock).map((pick) => ({
+      ...pick,
+      certClaims: certClaimsForProductName(pick.product, flagsFromLabel(label)),
+    })),
+    { name: (pick) => pick.product, flags: flagsFromLabel(label) },
+  );
   const skippedCount = picks.length - availablePicks.length;
 
   return (
@@ -115,13 +132,14 @@ export default function TopPickBox({
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <div style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{pick.product}</div>
-                    {pick.badge && (
-                      <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, background: i === 0 ? '#0891b2' : '#1e3a5f', color: '#fff', padding: '2px 7px', borderRadius: 4 }}>
-                        {pick.badge}
-                      </span>
-                    )}
+                    <FilterPickBadges
+                      badge={pick.badge}
+                      qualitativeBadge={pick.qualitativeBadge}
+                      highlight={i === 0}
+                    />
                   </div>
                   <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>{pick.brand} &nbsp;·&nbsp; {pick.price}</div>
+                  <FilterPickCertLine certClaims={pick.certClaims} />
                   <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4, lineHeight: 1.5 }}>{pick.reason}</div>
                   {/* "Why this for [city]" — only shown on top pick */}
                   {i === 0 && whyText && (
@@ -142,7 +160,7 @@ export default function TopPickBox({
                     onClick={() => trackClick(pick.product, 'direct', slug, pick.brand, directUrl)}
                     className="wc-buy-cta"
                   >
-                    {directBuyLabel(pick.brand)}
+                    {merchantViewLabel({ destination: 'direct', brand: pick.brand, href: directUrl })}
                   </a>
                 ) : (
                 <a data-wc-affiliate-tracked="true"
@@ -152,7 +170,7 @@ export default function TopPickBox({
                   onClick={() => trackClick(pick.product, 'amazon', slug, pick.brand, amazonUrl)}
                   className="wc-buy-cta"
                 >
-                  Check price on Amazon →
+                  {merchantViewLabel({ destination: 'amazon', brand: pick.brand, href: amazonUrl })}
                 </a>
                 )}
               </div>

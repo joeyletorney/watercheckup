@@ -86,7 +86,7 @@ test('next-step CTA offers ZIP, quiz, and tracked affiliate product links', () =
   const picks = conversionPicksFor();
   assert.equal(picks.length, 4);
   assert.match(picks[0]!.product, /ZeroWater/);
-  assert.match(picks[0]!.badge ?? '', /BEST BUDGET PICK/);
+  assert.match(picks[0]!.badge ?? '', /Best budget/);
   assert.ok(picks.some((p) => p.destination === 'amazon' && p.href.includes('tag=watercheckup-20')));
   assert.ok(picks.some((p) => p.destination === 'direct' && p.href.includes('ref=anbyjkqb')));
 

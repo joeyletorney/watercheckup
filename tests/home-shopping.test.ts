@@ -52,7 +52,7 @@ test('FrizzLife models prefer Awin manufacturer links over Amazon', () => {
     amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20',
   });
   assert.equal(sk99.destination, 'direct');
-  assert.equal(sk99.label, 'Check price at FrizzLife →');
+  assert.equal(sk99.label, 'View at FrizzLife →');
   const url = new URL(sk99.href);
   if (url.hostname === 'www.awin1.com') {
     assert.equal(url.searchParams.get('awinaffid'), '2847509');
@@ -67,7 +67,7 @@ test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', ()
   const g3 = resolveProductBuyLink({ name: 'Waterdrop G3P600', brand: 'Waterdrop', amazon: 'https://www.amazon.com/dp/B07P1XFYJP', directLink: 'https://www.waterdropfilter.com/' });
   assert.equal(g3.destination, 'direct');
   assert.equal(g3.href, 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb');
-  assert.equal(g3.label, 'Check price at Waterdrop →');
+  assert.equal(g3.label, 'View at Waterdrop →');
   const pt = resolveProductBuyLink({
     name: 'Waterdrop PT-07B Pitcher',
     brand: 'Waterdrop',

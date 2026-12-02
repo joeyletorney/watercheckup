@@ -166,7 +166,7 @@ export function buildStateSeoDescription(input: {
 export const HOME_SEO_TITLE = 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report';
 export const HOME_SEO_DESCRIPTION = SITE_HOME_META_DESCRIPTION;
 
-export const RANKINGS_SEO_TITLE = 'Worst Tap Water in the US by State and City (2026)';
+export const RANKINGS_SEO_TITLE = 'Worst Tap Water in the US by State & City (2026 EPA Data)';
 export const RANKINGS_SEO_DESCRIPTION =
   'See which states and cities have the worst tap water in 2026, based on EPA records. The list starts with the worst. Then check your ZIP for your utility.';
 

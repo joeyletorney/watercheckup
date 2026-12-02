@@ -26,7 +26,7 @@ function source(rel: string) {
 }
 
 test('Dec 2026 SERP copy matches approved titles and stays within limits', () => {
-  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State and City (2026)');
+  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State & City (2026 EPA Data)');
   assert.equal(CTR_SERP_OVERRIDES['/rankings'].title, RANKINGS_SEO_TITLE);
   assert.ok(RANKINGS_SEO_TITLE.length <= SERP_TITLE_MAX);
   assert.ok(RANKINGS_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);

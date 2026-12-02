@@ -47,21 +47,21 @@ export function homeShoppingProduct(id: number) {
 
   if (isWaterdropBrand(p.brand) || /waterdrop/i.test(p.name)) {
     const href = waterdropDirectUrl(p.id) ?? waterdropDirectUrlForName(p.name, p.brandLink);
-    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'Check price at Waterdrop →' };
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'View at Waterdrop →' };
   }
   if (isFrizzlifeBrand(p.brand) || /frizzlife/i.test(p.name)) {
     const href = frizzlifeUrlForName(p.name, p.brandLink);
     if (!href) return undefined;
-    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'Check price at FrizzLife →' };
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'direct' as const, label: 'View at FrizzLife →' };
   }
   if (isClearlyFilteredBrand(p.brand)) {
     const href = preferredAmazonPurchaseUrl(p.amazon);
     if (!href) return undefined;
-    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'amazon' as const, label: 'Check price on Amazon →' };
+    return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href, destination: 'amazon' as const, label: 'View on Amazon →' };
   }
   const amazon = preferredAmazonPurchaseUrl(p.amazon);
   if (!amazon) return undefined;
-  return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href: amazon, destination: 'amazon' as const, label: 'Check price on Amazon →' };
+  return { id: p.id as number, name: p.name as string, brand: p.brand as string, img: p.img as string, href: amazon, destination: 'amazon' as const, label: 'View on Amazon →' };
 }
 
 

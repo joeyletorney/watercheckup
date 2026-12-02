@@ -6,17 +6,15 @@ import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
-import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
 import { buildZipFilterPicks, type ZipFilterPick } from '@/lib/zip-filter-picks';
 import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
-
-const TAG = 'watercheckup-20';
 
 function ZipBuyButtons({
   prod,
@@ -83,7 +81,10 @@ function ZipMatchingPick({ pick, zip, quizHref }: { pick: ZipFilterPick; zip: st
       <h2 id="wc-matching-pick-heading" style={{ fontSize: 22, fontWeight: 900, color: '#f8fafc', lineHeight: 1.25, margin: '0 0 6px' }}>
         {pick.name}
       </h2>
-      <p style={{ fontSize: 13, fontWeight: 800, color: '#67e8f9', margin: '0 0 8px' }}>{pick.badge}</p>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0 0 8px' }}>
+        <FilterPickBadges badge={pick.badge} qualitativeBadge={pick.qualitativeBadge} highlight />
+      </div>
+      <FilterPickCertLine certClaims={pick.certClaims} />
       {pick.matchedOn.length > 0 ? (
         <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 8px' }}>
           Matched to {pick.matchedOn.join(', ')} in this ZIP’s records.{' '}
@@ -768,20 +769,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
                           <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
-                          <span
-                            style={{
-                              fontSize: 9,
-                              fontWeight: 800,
-                              letterSpacing: 1,
-                              padding: '2px 7px',
-                              borderRadius: 4,
-                              background: prod.highlight ? '#0891b2' : '#1e3a5f',
-                              color: '#fff',
-                            }}
-                          >
-                            {prod.badge}
-                          </span>
+                          <FilterPickBadges
+                            badge={prod.badge}
+                            qualitativeBadge={prod.qualitativeBadge}
+                            highlight={prod.highlight}
+                          />
                         </div>
+                        <FilterPickCertLine certClaims={prod.certClaims} />
                         <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
                         <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 18px' }}>{prod.reason}</p>
                         <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
@@ -910,91 +904,30 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
             Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}score {cappedScore}/88 — here are the right filters for your home.
           </p>
-          {[
-            {
-              name: 'Waterdrop G3P600 RO',
-              brand: 'Waterdrop',
-              badge: 'EDITORS PICK',
-              price: 'Check current price',
-              reason: 'Removes 99%+ PFAS, lead, and disinfection byproducts. Tankless, 600 GPD, smart TDS display.',
-              amazon: '',
-              directLink: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
-              best: true,
-            },
-            {
-              name: "Frizzlife SK99-NEW",
-              brand: "Frizzlife",
-              badge: "DIRECT-CONNECT CARBON",
-              price: "Check current price",
-              reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-              amazon: '',
-              directLink: FRIZZLIFE_SK99_URL,
-              best: false,
-            },
-            {
-              name: 'Clearly Filtered Pitcher',
-              brand: 'Clearly Filtered',
-              badge: 'BEST NO-INSTALL',
-              price: 'Check current price',
-              reason: 'Pitcher option without plumbing changes. Verify the exact cartridge’s published reduction claims and replacement schedule.',
-              amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${TAG}`,
-              best: false,
-            },
-          ].map((f, i) => {
-            const buy = resolveProductBuyLink(f);
-            return (
-            <div key={i} style={{
+          {buildZipFilterPicks(data, cappedScore).map((prod) => (
+            <div key={prod.key} style={{
               display: 'flex', gap: 14, alignItems: 'flex-start', padding: '16px 18px',
-              background: f.best ? 'rgba(8,145,178,0.08)' : '#071828',
-              border: f.best ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
+              background: prod.highlight ? 'rgba(8,145,178,0.08)' : '#071828',
+              border: prod.highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
               borderRadius: 12, marginBottom: 12,
             }}>
               <div style={{ fontSize: 28, flexShrink: 0 }}>💧</div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
-                  <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{f.name}</span>
-                  <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, padding: '2px 7px', borderRadius: 4, background: f.best ? '#0891b2' : '#1e3a5f', color: '#fff' }}>{f.badge}</span>
+                  <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
+                  <FilterPickBadges
+                    badge={prod.badge}
+                    qualitativeBadge={prod.qualitativeBadge}
+                    highlight={prod.highlight}
+                  />
                 </div>
-                <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
-                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.reason}</div>
-                <a data-wc-affiliate-tracked="true"
-                  href={buy.href}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  onClick={() =>
-                    trackAffiliateClick({
-                      product: f.name,
-                      destination: buy.destination,
-                      page: 'results',
-                      brand: f.brand,
-                      zip,
-                      href: buy.href,
-                    })
-                  }
-                  style={{
-                    display: 'inline-block',
-                    padding: '8px 16px',
-                    background: f.best
-                      ? buy.destination === 'direct'
-                        ? /clearly/i.test(f.name)
-                          ? 'linear-gradient(135deg,#059669,#10b981)'
-                          : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                        : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                      : '#0d2240',
-                    border: f.best ? 'none' : '1px solid #1a3a5c',
-                    borderRadius: 8,
-                    color: '#fff',
-                    fontSize: 13,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                  }}
-                >
-                  {buy.label}
-                </a>
+                <FilterPickCertLine certClaims={prod.certClaims} />
+                <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
+                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{prod.reason}</div>
+                <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
               </div>
             </div>
-            );
-          })}
+          ))}
           <div style={{ marginTop: 16, padding: '14px 18px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 10 }}>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: 0 }}>
               Not sure which is right for you?{' '}

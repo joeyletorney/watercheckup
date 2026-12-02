@@ -60,7 +60,7 @@ test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', 
   assert.equal(fairfax.openGraph?.title, fairfax.title);
   assert.equal(fairfax.openGraph?.description, fairfax.description);
 
-  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State and City (2026)');
+  assert.equal(RANKINGS_SEO_TITLE, 'Worst Tap Water in the US by State & City (2026 EPA Data)');
   assert.ok(RANKINGS_SEO_TITLE.length <= SERP_TITLE_MAX);
   assert.match(RANKINGS_SEO_DESCRIPTION, /worst tap water/i);
   assert.match(RANKINGS_SEO_DESCRIPTION, /ZIP/i);
@@ -98,14 +98,14 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
   assert.doesNotMatch(String(nyc.description), /\d+(\.\d+)?\s*ppt/i);
 
   const gaithersburg = cityMeta('gaithersburg');
-  assert.equal(gaithersburg.title, 'Gaithersburg MD Water Quality & Testing (2026 Report)');
+  assert.equal(gaithersburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
   assert.equal(gaithersburg.openGraph?.title, gaithersburg.title);
   assert.equal(gaithersburg.openGraph?.description, gaithersburg.description);
-  assert.match(String(gaithersburg.description), /Free Gaithersburg water quality report/i);
-  assert.match(String(gaithersburg.description), /Gaithersburg well water testing/i);
-  assert.match(String(gaithersburg.description), /water testing Gaithersburg MD/i);
-  assert.match(String(gaithersburg.description), /options/i);
-  assert.match(String(gaithersburg.description), /filters/i);
+  assert.match(String(gaithersburg.description), /Is Gaithersburg tap water safe/);
+  assert.match(String(gaithersburg.description), /WSSC Water/);
+  assert.match(String(gaithersburg.description), /PFAS, lead and hardness/);
+  assert.match(String(gaithersburg.description), /city or well water/);
+  assert.match(String(gaithersburg.description), /zip code report/i);
 
   const sanAntonio = cityMeta('san-antonio');
   assert.equal(sanAntonio.title, 'San Antonio Water Quality: PFAS & Contamination 2026');

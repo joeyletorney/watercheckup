@@ -146,7 +146,7 @@ test('resolveProductBuyLink prefers FrizzLife Awin over Amazon', () => {
     amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20',
   });
   assert.equal(sk99.destination, 'direct');
-  assert.equal(sk99.label, 'Check price at FrizzLife →');
+  assert.equal(sk99.label, 'View at FrizzLife →');
   assert.match(sk99.href, /awin1\.com\/cread\.php|frizzlife\.com\/products\/sk99-new/);
   if (sk99.href.includes('awin1.com')) {
     assertAwinDeepLink(sk99.href, FRIZZLIFE_DEST.sk99);
@@ -215,7 +215,7 @@ test('city TopPickBox uses the FrizzLife Awin link when Amazon is empty', async 
   assert.match(html, /awin1\.com\/cread\.php|frizzlife\.com\/products\/pd1000-tam4/);
   assert.doesNotMatch(html, /href=""/);
   assert.doesNotMatch(html, /Check price on Amazon/);
-  assert.match(html, /Frizzlife\.com/);
+  assert.match(html, /View at FrizzLife/);
 });
 
 test('lead, PFAS, and blog pick renderers prefer FrizzLife Awin over Amazon', () => {

@@ -17,6 +17,9 @@ import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -173,6 +176,7 @@ export default function PhoenixWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true, hasHardness: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={f.link.includes('amazon.com') ? 'amazon' : 'direct'} page="water/phoenix" city="phoenix"
                   href={f.link}
                   target="_blank"
@@ -189,7 +193,7 @@ export default function PhoenixWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {f.link.includes('springwellwater.com') ? 'SpringWell.com →' : f.link.includes('waterdropfilter.com') ? 'Check price at Waterdrop →' : 'Check price on Amazon →'}
+                  {merchantViewLabelForProduct(f.name, f.link)}
                 </AffiliateLink>
               </div>
             </div>
