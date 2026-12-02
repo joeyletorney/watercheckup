@@ -110,6 +110,19 @@ test('Massachusetts South Shore systems are present with UCMR5 rows and the past
   assert.doesNotMatch(page, /SiteTrustedFilterPicks/);
 });
 
+function collectByType(node: unknown, type: string, out: Record<string, unknown>[] = []) {
+  if (Array.isArray(node)) {
+    for (const item of node) collectByType(item, type, out);
+    return out;
+  }
+  if (node && typeof node === 'object') {
+    const rec = node as Record<string, unknown>;
+    if (rec['@type'] === type) out.push(rec);
+    for (const value of Object.values(rec)) collectByType(value, type, out);
+  }
+  return out;
+}
+
 test('study JSON-LD is Article + Dataset and SERP copy stays within limits', () => {
   const study = getStateOfTapWater2026();
   const ld = stateOfTapWaterJsonLd(study);
@@ -125,6 +138,61 @@ test('study JSON-LD is Article + Dataset and SERP copy stays within limits', () 
     `${STATE_OF_TAP_WATER_2026_DESCRIPTION.length}: ${STATE_OF_TAP_WATER_2026_DESCRIPTION}`,
   );
   assert.ok(STATE_OF_TAP_WATER_2026_DESCRIPTION.length >= 140);
+});
+
+test('every Dataset JSON-LD node has Google-required description and recommended creator; nested sources omit license', () => {
+  const study = getStateOfTapWater2026();
+  const ld = stateOfTapWaterJsonLd(study);
+  const datasets = collectByType(ld, 'Dataset');
+  assert.equal(datasets.length, 6);
+
+  for (const dataset of datasets) {
+    const name = dataset.name;
+    const description = dataset.description;
+    assert.equal(typeof name, 'string');
+    assert.ok(String(name).length > 0, 'Dataset.name');
+    assert.equal(typeof description, 'string');
+    const desc = String(description);
+    assert.ok(desc.length >= 50, `${name} description too short: ${desc.length}`);
+    assert.ok(desc.length <= 5000, `${name} description too long: ${desc.length}`);
+
+    const creator = dataset.creator as Record<string, unknown> | undefined;
+    assert.ok(creator && typeof creator === 'object', `${name} missing creator`);
+    assert.ok(creator['@type'] === 'Organization' || creator['@type'] === 'Person', `${name} creator.@type`);
+    assert.equal(typeof creator.name, 'string');
+    assert.ok(String(creator.name).length > 0, `${name} creator.name`);
+  }
+
+  const main = datasets.find((row) => row['@id'] === `${study.url}#dataset`);
+  assert.ok(main);
+  assert.equal(main.url, study.url);
+  assert.equal(main.temporalCoverage, '2023-01/2026-06');
+  assert.equal(main.spatialCoverage, 'United States');
+  assert.ok(Array.isArray(main.measurementTechnique) && (main.measurementTechnique as unknown[]).length > 0);
+  assert.ok(Array.isArray(main.variableMeasured) && (main.variableMeasured as unknown[]).length > 0);
+  assert.match(String(main.description), /10,313/);
+  assert.match(String(main.description), /1,734/);
+  assert.match(String(main.description), /16\.8%/);
+  assert.match(String(main.description), /August 2026/);
+  assert.match(String(main.description), /June 2026/);
+  assert.match(String(main.description), /106 of 263/);
+  assert.match(String(main.description), /40\.3%/);
+  assert.doesNotMatch(String(main.description), /6,151|27\.9%|71\.6%|April 2025/);
+  const creator = main.creator as Record<string, unknown>;
+  assert.equal(creator['@type'], 'Organization');
+  assert.equal(creator.name, 'WaterCheckup');
+  assert.equal(creator.url, 'https://watercheckup.com');
+  const founder = creator.founder as Record<string, unknown>;
+  assert.equal(founder['@type'], 'Person');
+  assert.equal(founder.name, 'Joe Letorney');
+
+  const nested = datasets.filter((row) => row['@id'] !== `${study.url}#dataset`);
+  assert.equal(nested.length, 5);
+  for (const source of nested) {
+    assert.equal('license' in source, false, `${source.name} must not add license`);
+    const creator = source.creator as Record<string, unknown>;
+    assert.equal(creator.name, 'U.S. Environmental Protection Agency');
+  }
 });
 
 test('study is in the sitemap, footer, press, and rankings, with a short /report/2026 URL', async () => {

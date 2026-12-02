@@ -641,8 +641,40 @@ export function stateOfTapWaterCitation(study = getStateOfTapWater2026()): strin
   return study.citation;
 }
 
+const EPA_DATASET_CREATOR = {
+  '@type': 'Organization' as const,
+  name: 'U.S. Environmental Protection Agency',
+  url: 'https://www.epa.gov',
+};
+
+/** Nested source citations Google also validates as Dataset — description + creator, no license. */
+function epaSourceDataset(name: string, url: string, description: string) {
+  return {
+    '@type': 'Dataset' as const,
+    name,
+    url,
+    description,
+    creator: EPA_DATASET_CREATOR,
+  };
+}
+
 export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
   const url = study.url;
+  const sampled = formatCount(study.ucmr5.systemCount);
+  const overLimit = formatCount(study.ucmr5.anyRegulatedOverMcl);
+  const overPct = formatPct(study.ucmr5.anyRegulatedOverMcl, study.ucmr5.systemCount);
+  const maSampled = formatCount(study.massachusetts.ucmr5Sampled);
+  const maOver = formatCount(study.massachusetts.ucmr5OverMcl);
+  const maPct = formatPct(study.massachusetts.ucmr5OverMcl, study.massachusetts.ucmr5Sampled);
+  // JSON-LD only — not the page/OG meta description.
+  const datasetDescription =
+    `EPA Unregulated Contaminant Monitoring Rule 5 (UCMR5) PFAS monitoring results summarized by public water system and state. ` +
+    `Sampled means every system with any result in EPA's final occurrence dataset (${sampled} nationally; released ${study.ucmr5SnapshotLabel}; sample collection through June 2026), not only systems with a detection. ` +
+    `${overLimit} of ${sampled} sampled systems (${overPct}) had at least one monitoring result strictly above one of EPA's 2024 PFAS limits. ` +
+    `Massachusetts: ${maOver} of ${maSampled} sampled systems (${maPct}). ` +
+    `Also includes EPA Lead and Copper Rule 90th-percentile lead and city-guide hardness. ` +
+    `Past monitoring results, not official violations or household-tap readings.`;
+
   const article = {
     '@type': 'Article',
     '@id': `${url}#article`,
@@ -667,8 +699,16 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
     about: ['Drinking water', 'PFAS', 'Lead', 'EPA UCMR5', 'EPA SDWIS'],
     citation: study.citation,
     isBasedOn: [
-      { '@type': 'Dataset', name: 'EPA UCMR5', url: EPA_REFERENCE_LINKS.ucmr },
-      { '@type': 'Dataset', name: 'EPA Lead and Copper Rule sampling', url: EPA_REFERENCE_LINKS.leadInfo },
+      epaSourceDataset(
+        'EPA UCMR5',
+        EPA_REFERENCE_LINKS.ucmr,
+        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026).",
+      ),
+      epaSourceDataset(
+        'EPA Lead and Copper Rule sampling',
+        EPA_REFERENCE_LINKS.leadInfo,
+        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems.',
+      ),
     ],
   };
 
@@ -676,15 +716,20 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
     '@type': 'Dataset',
     '@id': `${url}#dataset`,
     name: study.title,
-    description: study.description,
+    description: datasetDescription,
     url,
     datePublished: study.datePublished,
-    temporalCoverage: '2023/2025',
+    temporalCoverage: '2023-01/2026-06',
     spatialCoverage: 'United States',
     creator: {
-      '@type': 'Person',
-      name: STATE_OF_TAP_WATER_2026_AUTHOR,
-      url: AUTHOR_PAGE_URL,
+      '@type': 'Organization',
+      name: 'WaterCheckup',
+      url: SITE_ORIGIN,
+      founder: {
+        '@type': 'Person',
+        name: STATE_OF_TAP_WATER_2026_AUTHOR,
+        url: AUTHOR_PAGE_URL,
+      },
     },
     publisher: {
       '@type': 'Organization',
@@ -693,9 +738,21 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
     },
     license: `${SITE_ORIGIN}/terms`,
     isBasedOn: [
-      { '@type': 'Dataset', name: 'EPA Unregulated Contaminant Monitoring Rule 5', url: EPA_REFERENCE_LINKS.ucmr },
-      { '@type': 'Dataset', name: 'EPA Lead and Copper Rule 90th-percentile results', url: EPA_REFERENCE_LINKS.leadInfo },
-      { '@type': 'Dataset', name: 'EPA SDWIS / ECHO public water system catalog', url: EPA_REFERENCE_LINKS.sdwisAbout },
+      epaSourceDataset(
+        'EPA Unregulated Contaminant Monitoring Rule 5',
+        EPA_REFERENCE_LINKS.ucmr,
+        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026).",
+      ),
+      epaSourceDataset(
+        'EPA Lead and Copper Rule 90th-percentile results',
+        EPA_REFERENCE_LINKS.leadInfo,
+        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems.',
+      ),
+      epaSourceDataset(
+        'EPA SDWIS / ECHO public water system catalog',
+        EPA_REFERENCE_LINKS.sdwisAbout,
+        'EPA Safe Drinking Water Information System (SDWIS) / ECHO catalog of U.S. public water systems.',
+      ),
     ],
     variableMeasured: [
       'PFOA (ppt)',
