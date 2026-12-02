@@ -86,7 +86,7 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
       constraint: 'Needs under-sink space, a drain connection, and an outlet for the tankless pump. Get landlord approval for plumbing changes.',
       evidence: 'NSF/ANSI 42, 58, and 372 per the manufacturer on the current G3P600 page used in this catalog. Confirm the live model’s lead and PFAS claims in a certification directory before buying.',
       source: WATERDROP_G3P600_URL,
-      cost: 'Check current unit price. Catalog filter allowance about $150/year as used on WaterCheckup. Check the live Waterdrop listing (ref anbyjkqb) and Amazon (tag watercheckup-20).',
+      cost: 'Check current unit price. Catalog filter allowance about $150/year as used on WaterCheckup. Check the live Waterdrop and Amazon listings.',
     }, pitcher, aqua, {
       option: 'Installed point-of-use filter: select an exact certified model',
       fit: 'For a dedicated drinking/cooking tap and fewer manual refills.',

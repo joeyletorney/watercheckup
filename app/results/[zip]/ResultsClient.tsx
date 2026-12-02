@@ -14,6 +14,7 @@ import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
+import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 
 const TAG = 'watercheckup-20';
 
@@ -105,7 +106,7 @@ function ZipMatchingPick({ pick, zip, quizHref }: { pick: ZipFilterPick; zip: st
         Find the right filter in 60 seconds →
       </Link>
       <p style={{ fontSize: 12, color: '#94a3b8', margin: '12px 0 0', lineHeight: 1.5 }}>
-        Confirm the live listing, model, and certification. Amazon tag watercheckup-20; Waterdrop links use ref anbyjkqb.
+        Confirm the live listing, model, and certification. We may earn a commission if you buy through links on this page, at no extra cost to you.
       </p>
     </aside>
   );
@@ -594,16 +595,18 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             }}
           >
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1.2, marginBottom: 6 }}>
-              OFFICIAL EPA TOOLS — VIEW ON WATERCHECKUP
+              OFFICIAL EPA TOOLS
             </div>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 18px', lineHeight: 1.5 }}>
-              Open EPA&apos;s own pages inside our site (your address bar stays on watercheckup.com). PWSID{' '}
+              Open these records on EPA.gov. PWSID{' '}
               <span style={{ color: '#cbd5e1', fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>{data.pwsid}</span>
-              . If a page is blank, EPA may block embedding — use the direct EPA link at the bottom.
+              .
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-              <Link
-                href={`/epa/sdwis/${encodeURIComponent(data.pwsid)}?return=${encodeURIComponent(`/results/${zip}`)}`}
+              <a
+                href={sdwisPublicReportUrl(data.pwsid)}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   fontSize: 13,
                   padding: '8px 14px',
@@ -615,10 +618,12 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   boxShadow: '0 2px 10px rgba(8,145,178,0.2)',
                 }}
               >
-                EPA SDWIS federal record (in-site) →
-              </Link>
-              <Link
-                href={`/epa/ccr-finder?return=${encodeURIComponent(`/results/${zip}`)}`}
+                Open SDWIS record on EPA.gov ↗
+              </a>
+              <a
+                href={EPA_CCR_FINDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   fontSize: 13,
                   padding: '7px 12px',
@@ -630,24 +635,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   textDecoration: 'none',
                 }}
               >
-                Find Your Local CCR (in-site) →
-              </Link>
+                Open CCR finder on EPA.gov ↗
+              </a>
             </div>
-            <p style={{ fontSize: 13, color: '#94a3b8', margin: '10px 0 0', lineHeight: 1.5 }}>
-              Direct (new tab):{' '}
-              <a
-                href={`https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH::::::PWSID:${encodeURIComponent(data.pwsid)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#a8b4c4' }}
-              >
-                SDWIS ↗
-              </a>
-              {' · '}
-              <a href="https://sdwis.epa.gov/fylccr" target="_blank" rel="noopener noreferrer" style={{ color: '#a8b4c4' }}>
-                CCR finder ↗
-              </a>
-            </p>
           </div>
         ) : null}
       </div>

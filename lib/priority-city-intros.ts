@@ -78,7 +78,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   detroit: [
     'Detroit\'s Great Lakes Water Authority supplies treated lake water, but the city\'s lead service line inventory is among the largest still unfinished in the US. Post-flint awareness means residents are right to be skeptical of "pass" letters without address-level data.',
     'PFAS has appeared in Michigan regional monitoring. Detroit\'s combined story is lead first, PFAS second, DBPs third. Do not buy a filter that only addresses taste and odor if your report flags lead or PFAS.',
-    'If you are in a rental, document filter maintenance and ask landlords about line material. Michigan law pushes disclosure, but enforcement varies. A $90 certified pitcher is cheap insurance while waiting for municipal line replacement.',
+    'If you are in a rental, document filter maintenance and ask landlords about line material. Michigan law pushes disclosure, but enforcement varies. A certified pitcher is inexpensive insurance while waiting for municipal line replacement.',
   ],
   stamford: [
     'Stamford sits on Long Island Sound and is served mainly by Aquarion Water Company of Connecticut. The public supply is treated to federal legal limits, but that is not the whole story for households in pre-1986 buildings or anyone watching Connecticut PFAS monitoring. Industrial shoreline history plus older solder and brass is why I tell Stamford clients to read the EPA snapshot and then decide whether the kitchen tap needs its own test.',

@@ -66,8 +66,8 @@ export default function BestWaterFilterHubPage() {
           URL on top of the existing city reports.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 28px' }}>
-          Each guide maps that city’s detections to NSF/ANSI 53, 58, 401, and P473, then to catalog
-          picks with existing affiliate links. Lead and PFAS sections appear only when this snapshot
+          Each guide maps that city’s detections to NSF/ANSI 53, 58, 401, and P473, then to filter
+          picks we already list for that city. Lead and PFAS sections appear only when this snapshot
           actually contains that data.{' '}
           <Link prefetch href="/water" style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
             City water quality reports
@@ -123,6 +123,18 @@ export default function BestWaterFilterHubPage() {
             </ul>
           </section>
         ))}
+
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '8px 0 0' }}>
+          Don&apos;t see your city?{' '}
+          <Link prefetch href="/" style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
+            Check your ZIP
+          </Link>
+          {' or '}
+          <Link prefetch href="/quiz" style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
+            take the filter quiz
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

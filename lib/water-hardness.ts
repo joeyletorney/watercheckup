@@ -38,11 +38,15 @@ export type StateHardnessRow = {
   avgPpm: number | null;
   classification: string;
   citiesTested: number;
+  hasStateHub: boolean;
 };
 
 export function buildStateHardnessTable(): StateHardnessRow[] {
   const byState: Record<string, number[]> = {};
   for (const abbr of US_STATE_ABBRS) byState[abbr] = [];
+  const statesWithHubs = new Set(
+    WATER_CITY_SLUGS.map((slug) => CITIES[slug]?.state.toUpperCase()).filter((abbr): abbr is string => !!abbr),
+  );
 
   for (const slug of WATER_CITY_SLUGS) {
     const cd = CITIES[slug];
@@ -58,6 +62,7 @@ export function buildStateHardnessTable(): StateHardnessRow[] {
     const samples = byState[abbr] ?? [];
     const stateName = USPS_STATE_NAMES[abbr] ?? abbr;
     const stateSlug = stateSlugFromAbbr(abbr);
+    const hasStateHub = statesWithHubs.has(abbr);
     if (samples.length === 0) {
       return {
         abbr,
@@ -66,6 +71,7 @@ export function buildStateHardnessTable(): StateHardnessRow[] {
         avgPpm: null,
         classification: "No record found",
         citiesTested: 0,
+        hasStateHub,
       };
     }
     const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
@@ -77,6 +83,7 @@ export function buildStateHardnessTable(): StateHardnessRow[] {
       avgPpm: Math.round(avg * 10) / 10,
       classification: label,
       citiesTested: samples.length,
+      hasStateHub,
     };
   });
 

@@ -95,7 +95,7 @@ export default async function ContaminantDataPage(props: { params: Promise<{ slu
         </h2>
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
           Top {rows.length} public water systems by recorded {page.name} in the {page.snapshotLabel}. System names
-          come from city guides or ZIP lookup when this repo has them; otherwise the PWSID is shown. These are not
+          come from city guides or ZIP lookup when WaterCheckup has them; otherwise the PWSID is shown. These are not
           address-level results.
         </p>
         <div style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid #1a3a5c', marginBottom: 36 }}>

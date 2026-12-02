@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '../../components/SiteHeader';
 import { EpaIframeShell } from '../components/EpaIframeShell';
-
-const FYLCCR_ENTRY = 'https://sdwis.epa.gov/fylccr';
+import { EPA_CCR_FINDER_URL } from '@/lib/epa-data';
 
 export const metadata: Metadata = {
   title: 'EPA Find Your Local CCR',
@@ -21,7 +20,7 @@ export default async function EpaCcrFinderEmbedPage(props: { searchParams: Promi
     <div style={{ minHeight: '100vh', background: '#020918', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
       <SiteHeader variant="inner" showCta ctaLabel="Check another ZIP →" ctaHref="/" />
       <EpaIframeShell
-        src={FYLCCR_ENTRY}
+        src={EPA_CCR_FINDER_URL}
         title="EPA — Find Your Local CCR"
         subtitle="Search EPA’s Consumer Confidence Report finder by state, county, or system name. Not every public water system files a link here."
         backHref={back}

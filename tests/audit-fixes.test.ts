@@ -65,7 +65,11 @@ test('fridge guide explains NSF 42/53/401/58 and leads conversion with a Waterdr
   assert.match(html, /NSF\/ANSI 58/);
   assert.match(html, /knockoff/i);
   assert.match(html, /WDP-F05/);
-  assert.match(html, /tag=watercheckup-20|watercheckup-20/);
+  assert.doesNotMatch(html, /Amazon links use tag|tag=watercheckup-20/);
+  assert.ok(
+    post.topPicks?.some((pick) => /tag=watercheckup-20|ref=anbyjkqb/.test(`${pick.link} ${pick.amazon}`)),
+    'fridge guide purchase URLs keep affiliate tags',
+  );
   const nsf = html.indexOf('How to read a fridge');
   const faucet = html.indexOf('faucet-mount');
   assert.ok(nsf >= 0 && faucet > nsf);
