@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import {
   assignQualitativeBadges,
   certClaimsForProduct,
+  displayBadges,
   listedCertsFromCatalog,
   QUALITATIVE_BADGES,
 } from '../lib/filter-pick-clarity';
@@ -19,6 +20,12 @@ import { POSTS } from '../app/blog/posts';
 import { clearlyFilteredAmazonUrl } from '../lib/waterdrop-buy';
 
 const root = process.cwd();
+
+function visibleBudgetWinners(picks: Array<{ name?: string; product?: string; badge?: string; qualitativeBadge?: string }>): string[] {
+  return picks
+    .filter((p) => displayBadges(p.badge, p.qualitativeBadge).some((b) => /^best budget/i.test(b)))
+    .map((p) => p.name ?? p.product ?? '');
+}
 
 test('listed certs skip NSF 372, tested-to-methods, and vague specs', () => {
   const g3 = liveCatalogProduct(47)!;
@@ -64,7 +71,7 @@ test('qualitative badges are unique, catalog-backed, and skip Clearly Filtered f
 
   const zipPfas = buildZipFilterPicks({ pfasCount: 2, score: 40, contaminants: [{ name: 'PFOA' }] }, 40);
   assert.equal(zipPfas[0]!.name, 'Clearly Filtered Pitcher');
-  assert.equal(zipPfas[0]!.qualitativeBadge, QUALITATIVE_BADGES.budget);
+  assert.deepEqual(visibleBudgetWinners(zipPfas), ['Clearly Filtered Pitcher']);
   assert.equal(zipPfas[0]!.certClaims.some((c) => /53|P473|certified for PFAS/i.test(c.label)), false);
   const g3Zip = zipPfas.find((p) => /G3P600/.test(p.name))!;
   assert.equal(g3Zip.qualitativeBadge, QUALITATIVE_BADGES.pfas);
@@ -75,6 +82,21 @@ test('qualitative badges are unique, catalog-backed, and skip Clearly Filtered f
   assert.equal(zipLead[0]!.name, 'ZeroWater 10-Cup Pitcher');
   assert.equal(zipLead[0]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
   assert.ok(zipLead[0]!.certClaims.some((c) => c.label === 'NSF/ANSI 53 certified for lead'));
+  assert.deepEqual(visibleBudgetWinners(zipLead), ['ZeroWater 10-Cup Pitcher']);
+  assert.equal(zipLead.find((p) => /Frizzlife/i.test(p.name))?.qualitativeBadge, undefined);
+
+  const leadListWithExistingBudget = assignQualitativeBadges(
+    [
+      { name: 'ZeroWater 10-Cup Pitcher', badge: 'Best budget' },
+      { name: 'Frizzlife SK99-NEW', badge: 'DIRECT-CONNECT CARBON' },
+    ],
+    { name: (p) => p.name, flags: { hasLead: true } },
+  );
+  assert.equal(leadListWithExistingBudget[0]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
+  assert.equal(leadListWithExistingBudget[0]!.badge, 'Best budget');
+  assert.equal(leadListWithExistingBudget[1]!.qualitativeBadge, undefined);
+  assert.equal(leadListWithExistingBudget[1]!.badge, 'DIRECT-CONNECT CARBON');
+  assert.deepEqual(visibleBudgetWinners(leadListWithExistingBudget), ['ZeroWater 10-Cup Pitcher']);
 });
 
 test('merchant-named buttons keep Amazon tag, Waterdrop ref, and FrizzLife off Amazon', () => {
@@ -101,7 +123,7 @@ test('merchant-named buttons keep Amazon tag, Waterdrop ref, and FrizzLife off A
 
   const pfas = conversionPicksFor('pfas');
   assert.ok(pfas.some((p) => p.qualitativeBadge === QUALITATIVE_BADGES.pfas && /G3P600/.test(p.product)));
-  assert.equal(pfas.find((p) => /Clearly Filtered/.test(p.product))?.qualitativeBadge, QUALITATIVE_BADGES.budget);
+  assert.deepEqual(visibleBudgetWinners(pfas), ['Clearly Filtered 10-Cup Pitcher']);
 });
 
 test('approved SERP titles match owner copy; H1/body titles stay on the page', () => {
@@ -129,7 +151,7 @@ test('approved SERP titles match owner copy; H1/body titles stay on the page', (
   assert.match(pitcher, /\/blog\/best-water-filter-pitcher-2025/);
   assert.equal(
     CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'].title,
-    'Best Water Filter Pitchers 2026: Lab-Tested Picks',
+    'Best Water Filter Pitchers 2026: Lead & PFAS Claims Compared',
   );
 
   for (const [path, copy] of Object.entries(CTR_SERP_OVERRIDES)) {
