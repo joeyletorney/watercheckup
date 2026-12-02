@@ -32,7 +32,7 @@ export type LcrLeadResult = {
   leadPpb: number;
   source: string;
   kind: LcrLeadKind;
-  /** CCR nondetect — show ND rather than 0 when present. */
+  /** CCR or EPA sentinel nondetect — show ND rather than 0. */
   display: string;
 };
 

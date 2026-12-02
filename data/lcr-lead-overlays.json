@@ -103,8 +103,8 @@
       "kind": "epa-envirofacts"
     },
     "MD0150003": {
-      "leadPpb": 0,
-      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response). EPA returned -2 ppb; treated as ND, not as the packaged 10 ppb snapshot.",
+      "leadPpb": -2,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response). EPA returned -2 ppb (nondetect sentinel); shown as ND, not as the packaged 10 ppb snapshot.",
       "kind": "epa-envirofacts"
     },
     "TN0000450": {

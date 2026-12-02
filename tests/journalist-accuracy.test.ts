@@ -8,6 +8,8 @@ import { COMMERCIAL_GUIDES } from '../app/blog/commercial-guide-data';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getLcrLead } from '../lib/lcr-lead';
 import { getStateOfTapWater2026 } from '../lib/state-of-tap-water-2026';
+import { buildCityDirectAnswer, buildTapWaterSafeFaqAnswer } from '../lib/city-short-answer';
+import { getCityPfasData } from '../lib/ucmr5-city-pfas';
 import overlays from '../data/lcr-lead-overlays.json';
 
 const root = process.cwd();
@@ -32,6 +34,33 @@ test('Sacramento and Boston lead overlays match the cited utility reports', () =
 
   assert.equal(overlays.byPwsid.CA3410020.leadPpb, 0);
   assert.equal(overlays.byPwsid.MA3035000.leadPpb, 22.5);
+
+  const rockville = getLcrLead('MD0150003');
+  assert.equal(overlays.byPwsid.MD0150003.leadPpb, -2);
+  assert.equal(rockville?.leadPpb, 0);
+  assert.equal(rockville?.display, 'ND');
+
+  const rockvilleCity = CITIES.rockville;
+  const rockvilleAnswer = buildCityDirectAnswer({
+    cityName: rockvilleCity.name,
+    system: rockvilleCity.system,
+    pwsid: 'MD0150003',
+    zip: rockvilleCity.zip,
+    pfas: getCityPfasData('MD0150003'),
+    waterProfile: rockvilleCity.waterProfile,
+  });
+  assert.match(rockvilleAnswer.paragraph, /90th percentile; .+\): ND,/);
+  assert.doesNotMatch(rockvilleAnswer.paragraph, /\): 0 ppb/);
+  const rockvilleFaq = buildTapWaterSafeFaqAnswer({
+    cityName: rockvilleCity.name,
+    system: rockvilleCity.system,
+    pwsid: 'MD0150003',
+    zip: rockvilleCity.zip,
+    pfas: getCityPfasData('MD0150003'),
+    waterProfile: rockvilleCity.waterProfile,
+  });
+  assert.match(rockvilleFaq, /\): ND,/);
+  assert.doesNotMatch(rockvilleFaq, /\): 0 ppb/);
 });
 
 test('city-guide lead ranking no longer lists Sacramento 70 ppb or Boston 50 ppb', () => {
