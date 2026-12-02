@@ -23,7 +23,8 @@ const COMPARE = 'waterdrop-g3p600-vs-aquasana-smartflow';
 test('pitcher guide does not include Anker or Aarke review copy', () => {
   const post = POSTS[PITCHER];
   assert.match(post.title, /2026/);
-  assert.match(post.title, /lab-tested picks/i);
+  assert.match(post.title, /lead & pfas claims compared/i);
+  assert.doesNotMatch(post.title, /lab-tested/i);
   assert.doesNotMatch(post.title, /anker|aarke/i);
   assert.doesNotMatch(post.excerpt, /anker|aarke/i);
   assert.equal(post.dateModified, '2026-11-19');

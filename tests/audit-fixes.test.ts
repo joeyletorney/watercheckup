@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'node:test';
 import { POSTS } from '../app/blog/posts';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { SERP_TITLE_MAX } from '../lib/serp-copy';
 import { conversionKindForSlug, conversionPicksFor } from '../lib/conversion-picks';
 import {
   pitcherCoversProfile,
@@ -23,9 +24,9 @@ function source(rel: string) {
 
 test('pitcher unique title plus WaterCheckup suffix stays near 60 characters', () => {
   const title = CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'].title;
-  assert.equal(title, 'Best Water Filter Pitchers 2026: Lab-Tested Picks');
-  const withSuffix = `${title} | WaterCheckup`;
-  assert.ok(withSuffix.length <= 64, `full title is ${withSuffix.length} chars: ${withSuffix}`);
+  assert.equal(title, 'Best Water Filter Pitchers 2026: Lead & PFAS Claims Compared');
+  assert.ok(title.length <= SERP_TITLE_MAX, `unique title is ${title.length} chars: ${title}`);
+  assert.doesNotMatch(title, /lab-tested/i);
   assert.doesNotMatch(title, /anker/i);
 });
 

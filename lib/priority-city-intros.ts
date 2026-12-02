@@ -141,7 +141,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'Lead service lines exist in older neighborhoods like most Great Lakes-adjacent cities. Check the EPA inventory link on your report before assuming you only need a fridge filter.',
   ],
   sacramento: [
-    'Sacramento\'s American and Sacramento River sources face wildfire runoff, agricultural nitrate, and legacy mining metals in foothill tributaries. Lead and PFAS both appear in recent monitoring — a dual threat that pushes RO ahead of pitchers.',
+    'Sacramento\'s American and Sacramento River sources face wildfire runoff, agricultural nitrate, and legacy mining metals in foothill tributaries. PFAS appears in UCMR5 monitoring; the 2025 CCR lists lead 90th percentile as ND and reports no lead service lines.',
     'California lead testing in schools raised awareness statewide. Your home may have the same vintage fixtures as a failing school fountain. Test the tap, not the utility average.',
     'Sacramento heat increases DBP formation in summer. If you drink a lot of iced tap water, filter what you consume — boiling for coffee concentrates some contaminants rather than removing them.',
   ],
@@ -176,7 +176,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'Golf-course communities use irrigation water separate from domestic supply — do not confuse the two when reading reports.',
   ],
   pensacola: [
-    'Pensacola and ECUA water carry a PFAS legacy linked to Eglin Air Force Base AFFF use — 220 ppt total PFAS with multiple compounds above EPA MCLs in federal monitoring. This is among the highest profiles in Florida.',
+    'Pensacola and ECUA water carry a PFAS legacy linked to Eglin Air Force Base AFFF use — 220 ppt 6:2 FTS peak with multiple compounds above April 2024 comparison limits in federal monitoring. This is among the highest profiles in Florida.',
     'Military communities know the vocabulary of PFOA and PFOS already. Civilian neighborhoods downstream share the same aquifer and river influences.',
     'Do not rely on fridge filters shipped with the refrigerator. NSF 58 RO or P473 pitchers are the minimum serious response at these concentrations.',
   ],

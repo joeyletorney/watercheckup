@@ -72,7 +72,7 @@ function resolvedId(cd: (typeof CITIES)[string]) {
   return resolveCityPwsid(slug, cd.pwsid, cd.zip);
 }
 
-/** MCL violation or any UCMR analyte flagged over EPA limit (state table / at-risk %). */
+/** UCMR5 monitoring result above an EPA comparison limit (state table / at-risk %). */
 export function isCityAtRisk(cd: (typeof CITIES)[string]): boolean {
   const p = getPfas(resolvedId(cd));
   if (!p) return false;

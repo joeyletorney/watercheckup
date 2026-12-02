@@ -102,29 +102,29 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Miami-Dade water has PFOS at 33 ppt (8× EPA limit), PFOA, PFHxS, and PFNA all above MCLs. See the full 2026 MDWASA water quality report and filter recommendations.',
   },
   'fort-worth': {
-    title: 'Fort Worth TX Water 2026 — PFAS Violations & Safety Report',
+    title: 'Fort Worth TX Water 2026 — PFAS Monitoring & Safety Report',
     description:
       'Fort Worth tap water has PFAS at 102 ppt with PFHxS and PFOS above EPA limits. See the full 2026 contamination report, Trinity River source data, and filter picks for Fort Worth residents.',
   },
   columbus: {
-    title: 'Columbus OH Water 2026 — PFAS Violations & Safety Report',
+    title: 'Columbus OH Water 2026 — PFAS Monitoring & Safety Report',
     description:
       'Columbus Public Water System has regulated PFAS above EPA limits in UCMR5 monitoring (18 ppt peak). Scioto River source water. See the full 2026 Columbus water quality report and filter recommendations.',
   },
   dallas: {
-    title: 'Dallas Tap Water 2026 — PFAS Violations & Quality Report',
+    title: 'Dallas Tap Water 2026 — PFAS Monitoring & Quality Report',
     description:
       'Dallas water has PFOA, PFOS, and PFHxS above EPA limits and elevated TTHMs from chloramine treatment. See the full 2026 Dallas Water Utilities report and filter picks.',
   },
   sacramento: {
-    title: 'Sacramento Water 2026 — Lead 70 ppb + PFAS 41 ppt Violations',
+    title: 'Sacramento Water 2026 — PFAS 41 ppt in UCMR5 Monitoring',
     description:
-      'Sacramento tap water has lead at 70 ppb — nearly 5× the EPA action level — and PFAS at 41 ppt with 3 MCL violations. See the full 2026 report and the filters that remove both.',
+      'Sacramento UCMR5 lists PFAS at 41 ppt (3 results above 2024 limits). 2025 CCR lead 90th percentile is ND. Free 2026 report.',
   },
   pensacola: {
     title: 'Pensacola FL Water 2026 — PFAS at 220 ppt (Eglin AFB Legacy)',
     description:
-      'Pensacola/ECUA water has 220 ppt PFAS across 4 compounds above EPA MCLs — linked to Eglin Air Force Base AFFF contamination. See the 2026 report and filter recommendations.',
+      'Pensacola/ECUA: 220 ppt 6:2 FTS peak and 4 compounds above 2024 comparison limits, linked to Eglin AFB AFFF. See the 2026 report.',
   },
   fresno: {
     title: 'Fresno Tap Water 2026 — PFAS at 47 ppt & Safety Grade',

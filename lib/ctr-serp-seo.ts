@@ -44,9 +44,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Do shower filters work? Compare 2026 picks for chlorine, chloramine, and hard water. NSF 177, ZIP report, and honest limits.',
   },
   '/blog/best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026: Lab-Tested Picks',
+    title: 'Best Water Filter Pitchers 2026: Lead & PFAS Claims Compared',
     description:
-      'Compare the best water filter pitchers of 2026 by certified lead and PFAS claims, cartridge life, and what they actually remove. Lab-tested picks.',
+      'Compare the best water filter pitchers of 2026 by certified lead and PFAS claims, cartridge life, and what they actually remove — not a lab test.',
   },
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',

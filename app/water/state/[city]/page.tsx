@@ -1,4 +1,5 @@
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
+import { EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -107,6 +108,9 @@ function buildStateRows(stateAbbr: string) {
         urgency: cd.urgency,
         system: cd.system,
         maxPpt: pfas ? pfas.maxPpt : null,
+        peakCompound: pfas && pfas.compounds.length
+          ? [...pfas.compounds].sort((a, b) => b[1] - a[1])[0]![0]
+          : null,
         violations: pfas ? pfas.violations : null,
         hasData: !!pfas && pfas.compounds.length > 0,
         grade,
@@ -231,9 +235,9 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
             {isMaryland ? MARYLAND_H1 : `${stateName} Water Quality: PFAS, Lead & City Testing`}
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 24px' }}>
-            EPA UCMR5 PFAS monitoring, MCL / guideline flags, and WaterCheckup grades for {totalCities} cities in {stateName}.
-            &quot;At Risk&quot; means at least one UCMR analyte flagged above an EPA limit or a regulated PFAS violation on record
-            for that system. &quot;Monitor&quot; means no such flag in UCMR data, but the city profile is medium or high concern.
+            EPA UCMR5 PFAS monitoring, comparison-limit flags, and WaterCheckup grades for {totalCities} cities in {stateName}.
+            &quot;At Risk&quot; means at least one UCMR5 monitoring result above an EPA comparison limit.
+            &quot;Monitor&quot; means no such flag in UCMR data, but the city profile is medium or high concern.
             &quot;Safe&quot; means no exceedance flags and a low-concern city profile (still not a guarantee for every tap).
           </p>
 
@@ -263,7 +267,7 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
           >
             {[
               { label: 'Cities tracked', value: String(totalCities), alert: false as boolean, sub: undefined as string | undefined },
-              { label: 'At Risk', value: String(atRiskCount), alert: atRiskCount > 0, sub: 'Exceeds EPA limit / violation' },
+              { label: 'At Risk', value: String(atRiskCount), alert: atRiskCount > 0, sub: 'UCMR5 monitoring above an EPA limit' },
               { label: 'Safe', value: String(safeCount), alert: false, sub: 'No flag, low profile' },
               { label: 'Monitor', value: String(monitorCount), alert: false, sub: 'No flag, watch profile' },
             ].map(({ label, value, alert, sub }) => (
@@ -409,7 +413,14 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
               </Link>
               {' — '}
               <strong style={{ color: '#f87171' }}>{maxPpt >= 10 ? maxPpt.toFixed(0) : maxPpt.toFixed(1)} ppt</strong>
-              {maxPpt > 4 && ` (${(maxPpt / 4).toFixed(0)}× the EPA limit for PFOA/PFOS)`}
+              {worstForPfas.peakCompound
+                ? (() => {
+                    const mcl = EPA_REGULATED_PFAS_MCL_PPT[worstForPfas.peakCompound];
+                    return mcl
+                      ? ` (${worstForPfas.peakCompound}, ${(maxPpt / mcl).toFixed(0)}x that compound's EPA limit)`
+                      : ` (${worstForPfas.peakCompound} peak; this compound has no individual EPA MCL — not a total compared to the 4 ppt PFOA/PFOS limit)`;
+                  })()
+                : null}
             </div>
           )}
         </div>
@@ -537,7 +548,7 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
                       {city.contaminantsAboveLimit > 0 ? city.contaminantsAboveLimit : '—'}
                       {city.violations && city.violations > 0 ? (
                         <span style={{ fontSize: 13, display: 'block', color: '#fca5a5', marginTop: 2 }}>
-                          {city.violations} MCL violation{city.violations !== 1 ? 's' : ''}
+                          {city.violations} monitoring result{city.violations !== 1 ? 's' : ''} above the limit
                         </span>
                       ) : null}
                     </td>

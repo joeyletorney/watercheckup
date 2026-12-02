@@ -1,0 +1,701 @@
+{
+  "generatedAt": "2026-12-02",
+  "note": "City-guide PWSID lead 90th-percentile overlays. CCR rows use the utility report cited in source. epa-envirofacts rows use the latest PB90 result EPA returned on Dec 2, 2026 and are not labeled as a later CCR. Systems without an overlay keep lib/lcr-data.json.",
+  "byPwsid": {
+    "CA3410020": {
+      "leadPpb": 0,
+      "source": "City of Sacramento 2025 Consumer Confidence Report (56 samples, 90th percentile ND, 0 above the action level)",
+      "kind": "ccr"
+    },
+    "MA3035000": {
+      "leadPpb": 22.5,
+      "source": "Boston Water and Sewer Commission fall 2025 LCR sampling (4 of 33 homes above 15 ppb)",
+      "kind": "ccr"
+    },
+    "IL0316000": {
+      "leadPpb": 6.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1910067": {
+      "leadPpb": 3.9,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX1010013": {
+      "leadPpb": 5.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NY7003493": {
+      "leadPpb": 10.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407025": {
+      "leadPpb": 2.74,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "PA1510001": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0150018": {
+      "leadPpb": 1.6,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "WA5377050": {
+      "leadPpb": 1.6,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CO0116001": {
+      "leadPpb": 3.6,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "GA1210001": {
+      "leadPpb": 1.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3810011": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MI0001800": {
+      "leadPpb": 7.5,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MN1270024": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OR4100657": {
+      "leadPpb": 5.01,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NV0000090": {
+      "leadPpb": 2.08,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TN0000494": {
+      "leadPpb": 0.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MD0300002": {
+      "leadPpb": 2.74,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MD0150005": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MD0150003": {
+      "leadPpb": 0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response). EPA returned -2 ppb; treated as ND, not as the packaged 10 ppb snapshot.",
+      "kind": "epa-envirofacts"
+    },
+    "TN0000450": {
+      "leadPpb": 4.73,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "KY0560258": {
+      "leadPpb": 1.1,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OH1801212": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "PA5020038": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "IN5249004": {
+      "leadPpb": 3.44,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0160010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0392010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NE3105507": {
+      "leadPpb": 12.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MO1010415": {
+      "leadPpb": 2.08,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "LA1071009": {
+      "leadPpb": 6.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL6290327": {
+      "leadPpb": 1.5,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MO6010715": {
+      "leadPpb": 1.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "UTAH18026": {
+      "leadPpb": 2.51,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NM3510701": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0410112": {
+      "leadPpb": 0.65,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL2161328": {
+      "leadPpb": 1.5,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3710020": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA4310011": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "DC0000002": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OH3102612": {
+      "leadPpb": 2.05,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "WI2410100": {
+      "leadPpb": 5.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NY1400422": {
+      "leadPpb": 3.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AK2210906": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "HI0000331": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "LA1033005": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "VA4760100": {
+      "leadPpb": 3.59,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0710002": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OK1020902": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407095": {
+      "leadPpb": 5.01,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "VA3810900": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1910065": {
+      "leadPpb": 0.97,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "KS2017308": {
+      "leadPpb": 1.42,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX2200001": {
+      "leadPpb": 1.17,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1510031": {
+      "leadPpb": 1.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CO0103005": {
+      "leadPpb": 4.7,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3010001": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX1780003": {
+      "leadPpb": 1.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3310031": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "KY0340250": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3910001": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MN1620026": {
+      "leadPpb": 10.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0241010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OH4801411": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NJ0714001": {
+      "leadPpb": 4.03,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0430007": {
+      "leadPpb": 1.68,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NV0000076": {
+      "leadPpb": 3.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL3480962": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407090": {
+      "leadPpb": 1.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX2400001": {
+      "leadPpb": 1.37,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "WI1130224": {
+      "leadPpb": 1.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0332010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX1520002": {
+      "leadPpb": 1.36,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0570010": {
+      "leadPpb": 1.22,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0234010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407098": {
+      "leadPpb": 2.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "VA3710100": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NJ0906001": {
+      "leadPpb": 7.78,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0570050": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA3710025": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407092": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NV0000190": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "IN5202020": {
+      "leadPpb": 2.62,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL6521715": {
+      "leadPpb": 1.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407093": {
+      "leadPpb": 2.11,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL4130604": {
+      "leadPpb": 0.9,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA0110001": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "ID4010016": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AL0000738": {
+      "leadPpb": 1.2,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NY2704518": {
+      "leadPpb": 5.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "WA5383100": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "IA7727031": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0326010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "WA5386800": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OH7700011": {
+      "leadPpb": 2.67,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AR0000465": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AL0000882": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MA2348000": {
+      "leadPpb": 2.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TN0000366": {
+      "leadPpb": 0.6,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "RI1592024": {
+      "leadPpb": 1.7,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MI0002790": {
+      "leadPpb": 6.98,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MS0250008": {
+      "leadPpb": 3.2,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "GA0510003": {
+      "leadPpb": 3.9,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "SC4010001": {
+      "leadPpb": 5.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL4060486": {
+      "leadPpb": 4.9,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NE3110926": {
+      "leadPpb": 4.5,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MI0000220": {
+      "leadPpb": 2.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL5360325": {
+      "leadPpb": 1.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL1370655": {
+      "leadPpb": 1.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NC0392020": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CO0135291": {
+      "leadPpb": 2.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407096": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AZ0407100": {
+      "leadPpb": 4.4,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL4501559": {
+      "leadPpb": 3.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "SD4600294": {
+      "leadPpb": 3.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CT0640011": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CT1350011": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "ND0900336": {
+      "leadPpb": 1.89,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "UTAH25006": {
+      "leadPpb": 4.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA5010010": {
+      "leadPpb": 12.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1910043": {
+      "leadPpb": 5.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0310001": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX1080006": {
+      "leadPpb": 2.3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TN0000107": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "MO5010754": {
+      "leadPpb": 5.1,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TN0000791": {
+      "leadPpb": 1.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "AL0001070": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "VA6510010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "NH1951010": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "ME0091300": {
+      "leadPpb": 1.5,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0790005": {
+      "leadPpb": 1.51,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL4130871": {
+      "leadPpb": 3.1,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX2200012": {
+      "leadPpb": 3.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "OH2504412": {
+      "leadPpb": 1.2,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX0570004": {
+      "leadPpb": 1.09,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "FL1170525": {
+      "leadPpb": 0.6,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1010007": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "TX2270001": {
+      "leadPpb": 0.0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "VA6059501": {
+      "leadPpb": 1.2,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    }
+  }
+}

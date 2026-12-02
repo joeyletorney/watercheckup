@@ -38,9 +38,9 @@ test('State of U.S. Tap Water 2026 headline stats match the packaged files', () 
   assert.equal(study.cities.withUcmr5, 115);
   assert.equal(study.cities.pfoaOrPfosOver4, 50);
   assert.equal(study.cities.withLcr, 145);
-  assert.equal(study.cities.leadOver15, 22);
+  assert.equal(study.cities.leadOver15, 1);
   assert.equal(study.lcr.zipMappedCwsCount, 5489);
-  assert.equal(study.lcr.zipMappedCwsOver15, 586);
+  assert.equal(study.lcr.zipMappedCwsOver15, 567);
   assert.equal(study.lcr.excludedImplausible, 7);
   assert.equal(study.massachusetts.ucmr5Sampled, 148);
   assert.equal(study.massachusetts.ucmr5OverMcl, 106);
@@ -55,8 +55,8 @@ test('State of U.S. Tap Water 2026 headline stats match the packaged files', () 
   assert.equal(study.topPfasSystems[0]?.worstCompound, 'PFOS');
   assert.equal(study.topPfasSystems[0]?.worstPpt, 490);
   assert.equal(study.topPfasCities[0]?.slug, 'pensacola');
-  assert.equal(study.topLeadCities[0]?.slug, 'sacramento');
-  assert.equal(study.topLeadCities[0]?.leadPpb, 70);
+  assert.equal(study.topLeadCities[0]?.slug, 'boston');
+  assert.equal(study.topLeadCities[0]?.leadPpb, 22.5);
   assert.equal(study.topHardnessCities[0]?.slug, 'phoenix');
   assert.equal(study.topHardnessCities[0]?.hardnessMgL, 288);
 });
