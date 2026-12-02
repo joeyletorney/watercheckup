@@ -89,12 +89,14 @@ test('newsletter signup sends newsletter_signup plus sign_up and generate_lead w
   const signup = readFileSync(join(root, 'components/NewsletterSignup.tsx'), 'utf8');
   const email = readFileSync(join(root, 'app/water/[city]/EmailCapture.tsx'), 'utf8');
   const results = readFileSync(join(root, 'app/results/[zip]/ResultsClient.tsx'), 'utf8');
+  const supplierUpdates = readFileSync(join(root, 'components/SupplierUpdatesSignup.tsx'), 'utf8');
   const subscribe = readFileSync(join(root, 'app/api/newsletter/subscribe/route.ts'), 'utf8');
   assert.match(home, /trackNewsletterSignup\(/);
   assert.match(signup, /trackNewsletterSignup\(/);
   assert.match(email, /trackNewsletterSignup\(/);
   assert.match(results, /trackReportEmailSignup\(/);
-  for (const source of [home, signup, email, results]) {
+  assert.match(supplierUpdates, /trackEvent\('supplier_updates_signup'/);
+  for (const source of [home, signup, email, results, supplierUpdates]) {
     assert.doesNotMatch(source, /window\.gtag\?\.?\(/);
   }
   assert.match(subscribe, /best-effort/);

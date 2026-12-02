@@ -74,6 +74,9 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
     }),
   );
   assert.match(html, /YOUR MATCHING FILTER PICK/);
+  assert.match(html, /Get updates for your water supplier/);
+  assert.ok(html.indexOf('WATERCHECKUP SAFETY SCORE') < html.indexOf('Get updates for your water supplier'));
+  assert.ok(html.indexOf('Get updates for your water supplier') < html.indexOf('YOUR MATCHING FILTER PICK'));
   assert.match(html, /Find the right filter in 60 seconds/);
   assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('📊 Report'));
   assert.ok(html.indexOf('Find the right filter in 60 seconds') < html.indexOf('📊 Report'));
