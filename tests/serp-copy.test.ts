@@ -93,8 +93,9 @@ test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', 
 test('city descriptions use real supplier data and handle missing PFAS coverage', () => {
   const nyc = cityMeta('new-york');
   assert.match(String(nyc.title), /Is New York City Tap Water Safe/);
-  assert.match(String(nyc.description), /PFAS snapshot unavailable/i);
+  assert.match(String(nyc.description), /no PFAS compounds flagged in this snapshot/i);
   assert.match(String(nyc.description), /not a tap test/i);
+  assert.doesNotMatch(String(nyc.description), /PFAS snapshot unavailable/i);
   assert.doesNotMatch(String(nyc.description), /\d+(\.\d+)?\s*ppt/i);
 
   const gaithersburg = cityMeta('gaithersburg');

@@ -11,8 +11,8 @@ export const SITE_PUBLIC_WATER_SYSTEM_COUNT = '50K+';
 
 export const SITE_PUBLIC_WATER_SYSTEM_LABEL = 'Community Water Systems';
 
-/** UCMR5 PFAS monitoring systems in lib/ucmr5.json (federal 2023–2025 round). */
-export const SITE_UCMR5_PFAS_SYSTEM_COUNT = '6,151';
+/** UCMR5 systems with any result in lib/ucmr5.json (EPA final dataset; 2023–2025 round). */
+export const SITE_UCMR5_PFAS_SYSTEM_COUNT = '10,313';
 
 export const SITE_DATA_FRESHNESS_LABEL = 'historical snapshots; dates vary by source';
 

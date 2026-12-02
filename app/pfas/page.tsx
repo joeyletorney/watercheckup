@@ -6,6 +6,7 @@ import { PageFaq } from '@/components/PageFaq';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data';
+import { SITE_UCMR5_PFAS_SYSTEM_COUNT } from '@/lib/site-stats';
 import { PFAS_PAGE_FAQS } from '@/lib/faq-pfas';
 import { PFAS_SEO_DESCRIPTION, PFAS_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
@@ -36,7 +37,7 @@ const PFAS_FACTS = [
   { stat: '45%', desc: 'of US tap water contains detectable PFAS — USGS 2023 study' },
   { stat: '12,000+', desc: 'individual PFAS compounds exist. EPA regulates 6.' },
   { stat: '4 ppt', desc: 'EPA 2024 MCL for PFOA and PFOS (MCLG is 0) — see EPA’s PFAS drinking-water rule' },
-  { stat: '6,151', desc: 'water systems tested in the 2023-2025 federal PFAS monitoring program' },
+  { stat: SITE_UCMR5_PFAS_SYSTEM_COUNT, desc: 'water systems tested in the 2023-2025 federal PFAS monitoring program' },
 ];
 
 const PFAS_SOURCES = [
@@ -285,7 +286,7 @@ export default function PfasPage() {
         <div style={{ marginBottom: 96, padding: '28px', background: 'linear-gradient(135deg,#071828,#04111e)', border: '1px solid #ef4444', borderRadius: 16, textAlign: 'center' }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#ef4444', letterSpacing: 2, marginBottom: 10 }}>CHECK YOUR WATER</div>
           <h2 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 12px' }}>Is PFAS in your tap water?</h2>
-          <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 20px' }}>Enter your ZIP to see the EPA PFAS testing results for your exact water system — from the 2023-2025 federal monitoring program covering 6,151 systems nationwide.</p>
+          <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 20px' }}>Enter your ZIP to see the EPA PFAS testing results for your exact water system — from the 2023-2025 federal monitoring program covering {SITE_UCMR5_PFAS_SYSTEM_COUNT} systems nationwide.</p>
           <Link prefetch href="/" style={{ display: 'inline-block', padding: '14px 32px', background: 'linear-gradient(135deg,#ef4444,#dc2626)', borderRadius: 10, color: '#fff', fontSize: 16, fontWeight: 700, textDecoration: 'none' }}>
             Check My Water Free →
           </Link>

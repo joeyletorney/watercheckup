@@ -25,20 +25,24 @@ test('rankings count tracked cities even when UCMR5 coverage is missing', () => 
   assert.ok(nySlugs.includes('new-york'));
   assert.ok(nySlugs.includes('buffalo'));
   assert.ok(nySlugs.includes('rochester'));
-  assert.equal(getCityPfasData(resolveCityPwsid('new-york', CITIES['new-york'].pwsid)), null);
-  assert.equal(getCityPfasData(resolveCityPwsid('chicago', CITIES.chicago.pwsid)), null);
+  const nycPfas = getCityPfasData(resolveCityPwsid('new-york', CITIES['new-york'].pwsid));
+  const chicagoPfas = getCityPfasData(resolveCityPwsid('chicago', CITIES.chicago.pwsid));
+  assert.ok(nycPfas);
+  assert.equal(nycPfas.compounds.length, 0);
+  assert.ok(chicagoPfas);
+  assert.equal(chicagoPfas.compounds.length, 0);
 });
 
-test('Boston editorial PFAS copy matches the missing UCMR5 snapshot', () => {
+test('Boston editorial PFAS copy matches the sampled UCMR5 snapshot with no reportable detections', () => {
   const pfas = getCityPfasData(resolveCityPwsid('boston', CITIES.boston.pwsid, CITIES.boston.zip));
-  assert.equal(pfas, null);
+  assert.ok(pfas);
+  assert.equal(pfas.compounds.length, 0);
   const paragraphs = getPriorityCityIntroParagraphs('boston') ?? [];
   const joined = paragraphs.join(' ');
   assert.doesNotMatch(joined, /PFAS monitoring has detected/i);
   assert.doesNotMatch(joined, /no matching This packaged/i);
-  assert.equal((joined.match(/no matching PFAS record/gi) ?? []).length, 1);
-  assert.match(joined, /no matching PFAS record/i);
-  assert.match(joined, /does not establish detection or nondetection/i);
+  assert.doesNotMatch(joined, /no matching PFAS record/i);
+  assert.match(joined, /lists no reportable PFAS detections/i);
 
   const rewritten = alignEditorialPfasCopy(
     'PFAS monitoring has detected low-level compounds. Lead remains the concern.',
@@ -57,7 +61,7 @@ test('Boston editorial PFAS copy matches the missing UCMR5 snapshot', () => {
 
   const chicago = (getPriorityCityIntroParagraphs('chicago') ?? []).join(' ');
   assert.doesNotMatch(chicago, /has detected compounds in the Lake Michigan/i);
-  assert.match(chicago, /no matching PFAS record/i);
+  assert.match(chicago, /lists no reportable PFAS detections/i);
 });
 
 test('affiliate_click includes destination URL, product id, and source page', () => {
