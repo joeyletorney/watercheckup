@@ -295,7 +295,7 @@ export default function ContaminantsPage() {
             Nationwide monitoring data
           </h2>
           <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
-            These pages use packaged EPA files already in this repo — UCMR5 (April 2025 snapshot) and Lead and Copper
+            These pages use packaged EPA files — UCMR5 (April 2025 snapshot) and Lead and Copper
             Rule 90th percentiles. We skip chemicals we cannot back with that data. Page updated Dec 2026.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10 }}>

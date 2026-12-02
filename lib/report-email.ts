@@ -523,7 +523,7 @@ function renderHtml(opts: {
       This is a public-data snapshot of the listed supplier (EPA SDWIS, UCMR5, and CCR figures where we have them) — not a test of your tap, not a compliance finding, and not medical or legal advice. Confirm live product listings, NSF claims, and current supplier notices before you buy or drink.
     </div>
     <div style="margin-top:12px;font-size:12px;color:#64748b;line-height:1.6">
-      WaterCheckup may earn a commission if you buy through the Amazon, Waterdrop, or Tap Score links above, at no extra cost to you. Amazon tag watercheckup-20; Waterdrop links use ref anbyjkqb.
+      WaterCheckup may earn a commission if you buy through the Amazon, Waterdrop, or Tap Score links above, at no extra cost to you.
     </div>
 
     <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.6">You're receiving this because you subscribed at watercheckup.com. We send one email per week, no spam. <a href="${escapeHtml(opts.unsubUrl)}" style="color:#94a3b8">Unsubscribe</a></div>

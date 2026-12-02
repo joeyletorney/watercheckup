@@ -110,8 +110,8 @@ export default function JoeLetorneyAuthorPage() {
         </ul>
 
         <p style={{ fontSize: 16, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 18px' }}>
-          Bylines on WaterCheckup city reports and filter guides point here. Claims on this page are limited to the
-          credentials already used in those bylines. The WQA Certified Water Specialist (CWS) Level VI credential is
+          Bylines on WaterCheckup city reports and filter guides point here. This page uses the same credentials as
+          those bylines. The WQA Certified Water Specialist (CWS) Level VI credential is
           former, not current.
         </p>
 

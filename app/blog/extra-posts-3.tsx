@@ -4,6 +4,7 @@ import { commercialPost } from './commercial-guide-data';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { tapScoreUrl } from '@/lib/simplelab-links';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -263,6 +264,13 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Quick diagnosis: '),
         'Chemical/bleach → chlorine or chloramine. Metallic/bitter → dissolved metals or high TDS. Rotten egg → hydrogen sulfide. Earthy/musty → algae compounds. Salty → high TDS or sodium. The fix depends on correctly identifying the cause.'
+      ),
+      React.createElement('p', { style: pStyle },
+        'Want a next step? ',
+        React.createElement('a', { href: '/', style: linkStyle }, 'Check your ZIP'),
+        ' for a free tap-water snapshot, or ',
+        React.createElement('a', { href: '/quiz', style: linkStyle }, 'take the filter quiz'),
+        '.',
       ),
     ),
   },
@@ -550,6 +558,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
         React.createElement('a', { href: tapScoreUrl('https://mytapscore.com/collections/well-water-tests'), target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Tap Score'),
         ', National Testing Laboratories) offer radon add-ons.'
       ),
+      React.createElement(AffiliateDisclosure),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Combined well water panels:'),
         ' If you are testing your well for the first time, a comprehensive panel that includes radon, arsenic, bacteria, nitrates, and PFAS gives you the full picture in one step.'
@@ -566,6 +575,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         'Note: under-sink RO and pitcher filters are not designed for radon removal from water, and point-of-use filters do not address the inhalation pathway (shower steam, dishwashing).'
+      ),
+      React.createElement('p', { style: pStyle },
+        'On city water rather than a well? ',
+        React.createElement('a', { href: '/', style: linkStyle }, 'Check your ZIP'),
+        ' for a free supplier snapshot.',
       ),
     ),
   },

@@ -99,6 +99,11 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
     content: (
       <>
         <p style={metaStyle}>Published November 21, 2026 · Last updated November 21, 2026</p>
+        <div style={warnStyle}>
+          <strong style={strongStyle}>Status as of November 21, 2026:</strong> this roundup is a snapshot of
+          notices we re-checked that day. Alerts may have been lifted or added since then — confirm with your
+          water utility before you act.
+        </div>
         <AffiliateDisclosure />
 
         <p style={pStyle}>

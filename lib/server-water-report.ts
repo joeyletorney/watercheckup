@@ -536,7 +536,7 @@ async function getEchoEnforcement(pwsid: string): Promise<any> {
       lastInspection,
       inspections,
       complianceStatus: compStatus,
-      echoUrl: `https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(pwsid)}`,
+      echoUrl: `https://echo.epa.gov/detailed-facility-report?fid=${encodeURIComponent(pwsid)}&sys=SDWIS`,
     };
   } catch {
     return null;

@@ -214,7 +214,7 @@ export function LeadGuideArticle() {
         does not prove lead removal.
       </p>
       <p>
-        Some site links may earn a commission (Amazon tag watercheckup-20; Waterdrop links use ref anbyjkqb). Official
+        Some site links may earn a commission, at no extra cost to you. Official
         evidence links are for checking claims; a purchase is not required to use them.
       </p>
     </>

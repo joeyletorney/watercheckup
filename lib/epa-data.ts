@@ -29,18 +29,21 @@ export const EPA_LEAD_ACTION_LEVEL_UGL = 15;
 /** Lead and Copper Rule Improvements (Oct 2024) action level (µg/L / ppb). */
 export const EPA_LCRI_ACTION_LEVEL_UGL = 10;
 
+/** EPA Find Your Local CCR tool (cannot be iframed; EPA sends X-Frame-Options: DENY). */
+export const EPA_CCR_FINDER_URL = 'https://sdwis.epa.gov/fylccr';
+
 /** Federal SDWIS public PWS search → report for a given PWSID (same pattern as `app/epa/sdwis/[pwsid]`). */
 export function sdwisPublicReportUrl(pwsid: string): string {
   const id = encodeURIComponent(pwsid.trim());
   return `https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH::::::PWSID:${id}`;
 }
 
-/** EPA ECHO facility page for a PWSID (same pattern already used on city reports). */
+/** EPA ECHO Detailed Facility Report for a public water system ID. */
 export function echoFacilityUrl(pwsid: string): string {
-  return `https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(pwsid.trim())}`;
+  return `https://echo.epa.gov/detailed-facility-report?fid=${encodeURIComponent(pwsid.trim())}&sys=SDWIS`;
 }
 
-/** Internal shortcut page (optional embed / deep link). */
+/** Internal shortcut page that sends readers to EPA.gov (EPA blocks iframes). */
 export function internalSdwisPath(pwsid: string): string {
   return `/epa/sdwis/${encodeURIComponent(pwsid.trim())}`;
 }

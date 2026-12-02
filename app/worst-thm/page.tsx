@@ -72,7 +72,7 @@ export default function WorstThmPage() {
 
           <div style={{ padding: '14px 18px', background: '#f59e0b12', border: '1px solid #f59e0b35', borderLeft: '4px solid #f59e0b', borderRadius: 8, fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, marginBottom: 56 }}>
             <strong style={{ color: '#fcd34d' }}>What we do and do not claim:</strong> Order reflects our editorial{' '}
-            <strong style={{ color: '#e2e8f0' }}>urgency</strong> tiers (high → medium → low) plus alphabetical tie-breaking — mirroring how we prioritize cities internally. We do not recompute THM/TTHM concentrations from raw EPA stores on this page; for ZIP-level monitoring and MCL context, run a report from the homepage.
+            <strong style={{ color: '#e2e8f0' }}>urgency</strong> tiers (high → medium → low) plus alphabetical tie-breaking. We do not recompute THM/TTHM concentrations from raw EPA stores on this page; for ZIP-level monitoring and MCL context, run a report from the homepage.
           </div>
 
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 8 }}>

@@ -121,7 +121,7 @@ export default function PressPage() {
           <Link href="/about" style={{ color: '#67e8f9' }}>
             About page
           </Link>
-          . Do not add credentials that are not listed there.
+          . Press bios should use only the credentials listed there.
         </p>
         <p style={{ fontSize: 14, color: '#94a3b8', margin: '0 0 8px' }}>
           <a href={AUTHOR_TIKTOK_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>

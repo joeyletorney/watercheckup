@@ -153,8 +153,7 @@ test('lead guide opens with a top pick and NSF 53 comparison table', () => {
   assert.match(html, /<table/);
   assert.match(html, /NSF\/ANSI 53/);
   assert.match(html, /Waterdrop G3P600/);
-  assert.match(html, /anbyjkqb/);
-  assert.match(html, /watercheckup-20/);
+  assert.doesNotMatch(html, /Amazon tag watercheckup-20|Waterdrop links use ref/);
   assert.match(html, /Best water filter certified to remove lead and PFAS/);
   assert.ok(post.faq?.some((item) => /lead and PFAS/i.test(item.q)));
 

@@ -10,7 +10,7 @@ import { UtilityClaimTopBanner } from "@/components/UtilityClaimTopBanner";
 import { UtilityOperatorCcrCta } from "@/components/UtilityOperatorCcrCta";
 import EmailCapture from "@/app/water/[city]/EmailCapture";
 import TopPickBox from "@/app/water/[city]/TopPickBox";
-import { sdwisPublicReportUrl } from "@/lib/epa-data";
+import { echoFacilityUrl, sdwisPublicReportUrl } from "@/lib/epa-data";
 import { stateLabel } from "@/lib/us-state-names";
 import { computeUtilityWaterScore } from "@/lib/city-water-score";
 import ucmr5Raw from "@/lib/ucmr5.json";
@@ -234,7 +234,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
   const whyText = getUtilityWhy(u, pfas);
 
   const hasPfasTable = pfas && pfas.compounds.length > 0;
-  const echoFacilityUrl = `https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(u.pwsid)}`;
+  const echoUrl = echoFacilityUrl(u.pwsid);
 
   return (
     <div style={{ minHeight: "100vh", color: "#e2e8f0", fontFamily: "'Inter', sans-serif" }}>
@@ -394,8 +394,8 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           {!hasPfasTable ? (
             <div style={{ padding: "18px 20px", background: "#0d2240", border: "1px solid #1a3a5c", borderRadius: 12 }}>
               <p style={{ fontSize: 14, color: "#cbd5e1", lineHeight: 1.8, margin: 0 }}>
-                No UCMR5 PFAS detects on file for this PWS in our bundled national dataset — the system may be smaller than
-                UCMR5 thresholds, had non-detects, or results are not yet linked to this ID. Your retailer Annual Water Quality
+                No UCMR5 PFAS detections on file for this water system in the packaged national snapshot — the system may be smaller than
+                UCMR5 thresholds, had non-detects, or results are not yet linked to this ID. Your utility&apos;s Annual Water Quality
                 Report lists other regulated contaminants (chlorine, DBPs, nitrates, etc.).
               </p>
             </div>
@@ -550,7 +550,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <a
-                href={echoFacilityUrl}
+                href={echoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
