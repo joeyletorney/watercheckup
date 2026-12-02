@@ -1,6 +1,12 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import type { AffiliateDestination } from '@/lib/affiliate-tracking';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
+import {
+  assignQualitativeBadges,
+  certClaimsForProductName,
+  type CertClaim,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
 
@@ -11,7 +17,19 @@ export type ConversionPick = {
   href: string;
   destination: AffiliateDestination;
   badge?: string;
+  qualitativeBadge?: string;
+  certClaims?: CertClaim[];
 };
+
+function withClarity(picks: ConversionPick[], flags?: FlaggedConcerns): ConversionPick[] {
+  return assignQualitativeBadges(
+    picks.map((pick) => ({
+      ...pick,
+      certClaims: certClaimsForProductName(pick.product, flags),
+    })),
+    { name: (pick) => pick.product, flags },
+  );
+}
 
 const DEFAULT_PICKS: ConversionPick[] = [
   {
@@ -149,12 +167,12 @@ const FRIDGE_PICKS: ConversionPick[] = [
 export type ConversionPickKind = 'default' | 'wholeHouse' | 'pfas' | 'shower' | 'faucet' | 'fridge';
 
 export function conversionPicksFor(kind: ConversionPickKind = 'default'): ConversionPick[] {
-  if (kind === 'wholeHouse') return WHOLE_HOUSE_PICKS;
-  if (kind === 'pfas') return PFAS_PICKS;
-  if (kind === 'shower') return SHOWER_PICKS;
-  if (kind === 'fridge') return FRIDGE_PICKS;
-  if (kind === 'faucet') return FAUCET_PICKS;
-  return DEFAULT_PICKS;
+  if (kind === 'wholeHouse') return withClarity(WHOLE_HOUSE_PICKS);
+  if (kind === 'pfas') return withClarity(PFAS_PICKS, { hasPfas: true });
+  if (kind === 'shower') return withClarity(SHOWER_PICKS);
+  if (kind === 'fridge') return withClarity(FRIDGE_PICKS);
+  if (kind === 'faucet') return withClarity(FAUCET_PICKS);
+  return withClarity(DEFAULT_PICKS);
 }
 
 /** Map a shopping-guide slug to the conversion shortlist that matches that article. */

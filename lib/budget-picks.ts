@@ -5,7 +5,7 @@ import { PRODUCTS } from '@/lib/home-products-catalog';
 /** Catalog snapshot ceiling for “easy-yes” pitcher / faucet / shower / inline picks. */
 export const BUDGET_PRICE_MAX = 50;
 
-export const BUDGET_PICK_BADGE = 'BEST BUDGET PICK';
+export const BUDGET_PICK_BADGE = 'Best budget';
 
 const EASY_YES_CATS = new Set(['pitcher', 'faucet', 'shower']);
 

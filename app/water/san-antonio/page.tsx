@@ -21,6 +21,9 @@ import { AdSenseSlot } from '@/components/AdSenseLoader';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -347,6 +350,7 @@ export default function SanAntonioWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true, hasHardness: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={'directLink' in f ? 'direct' : 'amazon'} page="water/san-antonio" city="san-antonio"
                   href={'directLink' in f ? f.directLink : `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
                   target="_blank"
@@ -363,7 +367,7 @@ export default function SanAntonioWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {(f as any).directLink ? 'Buy Direct →' : 'Check price on Amazon →'}
+                  {merchantViewLabelForProduct(f.name, 'directLink' in f ? f.directLink : undefined, 'directLink' in f ? 'direct' : 'amazon')}
                 </AffiliateLink>
               </div>
             </div>

@@ -24,7 +24,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
   },
   '/blog/best-water-filter-for-lead-removal': {
-    title: 'Top-Rated Lead Filters (NSF 53) — Best Affordable Picks 2026',
+    title: 'Best Water Filters for Lead (NSF/ANSI 53 Certified): 2026 Comparison',
     description:
       'Top-rated NSF 53 lead and PFAS water filters — affordable 2026 picks, certified comparison, and buy links. G3P600 is the under-sink top pick.',
   },
@@ -54,9 +54,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Aquasana vs Waterdrop in 2026: G3P600 is the current RO buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
   },
   '/water/gaithersburg': {
-    title: 'Gaithersburg MD Water Quality & Testing (2026 Report)',
+    title: 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead',
     description:
-      'Free Gaithersburg water quality report. Gaithersburg well water testing vs city: certified lab or mail-in. Water testing Gaithersburg MD options, filters.',
+      'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   '/water/san-antonio': {
     title: 'San Antonio Water Quality: PFAS & Contamination 2026',
@@ -99,12 +99,12 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Chestertown MD water testing: not a testing company. Town CCR, 410-778-0500 for lead questions, Maryland certified labs, and a ZIP report.',
   },
   '/worst-lead': {
-    title: 'Lead in Tap Water by City: 2026 Rankings',
+    title: 'Worst Lead in Tap Water by City (2026)',
     description:
       'Lead in tap water by city in 2026 — ranked by lead-pipe risk and WaterCheckup score, not measured ppb at every tap. See your city’s pipes and filters.',
   },
   '/rankings': {
-    title: 'Worst Tap Water in the US by State and City (2026)',
+    title: 'Worst Tap Water in the US by State & City (2026 EPA Data)',
     description:
       'See which states and cities have the worst tap water in 2026, based on EPA records. The list starts with the worst. Then check your ZIP for your utility.',
   },
@@ -164,6 +164,12 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Get a certified lab panel or a Tap Score mail-in kit. Filter-company free water testing is often a sales visit. We do not sell tests.',
   },
 };
+
+/** Owner-approved SERP titles that may exceed SERP_TITLE_MAX. */
+export const CTR_SERP_TITLE_MAX_EXCEPTIONS = new Set([
+  '/water/gaithersburg',
+  '/blog/best-water-filter-for-lead-removal',
+]);
 
 export function getCtrSerpOverride(path: string): CtrSerpCopy | undefined {
   const normalized = path.startsWith('/') ? path : `/${path}`;

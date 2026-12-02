@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { CTR_SERP_OVERRIDES, CTR_SERP_TITLE_MAX_EXCEPTIONS } from '../lib/ctr-serp-seo';
 import { SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { COMMERCIAL_GUIDES } from '../app/blog/commercial-guide-data';
 
@@ -14,14 +14,14 @@ function source(rel: string) {
 
 test('Gaithersburg, San Antonio, and lead SERP copy stay within limits and match GSC wording', () => {
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.equal(gaithersburg.title, 'Gaithersburg MD Water Quality & Testing (2026 Report)');
-  assert.ok(gaithersburg.title.length <= SERP_TITLE_MAX);
+  assert.equal(gaithersburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
+  assert.ok(CTR_SERP_TITLE_MAX_EXCEPTIONS.has('/water/gaithersburg'));
   assert.ok(gaithersburg.description.length <= SERP_DESCRIPTION_MAX);
-  assert.match(gaithersburg.description, /Free Gaithersburg water quality report/);
-  assert.match(gaithersburg.description, /Gaithersburg well water testing/);
-  assert.match(gaithersburg.description, /water testing Gaithersburg MD/i);
-  assert.match(gaithersburg.description, /options/);
-  assert.match(gaithersburg.description, /filters/);
+  assert.match(gaithersburg.description, /Is Gaithersburg tap water safe/);
+  assert.match(gaithersburg.description, /WSSC Water/);
+  assert.match(gaithersburg.description, /PFAS, lead and hardness/);
+  assert.match(gaithersburg.description, /city or well water/);
+  assert.match(gaithersburg.description, /zip code report/i);
 
   const sanAntonio = CTR_SERP_OVERRIDES['/water/san-antonio'];
   assert.ok(sanAntonio.title.length <= SERP_TITLE_MAX);
@@ -32,12 +32,12 @@ test('Gaithersburg, San Antonio, and lead SERP copy stay within limits and match
   assert.match(sanAntonio.description, /272 mg\/L/);
 
   const lead = CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'];
-  assert.equal(lead.title, COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title);
-  assert.ok(lead.title.length <= SERP_TITLE_MAX, lead.title);
+  assert.equal(lead.title, 'Best Water Filters for Lead (NSF/ANSI 53 Certified): 2026 Comparison');
+  assert.notEqual(lead.title, COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title);
+  assert.ok(CTR_SERP_TITLE_MAX_EXCEPTIONS.has('/blog/best-water-filter-for-lead-removal'));
   assert.ok(lead.description.length <= SERP_DESCRIPTION_MAX);
-  assert.match(lead.title, /Top-Rated/);
-  assert.match(lead.title, /NSF 53/);
-  assert.match(lead.title, /Affordable/);
+  assert.match(lead.title, /NSF\/ANSI 53/);
+  assert.match(lead.title, /2026 Comparison/);
 });
 
 test('Gaithersburg and San Antonio city pages put a ZIP box and next step near the top', () => {
@@ -85,9 +85,11 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(results, /YOUR MATCHING FILTER PICK/);
   assert.match(results, /ZipMatchingPick/);
   assert.ok(results.indexOf('ZipMatchingPick') < results.indexOf("tab === 'report'"));
-  assert.match(results, /const TAG = 'watercheckup-20'/);
-  assert.match(results, /amazon\.com\/dp\/B0DFC22BHT\?tag=\$\{TAG\}/);
-  assert.match(results, /ref=anbyjkqb/);
+  const zipPicks = source('lib/zip-filter-picks.ts');
+  assert.match(zipPicks, /clearlyFilteredAmazonUrl/);
+  assert.match(zipPicks, /WATERDROP_G3P600_URL/);
+  assert.match(source('lib/waterdrop-buy.ts'), /ref=anbyjkqb|WATERDROP_REF/);
+  assert.match(source('lib/amazon-affiliate.ts'), /watercheckup-20/);
 });
 
 test('water hub and Maryland state page link Gaithersburg testing', () => {

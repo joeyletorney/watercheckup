@@ -1,5 +1,6 @@
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import type { CityFilterPick } from '@/lib/city-filter-picks';
 
 type Props = {
@@ -45,24 +46,16 @@ export function CityFilterPagePicks({ cityName, citySlug, picks }: Props) {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span style={{ fontSize: 15, fontWeight: 800, color: '#cbd5e1' }}>#{i + 1}</span>
                   <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{pick.product}</span>
-                  <span
-                    style={{
-                      fontSize: 9,
-                      fontWeight: 800,
-                      letterSpacing: 1,
-                      background: i === 0 ? '#0891b2' : '#1e3a5f',
-                      color: '#fff',
-                      padding: '2px 7px',
-                      borderRadius: 4,
-                    }}
-                  >
-                    {pick.badge}
-                  </span>
+                  <FilterPickBadges
+                    badge={pick.badge}
+                    qualitativeBadge={pick.qualitativeBadge}
+                    highlight={i === 0}
+                  />
                 </div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
                   {pick.brand}
-                  {pick.certs.length ? ` · ${pick.certs.join(', ')}` : ''}
                 </div>
+                <FilterPickCertLine certClaims={pick.certClaims} />
                 <p style={{ fontSize: 13, color: '#cbd5e1', margin: '6px 0 0', lineHeight: 1.55 }}>{pick.reason}</p>
               </div>
               <AffiliateLink

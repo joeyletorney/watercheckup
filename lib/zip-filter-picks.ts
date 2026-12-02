@@ -1,5 +1,11 @@
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
+import {
+  assignQualitativeBadges,
+  certClaimsForProductName,
+  type CertClaim,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
 import { clearlyFilteredAmazonUrl, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 
@@ -11,6 +17,8 @@ export type ZipFilterPick = {
   amazon: string;
   directLink?: string;
   badge: string;
+  qualitativeBadge?: string;
+  certClaims: CertClaim[];
   reason: string;
   highlight: boolean;
   matchedOn: string[];
@@ -141,10 +149,21 @@ function pitcherTopReason(flags: ZipFilterFlags): string {
   return 'NSF-certified for lead, chlorine, and 365+ contaminants — strongest pitcher option when EPA data looks relatively clean.';
 }
 
+function zipConcernFlags(flags: ZipFilterFlags): FlaggedConcerns {
+  return {
+    hasPfas: flags.hasPfas,
+    hasLead: flags.hasLead,
+    hasHardness: flags.hasHardness,
+    hasChlorine: flags.hasViolations,
+    hasDbp: flags.hasViolations,
+  };
+}
+
 export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number): ZipFilterPick[] {
   const flags = reportFilterFlags({ ...data, score: cappedScore });
   const match = matchedOn(flags);
   const guide = guideFor(flags);
+  const concernFlags = zipConcernFlags(flags);
   const withMeta = (
     prod: (typeof PRODUCTS)[keyof typeof PRODUCTS],
     extra: { badge: string; reason: string; highlight: boolean },
@@ -156,6 +175,7 @@ export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number)
     amazon: prod.amazon,
     directLink: 'directLink' in prod ? prod.directLink : undefined,
     badge: extra.badge,
+    certClaims: certClaimsForProductName(prod.name, concernFlags),
     reason: extra.reason,
     highlight: extra.highlight,
     matchedOn: match,
@@ -174,19 +194,22 @@ export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number)
     withMeta(PRODUCTS.frizzlife, { badge: 'DIRECT-CONNECT CARBON', reason: PRODUCTS.frizzlife.reasonDefault, highlight: false }),
   ];
 
+  const finish = (picks: ZipFilterPick[]): ZipFilterPick[] =>
+    assignQualitativeBadges(picks, { name: (p) => p.name, flags: concernFlags });
+
   if (flags.hasPfas) {
-    return [
+    return finish([
       withMeta(PRODUCTS.pitcher, {
         badge: budgetPickBadgeForProductId(9),
         reason: PRODUCTS.pitcher.reasonDefault,
         highlight: true,
       }),
       ...premium,
-    ];
+    ]);
   }
 
   if (flags.hasLead || flags.needsRO) {
-    return [
+    return finish([
       withMeta(PRODUCTS.zeroWater, {
         badge: budgetPickBadgeForProductId(10),
         reason: flags.hasLead
@@ -196,10 +219,10 @@ export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number)
       }),
       ...premium,
       withMeta(PRODUCTS.pitcher, { badge: 'BEST NO-INSTALL · LAB-TESTED PFAS', reason: PRODUCTS.pitcher.reasonDefault, highlight: false }),
-    ];
+    ]);
   }
 
-  return [
+  return finish([
     withMeta(PRODUCTS.zeroWater, {
       badge: budgetPickBadgeForProductId(10),
       reason: pitcherTopReason(flags),
@@ -207,5 +230,5 @@ export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number)
     }),
     withMeta(PRODUCTS.pitcher, { badge: 'BROADER LAB TESTS', reason: PRODUCTS.pitcher.reasonDefault, highlight: false }),
     ...premium,
-  ];
+  ]);
 }

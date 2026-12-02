@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { conversionPicksFor, type ConversionPick, type ConversionPickKind } from '@/lib/conversion-picks';
+import { merchantViewLabel } from '@/lib/product-buy-url';
 
 type Props = {
   page: string;
@@ -49,9 +51,10 @@ export function ConversionNextStep({
         {products.map((pick) => (
           <article key={`${pick.brand}-${pick.product}`} className="wc-next-step-pick">
             <div>
-              {pick.badge ? <span className="wc-next-step-pick-badge">{pick.badge}</span> : null}
+              <FilterPickBadges badge={pick.badge} qualitativeBadge={pick.qualitativeBadge} />
               <strong>{pick.product}</strong>
               <span>{pick.brand}</span>
+              <FilterPickCertLine certClaims={pick.certClaims} />
               <p>{pick.reason}</p>
             </div>
             <AffiliateLink
@@ -64,7 +67,11 @@ export function ConversionNextStep({
               rel="noopener noreferrer sponsored"
               className="wc-buy-cta"
             >
-              {pick.destination === 'direct' ? `Check price at ${pick.brand} →` : 'Check price on Amazon →'}
+              {merchantViewLabel({
+                destination: pick.destination === 'amazon' ? 'amazon' : 'direct',
+                brand: pick.brand,
+                href: pick.href,
+              })}
             </AffiliateLink>
           </article>
         ))}

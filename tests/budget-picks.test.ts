@@ -138,7 +138,7 @@ test('ZIP matching pick is the cheapest suitable option, not an unmatched cheap 
 test('quiz results lead with a budget no-install pick that still matches the concern', () => {
   const lead = getQuizRecommendation({ source: 'city', concern: 'lead', situation: 'owner_simple' });
   assert.match(lead.title, /ZeroWater/);
-  assert.match(lead.alts[0]!.badge, /BEST BUDGET PICK/);
+  assert.match(lead.alts[0]!.badge, /Best budget/);
   assert.ok(lead.alts.some((p) => /G3P600/.test(p.product)));
 
   const pfas = getQuizRecommendation({ source: 'city', concern: 'pfas', situation: 'renter' });
@@ -160,7 +160,7 @@ test('blog PFAS segment does not put ZeroWater first; pitcher segment does', () 
 test('shower, faucet, fridge, and whole-house blog lists lead with an easy-yes budget pick', () => {
   const shower = getTopPicksForSegment('shower');
   assert.match(shower[0]!.product, /AquaBliss/);
-  assert.match(shower[0]!.badge ?? '', /BEST BUDGET PICK/);
+  assert.match(shower[0]!.badge ?? '', /Best budget/);
 
   const fridge = resolveBlogTopPicks('refrigerator-water-filters-what-they-actually-remove');
   assert.match(fridge[0]!.product, /refrigerator filter|WDP-F05/i);

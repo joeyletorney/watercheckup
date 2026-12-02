@@ -4,6 +4,12 @@ import { PRODUCTS } from '@/lib/home-products-catalog';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import type { ContaminantRow } from '@/lib/water-contaminants';
 import { applyBudgetBadge } from '@/lib/budget-picks';
+import {
+  assignQualitativeBadges,
+  certClaimsForProduct,
+  type CertClaim,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
 
 export type NsfCertNeed = {
   code: 'NSF/ANSI 42' | 'NSF/ANSI 53' | 'NSF/ANSI 58' | 'NSF/ANSI 401' | 'NSF P473';
@@ -15,8 +21,10 @@ export type CityFilterPick = {
   product: string;
   brand: string;
   badge: string;
+  qualitativeBadge?: string;
   reason: string;
   certs: string[];
+  certClaims: CertClaim[];
   href: string;
   destination: 'amazon' | 'direct';
   buyLabel: string;
@@ -285,6 +293,16 @@ function productIdsForConcerns(concerns: FilterConcerns): number[] {
   return [PRODUCT_IDS.zeroWater, PRODUCT_IDS.sk99, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic];
 }
 
+function cityConcernFlags(concerns: FilterConcerns): FlaggedConcerns {
+  return {
+    hasPfas: concerns.hasPfas,
+    hasLead: concerns.hasLead,
+    hasHardness: concerns.hasHardness,
+    hasChlorine: concerns.hasChlorine,
+    hasDbp: concerns.hasDbp,
+  };
+}
+
 export function picksForCityProfile(
   cityName: string,
   rows: ContaminantRow[],
@@ -297,6 +315,7 @@ export function picksForCityProfile(
   });
   const certs = nsfCertsForConcerns(concerns, labels);
   const summary = measuredSummary(rows);
+  const concernFlags = cityConcernFlags(concerns);
   const picks: CityFilterPick[] = [];
   const seen = new Set<number>();
 
@@ -320,6 +339,7 @@ export function picksForCityProfile(
       badge: copy.badge,
       reason: copy.reason,
       certs: Array.isArray(product.cert) ? product.cert : [],
+      certClaims: certClaimsForProduct(product, concernFlags),
       href: buy.href,
       destination: buy.destination,
       buyLabel: buy.label,
@@ -329,5 +349,9 @@ export function picksForCityProfile(
   }
 
   const ranked = pitcherCoversProfile(concerns) ? applyBudgetBadge(picks) : picks;
-  return { concerns, certs, picks: ranked };
+  const withQualitative = assignQualitativeBadges(ranked, {
+    name: (pick) => pick.product,
+    flags: concernFlags,
+  });
+  return { concerns, certs, picks: withQualitative };
 }
