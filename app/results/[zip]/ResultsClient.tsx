@@ -13,6 +13,7 @@ import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 
@@ -536,6 +537,14 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {retryMessage && <p role="status" style={{ marginTop: 12, color: '#fbbf24' }}>{retryMessage}</p>}
           </section>
         )}
+
+        <SupplierUpdatesSignup
+          zip={zip}
+          supplierName={typeof data.systemName === 'string' ? data.systemName : ''}
+          city={typeof data.city === 'string' ? data.city : undefined}
+          state={typeof data.stateCode === 'string' ? data.stateCode : undefined}
+          pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
+        />
 
         {scoreReady ? (
           <>
