@@ -2,7 +2,7 @@
 
 import { useId, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { trackEvent } from '@/lib/track-event';
+import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
 
 type Props = {
   zip: string;
@@ -44,8 +44,8 @@ export function SupplierUpdatesSignup({ zip, supplierName, city, state, pwsid }:
           state: state?.trim() || undefined,
           pwsid: pwsid?.trim() || undefined,
           supplierName: supplierName.trim() || undefined,
-          weekly: false,
-          source: 'results_updates',
+          weekly: true,
+          source: 'zip-report',
         }),
         signal: controller.signal,
       });
@@ -61,10 +61,12 @@ export function SupplierUpdatesSignup({ zip, supplierName, city, state, pwsid }:
         return;
       }
       setSent(true);
-      trackEvent('supplier_updates_signup', {
+      const extra = {
         state: state?.trim() || undefined,
         pwsid: pwsid?.trim() || undefined,
-      });
+      };
+      trackEvent('zip_report_signup', extra);
+      trackReportEmailSignup('zip-report', extra);
     } catch {
       setError(
         controller.signal.aborted
@@ -81,21 +83,21 @@ export function SupplierUpdatesSignup({ zip, supplierName, city, state, pwsid }:
     <section
       className="wc-supplier-updates"
       aria-labelledby={headingId}
-      data-wc-signup="supplier-updates"
+      data-wc-signup="zip-report"
     >
       <h2 id={headingId} className="wc-supplier-updates-heading">
-        Get updates for your water supplier
+        Get my water report and weekly tips
       </h2>
       <p className="wc-supplier-updates-body">
-        We&apos;ll email you when {supplier} publishes a new EPA report or notice that affects your ZIP
-        code. Free. No spam. One-click unsubscribe.
+        We&apos;ll email you a free water report for ZIP {zip} plus the weekly WaterCheckup newsletter.
+        One-click unsubscribe.
       </p>
       <p id={contextId} className="wc-supplier-updates-context">
         {contextLine}
       </p>
       {sent ? (
         <p role="status" className="wc-supplier-updates-success">
-          Check your inbox to confirm.
+          Thanks, check your inbox for your report
         </p>
       ) : (
         <form onSubmit={submit} aria-busy={sending} aria-describedby={`${contextId} ${hintId} ${consentId}`}>
@@ -117,14 +119,14 @@ export function SupplierUpdatesSignup({ zip, supplierName, city, state, pwsid }:
               aria-describedby={`${contextId} ${hintId}`}
             />
             <button type="submit" disabled={sending || !email.includes('@')}>
-              {sending ? '…' : 'Send me updates'}
+              {sending ? '…' : 'Send me my report'}
             </button>
           </div>
           <p id={hintId} className="wc-supplier-updates-hint">
             Public EPA data, not a test of your tap.
           </p>
           <p id={consentId} className="wc-supplier-updates-consent">
-            By signing up you agree we may email you about this supplier.{' '}
+            By signing up you&apos;ll get this ZIP report and the weekly WaterCheckup newsletter.{' '}
             <Link href="/privacy">Privacy policy</Link>
           </p>
         </form>

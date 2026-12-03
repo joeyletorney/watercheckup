@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { brevoListIdsForSubscribeSource } from '@/lib/brevo-sync';
+import { brevoListIdsForSubscribe } from '@/lib/brevo-sync';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
 import { sendGa4ServerEvent } from '@/lib/ga4-server';
 import { sendZipReportEmail } from '@/lib/report-email-send';
@@ -33,7 +33,6 @@ export async function POST(req: NextRequest) {
       supplierName,
     } = body;
     const normalizedSource = String(source || 'unknown').trim().toLowerCase();
-    const isResultsUpdates = normalizedSource === 'results_updates';
     const isViolationAlert =
       normalizedSource === 'violation-alert' ||
       normalizedSource === 'violation_alert' ||
@@ -73,24 +72,19 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Email service not configured.' }, { status: 503, headers: CORS });
     }
 
-    const listIds = brevoListIdsForSubscribeSource(normalizedSource);
+    const listIds = brevoListIdsForSubscribe();
     const zip5 = String(zip || '').replace(/\D/g, '').slice(0, 5);
     const cityAttr = typeof city === 'string' ? city.trim().slice(0, 80) : undefined;
     const stateAttr = clipState(state)
       || clipState(typeof cityAttr === 'string' && cityAttr.includes(',') ? cityAttr.split(',').pop() : undefined);
     const pwsidAttr = typeof pwsid === 'string' ? pwsid.trim().slice(0, 20).toUpperCase() : undefined;
     const supplierAttr = typeof supplierName === 'string' ? supplierName.trim().slice(0, 120) : undefined;
-    const signupSourceAttr = isResultsUpdates
-      ? 'results_updates'
-      : normalizedSource === 'zip-report'
-        ? 'report-email'
-        : 'newsletter';
+    const signupSourceAttr = normalizedSource === 'zip-report' ? 'report-email' : 'newsletter';
 
-    // Add/update contact in Brevo. Omit listIds when empty so results_updates
-    // contacts are stored with attributes only (not added to the newsletter list).
     const contactBody: Record<string, unknown> = {
       email: email.trim(),
       updateEnabled: true,
+      listIds,
       attributes: {
         ZIP: zip5 || zip || undefined,
         CITY: cityAttr || undefined,
@@ -98,14 +92,13 @@ export async function POST(req: NextRequest) {
         PWSID: pwsidAttr || undefined,
         SUPPLIER_NAME: supplierAttr || undefined,
         SYSTEM_NAME: supplierAttr || undefined,
-        WEEKLY_OPT_IN: isResultsUpdates ? 'false' : (weekly ? 'true' : 'false'),
+        WEEKLY_OPT_IN: weekly ? 'true' : 'false',
         VIOLATION_ALERT_OPT_IN: 'false',
         SOURCE: source,
         SIGNUP_SOURCE: signupSourceAttr,
         SIGNUP_AT: new Date().toISOString(),
       },
     };
-    if (listIds.length) contactBody.listIds = listIds;
 
     const contactRes = await fetch(`${BREVO}/contacts`, {
       method: 'POST',
@@ -117,12 +110,10 @@ export async function POST(req: NextRequest) {
       const err = await contactRes.json().catch(() => ({}));
       // Brevo returns 400 if attributes are unknown — retry with email + list only
       if (contactRes.status === 400) {
-        const retryBody: Record<string, unknown> = { email: email.trim(), updateEnabled: true };
-        if (listIds.length) retryBody.listIds = listIds;
         const retry = await fetch(`${BREVO}/contacts`, {
           method: 'POST',
           headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-          body: JSON.stringify(retryBody),
+          body: JSON.stringify({ email: email.trim(), updateEnabled: true, listIds }),
         });
         if (!retry.ok && retry.status !== 204) {
           const retryErr = await retry.json().catch(() => ({}));
@@ -191,38 +182,29 @@ export async function POST(req: NextRequest) {
     </body></html>`;
 
     const isReportCapture = normalizedSource === 'zip-report';
-    if (isResultsUpdates) {
-      void sendGa4ServerEvent('supplier_updates_signup', {
-        state: stateAttr || undefined,
-        pwsid: pwsidAttr || undefined,
-        source: 'results_updates',
-        signup_source: 'results_updates',
-        engagement_time_msec: 1,
-      });
-    } else {
-      void sendGa4ServerEvent(isReportCapture ? 'report_email_signup' : 'newsletter_signup', {
+    void sendGa4ServerEvent(isReportCapture ? 'report_email_signup' : 'newsletter_signup', {
+      source: String(source || 'unknown').slice(0, 80),
+      signup_source: String(source || 'unknown').slice(0, 80),
+      method: isReportCapture ? 'report_email_form' : 'newsletter_form',
+      state: stateAttr || undefined,
+      pwsid: pwsidAttr || undefined,
+      engagement_time_msec: 1,
+    });
+    if (isReportCapture) {
+      void sendGa4ServerEvent('newsletter_signup', {
         source: String(source || 'unknown').slice(0, 80),
         signup_source: String(source || 'unknown').slice(0, 80),
-        method: isReportCapture ? 'report_email_form' : 'newsletter_form',
+        method: 'report_email_form',
+        state: stateAttr || undefined,
+        pwsid: pwsidAttr || undefined,
         engagement_time_msec: 1,
       });
-      if (isReportCapture) {
-        void sendGa4ServerEvent('newsletter_signup', {
-          source: String(source || 'unknown').slice(0, 80),
-          signup_source: String(source || 'unknown').slice(0, 80),
-          method: 'report_email_form',
-          engagement_time_msec: 1,
-        });
-      }
     }
 
     // Mail is best-effort: the contact is already on the list. Failing the
     // HTTP response here used to skip the client-side newsletter_signup GA event.
-    // results_updates is capture-only — no welcome, report, or campaign mail.
     try {
-      if (isResultsUpdates) {
-        /* contact saved; no transactional email */
-      } else if (isReportCapture && /^\d{5}$/.test(zip5)) {
+      if (isReportCapture && /^\d{5}$/.test(zip5)) {
         await sendZipReportEmail({
           apiKey,
           email: email.trim(),

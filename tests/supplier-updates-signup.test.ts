@@ -7,9 +7,10 @@ import { test } from 'node:test';
 import { NextRequest } from 'next/server';
 import { POST as subscribe } from '../app/api/newsletter/subscribe/route';
 import { SupplierUpdatesSignup } from '../components/SupplierUpdatesSignup';
-import { brevoListIdsForSubscribeSource, parseBrevoListIds } from '../lib/brevo-sync';
+import { brevoListIdsForSubscribe, parseBrevoListIds } from '../lib/brevo-sync';
 import { isValidEmail } from '../lib/valid-email';
 import { trackEvent } from '../lib/track-event';
+import { setReportSnapshotLoaderForTests } from '../lib/report-email-send';
 
 const root = process.cwd();
 
@@ -28,7 +29,7 @@ function withWindow<T>(value: Record<string, unknown>, run: () => T): T {
   }
 }
 
-test('supplier updates card uses the approved copy, ZIP/supplier context, and a privacy link', () => {
+test('ZIP results card promises a report plus weekly newsletter, not supplier updates', () => {
   const html = renderToStaticMarkup(
     createElement(SupplierUpdatesSignup, {
       zip: '02050',
@@ -38,19 +39,21 @@ test('supplier updates card uses the approved copy, ZIP/supplier context, and a 
       pwsid: 'MA4120000',
     }),
   );
-  assert.match(html, /Get updates for your water supplier/);
-  assert.match(
-    html,
-    /We(?:'|&#x27;|&apos;)ll email you when Marshfield Water Department publishes a new EPA report or notice that affects your ZIP code\. Free\. No spam\. One-click unsubscribe\./,
-  );
+  assert.match(html, /Get my water report and weekly tips/);
+  assert.match(html, /free water report for ZIP 02050/);
+  assert.match(html, /weekly WaterCheckup newsletter/);
+  assert.match(html, /One-click unsubscribe/);
   assert.match(html, /ZIP 02050 · Marshfield Water Department/);
-  assert.match(html, /Send me updates/);
-  assert.match(html, /Public EPA data, not a test of your tap\./);
+  assert.match(html, /Send me my report/);
+  assert.match(html, /this ZIP report and the weekly WaterCheckup newsletter/);
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /type="email"/);
   assert.match(html, /<form /);
+  assert.doesNotMatch(html, /Get updates for your water supplier/);
+  assert.doesNotMatch(html, /new EPA report or notice/);
+  assert.doesNotMatch(html, /Check your inbox to confirm/);
+  assert.doesNotMatch(html, /Send me updates/);
   assert.doesNotMatch(html, /alert/i);
-  assert.doesNotMatch(html, /violation alert/i);
 });
 
 test('ZIP results page places the signup card under the supplier summary and above filter picks', async () => {
@@ -77,14 +80,15 @@ test('ZIP results page places the signup card under the supplier summary and abo
       },
     }),
   );
+  const heading = 'Get my water report and weekly tips';
   const summaryAt = html.indexOf('WATERCHECKUP SAFETY SCORE');
-  const signupAt = html.indexOf('Get updates for your water supplier');
+  const signupAt = html.indexOf(heading);
   const picksAt = html.indexOf('YOUR MATCHING FILTER PICK');
   assert.ok(summaryAt >= 0 && signupAt >= 0 && picksAt >= 0);
   assert.ok(summaryAt < signupAt, 'signup should sit below the supplier summary card');
   assert.ok(signupAt < picksAt, 'signup should sit above the filter picks');
-  assert.equal(html.includes('Get updates for your water supplier'), true);
-  assert.equal((html.match(/Get updates for your water supplier/g) || []).length, 1);
+  assert.equal((html.match(/Get my water report and weekly tips/g) || []).length, 1);
+  assert.doesNotMatch(html, /Get updates for your water supplier/);
 });
 
 test('email validator rejects incomplete addresses', () => {
@@ -96,36 +100,38 @@ test('email validator rejects incomplete addresses', () => {
   assert.equal(isValidEmail(''), false);
 });
 
-test('results_updates list IDs use the dedicated env var and never fall back to the newsletter list', () => {
-  const originalDedicated = process.env.BREVO_RESULTS_UPDATES_LIST_ID;
+test('subscribe list IDs use BREVO_LIST_IDS and default to 5', () => {
   const originalLists = process.env.BREVO_LIST_IDS;
   try {
-    delete process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-    process.env.BREVO_LIST_IDS = '5';
-    assert.deepEqual(brevoListIdsForSubscribeSource('results_updates'), []);
-    assert.deepEqual(brevoListIdsForSubscribeSource('weekly-newsletter'), [5]);
-
-    process.env.BREVO_RESULTS_UPDATES_LIST_ID = '42';
-    assert.deepEqual(brevoListIdsForSubscribeSource('results_updates'), [42]);
-    assert.deepEqual(brevoListIdsForSubscribeSource('zip-report'), [5]);
+    delete process.env.BREVO_LIST_IDS;
+    assert.deepEqual(brevoListIdsForSubscribe(), [5]);
+    process.env.BREVO_LIST_IDS = '8';
+    assert.deepEqual(brevoListIdsForSubscribe(), [8]);
     assert.deepEqual(parseBrevoListIds('42, 99'), [42, 99]);
   } finally {
-    if (originalDedicated === undefined) delete process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-    else process.env.BREVO_RESULTS_UPDATES_LIST_ID = originalDedicated;
     if (originalLists === undefined) delete process.env.BREVO_LIST_IDS;
     else process.env.BREVO_LIST_IDS = originalLists;
   }
 });
 
-test('results_updates subscribe stores ZIP/CITY/STATE/PWSID/SUPPLIER_NAME, skips mail, and fires GA4', async () => {
+test('card zip-report submit joins the newsletter list, sets WEEKLY_OPT_IN, and sends the report email', async () => {
   const originalFetch = globalThis.fetch;
   const originalKey = process.env.BREVO_API_KEY;
-  const originalDedicated = process.env.BREVO_RESULTS_UPDATES_LIST_ID;
   const originalGaSecret = process.env.GA4_API_SECRET;
   const requests: { url: string; body: Record<string, unknown> }[] = [];
   process.env.BREVO_API_KEY = 'test-placeholder';
-  process.env.BREVO_RESULTS_UPDATES_LIST_ID = '42';
   process.env.GA4_API_SECRET = 'test-ga-secret';
+  setReportSnapshotLoaderForTests(async () => ({
+    zip: '02050',
+    city: 'Marshfield, MA',
+    systemName: 'Marshfield Water Department',
+    score: 70,
+    grade: 'B',
+    openViolations: 0,
+    pfasCount: 0,
+    pfasAboveMcl: 0,
+    contaminants: [],
+  }));
   globalThis.fetch = async (input, init) => {
     const url = String(input);
     const body = init?.body ? JSON.parse(String(init.body)) : {};
@@ -139,15 +145,16 @@ test('results_updates subscribe stores ZIP/CITY/STATE/PWSID/SUPPLIER_NAME, skips
     const res = await subscribe(
       new NextRequest('http://localhost/api/newsletter/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.50' },
+        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.60' },
         body: JSON.stringify({
-          email: 'marshfield-updates@example.com',
+          email: 'marshfield-report@example.com',
           zip: '02050',
           city: 'Marshfield, MA',
           state: 'MA',
           pwsid: 'MA4120000',
           supplierName: 'Marshfield Water Department',
-          source: 'results_updates',
+          weekly: true,
+          source: 'zip-report',
         }),
       }),
     );
@@ -160,96 +167,40 @@ test('results_updates subscribe stores ZIP/CITY/STATE/PWSID/SUPPLIER_NAME, skips
       attributes?: Record<string, string>;
     };
     assert.ok(contact);
-    assert.deepEqual(contact.listIds, [42]);
+    assert.deepEqual(contact.listIds, [5]);
     assert.equal(contact.attributes?.ZIP, '02050');
     assert.equal(contact.attributes?.CITY, 'Marshfield, MA');
     assert.equal(contact.attributes?.STATE, 'MA');
     assert.equal(contact.attributes?.PWSID, 'MA4120000');
     assert.equal(contact.attributes?.SUPPLIER_NAME, 'Marshfield Water Department');
-    assert.equal(contact.attributes?.SYSTEM_NAME, 'Marshfield Water Department');
-    assert.equal(contact.attributes?.SIGNUP_SOURCE, 'results_updates');
-    assert.equal(contact.attributes?.WEEKLY_OPT_IN, 'false');
-    assert.equal(
-      requests.some((r) => r.url.endsWith('/smtp/email')),
-      false,
-      'results_updates must not send welcome or report mail',
-    );
+    assert.equal(contact.attributes?.SIGNUP_SOURCE, 'report-email');
+    assert.equal(contact.attributes?.WEEKLY_OPT_IN, 'true');
+    const mail = requests.find((r) => r.url.endsWith('/smtp/email'))?.body;
+    assert.ok(mail, 'zip-report must send the report email');
+    assert.doesNotMatch(String(mail.subject || ''), /Welcome to the WaterCheckup weekly newsletter/);
 
-    const ga = requests.find((r) => r.url.includes('google-analytics.com/mp/collect'));
-    assert.ok(ga, 'server GA4 Measurement Protocol should fire');
-    const events = (ga!.body.events as { name: string; params?: Record<string, unknown> }[]) || [];
-    assert.equal(events[0]?.name, 'supplier_updates_signup');
-    assert.equal(events[0]?.params?.state, 'MA');
-    assert.equal(events[0]?.params?.pwsid, 'MA4120000');
+    const gaNames = requests
+      .filter((r) => r.url.includes('google-analytics.com/mp/collect'))
+      .flatMap((r) => ((r.body.events as { name: string; params?: Record<string, unknown> }[]) || []).map((e) => e.name));
+    assert.ok(gaNames.includes('report_email_signup'));
+    const reportGa = requests.find((r) => {
+      const events = (r.body.events as { name: string }[]) || [];
+      return r.url.includes('google-analytics.com') && events.some((e) => e.name === 'report_email_signup');
+    });
+    const params = ((reportGa?.body.events as { params?: Record<string, unknown> }[]) || [])[0]?.params;
+    assert.equal(params?.state, 'MA');
+    assert.equal(params?.pwsid, 'MA4120000');
   } finally {
+    setReportSnapshotLoaderForTests(null);
     globalThis.fetch = originalFetch;
     if (originalKey === undefined) delete process.env.BREVO_API_KEY;
     else process.env.BREVO_API_KEY = originalKey;
-    if (originalDedicated === undefined) delete process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-    else process.env.BREVO_RESULTS_UPDATES_LIST_ID = originalDedicated;
     if (originalGaSecret === undefined) delete process.env.GA4_API_SECRET;
     else process.env.GA4_API_SECRET = originalGaSecret;
   }
 });
 
-test('results_updates subscribe stores the contact with no list when BREVO_RESULTS_UPDATES_LIST_ID is unset', async () => {
-  const originalFetch = globalThis.fetch;
-  const originalKey = process.env.BREVO_API_KEY;
-  const originalDedicated = process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-  const originalLists = process.env.BREVO_LIST_IDS;
-  const requests: { url: string; body: Record<string, unknown> }[] = [];
-  process.env.BREVO_API_KEY = 'test-placeholder';
-  process.env.BREVO_LIST_IDS = '5';
-  delete process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-  globalThis.fetch = async (input, init) => {
-    const url = String(input);
-    const body = init?.body ? JSON.parse(String(init.body)) : {};
-    requests.push({ url, body });
-    if (url.includes('api.brevo.com')) return new Response('{}', { status: 200 });
-    return new Response('{}', { status: 500 });
-  };
-  try {
-    const res = await subscribe(
-      new NextRequest('http://localhost/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.52' },
-        body: JSON.stringify({
-          email: 'no-list-updates@example.com',
-          zip: '02050',
-          city: 'Marshfield, MA',
-          state: 'MA',
-          pwsid: 'MA4120000',
-          supplierName: 'Marshfield Water Department',
-          source: 'results_updates',
-        }),
-      }),
-    );
-    const payload = await res.json();
-    assert.equal(res.status, 200, JSON.stringify(payload));
-    const contact = requests.find((r) => r.url.endsWith('/contacts'))?.body as {
-      listIds?: number[];
-      attributes?: Record<string, string>;
-    };
-    assert.ok(contact);
-    assert.equal(contact.listIds, undefined);
-    assert.equal(contact.attributes?.SIGNUP_SOURCE, 'results_updates');
-    assert.equal(contact.attributes?.ZIP, '02050');
-    assert.equal(
-      requests.some((r) => r.url.endsWith('/smtp/email')),
-      false,
-    );
-  } finally {
-    globalThis.fetch = originalFetch;
-    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
-    else process.env.BREVO_API_KEY = originalKey;
-    if (originalDedicated === undefined) delete process.env.BREVO_RESULTS_UPDATES_LIST_ID;
-    else process.env.BREVO_RESULTS_UPDATES_LIST_ID = originalDedicated;
-    if (originalLists === undefined) delete process.env.BREVO_LIST_IDS;
-    else process.env.BREVO_LIST_IDS = originalLists;
-  }
-});
-
-test('results_updates subscribe rejects invalid email without calling Brevo', async () => {
+test('zip-report subscribe rejects invalid email without calling Brevo', async () => {
   const originalFetch = globalThis.fetch;
   const originalKey = process.env.BREVO_API_KEY;
   let called = 0;
@@ -262,8 +213,8 @@ test('results_updates subscribe rejects invalid email without calling Brevo', as
     const res = await subscribe(
       new NextRequest('http://localhost/api/newsletter/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.51' },
-        body: JSON.stringify({ email: 'not-an-email', source: 'results_updates' }),
+        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.61' },
+        body: JSON.stringify({ email: 'not-an-email', source: 'zip-report', weekly: true }),
       }),
     );
     assert.equal(res.status, 400);
@@ -275,7 +226,7 @@ test('results_updates subscribe rejects invalid email without calling Brevo', as
   }
 });
 
-test('client GA4 pipeline emits supplier_updates_signup with state and pwsid', () => {
+test('client GA4 pipeline emits zip_report_signup with state and pwsid', () => {
   const events: unknown[][] = [];
   withWindow(
     {
@@ -283,37 +234,33 @@ test('client GA4 pipeline emits supplier_updates_signup with state and pwsid', (
       location: { pathname: '/results/02050', origin: 'https://watercheckup.com' },
     },
     () => {
-      trackEvent('supplier_updates_signup', { state: 'MA', pwsid: 'MA4120000' });
+      trackEvent('zip_report_signup', { state: 'MA', pwsid: 'MA4120000' });
     },
   );
   assert.equal(events[0][0], 'event');
-  assert.equal(events[0][1], 'supplier_updates_signup');
+  assert.equal(events[0][1], 'zip_report_signup');
   const payload = events[0][2] as Record<string, unknown>;
   assert.equal(payload.state, 'MA');
   assert.equal(payload.pwsid, 'MA4120000');
 
   const card = source('components/SupplierUpdatesSignup.tsx');
-  assert.match(card, /trackEvent\('supplier_updates_signup'/);
-  assert.match(card, /source: 'results_updates'/);
-  assert.doesNotMatch(card, /alerts/i);
+  assert.match(card, /trackEvent\('zip_report_signup'/);
+  assert.match(card, /trackReportEmailSignup\('zip-report'/);
+  assert.match(card, /source: 'zip-report'/);
+  assert.match(card, /weekly: true/);
+  assert.doesNotMatch(card, /results_updates/);
+  assert.doesNotMatch(card, /supplier_updates_signup/);
+  assert.doesNotMatch(card, /Get updates for your water supplier/);
+  assert.doesNotMatch(card, /Check your inbox to confirm/);
 });
 
-test('nothing in the app polls SDWIS for new violations; only the weekly newsletter cron exists', () => {
+test('retired results_updates list env and source are gone', () => {
+  assert.doesNotMatch(source('.env.example'), /BREVO_RESULTS_UPDATES_LIST_ID/);
+  assert.doesNotMatch(source('lib/brevo-sync.ts'), /results_updates|BREVO_RESULTS_UPDATES/);
+  assert.doesNotMatch(source('app/api/newsletter/subscribe/route.ts'), /results_updates|supplier_updates_signup/);
   const vercel = JSON.parse(source('vercel.json')) as { crons?: { path: string }[] };
   assert.deepEqual(
     (vercel.crons || []).map((c) => c.path),
     ['/api/newsletter/weekly'],
   );
-  const subscribeSrc = source('app/api/newsletter/subscribe/route.ts');
-  assert.match(subscribeSrc, /results_updates is capture-only/);
-  assert.doesNotMatch(subscribeSrc, /doubleOptinConfirmation|smtp\/email[\s\S]*results_updates/);
-  assert.doesNotMatch(source('lib/brevo-sync.ts'), /sdwis/i);
-  const watchers = [
-    'app/api/newsletter/weekly/route.ts',
-    'lib/newsletter-weekly.ts',
-    'app/api/newsletter/subscribe/route.ts',
-  ];
-  for (const file of watchers) {
-    assert.doesNotMatch(source(file), /check SDWIS for new|poll.*violation|new EPA-reported violations/i);
-  }
 });
