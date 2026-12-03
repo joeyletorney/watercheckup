@@ -36,7 +36,7 @@ function previewDate(value: string): string | null {
 const NO_ISSUE = { success: true, sent: 0, message: 'No price issue scheduled today' };
 
 /**
- * Vercel Cron: Dec 3, 9, 11, 16, 19, 22 at 14:00 UTC (9:00 AM ET). See vercel.json.
+ * Vercel Cron: Dec 3, 9, 11, 16, 18, 22 at 14:00 UTC (9:00 AM ET). See vercel.json.
  * Sends ONLY the PRICE_SERIES issue whose date matches America/New_York today.
  * Any other day returns 200 with sent 0 and does not contact Brevo.
  *
