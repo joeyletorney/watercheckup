@@ -95,7 +95,8 @@ test('newsletter signup sends newsletter_signup plus sign_up and generate_lead w
   assert.match(signup, /trackNewsletterSignup\(/);
   assert.match(email, /trackNewsletterSignup\(/);
   assert.match(results, /trackReportEmailSignup\(/);
-  assert.match(supplierUpdates, /trackEvent\('supplier_updates_signup'/);
+  assert.match(supplierUpdates, /trackEvent\('zip_report_signup'/);
+  assert.match(supplierUpdates, /trackReportEmailSignup\('zip-report'/);
   for (const source of [home, signup, email, results, supplierUpdates]) {
     assert.doesNotMatch(source, /window\.gtag\?\.?\(/);
   }

@@ -17,15 +17,8 @@ export function parseBrevoListIds(raw: string | undefined): number[] {
     .filter(n => Number.isFinite(n) && n > 0);
 }
 
-/**
- * ZIP results "supplier updates" signups use BREVO_RESULTS_UPDATES_LIST_ID when set.
- * If it is unset, return no list IDs — never fall back to BREVO_LIST_IDS / 5, so these
- * contacts are stored without a list and cannot receive the Monday newsletter by accident.
- */
-export function brevoListIdsForSubscribeSource(source: string): number[] {
-  if (source === 'results_updates') {
-    return parseBrevoListIds(process.env.BREVO_RESULTS_UPDATES_LIST_ID);
-  }
+/** Newsletter and ZIP-report captures use BREVO_LIST_IDS, defaulting to list 5. */
+export function brevoListIdsForSubscribe(): number[] {
   return parseBrevoListIds(process.env.BREVO_LIST_IDS || '5');
 }
 
