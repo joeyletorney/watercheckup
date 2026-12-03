@@ -44,6 +44,8 @@ export type Issue = {
   signoff?: string;
   zipCta?: IssueLink;
   disclosure?: string;
+  /** Price-series issues set this so the footer omits "We send one email per week". */
+  omitWeeklyCadence?: boolean;
 };
 
 export const ISSUES: Issue[] = [
@@ -401,6 +403,7 @@ WaterCheckup
   disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. Prices were checked on Nov 28, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.',
 };
 
+/** Unused. Monday 2026-12-07 uses the regular rotation, not this recap. Do not re-add to ISSUE_OVERRIDES. */
 export const HOLIDAY_DEC7: Issue = {
   subject: 'Last call on holiday water-system prices — plus a note on gifts',
   headline: 'Last call on holiday water-system prices — plus a note on gifts',
@@ -478,9 +481,11 @@ WaterCheckup
   disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. Prices were checked on Nov 28, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.',
 };
 
+export const NEWSLETTER_POSTAL_ADDRESS = 'WaterCheckup, 6 Dogwood Lane, Marshfield, MA 02050';
+
 export const ISSUE_OVERRIDES: Record<string, Issue> = {
   '2026-11-30': HOLIDAY_NOV30,
-  '2026-12-07': HOLIDAY_DEC7,
+  // 2026-12-07 is intentionally not HOLIDAY_DEC7 — Monday stays on the regular rotation.
   ...EARLY_2027_ISSUE_OVERRIDES,
 };
 
@@ -611,7 +616,7 @@ export function buildWeeklyHtml(issue: Issue, email: string): string {
     ${zipCtaHtml}
     ${disclosureHtml}
 
-    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.6">You're receiving this because you subscribed at watercheckup.com. We send one email per week, no spam. <a href="https://watercheckup.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}" style="color:#94a3b8">Unsubscribe</a></div>
+    <div style="margin-top:24px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.6">You're receiving this because you subscribed at watercheckup.com.${issue.omitWeeklyCadence ? '' : ' We send one email per week, no spam.'}<br>${NEWSLETTER_POSTAL_ADDRESS}<br><a href="https://watercheckup.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}" style="color:#94a3b8">Unsubscribe</a></div>
   </div>
   </body></html>`;
 }

@@ -1,0 +1,339 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { NextRequest } from 'next/server';
+import {
+  buildWeeklyHtml,
+  EARLY_2027_ISSUE_OVERRIDES,
+  getCurrentIssue,
+  HOLIDAY_DEC7,
+  ISSUE_OVERRIDES,
+  ISSUES,
+  NEWSLETTER_POSTAL_ADDRESS,
+  weeksSinceEpoch,
+} from '../lib/newsletter-weekly';
+import {
+  dateInNewYork,
+  getPriceIssue,
+  getPriceIssueByDate,
+  PRICE_DEC3,
+  PRICE_DEC9,
+  PRICE_DEC11,
+  PRICE_DEC16,
+  PRICE_DEC19,
+  PRICE_DEC22,
+  PRICE_SERIES,
+} from '../lib/newsletter-prices';
+import { GET as pricesGet } from '../app/api/newsletter/prices/route';
+import { GET as weeklyGet } from '../app/api/newsletter/weekly/route';
+
+const SCHEDULE: [string, ReturnType<typeof getPriceIssueByDate>, string][] = [
+  ['2026-12-03', PRICE_DEC3, 'Two under-sink RO systems, and the prices I saw today'],
+  ['2026-12-09', PRICE_DEC9, 'Whole-house filter prices, including the Rhino deal I rechecked'],
+  ['2026-12-11', PRICE_DEC11, "Water-filter gifts that don't need a plumber"],
+  ['2026-12-16', PRICE_DEC16, 'If PFAS is your concern, start with your zip code'],
+  ['2026-12-19', PRICE_DEC19, 'A shipping note before you order a filter late in December'],
+  ['2026-12-22', PRICE_DEC22, "A short recap of the water-filter prices I've been checking"],
+];
+
+const UNSCHEDULED = [
+  '2026-12-01',
+  '2026-12-02',
+  '2026-12-04',
+  '2026-12-07',
+  '2026-12-08',
+  '2026-12-10',
+  '2026-12-14',
+  '2026-12-21',
+  '2026-12-28',
+  '2026-12-23',
+  '2027-12-03',
+];
+
+const AMAZON_URL_RE = /https?:\/\/(?:www\.)?amazon\.com[^"'>\s]*/gi;
+const WATERDROP_URL_RE = /https?:\/\/(?:www\.)?waterdropfilter\.com[^"'>\s]*/gi;
+
+function monday(isoDate: string): Date {
+  return new Date(`${isoDate}T14:00:00.000Z`);
+}
+
+function htmlText(html: string): string {
+  return html.replace(/https?:\/\/[^\s"'<>]+/g, ' ').replace(/<[^>]+>/g, ' ');
+}
+
+function amazonUrlsIn(html: string): string[] {
+  return Array.from(html.matchAll(AMAZON_URL_RE)).map((match) => match[0].replace(/&amp;/g, '&'));
+}
+
+function waterdropUrlsIn(html: string): string[] {
+  return Array.from(html.matchAll(WATERDROP_URL_RE)).map((match) => match[0].replace(/&amp;/g, '&'));
+}
+
+function unsubscribeHref(email: string): string {
+  return `https://watercheckup.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email)}`;
+}
+
+test('each of the six price-series dates resolves to its issue', () => {
+  assert.equal(Object.keys(PRICE_SERIES).length, 6);
+  for (const [date, issue, subject] of SCHEDULE) {
+    assert.equal(getPriceIssueByDate(date), issue, date);
+    assert.equal(getPriceIssueByDate(date)?.subject, subject, date);
+    assert.equal(PRICE_SERIES[date], issue);
+    assert.equal(getPriceIssue(monday(date)), issue, `getPriceIssue(${date})`);
+    assert.equal(dateInNewYork(monday(date)), date);
+  }
+});
+
+test('non-scheduled dates resolve to no price issue', () => {
+  for (const date of UNSCHEDULED) {
+    assert.equal(getPriceIssueByDate(date), null, date);
+    assert.equal(getPriceIssue(monday(date)), null, date);
+  }
+});
+
+test('Monday Dec 7 is not HOLIDAY_DEC7 and stays on the regular weekly rotation', () => {
+  assert.equal(ISSUE_OVERRIDES['2026-12-07'], undefined);
+  const dec7 = getCurrentIssue(monday('2026-12-07'));
+  assert.notEqual(dec7, HOLIDAY_DEC7);
+  assert.equal(dec7, ISSUES[weeksSinceEpoch(monday('2026-12-07')) % ISSUES.length]);
+  assert.equal(dec7.subject, 'Hard water: when your water has too many minerals');
+  assert.doesNotMatch(dec7.subject, /Last call on holiday/);
+});
+
+test('Dec 14, 21, and 28 still return the early-2027 Monday issues', () => {
+  assert.equal(getCurrentIssue(monday('2026-12-14')), EARLY_2027_ISSUE_OVERRIDES['2026-12-14']);
+  assert.equal(getCurrentIssue(monday('2026-12-21')), EARLY_2027_ISSUE_OVERRIDES['2026-12-21']);
+  assert.equal(getCurrentIssue(monday('2026-12-28')), EARLY_2027_ISSUE_OVERRIDES['2026-12-28']);
+  assert.equal(getCurrentIssue(monday('2026-12-14')).subject, 'That filter in your fridge? Check the date');
+  assert.equal(getCurrentIssue(monday('2026-12-21')).subject, 'The 20°F night that floods basements');
+  assert.equal(getCurrentIssue(monday('2026-12-28')).subject, 'Why your skin itches every January');
+});
+
+test('price-series footers include the postal address and the weekly unsubscribe URL, and omit the Monday cadence line', () => {
+  const email = 'reader@example.com';
+  const weeklyHtml = buildWeeklyHtml(ISSUES[0], email);
+  assert.match(weeklyHtml, /We send one email per week, no spam/);
+  assert.match(weeklyHtml, new RegExp(NEWSLETTER_POSTAL_ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(weeklyHtml, /6 Dogwood Lane, Marshfield, MA 02050/);
+  assert.match(weeklyHtml, new RegExp(unsubscribeHref(email).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+
+  for (const [date, issue] of SCHEDULE) {
+    const html = buildWeeklyHtml(issue!, email);
+    assert.match(html, /You're receiving this because you subscribed at watercheckup.com/, date);
+    assert.match(html, /WaterCheckup, 6 Dogwood Lane, Marshfield, MA 02050/, date);
+    assert.match(html, new RegExp(unsubscribeHref(email).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), date);
+    assert.doesNotMatch(html, /We send one email per week/, date);
+    assert.match(html, /zip code/i, date);
+  }
+});
+
+test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.com, and keeps affiliate params', () => {
+  let waterdropRefs = 0;
+  let amazonTags = 0;
+  for (const [date, issue] of SCHEDULE) {
+    const html = buildWeeklyHtml(issue!, 'reader@example.com');
+    const text = htmlText(html);
+    assert.doesNotMatch(text, /amazon[^\n.]{0,60}\$[\d,]/i, date);
+    assert.doesNotMatch(text, /\$[\d,][^\n.]{0,60}amazon/i, date);
+    assert.doesNotMatch(html, /clearlyfiltered\.com/i, date);
+    assert.doesNotMatch(text, /Clearly Filtered/i, date);
+
+    for (const href of amazonUrlsIn(html)) {
+      const url = new URL(href);
+      assert.equal(url.searchParams.get('tag'), 'watercheckup-20', `${date} ${href}`);
+      amazonTags += 1;
+    }
+    for (const href of waterdropUrlsIn(html)) {
+      const url = new URL(href);
+      assert.equal(url.searchParams.get('ref'), 'anbyjkqb', `${date} ${href}`);
+      waterdropRefs += 1;
+    }
+  }
+  assert.ok(waterdropRefs > 0, 'series is missing Waterdrop ref=anbyjkqb');
+  assert.ok(amazonTags > 0, 'series is missing Amazon tag=watercheckup-20');
+  assert.match(PRICE_DEC16.intro, /zip code/);
+  assert.match(PRICE_DEC16.intro, /monitoring results above one of EPA's 2024 PFAS limits/);
+});
+
+test('vercel.json keeps the Monday cron and adds the December price-series cron', () => {
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {
+    crons: { path: string; schedule: string }[];
+  };
+  assert.deepEqual(vercel.crons, [
+    { path: '/api/newsletter/weekly', schedule: '0 14 * * 1' },
+    { path: '/api/newsletter/prices', schedule: '0 14 3,9,11,16,19,22 12 *' },
+  ]);
+});
+
+const SECRET = 'price-series-test-secret';
+
+async function withCronEnv<T>(fn: () => Promise<T>): Promise<T> {
+  const originalSecret = process.env.CRON_SECRET;
+  const originalKey = process.env.BREVO_API_KEY;
+  process.env.CRON_SECRET = SECRET;
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  try {
+    return await fn();
+  } finally {
+    if (originalSecret === undefined) delete process.env.CRON_SECRET;
+    else process.env.CRON_SECRET = originalSecret;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+  }
+}
+
+test('price route matches weekly auth, preview never sends, and unscheduled dates no-op', async () => {
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  globalThis.fetch = async () => {
+    fetchCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    delete process.env.CRON_SECRET;
+    const unset = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices?preview=2026-12-03'));
+    assert.equal(unset.status, 503);
+
+    await withCronEnv(async () => {
+      const unauthorized = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices?preview=2026-12-03'));
+      assert.equal(unauthorized.status, 401);
+
+      for (const url of [
+        'http://localhost/api/newsletter/prices?preview',
+        'http://localhost/api/newsletter/prices?preview=',
+        'http://localhost/api/newsletter/prices?preview=not-a-date',
+      ]) {
+        const bad = await pricesGet(new NextRequest(url, { headers: { authorization: `Bearer ${SECRET}` } }));
+        assert.equal(bad.status, 400, url);
+      }
+
+      const scheduled = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices?preview=2026-12-03', {
+        headers: { authorization: `Bearer ${SECRET}` },
+      }));
+      assert.equal(scheduled.status, 200);
+      assert.match(scheduled.headers.get('content-type') || '', /text\/html/);
+      const html = await scheduled.text();
+      assert.match(html, /Two under-sink RO systems/);
+      assert.match(html, /WDG3P600/);
+      assert.match(html, /6 Dogwood Lane, Marshfield, MA 02050/);
+      assert.doesNotMatch(html, /We send one email per week/);
+
+      const none = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices?preview=2026-12-07', {
+        headers: { authorization: `Bearer ${SECRET}` },
+      }));
+      assert.equal(none.status, 200);
+      assert.match(none.headers.get('content-type') || '', /application\/json/);
+      const body = await none.json() as { sent: number; message: string };
+      assert.equal(body.sent, 0);
+      assert.equal(body.message, 'No price issue scheduled today');
+      assert.equal(fetchCalls, 0);
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('weekly preview=2026-12-07 returns the regular rotation, not HOLIDAY_DEC7', async () => {
+  await withCronEnv(async () => {
+    const res = await weeklyGet(new NextRequest('http://localhost/api/newsletter/weekly?preview=2026-12-07', {
+      headers: { authorization: `Bearer ${SECRET}` },
+    }));
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.match(html, /Hard water and minerals/);
+    assert.doesNotMatch(html, /Last call on holiday water-system prices/);
+    assert.match(html, /We send one email per week, no spam/);
+    assert.match(html, /6 Dogwood Lane, Marshfield, MA 02050/);
+  });
+});
+
+async function withFrozenDate<T>(iso: string, fn: () => Promise<T>): Promise<T> {
+  const frozenMs = new Date(iso).getTime();
+  const RealDate = Date;
+  class FakeDate extends RealDate {
+    constructor(...args: unknown[]) {
+      if (args.length === 0) super(frozenMs);
+      else super(...(args as [string | number]));
+    }
+    static now() {
+      return frozenMs;
+    }
+  }
+  const original = globalThis.Date;
+  globalThis.Date = FakeDate as unknown as DateConstructor;
+  try {
+    return await fn();
+  } finally {
+    globalThis.Date = original;
+  }
+}
+
+test('live price send on an unscheduled day does not contact Brevo', async () => {
+  const originalFetch = globalThis.fetch;
+  let fetchCalls = 0;
+  globalThis.fetch = async () => {
+    fetchCalls += 1;
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    await withFrozenDate('2026-12-07T14:00:00.000Z', async () => {
+      await withCronEnv(async () => {
+        const res = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices', {
+          headers: { authorization: `Bearer ${SECRET}` },
+        }));
+        assert.equal(res.status, 200);
+        const body = await res.json() as { sent: number; message: string };
+        assert.equal(body.sent, 0);
+        assert.equal(body.message, 'No price issue scheduled today');
+        assert.equal(fetchCalls, 0);
+      });
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('live price send emails each unique contact once and skips blacklisted duplicates', async () => {
+  const originalFetch = globalThis.fetch;
+  const smtpTo: string[] = [];
+  globalThis.fetch = async (input, init) => {
+    const url = String(input);
+    if (url.includes('/contacts/lists/')) {
+      return new Response(JSON.stringify({
+        count: 4,
+        contacts: [
+          { email: 'one@example.com' },
+          { email: 'ONE@example.com' },
+          { email: 'two@example.com' },
+          { email: 'blocked@example.com', emailBlacklisted: true },
+        ],
+      }), { status: 200 });
+    }
+    if (url.endsWith('/smtp/email')) {
+      const body = JSON.parse(String(init?.body || '{}')) as { to?: { email: string }[]; subject?: string; htmlContent?: string };
+      smtpTo.push(body.to?.[0]?.email || '');
+      assert.equal(body.subject, PRICE_DEC3.subject);
+      assert.match(body.htmlContent || '', /WDG3P600/);
+      assert.doesNotMatch(body.htmlContent || '', /We send one email per week/);
+      return new Response('{}', { status: 200 });
+    }
+    return new Response('{}', { status: 500 });
+  };
+  try {
+    await withFrozenDate('2026-12-03T14:00:00.000Z', async () => {
+      await withCronEnv(async () => {
+        const res = await pricesGet(new NextRequest('http://localhost/api/newsletter/prices', {
+          headers: { authorization: `Bearer ${SECRET}` },
+        }));
+        assert.equal(res.status, 200);
+        const body = await res.json() as { sent: number; total: number; failed: number };
+        assert.equal(body.sent, 2);
+        assert.equal(body.total, 2);
+        assert.equal(body.failed, 0);
+        assert.deepEqual(smtpTo, ['one@example.com', 'two@example.com']);
+      });
+    });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
