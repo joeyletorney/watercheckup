@@ -254,10 +254,42 @@ test('client GA4 pipeline emits zip_report_signup with state and pwsid', () => {
   assert.doesNotMatch(card, /Check your inbox to confirm/);
 });
 
-test('retired results_updates list env and source are gone', () => {
+test('retired results_updates list env is gone; leftover posts are rejected without Brevo', async () => {
   assert.doesNotMatch(source('.env.example'), /BREVO_RESULTS_UPDATES_LIST_ID/);
   assert.doesNotMatch(source('lib/brevo-sync.ts'), /results_updates|BREVO_RESULTS_UPDATES/);
-  assert.doesNotMatch(source('app/api/newsletter/subscribe/route.ts'), /results_updates|supplier_updates_signup/);
+  assert.doesNotMatch(source('app/api/newsletter/subscribe/route.ts'), /supplier_updates_signup/);
+
+  const originalFetch = globalThis.fetch;
+  const originalKey = process.env.BREVO_API_KEY;
+  let called = 0;
+  process.env.BREVO_API_KEY = 'test-placeholder';
+  globalThis.fetch = async () => {
+    called += 1;
+    return new Response('{}', { status: 200 });
+  };
+  try {
+    const res = await subscribe(
+      new NextRequest('http://localhost/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-forwarded-for': '203.0.113.62' },
+        body: JSON.stringify({
+          email: 'stale-tab@example.com',
+          zip: '02050',
+          weekly: false,
+          source: 'results_updates',
+        }),
+      }),
+    );
+    const payload = await res.json();
+    assert.equal(res.status, 410);
+    assert.match(String(payload.error || ''), /refresh the page/i);
+    assert.equal(called, 0, 'retired source must not join a list or send mail');
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (originalKey === undefined) delete process.env.BREVO_API_KEY;
+    else process.env.BREVO_API_KEY = originalKey;
+  }
+
   const vercel = JSON.parse(source('vercel.json')) as { crons?: { path: string }[] };
   assert.deepEqual(
     (vercel.crons || []).map((c) => c.path),

@@ -43,6 +43,15 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Local violation alerts are not available. The signup form offers a general weekly water treatment newsletter.' }, { status: 422, headers: CORS });
     }
 
+    // Retired: leftover open tabs still POST source=results_updates with weekly:false.
+    // Do not add those contacts to BREVO_LIST_IDS or send newsletter/report mail.
+    if (normalizedSource === 'results_updates') {
+      return NextResponse.json(
+        { error: 'This signup is no longer available. Please refresh the page to get your water report and weekly tips.' },
+        { status: 410, headers: CORS },
+      );
+    }
+
     if (!isValidEmail(email)) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400, headers: CORS });
     }
