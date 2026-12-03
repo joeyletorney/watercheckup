@@ -26,20 +26,21 @@ function monday(isoDate: string): Date {
 test('ISSUES stays a 16-week rotation and dated overrides are keyed, not appended', () => {
   assert.equal(ISSUES.length, 16);
   assert.equal(ISSUE_OVERRIDES['2026-11-30'], HOLIDAY_NOV30);
-  assert.equal(ISSUE_OVERRIDES['2026-12-07'], HOLIDAY_DEC7);
+  assert.equal(ISSUE_OVERRIDES['2026-12-07'], undefined);
   assert.equal(Object.keys(EARLY_2027_ISSUE_OVERRIDES).length, 12);
-  assert.equal(Object.keys(ISSUE_OVERRIDES).length, 14);
+  assert.equal(Object.keys(ISSUE_OVERRIDES).length, 13);
 });
 
-test('getCurrentIssue returns holiday editions on 2026-11-30 and 2026-12-07', () => {
+test('getCurrentIssue returns the Nov 30 holiday edition and the regular rotation on 2026-12-07', () => {
   assert.equal(getCurrentIssue(monday('2026-11-30')), HOLIDAY_NOV30);
-  assert.equal(getCurrentIssue(monday('2026-12-07')), HOLIDAY_DEC7);
+  assert.notEqual(getCurrentIssue(monday('2026-12-07')), HOLIDAY_DEC7);
+  assert.equal(getCurrentIssue(monday('2026-12-07')), ISSUES[weeksSinceEpoch(monday('2026-12-07')) % ISSUES.length]);
   assert.equal(getCurrentIssue(monday('2026-11-30')).subject, 'Holiday prices on water systems — a note from Joe');
 });
 
 const SEND_SCHEDULE: [string, string][] = [
   ['2026-11-30', 'Holiday prices on water systems — a note from Joe'],
-  ['2026-12-07', 'Last call on holiday water-system prices — plus a note on gifts'],
+  ['2026-12-07', 'Hard water: when your water has too many minerals'],
   ['2026-12-14', 'That filter in your fridge? Check the date'],
   ['2026-12-21', 'The 20°F night that floods basements'],
   ['2026-12-28', 'Why your skin itches every January'],
@@ -59,7 +60,7 @@ test('getCurrentIssue maps every scheduled send date to the expected subject', (
     assert.equal(getCurrentIssue(monday(date)).subject, subject, date);
   }
   assert.equal(getCurrentIssue(monday('2026-11-30')), HOLIDAY_NOV30);
-  assert.equal(getCurrentIssue(monday('2026-12-07')), HOLIDAY_DEC7);
+  assert.notEqual(getCurrentIssue(monday('2026-12-07')), HOLIDAY_DEC7);
 });
 
 test('state-grades issue quotes rankings numbers that exist in /rankings data', () => {
@@ -93,6 +94,9 @@ test('getCurrentIssue keeps the existing rotation before the holiday window and 
 test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and disclosure', () => {
   const html = buildWeeklyHtml(HOLIDAY_NOV30, 'joe@example.com');
   assert.match(html, /mso-hide:all/);
+  assert.match(html, /We send one email per week, no spam/);
+  assert.match(html, /WaterCheckup, 6 Dogwood Lane, Marshfield, MA 02050/);
+  assert.match(html, /unsubscribe\?email=joe%40example.com/);
   assert.match(html, /I checked this morning/);
   assert.match(html, /WDG3P600/);
   assert.match(html, /https:\/\/www\.waterdropfilter\.com\/products\/waterdrop-reverse-osmosis-water-filtration-system\?ref=anbyjkqb/);
@@ -176,6 +180,14 @@ test('GET preview=2026-11-30 returns HTML without sending mail', async () => {
     assert.match(html, /Holiday prices on water systems/);
     assert.match(html, /WDG3P600/);
     assert.equal(fetchCalls, 0);
+
+    const dec7 = await GET(new NextRequest('http://localhost/api/newsletter/weekly?preview=2026-12-07', {
+      headers: { authorization: 'Bearer weekly-test-secret' },
+    }));
+    assert.equal(dec7.status, 200);
+    const dec7Html = await dec7.text();
+    assert.match(dec7Html, /Hard water and minerals/);
+    assert.doesNotMatch(dec7Html, /Last call on holiday water-system prices/);
 
     const rotation = await GET(new NextRequest('http://localhost/api/newsletter/weekly?preview=2026-12-14', {
       headers: { authorization: 'Bearer weekly-test-secret' },
