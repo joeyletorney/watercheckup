@@ -84,8 +84,9 @@ export async function GET(req: NextRequest) {
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: 28, color: 'white',
             }}>W</div>
-            <div style={{ fontSize: 34, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center' }}>
-              <span style={{ color: '#f1f5f9' }}>Water</span><span style={{ color: '#22d3ee' }}>Checkup</span>
+            <div style={{ fontSize: 34, fontWeight: 800, color: '#f1f5f9', display: 'flex', alignItems: 'center', flexShrink: 0, whiteSpace: 'nowrap', letterSpacing: 0 }}>
+              <span style={{ color: '#f1f5f9', margin: 0, padding: 0 }}>Water</span>
+              <span style={{ color: '#22d3ee', margin: 0, padding: 0 }}>Checkup</span>
             </div>
             <div style={{
               marginLeft: 16, fontSize: 14, padding: '4px 12px',
