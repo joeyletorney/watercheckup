@@ -133,6 +133,14 @@ export default function MethodologyPage() {
           </ul>
         </div>
 
+        <h2 >Corrections</h2>
+        <p>
+          When editorial copy is wrong, we fix it and log it on the{' '}
+          <Link prefetch href="/corrections">Corrections &amp; Update Log</Link>. Email{' '}
+          <a href="mailto:joe@letorney.com?subject=WaterCheckup%20correction">joe@letorney.com</a> to report an error.
+          That page also explains how utility, UCMR5, lead, and CCR data are refreshed.
+        </p>
+
         <h2 >Data freshness</h2>
         <p >
           SDWIS requests use EPA Envirofacts, with successful responses cached for up to an hour. Federal records may lag real events. UCMR5 data is EPA&apos;s final occurrence dataset (released August 2026; sample collection dates through June 2026). The packaged file includes every public water system with any UCMR5 result, not only systems with a detected result. Lead pipe inventory data is pulled from federal reporting as of late 2024. Each report includes data freshness notes where we can surface them.

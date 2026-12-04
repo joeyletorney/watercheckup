@@ -94,7 +94,7 @@ export function LeadGuideTopPick() {
         QUICK ANSWER · TOP-RATED NSF 53 LEAD AND PFAS PICK
       </p>
       <p style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
-        Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 58; 42 and 372 per the manufacturer).
+        NSF/ANSI 53 with an explicit lead-reduction claim is the listing that matters for lead. Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 58; 42 and 372 per the manufacturer).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
         Check current prices. G3P600 catalog filter allowance is about $150/year.
@@ -137,9 +137,9 @@ export function LeadGuideArticle() {
     <>
       <h2>Best water filter for lead removal — comparison</h2>
       <p>
-        Certified water filters for lead need an explicit NSF/ANSI 53 (or equivalent IAPMO) lead-reduction claim for the
-        exact model and cartridge. NSF/ANSI 58 covers reverse osmosis (including PFAS claims on RO systems). NSF/ANSI 401
-        or P473 appears only where a listing says so. Prices and yearly filter costs are catalog or official-sheet figures
+        NSF/ANSI 53 (or IAPMO equivalent) with an explicit lead-reduction claim is the listing that matters for lead.
+        NSF/ANSI 58 reverse osmosis is the add-on when you also want PFAS at the drinking tap. NSF/ANSI 401 or P473
+        appears only where a listing says so. Prices and yearly filter costs are catalog or official-sheet figures
         already used on WaterCheckup — check live listings.
       </p>
       <div style={{ overflowX: 'auto', margin: '0 0 28px' }}>

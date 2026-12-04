@@ -32,9 +32,10 @@ test('Gaithersburg, San Antonio, and lead SERP copy stay within limits and match
   assert.match(sanAntonio.description, /272 mg\/L/);
 
   const lead = CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'];
-  assert.equal(lead.title, 'Best Water Filters for Lead (NSF/ANSI 53 Certified): 2026 Comparison');
+  assert.equal(lead.title, 'Best Water Filters for Lead (NSF/ANSI 53): 2026 Comparison');
   assert.notEqual(lead.title, COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title);
-  assert.ok(CTR_SERP_TITLE_MAX_EXCEPTIONS.has('/blog/best-water-filter-for-lead-removal'));
+  assert.equal(CTR_SERP_TITLE_MAX_EXCEPTIONS.has('/blog/best-water-filter-for-lead-removal'), false);
+  assert.ok(lead.title.length <= SERP_TITLE_MAX);
   assert.ok(lead.description.length <= SERP_DESCRIPTION_MAX);
   assert.match(lead.title, /NSF\/ANSI 53/);
   assert.match(lead.title, /2026 Comparison/);

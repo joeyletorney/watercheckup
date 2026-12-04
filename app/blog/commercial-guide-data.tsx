@@ -4,6 +4,7 @@ import { GUIDE_SOURCES } from './commercial-guide-sources';
 import { PitcherGuideArticle } from './pitcher-guide-content';
 import { LeadGuideArticle } from './lead-guide-content';
 import { clearlyFilteredAmazonUrl, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
 export { GUIDE_SOURCES } from './commercial-guide-sources';
 
 type Choice = { costSummary?: string; merchant?: { href: string; label: string; brand: string; sponsored: boolean }; costSource?: string; option: string; fit: string; constraint: string; evidence: string; source: string; cost: string };
@@ -127,6 +128,14 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
       evidence: 'EPA water-treatment selection guide, hardness section: distinguishes softening from conditioning and identifies IAPMO/ANSI Z601 for scale-reduction devices. This is category guidance, not certification of a named product.',
       source: GUIDE_SOURCES.selection,
       cost: 'Get an installed quote and written media/service interval. Annual media allowance = replacement-media cost ÷ rated years, plus service and any specified water/power use. No maintenance-free or guaranteed savings claim is assumed.',
+    }, {
+      option: 'Kind Water Systems E-3000 (carbon + salt-free scale conditioner)',
+      fit: 'Compare when you want whole-house carbon for chlorine taste plus scale conditioning — not hardness removal.',
+      constraint: 'Salt-free conditioning reduces scale buildup but does NOT remove hardness and is not a softener. NSF-certified components; not an NSF certified system. WQA lists E-1000/E-2000/E-3000 to NSF/ANSI/CAN 61 (materials safety, not contaminant reduction).',
+      evidence: 'Kind Water describes the E-3000 as a carbon filter plus salt-free scale conditioner. The WQA directory lists E-1000, E-2000, and E-3000 to NSF/ANSI/CAN 61, NSF/ANSI 372, and CSA B483.1 — materials and structure, not certified contaminant reduction.',
+      source: 'https://kindwater.com/collections/city-water-whole-house-systems',
+      cost: 'Check current replacement-media and service intervals on the live listing. No product dollar prices are quoted here.',
+      merchant: { href: KIND_WATER_E3000_URL, label: 'Check price at Kind Water →', brand: 'Kind Water Systems', sponsored: true },
     }],
   },
 };
@@ -143,7 +152,7 @@ export function CommercialGuideArticle({ slug }: { slug: string }) {
     <p><a href={GUIDE_SOURCES.cdc}>CDC: choosing home water filters</a> explains why the filter must match the substance of concern. A certification standard is not a promise to remove everything; review the listed claims and operating conditions.</p>
     <h2>Installation and daily use</h2>
     <p>{hard
-      ? 'A softener serves a different purpose from a drinking-water filter. Ask the installer about sizing, bypass plumbing, regeneration discharge and service access. A conditioner should be evaluated for scale reduction rather than advertised as a mineral-removing softener.'
+      ? 'A softener serves a different purpose from a drinking-water filter. Ask the installer about sizing, bypass plumbing, regeneration discharge and service access. A conditioner should be evaluated for scale reduction rather than advertised as a mineral-removing softener. The Kind Water Systems E-3000 is a carbon filter plus a salt-free scale conditioner: it reduces scale buildup but does NOT remove hardness and is not a softener. Its NSF status is NSF-certified components — never an NSF certified system.'
       : 'A pitcher needs no outlet or plumbing, but you must refill and clean it. A batch-fill countertop RO system still needs an accessible outlet, space to lift out tanks, and somewhere to discard concentrate. Under-sink systems require fitting and pressure checks; RO typically adds a drain connection. Check the manual and rental agreement before modifying plumbing.'}</p>
     <h2>Budget for replacement filters</h2>
     <p>The comparison uses an illustrative one gallon of finished drinking water per day, not a measured household average. More use or difficult feed water can mean earlier replacement. Budget recurring costs separately from first-year purchases and check what the starter bundle includes. Unit prices change; check the live listing. Catalog filter allowances used below can also change.</p>

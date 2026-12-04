@@ -76,6 +76,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/about/joe-letorney', label: 'Meet Joe Letorney' },
       { href: '/press', label: 'Press' },
       { href: '/contact', label: 'Contact' },
+      { href: '/corrections', label: 'Corrections' },
       { href: 'https://www.tiktok.com/@joethewaterpro', label: 'Follow on TikTok' },
       { href: '/utilities/claim', label: 'For public water systems' },
     ],
@@ -88,5 +89,6 @@ export const FOOTER_LEGAL_LINKS: FooterLink[] = [
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
   { href: '/methodology', label: 'Methodology' },
+  { href: '/corrections', label: 'Corrections' },
   { href: '/faq', label: 'FAQ' },
 ];

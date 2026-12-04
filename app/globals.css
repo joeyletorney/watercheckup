@@ -2471,6 +2471,13 @@ button.wc-nav-badge-nsf:focus-visible {
   line-height: 1.5;
 }
 
+.wc-blog-top-picks__cert {
+  font-size: 13px;
+  color: #334155;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
 .wc-blog-top-picks__actions {
   flex-shrink: 0;
 }

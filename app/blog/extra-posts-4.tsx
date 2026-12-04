@@ -171,8 +171,19 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
     ),
   },
   'best-ro-system-for-pfas-removal': {
-    title: 'Best Reverse Osmosis Systems for PFAS Removal in 2026',
-    excerpt: 'Not all RO systems are certified to remove PFAS. Here are the ones that actually work, tested against NSF 58 standards, at every budget.',
+    title: 'Does Reverse Osmosis Remove PFAS? Best NSF 58 Systems (2026)',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes. NSF/ANSI 58 reverse osmosis reduces PFAS at the drinking tap — not a pitcher that only claims chlorine.',
+    seo: {
+      title: 'Does Reverse Osmosis Remove PFAS? Yes — NSF 58',
+      description:
+        'Yes. NSF/ANSI 58 reverse osmosis reduces PFAS. Compare certified RO systems, skip pitchers that only claim chlorine, and check a free ZIP report.',
+      canonical: 'https://watercheckup.com/blog/best-ro-system-for-pfas-removal',
+      openGraph: {
+        title: 'Does Reverse Osmosis Remove PFAS? Yes — NSF 58',
+        description:
+          'Yes. NSF/ANSI 58 reverse osmosis reduces PFAS. Compare certified RO systems, skip pitchers that only claim chlorine, and check a free ZIP report.',
+      },
+    },
     ...blogPostDateFields('best-ro-system-for-pfas-removal', '2026-04-20'),
     readTime: '7 min read',
     badge: 'BUYING GUIDE',
@@ -180,9 +191,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
     topPicks: TOP_3_RO,
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'PFAS removal is not something you can assume -- you need to verify it. Many water filters marketed as removing "contaminants" have never been tested for PFAS. The certification that matters is ',
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI Standard 58'),
-        ', which specifically tests for PFAS reduction. Here are the systems that actually earn that certification and are worth your money.'
+        'Does reverse osmosis remove PFAS? Yes. NSF/ANSI 58 reverse osmosis is the certified way to reduce PFAS at the drinking tap — not a standard pitcher that only claims chlorine. Here are the systems with that listing, at every budget.'
       ),
 
       React.createElement('p', { style: pStyle },

@@ -68,7 +68,9 @@ export default function BestFilterHardWaterPage() {
         A hard water filter, a water filter for hard water, and a hardness water filter are not the same product as a
         water softener or a scale conditioner. Filters (carbon, sediment, reverse osmosis) treat taste, particles, or
         dissolved solids at one tap. Softeners exchange calcium and magnesium throughout the house. Conditioners aim to
-        reduce scale without removing hardness ions. Pick by the job, not the search phrase.
+        reduce scale without removing hardness ions. The Kind Water Systems E-3000 is a carbon filter plus a salt-free
+        scale conditioner: it reduces scale buildup but does NOT remove hardness and is not a softener. Pick by the job,
+        not the search phrase.
       </p>
       <p style={{ fontSize: 13 }}>Updated October 3, 2026 · Official source review · Some site links may be affiliate links. Softener kits are check-current-price; drinking-water RO (AquaTru Classic) does not soften showers.</p>
       <BlogCommercialComparison slug={SLUG} />

@@ -4,6 +4,24 @@ import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { tapScoreUrl } from '@/lib/simplelab-links';
 import { FRIZZLIFE_JG40_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { KIND_WATER_E3000_URL, KIND_WATER_WQA_DIRECTORY_URL } from '@/lib/kind-water-links';
+import { WATERDROP_WHF3T_URL } from '@/lib/waterdrop-buy';
+import {
+  AQUASANA_RHINO_URL,
+  EXPRESS_WATER_WH300_URL,
+  HEALTHSHIELD_PDS_URL,
+  IAPMO_PLD_URL,
+  KIND_WATER_E3000_BLURB,
+  NSF_ISPRING_LISTINGS_URL,
+  WHATS_CERTIFIED_EXPRESS_WH300,
+  WHATS_CERTIFIED_FRIZZLIFE_JG40,
+  WHATS_CERTIFIED_HEALTHSHIELD,
+  WHATS_CERTIFIED_ISPRING_WGB32B,
+  WHATS_CERTIFIED_KIND_E3000,
+  WHATS_CERTIFIED_RHINO,
+  WHATS_CERTIFIED_WATERDROP_WHF3T,
+  WQA_FIND_PRODUCTS_URL,
+} from '@/lib/whole-house-certifications';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -11,10 +29,11 @@ const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-
 const WATERDROP_TAG = 'anbyjkqb';
 
 const TOP_3_WHOLE_HOUSE = [
-  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: 'https://www.aquasana.com/whole-house-water-filters/rhino/probypass-100365536.html', amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
-  { product: 'Express Water WH300SCKS 3-Stage', brand: 'Express Water', price: 'Check current price', reason: 'NSF-certified filters — sediment + carbon. Pressure gauges included. Strong DIY option for chloramine and chlorine at every tap.', link: 'https://www.expresswater.com/products/heavy-metal-whole-house', amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON_TAG}`, badge: 'HIGH FLOW' },
-  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: 'Check current price', reason: 'Popular DIY whole-house sediment + dual carbon — NSF 42; strong value entry point.', link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20', amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
-  { product: 'Frizzlife JG40-100 Spin-Down Pre-Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'Reusable 40/100 micron sediment pre-filter with a pressure gauge. Captures sand, rust, and debris — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems.', link: FRIZZLIFE_JG40_URL, amazon: '', badge: 'SEDIMENT PRE-FILTER' },
+  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: AQUASANA_RHINO_URL, amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK', whatsCertified: WHATS_CERTIFIED_RHINO },
+  { product: 'Express Water WH300SCKS 3-Stage', brand: 'Express Water', price: 'Check current price', reason: 'Three-stage cartridge system with pressure gauges. NSF/ANSI 372 is lead-free materials only; chlorine and chloramine figures are manufacturer-tested, not certified.', link: EXPRESS_WATER_WH300_URL, amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON_TAG}`, badge: 'HIGH FLOW', whatsCertified: WHATS_CERTIFIED_EXPRESS_WH300 },
+  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: 'Check current price', reason: 'Popular DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58), not this carbon chain.', link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20', amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON_TAG}`, badge: 'BEST VALUE', whatsCertified: WHATS_CERTIFIED_ISPRING_WGB32B },
+  { product: 'Frizzlife JG40-100 Spin-Down Pre-Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'Reusable 40/100 micron sediment pre-filter with a pressure gauge. Captures sand, rust, and debris — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems.', link: FRIZZLIFE_JG40_URL, amazon: '', badge: 'SEDIMENT PRE-FILTER', whatsCertified: WHATS_CERTIFIED_FRIZZLIFE_JG40 },
+  { product: 'Kind Water Systems E-3000', brand: 'Kind Water Systems', price: 'Check current price', reason: `${KIND_WATER_E3000_BLURB} NSF-certified components — not an NSF certified system.`, link: KIND_WATER_E3000_URL, amazon: '', badge: 'CARBON + SCALE CONDITIONER', whatsCertified: WHATS_CERTIFIED_KIND_E3000 },
 ];
 
 const TOP_3_UNDERSINK = [
@@ -30,6 +49,16 @@ const strongStyle: React.CSSProperties = { color: '#e2e8f0', fontWeight: 700 };
 const calloutStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const warnStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#ef444410', border: '1px solid #ef444430', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' };
+
+function whatsCertifiedLine(text: string, href: string, label: string) {
+  return React.createElement('p', { style: pStyle },
+    React.createElement('strong', { style: strongStyle }, "What's certified: "),
+    text,
+    ' ',
+    React.createElement('a', { href, target: '_blank', rel: 'noopener noreferrer', style: linkStyle }, label),
+    '.',
+  );
+}
 
 export const EXTRA_POSTS_5: Record<string, Post> = {
 
@@ -55,7 +84,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#7c3aed',
     topPicks: TOP_3_WHOLE_HOUSE,
     faq: [
-      { q: 'What does a whole-house water filter actually remove?', a: 'A quality whole-house carbon filter removes chlorine, chloramine, THMs, VOCs, PFAS (in some systems), sediment, and heavy metals at every tap and shower. It does NOT soften hard water or remove nitrates — those require different systems. Check the specific NSF certifications of any system you consider.' },
+      { q: 'What does a whole-house water filter actually remove?', a: 'A whole-house carbon filter can reduce chlorine (and sometimes chloramine or THMs) only when the exact model has a contaminant-reduction listing. NSF/ANSI 61, 372, and CSA B483.1 are materials-only — not reduction claims. It does NOT soften hard water or remove nitrates. Read the “What’s certified” line on each pick.' },
       { q: 'Do whole-house water filters remove PFAS?', a: "Some specifically tested systems can reduce PFAS, but the WH-1000 chlorine-reduction sheet does not establish PFAS reduction. Choose treatment from exact-model, compound-specific performance evidence at the required household flow; a chlorine claim is not a PFAS claim." },
       { q: 'How long do whole-house water filters last?', a: 'Entry-level systems need filter replacement every 3–6 months. Premium systems like the Aquasana Rhino advertise 10 years / 1 million gallons. Actual life depends on water quality and household usage. Higher sediment levels shorten filter life.' },
       { q: 'Is a whole-house filter worth it?', a: 'For homeowners in cities with chloramine treatment, PFAS contamination, or elevated THMs, a whole-house system protects your skin and lungs from chlorine in showers — not just your drinking water. For PFAS specifically, a drinking water RO under the sink is often the better targeted investment.' },
@@ -67,7 +96,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         'A whole-house carbon filter treats chlorine/chloramine taste at every tap and shower. It does not replace a salt-based softener for hardness, and it is not NSF 58 reverse osmosis for PFAS, nitrate, or fluoride at the kitchen tap. Start here if showers and laundry are the complaint; add under-sink RO if the city report lists dissolved contaminants.'
       ),
       React.createElement('p', { style: pStyle },
-        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current whole-house options: Aquasana WH-1000-B, iSpring WGB32B, Express Water WH300SCKS. Check current prices. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
+        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current whole-house options: Aquasana WH-1000-B, Aquasana HealthShield, Waterdrop WHF3T-PG, iSpring WGB32B, Express Water WH300SCKS, Kind Water Systems E-3000, and Frizzlife JG40-100 (sediment only). Check current prices. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What a Whole-House Filter Does — and Doesn\'t Do'),
@@ -83,33 +112,67 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The NSF Certifications That Matter for Whole-House Systems'),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI 42 '),
-        '— chlorine taste and odor reduction. The baseline — virtually all whole-house carbon filters have this.',
+        React.createElement('strong', { style: strongStyle }, 'Certified contaminant reduction: '),
+        'NSF/ANSI 42 (chlorine taste/odor), 53 (health effects such as lead or named PFAS), 401 (emerging contaminants), and 58 (reverse osmosis). A listing must name the exact model and claim.',
         React.createElement('br', null),
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI 61 '),
-        '— the system\'s components don\'t leach contaminants into water. Required for drinking water contact.',
+        React.createElement('strong', { style: strongStyle }, 'Materials-only — not a reduction claim: '),
+        'NSF/ANSI 61 (materials safety), NSF/ANSI 372 (lead-free materials), and CSA B483.1 (drinking-water system components). These do not prove chlorine, PFAS, or lead reduction.',
         React.createElement('br', null),
-        React.createElement('strong', { style: strongStyle }, 'WQA Gold Seal '),
-        "— independent validation by the Water Quality Association. Verify the exact model and certified claim; a seal alone does not establish PFAS reduction.",
+        React.createElement('strong', { style: strongStyle }, 'Manufacturer-tested / “tested to”: '),
+        'A lab report or “tested to NSF methods” is not a certified listing. We label those as manufacturer-tested, not certified.',
       ),
 
       React.createElement('h2', { style: h2Style }, 'Aquasana Whole House WH-1000-B — Chlorine-Focused Option'),
       React.createElement('p', { style: pStyle },
         "The linked WH-1000-B package is a whole-house chlorine-focused option. The manufacturer advertises up to 10 years or 1 million gallons for the main tank; pre/post filters still need scheduled changes. Its chlorine-reduction evidence does not establish PFAS or chloramine reduction. Confirm the exact package, flow, fittings and performance sheet before buying."
       ),
+      whatsCertifiedLine(WHATS_CERTIFIED_RHINO, AQUASANA_RHINO_URL, 'Aquasana Rhino product page'),
       React.createElement('p', { style: pStyle },
         React.createElement('a', { href: '/worst-pfas', style: linkStyle }, 'Check if your city has PFAS violations →')
       ),
 
+      React.createElement('h2', { style: h2Style }, 'Aquasana HealthShield — Certified PFAS Reduction at Point of Entry'),
+      React.createElement('p', { style: pStyle },
+        'HealthShield (WH-HS) is a different Aquasana whole-house model from the Rhino WH-1000-B. The current performance data sheet is the listing we could verify for certified contaminant reduction at the main line. Chlorine and chloramine are still internally tested only.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_HEALTHSHIELD, HEALTHSHIELD_PDS_URL, 'HealthShield performance data sheet'),
+
+      React.createElement('h2', { style: h2Style }, 'Waterdrop WHF3T-PG — Materials Listing, Lab-Tested Chlorine'),
+      React.createElement('p', { style: pStyle },
+        'The WHF3T-PG is a three-stage cartridge system with transparent housings and a pressure gauge. NSF/ANSI 372 on this model is lead-free materials only. The chlorine reduction percentages Waterdrop publishes are its own third-party lab tests, not NSF/ANSI 42 or 53.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_WATERDROP_WHF3T, IAPMO_PLD_URL, 'IAPMO Product Listing Directory'),
+      React.createElement('p', { style: pStyle },
+        React.createElement('a', { href: WATERDROP_WHF3T_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Check price at Waterdrop →')
+      ),
+
       React.createElement('h2', { style: h2Style }, 'iSpring WGB32B — Best Value Whole-House Entry'),
       React.createElement('p', { style: pStyle },
-        'About 30% of US public water systems use chloramine instead of chlorine as a disinfectant. Chloramine is harder to remove than chlorine and often needs catalytic or multi-stage carbon. The iSpring WGB32B is a popular DIY whole-house sediment + carbon chain at a lower price point than premium tanks — pair it with an under-sink RO for drinking water if you need PFAS or lead removal at the tap.'
+        'About 30% of US public water systems use chloramine instead of chlorine as a disinfectant. Chloramine is harder to remove than chlorine and often needs catalytic or multi-stage carbon. The iSpring WGB32B is a popular DIY whole-house sediment + carbon chain at a lower price point than premium tanks — pair it with an under-sink RO for drinking water if you need PFAS or lead removal at the tap. Do not treat “NSF 42” marketing for this model as a certified reduction listing.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_ISPRING_WGB32B, NSF_ISPRING_LISTINGS_URL, 'NSF iSpring DWTU listings'),
+
+      React.createElement('h2', { style: h2Style }, 'Express Water WH300SCKS — Pressure Gauges, Materials-Only NSF'),
+      React.createElement('p', { style: pStyle },
+        'The WH300SCKS is a three-stage sediment-plus-carbon cartridge system with pressure gauges. “NSF-certified filters” on this model means NSF/ANSI 372 lead-free materials, not certified chlorine, chloramine, or heavy-metal reduction.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_EXPRESS_WH300, WQA_FIND_PRODUCTS_URL, 'WQA product directory'),
+
+      React.createElement('h2', { style: h2Style }, 'Kind Water Systems E-3000 — Carbon Plus Salt-Free Scale Conditioner'),
+      React.createElement('p', { style: pStyle },
+        KIND_WATER_E3000_BLURB,
+        ' Some site links may be affiliate links.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_KIND_E3000, KIND_WATER_WQA_DIRECTORY_URL, 'WQA product directory'),
+      React.createElement('p', { style: pStyle },
+        React.createElement('a', { href: KIND_WATER_E3000_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Check price at Kind Water →')
       ),
 
       React.createElement('h2', { style: h2Style }, 'Frizzlife JG40-100 — Budget Sediment Pre-Filter (Not Carbon)'),
       React.createElement('p', { style: pStyle },
         'If the problem is sand, rust flakes, or visible debris at the main line — not chlorine, PFAS, or dissolved salts — Frizzlife’s JG40-100 is a reusable 40/100 micron spin-down pre-filter with a built-in scraper, flush valve, and pressure gauge. The product page lists up to 20 GPM and 1-inch / 3/4-inch NPT adapters. It is not a whole-house carbon system and does not replace Aquasana, iSpring, or Waterdrop carbon filters for disinfectant or chemical reduction.'
       ),
+      whatsCertifiedLine(WHATS_CERTIFIED_FRIZZLIFE_JG40, 'https://www.frizzlife.com/products/jg40-100', 'FrizzLife JG40-100 product page'),
 
       React.createElement('h2', { style: h2Style }, 'Do You Need Whole-House or Just Under-Sink?'),
       React.createElement('p', { style: pStyle },

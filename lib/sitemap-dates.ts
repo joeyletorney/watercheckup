@@ -4,7 +4,7 @@
  */
 
 /** City report Article schema + last editorial pass on city pages. */
-export const CITY_PAGE_LASTMOD = '2026-12-01';
+export const CITY_PAGE_LASTMOD = '2026-12-04';
 
 /** Editorial pass on testing-first-screen pages (well, mail-in, selected city reports). */
 export const TESTING_PAGE_LASTMOD = '2026-12-01';
@@ -26,7 +26,7 @@ export const UTILITIES_DATA_LASTMOD = '2026-05-16';
  * Dates follow the last meaningful content commit for that route.
  */
 export const STATIC_PATH_LASTMOD: Record<string, string> = {
-  '': '2026-12-02',
+  '': '2026-12-04',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
   '/press': '2026-12-02',
@@ -35,7 +35,8 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/privacy': '2026-06-01',
   '/terms': '2026-06-01',
   '/water': '2026-11-28',
-  '/methodology': '2026-12-02',
+  '/methodology': '2026-12-04',
+  '/corrections': '2026-12-04',
   '/faq': '2026-12-02',
   '/contaminants': '2026-12-02',
   '/blog': '2026-11-21',

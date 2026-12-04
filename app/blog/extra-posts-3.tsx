@@ -585,17 +585,17 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
   },
 
   'what-water-filter-removes-pfas': {
-    title: 'What Water Filters Actually Remove PFAS? (Not All of Them Do)',
-    excerpt: 'PFAS are in more tap water than most people realize. See which filter types are proven to remove them — and which ones don\'t cut it.',
+    title: 'Does Reverse Osmosis Remove PFAS? What Filter Actually Works',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — NSF/ANSI 58 RO is the proven drinking-water treatment. Most pitcher filters only claim chlorine.',
     seo: {
-      title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',
+      title: 'What Water Filter Removes PFAS? RO vs Pitchers',
       description:
-        'Only NSF 58 reverse osmosis & P473 pitchers remove PFAS reliably — not standard Brita. Compare top picks + free ZIP report.',
+        'Yes — NSF/ANSI 58 reverse osmosis reduces PFAS. Most standard pitchers only claim chlorine. Compare RO vs pitchers and check a free ZIP report.',
       canonical: 'https://watercheckup.com/blog/what-water-filter-removes-pfas',
       openGraph: {
-        title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',
+        title: 'What Water Filter Removes PFAS? RO vs Pitchers',
         description:
-          'Only NSF 58 reverse osmosis & P473 pitchers remove PFAS reliably — not standard Brita. Compare top picks + free ZIP report.',
+          'Yes — NSF/ANSI 58 reverse osmosis reduces PFAS. Most standard pitchers only claim chlorine. Compare RO vs pitchers and check a free ZIP report.',
       },
     },
     ...blogPostDateFields('what-water-filter-removes-pfas', '2026-04-22'),
@@ -606,7 +606,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     faq: [...PFAS_FILTER_FAQ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'PFAS contamination affects roughly 45% of US tap water. But not every filter removes PFAS — in fact, most popular filters do almost nothing. This guide tells you exactly which filter technologies work, which certifications to look for, and how to match the right solution to your specific situation.'
+        'Does reverse osmosis remove PFAS? Yes — NSF/ANSI 58 reverse osmosis is the proven drinking-water treatment. Most pitcher filters only claim chlorine and do not have a PFAS reduction listing. This guide names which filter types actually work, and which ones don\'t.'
       ),
 
       React.createElement('p', { style: pStyle },
