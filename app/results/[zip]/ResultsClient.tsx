@@ -14,8 +14,10 @@ import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
+import { PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
+import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 
 function ZipBuyButtons({
   prod,
@@ -426,6 +428,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     pfasCount: data.pfasCount,
     openViolations: data.openViolations,
   });
+  const wellArea = data.privateWellArea as PrivateWellAreaPayload | undefined;
   const tabs = [
     { id: 'report', label: '📊 Report' },
     { id: 'pfas', label: '☣️ PFAS' },
@@ -447,18 +450,27 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         </nav>
 
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>
-          WATER QUALITY REPORT
+          {wellArea ? 'ZIP CODE REPORT' : 'WATER QUALITY REPORT'}
         </div>
 
         <h1 style={{ fontSize: 28, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 6px' }}>
-          {data.city?.split(',')[0]?.trim()
-            ? `${data.city.split(',')[0].trim()} Tap Water Quality — ZIP ${zip}`
-            : `ZIP ${zip} Tap Water Quality`}
+          {wellArea
+            ? `ZIP ${zip} — ${wellArea.town}, ${wellArea.state}`
+            : data.city?.split(',')[0]?.trim()
+              ? `${data.city.split(',')[0].trim()} Tap Water Quality — ZIP ${zip}`
+              : `ZIP ${zip} Tap Water Quality`}
         </h1>
-        <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
-          {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
-          {data.population ? ` · ${data.population} served` : ''}
-        </p>
+        {wellArea ? (
+          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+            This zip code has no municipal public water system in EPA records.
+          </p>
+        ) : (
+          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+            {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
+            {data.population ? ` · ${data.population} served` : ''}
+          </p>
+        )}
+        {wellArea ? <PrivateWellZipNotice zip={zip} well={wellArea} /> : (
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 20px' }}>
           Available EPA records and historical measurements for the listed supplier. Check source dates; these are not readings from your tap.
           {cityReportLink ? (
@@ -470,6 +482,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </>
           ) : null}
         </p>
+        )}
+
+        {wellArea ? (
+          <p style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.2, margin: '0 0 10px' }}>
+            NEIGHBORING SYSTEM — NOT THIS ZIP CODE
+          </p>
+        ) : null}
 
         {/* Score + summary row */}
         {blankScoreFromEpaGap ? (
@@ -494,10 +513,14 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           <ScoreDial score={cappedScore} grade={letterGrade} />
           <div style={{ flex: 1, minWidth: 200 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-              WATERCHECKUP SAFETY SCORE
+              {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SAFETY SCORE'}
             </div>
             <div style={{ fontSize: 20, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
-            <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>{data.summary}</p>
+            <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
+              {wellArea
+                ? `These EPA figures are for ${wellArea.nearestSystemDisplayName}, a neighboring system — not ${wellArea.town}. ${data.summary || ''}`
+                : data.summary}
+            </p>
             {data.pfasSummary && (
               <p style={{ fontSize: 13, color: '#f59e0b', lineHeight: 1.6, margin: '6px 0 0' }}>{data.pfasSummary}</p>
             )}
@@ -546,7 +569,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
         />
 
-        {scoreReady ? (
+        {scoreReady && !wellArea ? (
           <>
             <AffiliateDisclosure />
             <ZipMatchingPick
@@ -561,7 +584,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               quizHref={quizHref}
             />
           </>
-        ) : (
+        ) : wellArea ? null : (
           <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
             Find the right filter in 60 seconds →
           </Link>
@@ -571,6 +594,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
         {/* Quick share */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+          {wellArea ? null : (
           <a
             href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water scored ${cappedScore}/88 (Grade: ${letterGrade}) on EPA data. Check yours free 💧 watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
@@ -578,6 +602,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           >
             ↗ Share score
           </a>
+          )}
           <Link prefetch href="/"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >

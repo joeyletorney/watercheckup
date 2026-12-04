@@ -16,6 +16,7 @@ import {
   isLookupableZip,
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
+import { getPrivateWellAreaPayload, getPrivateWellZip } from '@/lib/zip-private-well';
 import { looksLikeFacilityOrMailingLabel, resolveZipReportPlace } from '@/lib/zip-report-place';
 import { labelSdwisViolationSubject } from '@/lib/sdwis-violation-labels';
 import { getDataFreshness } from '@/lib/water-data-meta';
@@ -147,7 +148,17 @@ async function epaGetList(path: string): Promise<any[] | null> {
 }
 
 function systemsFromZipLookup(zip: string): any[] {
-  const local = getZipSupplier(zip);
+  const well = getPrivateWellZip(zip);
+  const local = well
+    ? {
+        p: well.nearest.pwsid,
+        n: well.nearest.name,
+        c: well.nearest.city,
+        s: well.state,
+        pop: well.nearest.pop,
+        src: well.nearest.src,
+      }
+    : getZipSupplier(zip);
   if (!local?.p) return [];
   const st = local.p.slice(0, 2);
   const packagedCity = String(local.c || '');
@@ -171,17 +182,23 @@ function withResolvedZipPlace<T extends {
   pwsid?: string;
   systemName?: string;
   stateCode?: string;
+  privateWellArea?: unknown;
 }>(body: T, zip: string): T {
-  return {
+  const well = getPrivateWellAreaPayload(zip);
+  const placed = {
     ...body,
-    city: resolveZipReportPlace({
-      zip,
-      pwsid: body.pwsid,
-      city: body.city,
-      state: body.stateCode,
-      systemName: body.systemName,
-    }),
+    city: well
+      ? `${well.town}, ${well.state}`
+      : resolveZipReportPlace({
+          zip,
+          pwsid: body.pwsid,
+          city: body.city,
+          state: body.stateCode,
+          systemName: body.systemName,
+        }),
   };
+  if (!well) return placed;
+  return { ...placed, privateWellArea: well };
 }
 
 function violationStatusCode(v: any): string {
@@ -1068,15 +1085,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       openViolations: openCount,
     });
 
-    const payload = {
+    const payload = withResolvedZipPlace({
       zip,
-      city:             resolveZipReportPlace({
-                          zip,
-                          pwsid,
-                          city: cityName,
-                          state: stateCode,
-                          systemName: pwsName,
-                        }),
+      city:             cityName,
       systemName:       pwsName,
       pwsid,
       stateCode,
@@ -1110,7 +1121,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       echo:             echoData,
       summary,
       pfasSummary,
-    };
+    }, zip);
     const { rawViolations: _rawViolations, ...publicPayload } = payload;
     if (violationCoverage === 'available') {
       await setCachedWaterResponse(zip, { status: 200, body: payload });
