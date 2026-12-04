@@ -65,3 +65,41 @@ export function PrivateWellZipNotice({ zip, well }: Props) {
     </section>
   );
 }
+
+/** Filters/testing tab for well-only zip codes — not city-water picks from a neighbor. */
+export function PrivateWellTestingPanel({ zip, well }: Props) {
+  return (
+    <div>
+      <div
+        style={{
+          padding: '20px 22px',
+          background: '#0d2240',
+          border: '1px solid #1a3a5c',
+          borderRadius: 12,
+          marginBottom: 20,
+        }}
+      >
+        <div style={{ fontSize: 13, fontWeight: 700, color: '#c4b5fd', letterSpacing: 2, marginBottom: 10 }}>
+          PRIVATE WELL — TEST FIRST
+        </div>
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 12px' }}>
+          City-water filter picks based on {well.nearestSystemDisplayName} are not a plan for a {well.town}{' '}
+          private well. Neighboring-system records do not measure your tap, and wells are not covered by EPA
+          Safe Drinking Water Act testing.
+        </p>
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>
+          Start with the{' '}
+          <Link prefetch href={PRIVATE_WELL_GUIDE_HREF} style={{ color: '#c4b5fd', fontWeight: 700 }}>
+            well-testing guidance
+          </Link>{' '}
+          and{' '}
+          <Link prefetch href={PRIVATE_WELL_BLOG_HREF} style={{ color: '#c4b5fd', fontWeight: 700 }}>
+            private well water testing 101
+          </Link>
+          .
+        </p>
+      </div>
+      <GetWaterTestedHere variant="well" page={`results/${zip}-testing`} headingLevel="h3" />
+    </div>
+  );
+}

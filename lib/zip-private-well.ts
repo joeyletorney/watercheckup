@@ -149,6 +149,20 @@ export function getPrivateWellAreaPayload(zip: string): PrivateWellAreaPayload |
   };
 }
 
+/**
+ * Cached ZIP reports predate the well override. Serving them with the new
+ * notice would label Crane Brook (02366) as Middleborough Water Supply.
+ * Only reuse a cache hit when the stored PWSID is the documented neighbor.
+ */
+export function cachedBodyMatchesPrivateWellOverride(
+  zip: string,
+  body: { pwsid?: unknown } | null | undefined,
+): boolean {
+  const well = getPrivateWellZip(zip);
+  if (!well) return true;
+  return String(body?.pwsid || '') === well.nearest.pwsid;
+}
+
 export function flaggedPrivateWellZips(): string[] {
   return Object.keys(PRIVATE_WELL_ZIP_OVERRIDES).sort();
 }

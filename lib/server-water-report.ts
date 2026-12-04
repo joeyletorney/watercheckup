@@ -16,7 +16,11 @@ import {
   isLookupableZip,
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
-import { getPrivateWellAreaPayload, getPrivateWellZip } from '@/lib/zip-private-well';
+import {
+  cachedBodyMatchesPrivateWellOverride,
+  getPrivateWellAreaPayload,
+  getPrivateWellZip,
+} from '@/lib/zip-private-well';
 import { looksLikeFacilityOrMailingLabel, resolveZipReportPlace } from '@/lib/zip-report-place';
 import { labelSdwisViolationSubject } from '@/lib/sdwis-violation-labels';
 import { getDataFreshness } from '@/lib/water-data-meta';
@@ -694,7 +698,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=7200' };
 
   const cached = refresh ? null : await getCachedWaterResponse(zip);
-  if (cached) {
+  if (cached && cachedBodyMatchesPrivateWellOverride(zip, cached.body)) {
     logWaterLookup({ zip, outcome: 'cache_hit', ms: Date.now() - t0 });
     const body = cached.body && typeof cached.body === 'object' ? { ...cached.body } : cached.body;
     if (body && typeof body === 'object' && 'rawViolations' in body) {
@@ -1136,7 +1140,11 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err || 'Unknown error');
     const lastGood = await getLastGoodWaterResponse(zip);
-    if (lastGood?.body && typeof lastGood.body === 'object') {
+    if (
+      lastGood?.body &&
+      typeof lastGood.body === 'object' &&
+      cachedBodyMatchesPrivateWellOverride(zip, lastGood.body)
+    ) {
       const body = { ...lastGood.body } as Record<string, unknown>;
       delete body.rawViolations;
       const publicBody = withResolvedZipPlace(

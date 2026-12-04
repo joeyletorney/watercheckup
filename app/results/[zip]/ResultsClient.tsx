@@ -14,7 +14,7 @@ import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
-import { PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
+import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
@@ -433,7 +433,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     { id: 'report', label: '📊 Report' },
     { id: 'pfas', label: '☣️ PFAS' },
     { id: 'violations', label: '⚠️ Violations' },
-    { id: 'filters', label: '💧 Filters' },
+    { id: 'filters', label: wellArea ? '🧪 Testing' : '💧 Filters' },
   ] as const;
 
   return (
@@ -697,6 +697,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           {/* What this means */}
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>WHAT THIS MEANS FOR YOU</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}. They are not a test of a private well.
+              </p>
+            ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -739,7 +744,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           )}
           {data.contaminants?.length > 0 && (
             <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>CONTAMINANTS DETECTED</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
+                {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
+              </div>
               <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
                 {data.dataSources?.length
                   ? `Sources: ${data.dataSources.join(' · ')}`
@@ -751,6 +758,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </div>
           )}
 
+          {wellArea ? null : (
           <TestVsFilterCta
             contextLabel={`ZIP ${zip}${data.city ? ` (${data.city.split(',')[0]})` : ''}`}
             filterHref={quizHrefFromReport({ zip, ...data })}
@@ -766,6 +774,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             onOpenFilters={() => setTab('filters')}
             filterCtaLabel="View filter picks for this ZIP →"
           />
+          )}
 
           {/* Data sources */}
           <div style={{ padding: '14px 18px', background: '#040d14', border: '1px solid #0f2336', borderRadius: 10, marginBottom: 20 }}>
@@ -778,7 +787,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
 
           {/* Additional filter options — matching top pick is already shown above the tabs */}
-          {(() => {
+          {wellArea ? null : (() => {
             const picks = buildZipFilterPicks(data, cappedScore);
             return (
               <div style={{ marginBottom: 20 }}>
@@ -857,6 +866,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>PFAS MONITORING — EPA UCMR5 (2023–2025)</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                These PFAS records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
+              </p>
+            ) : null}
             {data.pfasCoverage !== 'available' || data.pfasCount === 0 ? (
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <div>
@@ -898,6 +912,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>EPA VIOLATION HISTORY</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                These violation records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
+              </p>
+            ) : null}
             {data.violationCoverage === 'unavailable' ? (
               <p style={{ fontSize: 14, color: '#fbbf24', margin: 0 }}>Current EPA violation records could not be loaded. Historical measurements and the safety grade still use packaged UCMR5 and sample data.</p>
             ) : !data.violations?.length ? (
@@ -931,7 +950,10 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
       )}
 
       {/* ── FILTERS TAB ── */}
-      {tab === 'filters' && (
+      {tab === 'filters' && wellArea && (
+        <PrivateWellTestingPanel zip={zip} well={wellArea} />
+      )}
+      {tab === 'filters' && !wellArea && (
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <AffiliateDisclosure />
@@ -976,7 +998,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
         <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
         <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings, the matching filter pick, and a link back to the full report. You also join the weekly newsletter list.
+          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings{wellArea ? ' and well-testing next steps' : ', the matching filter pick'}, and a link back to the full report. You also join the weekly newsletter list.
         </p>
         {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
         {alertSent ? (

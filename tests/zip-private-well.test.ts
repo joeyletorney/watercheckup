@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'node:test';
-import { PrivateWellZipNotice } from '../components/PrivateWellZipNotice';
+import { PrivateWellTestingPanel, PrivateWellZipNotice } from '../components/PrivateWellZipNotice';
 import { lookupWaterReport } from '../lib/server-water-report';
 import {
+  cachedBodyMatchesPrivateWellOverride,
   flaggedPrivateWellZips,
   getPrivateWellAreaPayload,
   getPrivateWellZip,
@@ -116,7 +117,71 @@ test('02330 results page does not present Middleborough as the user\'s town wate
   assert.match(text, /We didn't find a public water system for Carver/);
   assert.match(text, /NEIGHBORING SYSTEM — NOT THIS ZIP CODE/);
   assert.doesNotMatch(html, /YOUR MATCHING FILTER PICK/);
+  assert.doesNotMatch(html, /MORE FILTER OPTIONS FOR YOUR WATER/);
+  assert.doesNotMatch(html, /View filter picks for this ZIP/);
+  assert.doesNotMatch(html, /the right filters for your home/);
+  assert.doesNotMatch(html, /Based on <strong[^>]*>Carver/);
   assert.doesNotMatch(text, /\$\d/);
+});
+
+test('well ZIP testing panel does not recommend city-water filters from the neighboring supplier', () => {
+  const well = getPrivateWellAreaPayload('02330');
+  assert.ok(well);
+  const html = renderToStaticMarkup(createElement(PrivateWellTestingPanel, { zip: '02330', well }));
+  const text = visibleText(html);
+  assert.match(text, /City-water filter picks based on Middleborough Water Supply are not a plan for a Carver private well/);
+  assert.match(html, new RegExp(PRIVATE_WELL_GUIDE_HREF));
+  assert.match(html, new RegExp(PRIVATE_WELL_BLOG_HREF.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(html, /awinmid=92253/);
+  assert.match(html, /awinaffid=2847509/);
+  assert.doesNotMatch(html, /MORE FILTER OPTIONS FOR YOUR WATER/);
+  assert.doesNotMatch(html, /the right filters for your home/);
+  assert.doesNotMatch(text, /\$\d/);
+});
+
+test('municipal ZIP reports still show city-water filter recommendations', async () => {
+  const { default: ResultsClient } = await import('../app/results/[zip]/ResultsClient');
+  const html = renderToStaticMarkup(createElement(ResultsClient, {
+    zip: '02364',
+    initialData: {
+      city: 'Kingston, MA',
+      systemName: 'KINGSTON WATER DEPARTMENT',
+      pwsid: 'MA4146000',
+      sourceType: 'Groundwater',
+      summary: 'Example municipal summary.',
+      score: 70,
+      grade: 'B',
+      openViolations: 0,
+      totalViolations: 0,
+      pfasCount: 0,
+      pfasAboveMcl: 0,
+      pfasCoverage: 'available',
+      violationCoverage: 'available',
+      contaminants: [],
+    },
+  }));
+  assert.match(html, /YOUR MATCHING FILTER PICK/);
+  assert.match(html, /MORE FILTER OPTIONS FOR YOUR WATER/);
+});
+
+test('stale Crane Brook cache is not reused as Middleborough for ZIP 02366', () => {
+  assert.equal(
+    cachedBodyMatchesPrivateWellOverride('02366', { pwsid: 'MA4052003' }),
+    false,
+  );
+  assert.equal(
+    cachedBodyMatchesPrivateWellOverride('02366', { pwsid: 'MA4182000' }),
+    true,
+  );
+  assert.equal(
+    cachedBodyMatchesPrivateWellOverride('02330', { pwsid: 'MA4182000' }),
+    true,
+  );
+  assert.equal(
+    cachedBodyMatchesPrivateWellOverride('02108', { pwsid: 'MA3035000' }),
+    true,
+    'genuine municipal ZIPs keep their cache hits',
+  );
 });
 
 test('02330 lookup attaches a well-area notice and keeps Middleborough as the neighboring PWSID', async () => {
