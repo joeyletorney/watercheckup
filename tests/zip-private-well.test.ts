@@ -44,7 +44,7 @@ test('five well-only zip codes are flagged; genuine town systems are not', () =>
 
   assert.equal(getPrivateWellZip('02364'), undefined, 'Kingston has its own water department');
   assert.equal(getPrivateWellZip('02108'), undefined, 'Boston is not a well-only zip code');
-  assert.equal(getPrivateWellZip('02346'), undefined, 'Middleborough has town water; map error is a different bug');
+  assert.equal(getPrivateWellZip('02346'), undefined, 'Middleborough has town water; remapped in ZIP_SUPPLIER_OVERRIDES');
   assert.equal(getPrivateWellZip('02766'), undefined, 'Norton has a municipal CWS');
   assert.equal(getPrivateWellZip('02347'), undefined, 'Lakeville may be on Taunton water');
 

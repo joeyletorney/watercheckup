@@ -43,8 +43,8 @@ test('State of U.S. Tap Water 2026 headline stats match the packaged files', () 
   assert.equal(study.cities.pfoaOrPfosOver4, 50);
   assert.equal(study.cities.withLcr, 145);
   assert.equal(study.cities.leadOver15, 1);
-  assert.equal(study.lcr.zipMappedCwsCount, 5489);
-  assert.equal(study.lcr.zipMappedCwsOver15, 567);
+  assert.equal(study.lcr.zipMappedCwsCount, 5490);
+  assert.equal(study.lcr.zipMappedCwsOver15, 568);
   assert.equal(study.lcr.excludedImplausible, 7);
   assert.equal(study.massachusetts.ucmr5Sampled, 263);
   assert.equal(study.massachusetts.ucmr5OverMcl, 106);

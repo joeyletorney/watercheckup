@@ -35,11 +35,12 @@
  * 2. `zip-lookup.json` assigned a neighboring town’s municipal system
  *    (or a non-community row such as a restaurant) instead.
  *
- * Not flagged (same data, different failure or a genuine service area):
- * - 02346 Middleborough → Taunton (largest-pop neighbor; Middleborough
- *   *has* MA4182000).
- * - 02766 Norton / 02767 Raynham → Taunton (those towns have their own
- *   CWS; the map picked the larger neighbor).
+ * Not flagged here (neighbor remap of a town that *has* a CWS belongs in
+ * `ZIP_SUPPLIER_OVERRIDES`, not this well-only list):
+ * - 02346 Middleborough → Taunton: remapped to MA4182000 in zip-supplier.
+ * - 02766 Norton → Taunton: remapped to MA4218000 in zip-supplier.
+ * - 02767 Raynham → Taunton (Raynham Center MA4245000 and North Raynham
+ *   MA4245002 both exist — not a single clear remap).
  * - 02347 Lakeville → Taunton (no Lakeville municipal CWS, but parts of
  *   Lakeville are served by Taunton — not reliable as “wells only”).
  * - 02717 East Freetown → New Bedford (Freetown has a water commission

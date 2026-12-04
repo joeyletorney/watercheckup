@@ -2,10 +2,50 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { lookupWaterReport } from '../lib/server-water-report';
 import {
+  cachedBodyMatchesSupplierOverride,
   getZipSupplier,
   isLookupableZip,
+  packagedZipSupplier,
   pickLocalCommunitySystem,
+  ZIP_SUPPLIER_OVERRIDES,
 } from '../lib/zip-supplier';
+
+test('02346 Middleborough uses MA4182000 instead of packaged Taunton', () => {
+  const packaged = packagedZipSupplier('02346');
+  assert.equal(packaged?.p, 'MA4293000');
+  assert.match(packaged?.n || '', /TAUNTON/i);
+
+  const row = getZipSupplier('02346');
+  assert.ok(row);
+  assert.equal(row.p, 'MA4182000');
+  assert.equal(row.n, 'MIDDLEBOROUGH WATER SUPPLY');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['02346']?.p, 'MA4182000');
+  assert.equal(cachedBodyMatchesSupplierOverride('02346', { pwsid: 'MA4293000' }), false);
+  assert.equal(cachedBodyMatchesSupplierOverride('02346', { pwsid: 'MA4182000' }), true);
+});
+
+test('02766 Norton uses MA4218000 instead of packaged Taunton', () => {
+  const packaged = packagedZipSupplier('02766');
+  assert.equal(packaged?.p, 'MA4293000');
+  const row = getZipSupplier('02766');
+  assert.ok(row);
+  assert.equal(row.p, 'MA4218000');
+  assert.match(row.n, /NORTON WATER DEPARTMENT/i);
+  assert.equal(cachedBodyMatchesSupplierOverride('02766', { pwsid: 'MA4293000' }), false);
+});
+
+test('ambiguous SE MA neighbor maps are not remapped', () => {
+  assert.equal(getZipSupplier('02347')?.p, 'MA4293000', 'Lakeville stays on Taunton (mixed service)');
+  assert.equal(getZipSupplier('02767')?.p, 'MA4293000', 'Raynham has two local districts');
+  assert.equal(getZipSupplier('02717')?.p, 'MA4201000', 'East Freetown stays on New Bedford');
+  assert.equal(getZipSupplier('02324')?.p, 'MA4042000');
+  assert.equal(getZipSupplier('02338')?.p, 'MA4118000');
+  assert.equal(getZipSupplier('02341')?.p, 'MA4123000');
+  assert.equal(getZipSupplier('02364')?.p, 'MA4145000');
+  assert.equal(getZipSupplier('02571')?.p, 'MA4310000');
+  assert.equal(getZipSupplier('02738')?.p, 'MA4169000');
+  assert.equal(getZipSupplier('02702')?.p, 'MA4102035');
+});
 
 test('90210 prefers Beverly Hills over Los Angeles city water', () => {
   const row = getZipSupplier('90210');
@@ -42,6 +82,40 @@ test('invalid ZIP 00000 returns 404 instead of a garbage report', async () => {
     assert.equal(response.status, 404);
     assert.match(String(data.error || ''), /not a valid|no public water system/i);
     assert.equal(called, false);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('02346 lookup uses Middleborough Water Supply, not Taunton', async () => {
+  const original = globalThis.fetch;
+  (globalThis as typeof globalThis & { __wcEpaCircuit?: unknown }).__wcEpaCircuit = { fails: 0, openUntil: 0 };
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.includes('WATER_SYSTEM')) {
+      assert.match(url, /MA4182000/);
+      assert.doesNotMatch(url, /MA4293000/);
+      return new Response(JSON.stringify([{
+        pwsid: 'MA4182000',
+        pws_name: 'MIDDLEBOROUGH WATER SUPPLY',
+        city_name: 'MIDDLEBOROUGH',
+        state_code: 'MA',
+        population_served_count: '15350',
+        primary_source_code: 'GW',
+        pws_type_code: 'CWS',
+      }]), { headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+  };
+  try {
+    const response = await lookupWaterReport('02346', true);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.pwsid, 'MA4182000');
+    assert.match(String(data.systemName), /MIDDLEBOROUGH/i);
+    assert.match(String(data.city), /Middleborough/i);
+    assert.doesNotMatch(String(data.city), /Taunton/i);
+    assert.equal(data.privateWellArea, undefined);
   } finally {
     globalThis.fetch = original;
   }
