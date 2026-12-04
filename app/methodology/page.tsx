@@ -137,7 +137,7 @@ export default function MethodologyPage() {
         <p>
           When editorial copy is wrong, we fix it and log it on the{' '}
           <Link prefetch href="/corrections">Corrections &amp; Update Log</Link>. Email{' '}
-          <a href="mailto:joe@letorney.com?subject=WaterCheckup%20correction">joe@letorney.com</a> to report an error.
+          <a href="mailto:hello@watercheckup.com?subject=WaterCheckup%20correction">hello@watercheckup.com</a> to report an error.
           That page also explains how utility, UCMR5, lead, and CCR data are refreshed.
         </p>
 

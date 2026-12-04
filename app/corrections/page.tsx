@@ -9,12 +9,12 @@ export const metadata: Metadata = {
     absolute: 'Corrections & Update Log — WaterCheckup',
   },
   description:
-    'How WaterCheckup refreshes EPA utility, UCMR5, lead, and CCR data, plus a public log of corrections. Email joe@letorney.com to report an error.',
+    `How WaterCheckup refreshes EPA utility, UCMR5, lead, and CCR data, plus a public log of corrections. Email ${CORRECTIONS_CONTACT_EMAIL} to report an error.`,
   alternates: { canonical: 'https://watercheckup.com/corrections' },
   openGraph: {
     title: 'Corrections & Update Log',
     description:
-      'How WaterCheckup data is refreshed, and a public list of corrections. Report an error to joe@letorney.com.',
+      `How WaterCheckup data is refreshed, and a public list of corrections. Report an error to ${CORRECTIONS_CONTACT_EMAIL}.`,
   },
 };
 
@@ -93,12 +93,7 @@ export default function CorrectionsPage() {
           <a href={mailto} style={{ color: '#67e8f9', fontWeight: 800 }}>
             {CORRECTIONS_CONTACT_EMAIL}
           </a>{' '}
-          with the page URL, what looks wrong, and a source if you have one. We use the same address as
-          the{' '}
-          <Link prefetch href="/contact" style={{ color: '#67e8f9', fontWeight: 700 }}>
-            contact
-          </Link>{' '}
-          page. No account or form required.
+          with the page URL, what looks wrong, and a source if you have one. No account or form required.
         </p>
 
         <h2 style={h2}>Update log</h2>

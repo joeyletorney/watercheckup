@@ -78,14 +78,14 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
     title: 'Top-Rated Lead Filters (NSF 53) — Best Affordable Picks 2026',
     excerpt:
       'Top-rated NSF 53 lead and PFAS water filters — affordable 2026 picks, certified comparison, and buy links. G3P600 is the under-sink top pick.',
-    verdict: 'Top-rated under-sink RO pick: Waterdrop G3P600 (NSF/ANSI 42, 58, and 372 per the manufacturer). Affordable NSF 53 lead-only starting points are ZeroWater 10-cup and Brita Elite OB06. Check current prices. RO is not required for every lead concern.',
+    verdict: 'Top-rated under-sink RO pick: Waterdrop G3P600 (IAPMO NSF/ANSI 53 for PFOA/PFOS; NSF/ANSI 58 for reverse osmosis). Affordable NSF 53 lead-only starting points are ZeroWater 10-cup and Brita Elite OB06. Check current prices. RO is not required for every lead concern.',
     choices: [{
       merchant: { href: WATERDROP_G3P600_URL, label: 'Check price at Waterdrop →', brand: 'Waterdrop', sponsored: true },
       costSummary: 'Check current price; catalog filter allowance about $150/year.',
       option: 'Waterdrop G3P600 under-sink RO',
       fit: 'Top-rated NSF/ANSI 58 reverse osmosis pick for a dedicated drinking tap.',
       constraint: 'Needs under-sink space, a drain connection, and an outlet for the tankless pump. Get landlord approval for plumbing changes.',
-      evidence: 'NSF/ANSI 42, 58, and 372 per the manufacturer on the current G3P600 page used in this catalog. Confirm the live model’s lead and PFAS claims in a certification directory before buying.',
+      evidence: 'IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis including lead (WC-13976). NSF/ANSI 42 (WC-14301) covers chlorine. Confirm the live model in a certification directory before buying.',
       source: WATERDROP_G3P600_URL,
       cost: 'Check current unit price. Catalog filter allowance about $150/year as used on WaterCheckup. Check the live Waterdrop and Amazon listings.',
     }, pitcher, aqua, {
@@ -132,7 +132,7 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
       option: 'Kind Water Systems E-3000 (carbon + salt-free scale conditioner)',
       fit: 'Compare when you want whole-house carbon for chlorine taste plus scale conditioning — not hardness removal.',
       constraint: 'Salt-free conditioning reduces scale buildup but does NOT remove hardness and is not a softener. NSF-certified components; not an NSF certified system. WQA lists E-1000/E-2000/E-3000 to NSF/ANSI/CAN 61 (materials safety, not contaminant reduction).',
-      evidence: 'Kind Water describes the E-3000 as a carbon filter plus salt-free scale conditioner. The WQA directory lists E-1000, E-2000, and E-3000 to NSF/ANSI/CAN 61, NSF/ANSI 372, and CSA B483.1 — materials and structure, not certified contaminant reduction.',
+      evidence: 'Kind Water describes the E-3000 as a carbon filter plus salt-free scale conditioner. The WQA directory lists E-1000, E-2000, and E-3000 to NSF/ANSI/CAN 61 (materials safety, not contaminant reduction). This is not an NSF certified system.',
       source: 'https://kindwater.com/collections/city-water-whole-house-systems',
       cost: 'Check current replacement-media and service intervals on the live listing. No product dollar prices are quoted here.',
       merchant: { href: KIND_WATER_E3000_URL, label: 'Check price at Kind Water →', brand: 'Kind Water Systems', sponsored: true },
@@ -177,10 +177,10 @@ export function commercialPost(slug: string, date: string, badge: string, badgeC
       { q: 'Does a lead-reduction claim also prove PFAS reduction?', a: 'No. Check the named PFAS compounds and the exact cartridge’s current performance evidence separately.' },
       { q: 'Did WaterCheckup test these pitchers?', a: 'No hands-on or laboratory testing is claimed. This comparison reviews linked official documents, distinguishes certification from additional testing, and states its cost assumptions.' },
     ] : slug === 'best-water-filter-for-lead-removal' ? [
-      { q: 'What is the best water filter for lead removal?', a: 'The current top pick on this page is Waterdrop G3P600 under-sink reverse osmosis when you want NSF/ANSI 58 for PFAS and dissolved contaminants (NSF/ANSI 42 and 372 per the manufacturer). Budget lead-only options include ZeroWater 10-cup (NSF 42/53) and Brita Elite OB06 in a compatible pitcher. Match the exact model and cartridge in a certification directory.' },
+      { q: 'What is the best water filter for lead removal?', a: 'The current top pick on this page is Waterdrop G3P600 under-sink reverse osmosis when you want IAPMO-listed PFOA/PFOS reduction (NSF/ANSI 53, WC-14805) plus NSF/ANSI 58 reverse osmosis including lead (WC-13976). Budget lead-only options include ZeroWater 10-cup (IAPMO NSF/ANSI 53 for lead) and Brita Elite OB06 in a compatible pitcher. Match the exact model and cartridge in a certification directory.' },
       { q: 'What is the best affordable lead water filter?', a: 'The lowest-cost pitcher here is ZeroWater’s 10-cup with NSF/ANSI 42 and 53 listings for lead. Check current price. Brita Elite’s yearly filter allowance is $65.98 at one gallon per day on Brita’s published pack prices. Cheap fridge filters are not assumed to be NSF 53 for lead.' },
-      { q: 'What is the best water filter certified to remove lead and PFAS?', a: 'Look for NSF/ANSI 53 (or IAPMO equivalent) for lead plus NSF/ANSI 58 reverse osmosis for PFAS. Waterdrop G3P600 is NSF/ANSI 42, 58, and 372 per the manufacturer; AquaTru Classic is the current countertop RO pick with NSF 53/58 listings. NSF/ANSI 372 is a materials lead-content mark, not lead or PFAS removal.' },
-      { q: 'What is the best water filter for lead and chlorine?', a: 'Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. AquaTru Classic, Frizzlife SK99-NEW, Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name both 42 and 53 cover that pair. G3P600 is NSF/ANSI 42, 58, and 372 per the manufacturer. A 42-only fridge filter is not a lead filter.' },
+      { q: 'What is the best water filter certified to remove lead and PFAS?', a: 'Look for NSF/ANSI 53 (or IAPMO equivalent) for lead plus a listed PFOA/PFOS claim under NSF/ANSI 53 or 58. Waterdrop G3P600 has IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). AquaTru Classic is the current countertop RO pick with NSF 53/58 listings. NSF/ANSI 372 is a materials lead-content mark, not lead or PFAS removal.' },
+      { q: 'What is the best water filter for lead and chlorine?', a: 'Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. AquaTru Classic, Frizzlife SK99-NEW, Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name both 42 and 53 cover that pair. G3P600 is IAPMO R&T NSF/ANSI 42 for chlorine and NSF/ANSI 58 for lead. A 42-only fridge filter is not a lead filter.' },
       { q: 'Did WaterCheckup test these systems?', a: 'No hands-on or laboratory testing is claimed here. This comparison uses NSF/IAPMO/WQA-style listings or the manufacturer’s current sheet as cited, plus catalog prices.' },
     ] : [
       { q: 'Did WaterCheckup test these systems?', a: 'No hands-on or laboratory testing is claimed here. This comparison uses the linked official documents and explicitly stated cost assumptions.' },

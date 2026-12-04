@@ -11,7 +11,7 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet. IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976), 600 GPD. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
@@ -50,7 +50,7 @@ const TOP_3_PFAS = [
     brand: 'Waterdrop',
     price: 'Check current price',
     reason:
-      'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD, removes 99%+ PFAS including PFOA, PFOS, and emerging PFAS variants. Smart TDS display.',
+      'Tankless RO, 600 GPD. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976).',
     link: WATERDROP,
     amazon: '',
     badge: 'UNDER-COUNTER',
@@ -63,7 +63,7 @@ const PFAS_FILTER_FAQ = [
   },
   {
     q: 'Do Brita or PUR filters remove PFAS?',
-    a: 'Standard Brita and PUR pitcher filters are not certified to remove PFAS. You need a filter specifically certified for PFAS reduction such as the Clearly Filtered pitcher or a reverse osmosis system.',
+    a: 'Many basic Brita and PUR pitcher filters aren’t certified for PFAS, so check the listing for the exact cartridge. Some pitcher cartridges carry NSF/ANSI 53 PFOA/PFOS certification. Reverse osmosis with a listed PFOA/PFOS claim is the broader option.',
   },
   {
     q: 'What are PFAS and why are they dangerous?',
@@ -75,7 +75,7 @@ const PFAS_FILTER_FAQ = [
   },
   {
     q: 'Is reverse osmosis the best way to remove PFAS?',
-    a: 'Yes. Reverse osmosis is considered the gold standard for PFAS removal, capable of removing 99%+ of PFAS compounds including PFOA and PFOS. Activated carbon filters certified for PFAS can also be effective but vary by brand and certification.',
+    a: 'RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) are the most consistent option. NSF/ANSI 58 alone does not certify PFAS reduction. Some carbon pitchers carry NSF/ANSI 53 PFOA/PFOS — check the listing.',
   },
 ] as const;
 
@@ -586,16 +586,16 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
   'what-water-filter-removes-pfas': {
     title: 'Does Reverse Osmosis Remove PFAS? What Filter Actually Works',
-    excerpt: 'Does reverse osmosis remove PFAS? Yes — NSF/ANSI 58 RO is the proven drinking-water treatment. Most pitcher filters only claim chlorine.',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (NSF/ANSI 53 or 58) reduce PFAS. Check the listing.',
     seo: {
       title: 'What Water Filter Removes PFAS? RO vs Pitchers',
       description:
-        'Yes — NSF/ANSI 58 reverse osmosis reduces PFAS. Most standard pitchers only claim chlorine. Compare RO vs pitchers and check a free ZIP report.',
+        'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
       canonical: 'https://watercheckup.com/blog/what-water-filter-removes-pfas',
       openGraph: {
         title: 'What Water Filter Removes PFAS? RO vs Pitchers',
         description:
-          'Yes — NSF/ANSI 58 reverse osmosis reduces PFAS. Most standard pitchers only claim chlorine. Compare RO vs pitchers and check a free ZIP report.',
+          'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
       },
     },
     ...blogPostDateFields('what-water-filter-removes-pfas', '2026-04-22'),
@@ -606,7 +606,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     faq: [...PFAS_FILTER_FAQ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Does reverse osmosis remove PFAS? Yes — NSF/ANSI 58 reverse osmosis is the proven drinking-water treatment. Most pitcher filters only claim chlorine and do not have a PFAS reduction listing. This guide names which filter types actually work, and which ones don\'t.'
+        'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) reduce PFAS. Many basic pitchers aren’t certified for PFAS, so check the listing. This guide names which filter types actually work, and which ones don\'t.'
       ),
 
       React.createElement('p', { style: pStyle },
@@ -665,7 +665,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, '🥇 Under-Counter — Waterdrop G3P600'),
       React.createElement('p', { style: pStyle },
-        'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD, removes 99%+ PFAS including PFOA, PFOS, and emerging PFAS variants. Smart TDS display so you always know your water quality.'
+        'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart TDS display so you always know your water quality.'
       ),
       React.createElement('p', { style: { ...pStyle, marginBottom: 56 } },
         '👉 ',
@@ -686,7 +686,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Filters That Do NOT Remove PFAS'),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#ef4444' } }, '⚠ These filters do NOT reliably remove PFAS: '),
-        'Standard Brita (non-Longlast+), standard PUR, most refrigerator filters, boiling, UV filters, water softeners, and sediment filters. If PFAS is your primary concern, none of these provide meaningful protection.'
+        'Many basic pitcher, fridge, UV, softener, and sediment filters aren’t certified for PFAS — check the listing. Boiling, UV, softeners, and sediment filters do not remove PFAS.'
       ),
       React.createElement('p', { style: pStyle },
         'Boiling is particularly important to address: ',

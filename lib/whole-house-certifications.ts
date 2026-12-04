@@ -42,7 +42,7 @@ export const WHATS_CERTIFIED_FRIZZLIFE_JG40 =
   'Manufacturer-tested, not certified. This is a reusable sediment screen. No NSF/WQA/IAPMO contaminant-reduction listing; it does not remove chlorine, PFAS, or dissolved contaminants.';
 
 export const WHATS_CERTIFIED_KIND_E3000 =
-  'NSF-certified components. The WQA directory lists E-1000, E-2000, and E-3000 to NSF/ANSI/CAN 61 (materials safety, not contaminant reduction), plus NSF/ANSI 372 and CSA B483.1. This is not an NSF certified system.';
+  'NSF-certified components. The WQA directory lists E-1000, E-2000, and E-3000 to NSF/ANSI/CAN 61 (materials safety, not contaminant reduction). This is not an NSF certified system.';
 
 export const KIND_WATER_E3000_BLURB =
   'The Kind Water Systems E-3000 is a whole-house carbon filter plus a salt-free scale conditioner. Salt-free conditioning reduces scale buildup but does NOT remove hardness and is not a softener.';

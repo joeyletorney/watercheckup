@@ -131,12 +131,12 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/blog/what-water-filter-removes-pfas': {
     title: 'What Water Filter Removes PFAS? RO vs Pitchers',
     description:
-      'Yes — NSF/ANSI 58 reverse osmosis reduces PFAS. Most standard pitchers only claim chlorine. Compare RO vs pitchers and check a free ZIP report.',
+      'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
   },
   '/blog/best-ro-system-for-pfas-removal': {
-    title: 'Does Reverse Osmosis Remove PFAS? Yes — NSF 58',
+    title: 'Does Reverse Osmosis Remove PFAS? Yes — If Listed',
     description:
-      'Yes. NSF/ANSI 58 reverse osmosis reduces PFAS. Compare certified RO systems, skip pitchers that only claim chlorine, and check a free ZIP report.',
+      'Yes. RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
   },
   '/blog/is-new-york-city-tap-water-safe-2026': {
     title: 'Is NYC Tap Water Safe in 2026? Lead, PFAS & What to Know',

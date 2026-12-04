@@ -98,7 +98,7 @@ export const TOP_LEAD: TopPickRow[] = [
     brand: 'Waterdrop',
     price: 'Check current price',
     reason:
-      'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Removes 99%+ lead and PFAS; smart faucet TDS display.',
+      'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis including lead (WC-13976). Smart faucet TDS display.',
     link: WATERDROP_RO,
     amazon: '',
     badge: 'UNDER-SINK RO',
@@ -182,7 +182,7 @@ export const TOP_PFAS: TopPickRow[] = [
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
     price: 'Check current price',
-    reason: 'Tankless under-sink RO — NSF 58. Removes 99%+ PFAS, lead, and arsenic; smart TDS faucet.',
+    reason: 'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart TDS faucet.',
     link: WATERDROP_RO,
     amazon: '',
     badge: 'UNDER-SINK RO',
@@ -653,7 +653,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       brand: 'Waterdrop',
       price: 'Check current price',
       reason:
-        'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
+        'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
       link: WATERDROP_RO,
       amazon: '',
       badge: 'BEST OVERALL',
