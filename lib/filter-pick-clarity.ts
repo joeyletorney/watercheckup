@@ -198,21 +198,52 @@ export function qualitativeBadgesForProduct(
   return badges;
 }
 
+function existingBadgeLabel<T>(item: T, getter?: (item: T) => string | undefined): string | undefined {
+  if (getter) return getter(item);
+  if (item && typeof item === 'object' && 'badge' in item) {
+    const value = (item as { badge?: unknown }).badge;
+    return typeof value === 'string' ? value : undefined;
+  }
+  return undefined;
+}
+
+/** Map an existing card label onto a qualitative slot so lists cannot mint a second winner. */
+export function qualitativeSlotFromLabel(label?: string): QualitativeBadge | undefined {
+  if (!label?.trim()) return undefined;
+  const n = label.trim().toLowerCase().replace(/\s+/g, ' ');
+  const exact = QUALITATIVE_PRIORITY.find((b) => b.toLowerCase() === n);
+  if (exact) return exact;
+  if (/^best budget(\s+pick)?$/.test(n) || n === 'budget pick') return QUALITATIVE_BADGES.budget;
+  return undefined;
+}
+
 /** One unique qualitative badge per pick, highest-priority first, catalog-backed only. */
 export function assignQualitativeBadges<T>(
   items: readonly T[],
   opts: {
     name: (item: T) => string;
     flags?: FlaggedConcerns;
+    existingBadge?: (item: T) => string | undefined;
   },
 ): Array<T & { qualitativeBadge?: QualitativeBadge }> {
   const used = new Set<QualitativeBadge>();
   return items.map((item) => {
+    const existing = existingBadgeLabel(item, opts.existingBadge);
+    const existingSlot = qualitativeSlotFromLabel(existing);
+    let keptExisting = existing;
+    if (existingSlot) {
+      if (used.has(existingSlot)) keptExisting = undefined;
+      else used.add(existingSlot);
+    }
     const product = catalogForName(opts.name(item));
     const eligible = qualitativeBadgesForProduct(product, opts.flags);
-    const badge = QUALITATIVE_PRIORITY.find((b) => eligible.includes(b) && !used.has(b));
-    if (badge) used.add(badge);
-    return { ...item, qualitativeBadge: badge };
+    const qualitative = QUALITATIVE_PRIORITY.find((b) => eligible.includes(b) && !used.has(b));
+    if (qualitative) used.add(qualitative);
+    const next = { ...item, qualitativeBadge: qualitative } as T & { qualitativeBadge?: QualitativeBadge; badge?: string };
+    if (keptExisting !== existing && item && typeof item === 'object' && 'badge' in item) {
+      next.badge = keptExisting;
+    }
+    return next;
   });
 }
 
