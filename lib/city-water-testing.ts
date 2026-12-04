@@ -79,7 +79,7 @@ export const GAITHERSBURG_TESTING_SOURCES = {
   mdeLabs: { href: MDE_CERTIFIED_LABS_PAGE_URL, label: 'Maryland certified drinking-water lab list (MDE)', external: true },
   mdeLabsPdf: { href: MDE_CERTIFIED_LABS_PDF_URL, label: 'MDE certified lab PDF', external: true },
   readCcr: { href: '/blog/how-to-read-your-consumer-confidence-report', label: 'How to read a Consumer Confidence Report' },
-  tapTest: { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'How to test tap water (mail-in labs)' },
+  tapTest: { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
   ccrFinder: { href: '/epa/ccr-finder', label: 'EPA CCR finder' },
   mdhFees: { href: MDH_WELL_WATER_FEES_URL, label: 'Maryland Department of Health well-water lab fees', external: true },
   umdTesting: { href: UMD_EXTENSION_WATER_TESTING_URL, label: 'University of Maryland Extension: water testing', external: true },

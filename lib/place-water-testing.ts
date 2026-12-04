@@ -63,7 +63,7 @@ export const PLACE_TESTING_GUIDES: Record<string, PlaceTestingGuide> = {
       zipLink(MD_TESTING_ZIP_REPORTS.baltimore, 'Baltimore ZIP report (21201)'),
       { href: S.baltimoreCcr.href, label: 'Baltimore DPW water quality report' },
       { href: S.mdeLabs.href, label: 'Maryland certified lab list' },
-      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
       { href: '/lead', label: 'Lead in water guide' },
       { href: '/blog/best-water-filter-for-lead-removal', label: 'Best lead filters' },
       { href: '/quiz', label: 'Find a Baltimore filter' },
@@ -138,7 +138,7 @@ export const PLACE_TESTING_GUIDES: Record<string, PlaceTestingGuide> = {
       { href: S.wsscCcr.href, label: 'WSSC water quality report' },
       { href: S.mdeLabs.href, label: 'Maryland certified lab list (MDE)' },
       { href: S.montgomeryDps.href, label: 'Montgomery County well & septic (DPS)' },
-      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
       { href: '/well', label: 'Private well testing guide' },
       { href: '/lead', label: 'Lead in tap water' },
       { href: '/pfas', label: 'PFAS in tap water' },
@@ -191,7 +191,8 @@ export const PLACE_TESTING_GUIDES: Record<string, PlaceTestingGuide> = {
       { href: S.mdeLabs.href, label: 'Maryland certified lab list' },
       { href: '/utilities/md/maryland-city-anne-arundel-co', label: 'Anne Arundel County (Maryland City) report' },
       { href: '/well', label: 'Private well testing guide' },
-      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
+      { href: '/blog/water-testing-annapolis-anne-arundel-chestertown-md', label: 'Annapolis, Anne Arundel & Chestertown testing guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
     ],
     faqs: [
       {
@@ -251,6 +252,8 @@ export const PLACE_TESTING_GUIDES: Record<string, PlaceTestingGuide> = {
       { href: S.mdeLabs.href, label: 'Maryland certified lab list' },
       { href: '/utilities/md/annapolis', label: 'Annapolis water testing' },
       { href: '/well', label: 'Private well testing guide' },
+      { href: '/blog/water-testing-annapolis-anne-arundel-chestertown-md', label: 'Annapolis, Anne Arundel & Chestertown testing guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
       { href: '/', label: 'Check another ZIP' },
     ],
     faqs: [
@@ -310,7 +313,8 @@ export const PLACE_TESTING_GUIDES: Record<string, PlaceTestingGuide> = {
       { href: S.chestertownCcr.href, label: 'Chestertown 2025 CCR' },
       { href: S.mdeLabs.href, label: 'Maryland certified lab list' },
       { href: '/well', label: 'Private well testing guide' },
-      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
+      { href: '/blog/water-testing-annapolis-anne-arundel-chestertown-md', label: 'Annapolis, Anne Arundel & Chestertown testing guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
       { href: '/', label: 'Check another ZIP' },
     ],
     faqs: [

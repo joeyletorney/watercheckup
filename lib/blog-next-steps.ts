@@ -58,6 +58,16 @@ export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
       { href: 'https://www.epa.gov/dwlabcert', label: 'Find a certified laboratory', detail: 'Use EPA’s laboratory-certification resources for your state.', step: 'certified_laboratory' },
     ],
   };
+  if (slug === 'water-testing-annapolis-anne-arundel-chestertown-md') return {
+    title: 'Open the report for the utility that serves your address',
+    description: 'Annapolis, Anne Arundel County, and Chestertown are different supplies. Confirm the PWSID, then use an MDE-certified lab for a kitchen-tap result.',
+    links: [
+      { href: '/utilities/md/annapolis', label: 'Annapolis city water report', detail: 'City of Annapolis municipal wells and CCR contacts.', step: 'annapolis_utility' },
+      { href: '/utilities/md/maryland-city-anne-arundel-co', label: 'Anne Arundel County / Maryland City', detail: 'County and community-system snapshot — confirm your supplier.', step: 'anne_arundel_utility' },
+      { href: '/utilities/md/town-of-chestertown', label: 'Chestertown town water report', detail: 'Town CCR and 410-778-0500 lead-testing contact.', step: 'chestertown_utility' },
+      { href: TESTING, label: 'Water testing near me', detail: 'State-certified labs vs mail-in kits, including Tap Score.', step: 'testing_guide' },
+    ],
+  };
   return {
     title: 'Turn this information into a next step', description: 'Check the source and date of the information, then decide whether you need a household test or a treatment comparison. A supplier record does not measure your own tap.',
     links: [

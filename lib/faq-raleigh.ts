@@ -3,7 +3,7 @@ export const raleighFAQs = [
   {
     question: "Is Raleigh, NC tap water safe to drink?",
     answer:
-      "Yes. Raleigh Water consistently reports compliance with all state and federal drinking water standards, and its treatment plants have earned the NC Division of Water Resources' Area Wide Optimization Award, including a 'Gold Star' honor for 10+ consecutive years of exceeding standards. Raleigh's water even placed third in an international 'Best of the Best' water taste competition.",
+      "Raleigh Water treats Falls Lake and Lake Benson water and publishes a Consumer Confidence Report. This site’s UCMR5 snapshot for City of Raleigh (NC0392010) lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits. That peak is not a current tap reading and is not labeled a violation here; systems have until 2029 to meet the 2024 PFAS MCLs. Home plumbing can still add lead. This page is not a test of your tap.",
   },
   {
     question: "Where does Raleigh get its drinking water?",
@@ -18,7 +18,7 @@ export const raleighFAQs = [
   {
     question: "Does Raleigh have PFAS in its water?",
     answer:
-      "Raleigh's water quality has been analyzed for PFAS along with other contaminants like disinfection byproducts (DBPs) and chromium-6, some of which have been found in independent testing even though the water remains in compliance with current federal legal limits — a distinction worth understanding rather than ignoring.",
+      "Yes. EPA UCMR5 for City of Raleigh (NC0392010) lists historical peaks of PFBA 9.0 ppt, PFOS 5.6 ppt, PFPeA 4.3 ppt, PFHxA 4.2 ppt, and PFBS 3.3 ppt. PFOS 5.6 ppt is a monitoring result above one of EPA’s 2024 PFAS limits (4 ppt). Those peaks are not current tap readings. NSF/ANSI 58 reverse osmosis with a listed PFOA/PFOS claim is the residential option if you want reduction at the tap.",
   },
   {
     question: "Does Raleigh have hard or soft water?",

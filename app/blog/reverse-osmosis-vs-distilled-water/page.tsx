@@ -10,14 +10,14 @@ const topPicks = resolveBlogTopPicks(SLUG);
 const topPicksSubtitle = getTopPicksSubtitle(SLUG, topPicks);
 
 export const metadata: Metadata = {
-  title: 'RO vs Distilled Water: Which Should You Drink? (2026)',
+  title: 'Distilled vs RO Water: Which Should You Drink? (2026)',
   description:
-    'Both remove contaminants, but they work differently and suit different needs. Here\'s a straight comparison to help you decide.',
+    'Distilled vs reverse osmosis: RO for daily drinking; distillers for small-batch low TDS. NSF/ANSI 58 is a reduction standard — confirm listed claims.',
   alternates: { canonical: 'https://watercheckup.com/blog/reverse-osmosis-vs-distilled-water' },
   openGraph: {
-    title: 'RO vs Distilled Water: Which Should You Drink? (2026)',
+    title: 'Distilled vs RO Water: Which Should You Drink? (2026)',
     description:
-      'Both remove contaminants, but they work differently and suit different needs. Here\'s a straight comparison to help you decide.',
+      'Distilled vs reverse osmosis: RO for daily drinking; distillers for small-batch low TDS. NSF/ANSI 58 is a reduction standard — confirm listed claims.',
     type: 'article',
     publishedTime: '2026-05-18',
     modifiedTime: '2026-10-01',
@@ -31,7 +31,7 @@ const COMPARE_ROWS = [
   { label: 'Daily output', ro: '20–800+ GPD (under-sink systems)', distilled: '1–8 gallons/day (countertop units)' },
   { label: 'Energy use', ro: 'Low — uses water pressure + small pump', distilled: 'High — continuous electricity to boil water' },
   { label: 'Wastewater', ro: 'Yes — concentrate/brine line (normal)', distilled: 'Minimal — mostly evaporation residue' },
-  { label: 'PFAS / lead / nitrate', ro: 'Strong reduction when NSF 58 certified', distilled: 'Strong for non-volatiles; check VOC handling' },
+  { label: 'PFAS / lead / nitrate', ro: 'NSF/ANSI 58 is a reduction standard; PFOA/PFOS and lead are separately listed claims', distilled: 'Strong for non-volatiles; check VOC handling — not an NSF 58 listing' },
   { label: 'Taste', ro: 'Clean; often remineralized for flavor', distilled: 'Very “flat” until minerals added back' },
   { label: 'Best for', ro: 'Family drinking & cooking at the kitchen sink', distilled: 'Ultra-low-TDS needs, CPAP, appliances, batch use' },
   { label: 'Home install', ro: 'Under-sink or countertop RO — common', distilled: 'Countertop distiller — rare whole-home' },
@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: 'Which is safer to drink — RO or distilled?',
-    a: 'Both are safe when equipment is maintained and feed water is microbiologically sound. Neither replaces a boil-water advisory. For health-related contaminants like lead, PFAS, and nitrate, a certified NSF 58 RO system is the standard home solution. Distillers also perform well for dissolved salts and metals but are slower and use more energy.',
+    a: 'Both are safe when equipment is maintained and feed water is microbiologically sound. Neither replaces a boil-water advisory. For lead, nitrate, or PFAS at home, use an NSF/ANSI 58 reverse-osmosis system and confirm the exact listed claim (lead, nitrate, or PFOA/PFOS — those are separate listings). Distillers also perform well for dissolved salts and metals but are slower and use more energy.',
   },
   {
     q: 'Does distilled water leach minerals from your body?',
@@ -61,7 +61,7 @@ const FAQS = [
   },
   {
     q: 'Which removes PFAS better?',
-    a: 'Certified reverse osmosis (NSF 58 with PFAS claims, or NSF 401 on multi-stage units) is the mainstream answer for tap water at home. Distillers generally remove non-volatile PFAS well, but throughput is low. For a family drinking water daily, RO is almost always the better fit.',
+    a: 'A reverse-osmosis system with a listed PFOA/PFOS claim on NSF/ANSI 53 or 58 is the mainstream home answer. NSF/ANSI 401 is an emerging-contaminants reduction standard, not a blanket PFAS listing. Distillers generally remove non-volatile PFAS well, but throughput is low. For a family drinking water daily, RO is almost always the better fit.',
   },
 ] as const;
 
@@ -69,7 +69,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: 'Reverse Osmosis vs Distilled Water — Which is Better? (2026)',
+    headline: 'Distilled vs RO Water: Which Should You Drink? (2026)',
     description: metadata.description,
     datePublished: '2026-05-18',
     dateModified: '2026-10-01',
@@ -106,7 +106,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           PURITY GUIDE · 2026
         </div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 12px' }}>
-          Reverse Osmosis vs Distilled Water — Which is Better? (2026)
+          Distilled vs Reverse Osmosis Water — Which Should You Drink? (2026)
         </h1>
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px', lineHeight: 1.6 }}>
           RO and distilled water are both highly purified but work completely differently. Here is how each technology
@@ -130,7 +130,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           </div>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>
             <strong style={{ color: '#f1f5f9' }}>For most households, reverse osmosis wins.</strong> It delivers
-            near-distilled purity at the kitchen sink with enough flow for drinking and cooking. Current catalog options: Waterdrop G3P600, AquaTru Classic, and the CO-Z 4L distiller. Check current prices. The 2024 PFAS MCLs (compliance 2029) are a reason to prefer NSF 58 RO for family drinking water.{' '}
+            near-distilled purity at the kitchen sink with enough flow for drinking and cooking. Current catalog options: Waterdrop G3P600, AquaTru Classic, and the CO-Z 4L distiller. Check current prices. NSF/ANSI 58 is a reduction standard — confirm PFOA/PFOS or other listed claims on the model’s sheet. The 2024 PFAS MCLs (compliance 2029) are a reason to prefer a listed RO for family drinking water.{' '}
             <strong style={{ color: '#f1f5f9' }}>Choose distillation</strong> when you specifically need ultra-low-TDS
             water in smaller batches (CPAP, certain appliances, lab-style purity) and accept higher energy use and slower
             output.
@@ -174,9 +174,9 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
 
         <h2 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 14px' }}>How reverse osmosis works</h2>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 22px' }}>
-          RO forces tap water through a semi-permeable membrane under pressure. Dissolved contaminants — including many
-          ions, PFAS, lead, nitrate, and arsenic species on certified systems — are rejected and flushed to drain as
-          concentrate. Prefilters (sediment and carbon) protect the membrane and reduce chlorine that would damage it.
+          RO forces tap water through a semi-permeable membrane under pressure.           Dissolved contaminants listed on the model’s NSF/ANSI 58 performance data sheet — which may include
+          ions, lead, nitrate, and arsenic species — are rejected and flushed to drain as
+          concentrate. PFOA/PFOS reduction is a separately listed claim. Prefilters (sediment and carbon) protect the membrane and reduce chlorine that would damage it.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 22px' }}>
           <strong style={{ color: '#e2e8f0' }}>What RO is great at:</strong> Daily drinking and cooking water with
@@ -231,9 +231,9 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           <h3 style={{ fontSize: 17, fontWeight: 800, color: '#22d3ee', margin: '0 0 18px' }}>Choose reverse osmosis if…</h3>
           <ul style={{ margin: 0, paddingLeft: 20, color: '#cbd5e1', fontSize: 14, lineHeight: 1.85 }}>
             <li>You want high-purity drinking and cooking water every day</li>
-            <li>Your tap water has PFAS, lead, nitrate, arsenic, or high TDS you want reduced</li>
+            <li>Your tap water has PFAS, lead, nitrate, arsenic, or high TDS you want reduced — and the model lists that claim</li>
             <li>You need reasonable flow (tankless RO systems fill a glass in seconds)</li>
-            <li>You want NSF-certified performance claims you can look up</li>
+            <li>You want NSF/ANSI 58 reduction claims you can look up (plus any separate PFOA/PFOS listing)</li>
           </ul>
         </div>
 

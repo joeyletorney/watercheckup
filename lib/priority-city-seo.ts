@@ -12,7 +12,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'New York City tap water quality: PFOS in EPA monitoring, lead in pre-1986 buildings. Free 2026 NYC water report with grade and NSF filter picks.',
   },
   'san-antonio': {
-    title: 'San Antonio Water Quality: PFAS & Contamination 2026',
+    title: 'PFAS in San Antonio Water: Quality & Contamination',
     description:
       'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
@@ -22,9 +22,9 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   raleigh: {
-    title: 'Is Raleigh Tap Water Safe? 2026 EPA Water Quality Report',
+    title: 'Is Raleigh Tap Water Safe? 2026 PFAS Report',
     description:
-      'Free Raleigh water quality report — EPA violation history, PFAS data, lead risk, and NSF-certified filter recommendations from a 30-year water expert.',
+      "Is Raleigh tap water safe? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
   },
   'los-angeles': {
     title: 'Los Angeles Tap Water 2026 — Chromium-6, Hardness & Safety Grade',
@@ -216,7 +216,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
 /** H1 copy for priority city pages — matches the “is tap water safe?” SERP intent */
 export const PRIORITY_CITY_H1: Record<string, string> = {
   gaithersburg: 'Gaithersburg Water Quality & Testing: City vs Well',
-  'san-antonio': 'San Antonio Water Quality: Contamination, PFAS & Hardness',
+  'san-antonio': 'PFAS in San Antonio Water: Contamination & Hardness',
   raleigh: 'Is Raleigh Tap Water Safe?',
   houston: 'Is Houston Tap Water Safe?',
   baltimore: 'Baltimore Water Testing: Free & Certified Options',

@@ -298,7 +298,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     excerpt: 'Aquasana vs Waterdrop in 2026: G3P600 is the current under-sink RO buy. SmartFlow listings were unavailable. Honest comparison of flow, NSF claims, and who each filter fits.',
     seo: {
       title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
-      description: 'Aquasana vs Waterdrop in 2026: G3P600 is the current buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+      description: 'Aquasana vs Waterdrop in 2026: G3P600 is the current buy. SmartFlow listings were unavailable. Compare flow, NSF/ANSI 58 claims, and who each filter fits.',
       canonical: 'https://watercheckup.com/blog/waterdrop-g3p600-vs-aquasana-smartflow',
       openGraph: {
         title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
@@ -316,15 +316,15 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     faq: [
       { q: 'Is Waterdrop or Aquasana better in 2026?', a: 'For a new under-sink RO purchase, Waterdrop G3P600 is the current buy. Check current price. Aquasana SmartFlow listings were unavailable at our November 2026 check, so it is not a live shopping option here. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on 600 GPD tankless flow and a smart TDS faucet.' },
       { q: 'Is the Waterdrop G3P600 or Aquasana SmartFlow a better buy?', a: 'G3P600 is the current buy. Check current price. SmartFlow listings were unavailable at our November 2026 check. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on flow (600 GPD) and has a smart TDS faucet.' },
-      { q: 'Does the Aquasana SmartFlow remove PFAS?', a: 'Yes. The SmartFlow is NSF/ANSI 58 certified, which covers reverse osmosis performance including PFAS removal. It also holds NSF 401 certification for emerging contaminants — a certification the G3P600 does not have.' },
-      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'G3P600 is certified to NSF/ANSI 58 (plus 42 and 372 per the manufacturer). NSF 58 is the reverse-osmosis standard used for PFAS reduction claims on RO systems. Confirm the current performance data sheet for the exact model and replacement cartridges before buying.' },
+      { q: 'Does the Aquasana SmartFlow remove PFAS?', a: 'NSF/ANSI 58 is the reverse-osmosis reduction standard, not an automatic PFAS claim. PFOA/PFOS reduction is a separately listed claim on the performance data sheet. Historically SmartFlow also listed NSF/ANSI 401 (emerging contaminants) — that is not a blanket PFAS listing. Confirm the current sheet if you already own one.' },
+      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'G3P600 is listed to NSF/ANSI 42 and 58, plus NSF/ANSI 372 (materials-only) per the manufacturer. NSF/ANSI 58 is a reduction standard; PFOA/PFOS is a separately listed claim. Confirm the current performance data sheet for the exact model and replacement cartridges before buying.' },
       { q: 'What is the difference in flow rate between the G3P600 and SmartFlow?', a: 'The Waterdrop G3P600 produces 600 gallons per day — fast enough that you never wait for water. The Aquasana SmartFlow produces roughly 50 GPD, which is typical for non-tankless RO systems and is adequate for drinking and cooking but noticeably slower at the faucet.' },
-      { q: 'Which has better filter replacement costs?', a: 'Both run $130–170/year in filter replacement. The G3P600 uses Waterdrop\'s sealed cartridge system (no mess, no tools). The SmartFlow uses standard quick-connect filters. Long-term costs are similar. Check current price on replacement packs; catalog figures can change.' },
+      { q: 'Which has better filter replacement costs?', a: 'Check current replacement-pack prices on the live listings. The G3P600 uses Waterdrop\'s sealed cartridge system (no mess, no tools). The SmartFlow uses standard quick-connect filters. Catalog figures change; this page does not quote product dollar prices.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Verdict: '),
-        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is tankless at 600 GPD, NSF/ANSI 42, 58, 372 per the manufacturer, with a smart TDS faucet. Check current price. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check — treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
+        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is tankless at 600 GPD, NSF/ANSI 42 and 58 plus NSF/ANSI 372 (materials-only) per the manufacturer, with a smart TDS faucet. Confirm PFOA/PFOS on the current listing — NSF 58 is a reduction standard, not an automatic PFAS claim. Check current price. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check — treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
       ),
       React.createElement('p', { style: pStyle },
         'The Waterdrop G3P600 and Aquasana SmartFlow have been two of the most compared under-sink RO systems — but they target different buyers. The G3P600 remains the current buy. Check current price. SmartFlow retail listings were unavailable at our November 2026 check, so treat the sections below as a historical comparison if you already own one, not a current shopping list.'
@@ -345,11 +345,11 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
               ['Current availability (Nov 2026)', 'Current catalog pick — check price', 'Retail listings unavailable at our check'],
               ['Type', 'Tankless under-sink RO', 'Traditional under-sink RO'],
               ['Flow rate', '600 GPD (tankless)', '~50 GPD'],
-              ['Certifications cited here', 'NSF/ANSI 42, 58, 372 per the manufacturer', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401'],
-              ['PFAS', 'NSF 58 reverse osmosis', 'NSF 58 plus NSF 401 emerging contaminants'],
+              ['Certifications cited here', 'NSF/ANSI 42, 58; 372 materials-only per the manufacturer', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401 (historical listing)'],
+              ['PFOA/PFOS claim', 'Confirm on the current NSF 58 performance data sheet', 'Confirm on the current sheet; NSF 401 is not a PFAS listing'],
               ['TDS monitoring', 'Smart LED TDS faucet', 'No onboard TDS display'],
               ['Filter changes', 'Sealed cartridges; no tools', 'Quick-connect filters'],
-              ['Est. filter cost', 'About $130–170/year', 'About $130–170/year'],
+              ['Replacement filters', 'Check current pack price', 'Check current pack price'],
               ['Best for', 'New installs; speed and live TDS', 'Existing owners; broadest paper certifications'],
             ].map(([feature, waterdrop, aquasana]) =>
               React.createElement('tr', { key: feature },
@@ -365,18 +365,18 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'The Core Difference: Speed vs. Certifications'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Waterdrop G3P600: '),
-        '600 GPD tankless flow, NSF/ANSI 42, 58, 372 per the manufacturer, smart LED TDS faucet. Best if you want fast water and real-time quality monitoring.',
+        '600 GPD tankless flow, NSF/ANSI 42 and 58 plus NSF/ANSI 372 (materials-only) per the manufacturer, smart LED TDS faucet. Confirm PFOA/PFOS on the current listing. Best if you want fast water and real-time quality monitoring.',
         React.createElement('br', null), React.createElement('br', null),
         React.createElement('strong', { style: strongStyle }, 'Aquasana SmartFlow: '),
-        'WQA Gold Seal + NSF 42/53/58/401, ~50 GPD. Best if you want maximum third-party certification coverage at lower cost. The NSF 401 covers emerging contaminants the G3P600 isn\'t specifically tested for.',
+        'Historically WQA Gold Seal + NSF/ANSI 42/53/58/401, ~50 GPD. NSF/ANSI 401 is an emerging-contaminants reduction standard, not a PFAS listing. Confirm PFOA/PFOS on the current sheet if you already own one.',
       ),
 
-      React.createElement('h2', { style: h2Style }, 'Certifications — Aquasana Wins'),
+      React.createElement('h2', { style: h2Style }, 'Certifications — read the listed claims'),
       React.createElement('p', { style: pStyle },
-        'The SmartFlow holds WQA Gold Seal, NSF 42, NSF 53, NSF 58, and NSF 401 — the most certifications of any under-sink RO at its price. NSF 401 specifically covers emerging contaminants including certain microplastics and pharmaceuticals. The G3P600 holds NSF/ANSI 42, 58, and 372 per the manufacturer but lacks NSF 401 and WQA Gold Seal.'
+        'Historically the SmartFlow held WQA Gold Seal plus NSF/ANSI 42, 53, 58, and 401. NSF/ANSI 42/53/401/58 are reduction standards; PFOA/PFOS is a separately listed claim, not implied by NSF 58 or NSF 401. NSF/ANSI 372 is materials-only. The G3P600 holds NSF/ANSI 42 and 58, plus NSF/ANSI 372 per the manufacturer, and lacks NSF 401 and WQA Gold Seal.'
       ),
       React.createElement('p', { style: pStyle },
-        'For most people this doesn\'t matter — both systems remove PFAS, lead, arsenic, nitrates, and TDS at comparable rates. But if you specifically want the broadest certified coverage on paper, Aquasana wins.'
+        'Do not assume either system reduces PFAS unless PFOA/PFOS (or another named PFAS claim) is on the current performance data sheet. If you specifically want the broadest paper certifications from the historical SmartFlow listing, that unit is not a current shopping option here.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Flow Rate — Waterdrop Wins by a Lot'),
@@ -392,7 +392,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Who Should Buy Which'),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Buy the G3P600 if: '),
-        'you have a large family, want instant-flow water, value real-time TDS monitoring, or are treating PFAS/lead in a heavily contaminated area and want the most reliable system.'
+        'you have a large family, want instant-flow water, value real-time TDS monitoring, or want a current NSF/ANSI 58 under-sink RO — then confirm the listed PFOA/PFOS or lead claim on the live sheet.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'If you already own a SmartFlow: '),

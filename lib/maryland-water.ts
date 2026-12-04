@@ -13,7 +13,8 @@ export const MARYLAND_GUIDE_LINKS = [
   { href: '/pfas', label: 'PFAS in tap water — EPA limits' },
   { href: '/lead', label: 'Lead in tap water — EPA limits' },
   { href: '/well', label: 'Private well testing guide' },
-  { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
+  { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
+  { href: '/blog/water-testing-annapolis-anne-arundel-chestertown-md', label: 'Annapolis, Anne Arundel & Chestertown testing' },
   { href: '/rankings', label: 'Worst drinking water by city' },
 ] as const;
 

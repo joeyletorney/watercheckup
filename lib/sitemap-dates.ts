@@ -39,7 +39,7 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/corrections': '2026-12-04',
   '/faq': '2026-12-02',
   '/contaminants': '2026-12-02',
-  '/blog': '2026-11-21',
+  '/blog': '2026-12-04',
   '/quiz': '2026-11-23',
   '/worst': '2026-11-19',
   '/worst-pfas': '2026-11-19',

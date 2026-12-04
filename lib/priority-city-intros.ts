@@ -155,6 +155,11 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'Twin Cities winters mean pipes sit in cold basements where lead can dissolve differently than summer samples suggest. Test in warm and cold months if you have toddlers.',
     'Minnesota has strong public health messaging on lead. Pair state resources with your ZIP-level PFAS snapshot — filtration should address both if either is flagged.',
   ],
+  raleigh: [
+    'Is Raleigh tap water safe? City of Raleigh Public Utilities (PWSID NC0392010) treats Falls Lake and Lake Benson water in the Neuse River Basin. This UCMR5 snapshot lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits (4 ppt for PFOS). That peak is not a current tap reading and is not labeled a violation here; public systems have until 2029 to meet the 2024 PFAS MCLs. Check Raleigh Water’s current annual report for treated-water results.',
+    'The same snapshot also lists PFBA, PFPeA, PFHxA, and PFBS. Those compounds do not have individual 2024 MCLs in this comparison. Raleigh’s city profile separately notes disinfection byproducts (trihalomethanes) from surface-water chlorination. A Consumer Confidence Report cannot see lead from pre-1986 home plumbing.',
+    'If you need an address-level answer, use a state-certified lab or a mail-in drinking-water panel. NSF/ANSI 58 reverse osmosis with a listed PFOA/PFOS claim is the residential option when PFAS at the tap is the concern. This page is a free public-supplier snapshot, not a test of your faucet.',
+  ],
   baltimore: [
     'Baltimore City\'s aging infrastructure makes lead and main-break advisories part of daily life. Lake-based source water is treatable, but distribution system age is the customer-facing problem.',
     'PFAS monitoring is ongoing under UCMR5. Lead at the tap remains the urgent child-health issue — corrosion control helps but does not replace line replacement or filtration.',

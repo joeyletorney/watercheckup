@@ -81,9 +81,9 @@ const POST_BY_SLUG: Record<
     badgeColor: '#0891b2',
   },
   'reverse-osmosis-vs-distilled-water': {
-    title: 'RO vs Distilled Water: Which Should You Drink? (2026)',
+    title: 'Distilled vs RO Water: Which Should You Drink? (2026)',
     excerpt:
-      'Both remove contaminants, but they work differently and suit different needs. Here\'s a straight comparison to help you decide.',
+      'Distilled vs reverse osmosis: RO for daily drinking; distillers for small-batch low TDS. NSF/ANSI 58 is a reduction standard — confirm listed claims.',
     date: 'May 18, 2026',
     readTime: '10 min read',
     badge: 'Purity',
@@ -144,9 +144,9 @@ const POST_BY_SLUG: Record<
     badgeColor: '#06b6d4',
   },
   'how-to-test-your-tap-water-mail-in-labs-explained': {
-    title: 'How to Test Your Tap Water: Mail-In Labs, Strips, and What to Order',
+    title: 'Water Testing Near Me: Certified Lab or Mail-In Kit',
     excerpt:
-      'Test strips are not enough for lead or PFAS. Here is how to pick a certified lab panel, avoid contamination, and read the results.',
+      'Water testing near you: EPA/state certified labs or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
     date: 'April 8, 2026',
     readTime: '9 min read',
     badge: 'Testing',
@@ -180,9 +180,9 @@ const POST_BY_SLUG: Record<
     badgeColor: '#38bdf8',
   },
   'hard-water-explained-scale-softeners-and-your-taps': {
-    title: 'Hard Water Explained: Scale, Softeners, and What It Means for Your Taps',
+    title: 'What Is Hard Water? Scale, Softeners & Your Taps',
     excerpt:
-      'Calcium and magnesium make water “hard.” Here is how hardness affects appliances, whether it is a health risk, and when a softener or RO makes sense.',
+      'Hard water is calcium and magnesium — not a health hazard. How to read hardness, when a softener helps, and when drinking-water RO is separate.',
     date: 'April 4, 2026',
     readTime: '8 min read',
     badge: 'Home',
@@ -265,9 +265,18 @@ const POST_BY_SLUG: Record<
     badge: 'Wells',
     badgeColor: '#a855f7',
   },
+  'water-testing-annapolis-anne-arundel-chestertown-md': {
+    title: 'Water Testing in Annapolis, Anne Arundel & Chestertown',
+    excerpt:
+      'How to get water tested in Annapolis, Anne Arundel County, and Chestertown, MD: city vs well, MDE labs, and mail-in kits. We do not sell tests.',
+    date: 'December 4, 2026',
+    readTime: '11 min read',
+    badge: 'Testing',
+    badgeColor: '#2dd4bf',
+  },
   'waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
-    excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+    excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy. SmartFlow listings were unavailable. Compare flow, NSF/ANSI 58 claims, and who each filter fits.',
     date: 'June 1, 2026',
     readTime: '8 min read',
     badge: 'Comparison',
@@ -451,6 +460,7 @@ const BLOG_INDEX_ORDER = [
   'boil-water-advisory-what-to-do-and-how-long',
   'how-to-read-your-consumer-confidence-report',
   'how-to-test-your-tap-water-mail-in-labs-explained',
+  'water-testing-annapolis-anne-arundel-chestertown-md',
   'bottled-water-vs-tap-water-cost-safety-and-pfas',
   'best-water-filter-pitcher-2025',
   'best-water-filter-hard-water',
@@ -515,7 +525,7 @@ const CATEGORIES: { label: string; icon: string; slugs: string[] }[] = [
   {
     label: 'Testing & EPA Data',
     icon: '📋',
-    slugs: ['how-to-test-your-tap-water-mail-in-labs-explained', 'how-to-read-your-consumer-confidence-report', 'what-does-epa-water-violation-mean', 'moving-to-new-city-water-quality-check', 'what-is-ppm-ppb-ppt-water-quality'],
+    slugs: ['how-to-test-your-tap-water-mail-in-labs-explained', 'water-testing-annapolis-anne-arundel-chestertown-md', 'how-to-read-your-consumer-confidence-report', 'what-does-epa-water-violation-mean', 'moving-to-new-city-water-quality-check', 'what-is-ppm-ppb-ppt-water-quality'],
   },
   {
     label: 'Contaminants Explained',
