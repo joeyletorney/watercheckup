@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
@@ -10,7 +11,7 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD. NSF/ANSI 58 is a reduction standard; confirm listed PFOA/PFOS and lead claims. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
@@ -33,20 +34,63 @@ const calloutStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22p
 const warnStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#ef444410', border: '1px solid #ef444430', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' };
 
+function Guide({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} style={linkStyle}>
+      {children}
+    </Link>
+  );
+}
+
 export const EXTRA_POSTS_2: Record<string, Post> = {
   'hard-water-explained-scale-softeners-and-your-taps': {
-    title: 'Hard Water Explained: Scale, Softeners, and What It Means for Your Taps',
+    title: 'What Is Hard Water? Scale, Softeners & Your Taps',
     excerpt:
-      'Calcium and magnesium make water “hard.” Here is how hardness affects appliances, whether it is a health risk, and when a softener or RO makes sense.',
+      'Hard water is calcium and magnesium — not a health hazard. How to read hardness, when a softener helps, and when drinking-water RO is separate.',
+    seo: {
+      title: 'What Is Hard Water? Scale, Softeners & Your Taps',
+      description:
+        'Hard water is calcium and magnesium — not a health hazard. How to read hardness, when a softener helps, and when drinking-water RO is separate.',
+      canonical: 'https://watercheckup.com/blog/hard-water-explained-scale-softeners-and-your-taps',
+    },
     ...blogPostDateFields('hard-water-explained-scale-softeners-and-your-taps', '2026-04-04'),
-    readTime: '8 min read',
+    readTime: '9 min read',
     badge: 'Home',
     badgeColor: '#cbd5e1',
     topPicks: TOP_3_RO,
+    faq: [
+      {
+        q: 'What is hard water?',
+        a: 'Hard water contains dissolved calcium and magnesium (and sometimes iron). It is common in groundwater and in regions with limestone geology. Public systems often report it as mg/L CaCO₃ or grains per gallon.',
+      },
+      {
+        q: 'Is hard water dangerous to drink?',
+        a: 'For drinking, hard water is generally not a health hazard — those minerals contribute to dietary intake. The problem is mechanical: scale on fixtures, reduced soap lather, and extra wear on water heaters, dishwashers, and tankless heaters.',
+      },
+      {
+        q: 'Does a water filter soften hard water?',
+        a: 'Most drinking-water filters do not. A carbon pitcher, fridge cartridge, or shower filter does not remove hardness ions. An ion-exchange salt softener removes calcium and magnesium for the whole home. Reverse osmosis can lower hardness at one drinking tap; it is not a whole-house softener.',
+      },
+      {
+        q: 'Do salt-free conditioners remove hardness?',
+        a: 'No. Salt-free conditioners do not remove hardness the same way a salt softener does. NSF/ANSI/CAN 61 is a materials-safety listing, not a hardness-reduction claim. Kind Water’s E-3000, for example, has NSF-certified components (WQA NSF/ANSI/CAN 61) and is a salt-free conditioner that does not remove hardness.',
+      },
+      {
+        q: 'How do I check hardness in my city?',
+        a: 'Start with a ZIP-code lookup on WaterCheckup and your utility’s Consumer Confidence Report. Hardness is not in EPA UCMR5 PFAS monitoring. A hardness-specific strip or lab panel measures your tap; a TDS meter does not isolate calcium and magnesium.',
+      },
+    ],
     content: (
       <>
+        <div style={calloutStyle}>
+          <strong style={strongStyle}>Short answer. </strong>
+          Hard water is dissolved calcium and magnesium. It is generally not a health hazard to drink. It causes scale, spots, and extra wear on heaters and dishwashers. A salt-based ion-exchange softener removes hardness throughout the home. A salt-free conditioner does not remove hardness. Reverse osmosis can lower hardness at one drinking tap. A shower filter does not soften water.
+        </div>
         <p style={pStyle}>
-          <strong style={strongStyle}>Hard water</strong> contains dissolved calcium and magnesium (and sometimes iron). It is extremely common — especially in groundwater and in regions with limestone geology.
+          <strong style={strongStyle}>Hard water</strong> contains dissolved calcium and magnesium (and sometimes iron). It is extremely common — especially in groundwater and in regions with limestone geology, including Edwards Aquifer cities such as{' '}
+          <Guide href="/water/san-antonio">San Antonio</Guide>
+          {' '}and Colorado River imports such as{' '}
+          <Guide href="/water/phoenix">Phoenix</Guide>.
         </p>
         <h2 style={h2Style}>Is hard water dangerous?</h2>
         <p style={pStyle}>
@@ -54,23 +98,41 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h2 style={h2Style}>How to read hardness</h2>
         <p style={pStyle}>
-          Public water systems sometimes report hardness as mg/L CaCO₃ or grains per gallon (gpg). Your CCR may include it; if not, a home test strip or lab panel can quantify it.
+          Public water systems sometimes report hardness as mg/L CaCO₃ or grains per gallon (gpg). Your CCR may include it; if not, a home test strip or lab panel can quantify it. A TDS meter measures total dissolved solids and does not isolate calcium and magnesium. EPA UCMR5 is a PFAS monitoring dataset — it does not supply hardness.
         </p>
         <h2 style={h2Style}>Salt softeners vs. salt-free conditioners</h2>
         <p style={pStyle}>
-          Traditional ion-exchange <strong style={strongStyle}>salt softeners</strong> remove hardness minerals and replace them with sodium (or potassium if you use potassium chloride). <strong style={strongStyle}>Salt-free</strong> conditioners do not remove hardness the same way — they may reduce scale formation on surfaces for some plumbing; verify claims with third-party data for your water chemistry.
+          Traditional ion-exchange <strong style={strongStyle}>salt softeners</strong> remove hardness minerals and replace them with sodium (or potassium if you use potassium chloride). NSF/ANSI 44 is the reduction standard used for residential cation-exchange softeners — confirm the listed claim on the model you buy.
+        </p>
+        <p style={pStyle}>
+          <strong style={strongStyle}>Salt-free</strong> conditioners do not remove hardness the same way. They may reduce scale formation on surfaces for some plumbing; verify claims with third-party data for your water chemistry. NSF/ANSI/CAN 61 and NSF/ANSI 372 are materials-only listings, not hardness-reduction claims. Kind Water’s E-3000 is described as a carbon filter plus a salt-free scale conditioner: it has NSF-certified components (WQA NSF/ANSI/CAN 61) and does not remove hardness.
         </p>
         <div style={calloutStyle}>
           <strong style={strongStyle}>Drinking water note: </strong>
-          If you need low-sodium drinking water for medical reasons, talk to your doctor — softened water can add sodium at the tap. Many people use RO for drinking and a softener for the rest of the home. Current drinking-water RO options: Waterdrop G3P600 under-sink and AquaTru Classic countertop. Check current prices. A shower filter still does not soften hardness.
+          If you need low-sodium drinking water for medical reasons, talk to your doctor — softened water can add sodium at the tap. Many people use RO for drinking and a softener for the rest of the home. Current drinking-water RO options: Waterdrop G3P600 under-sink and AquaTru Classic countertop. Check current prices. NSF/ANSI 58 is the reverse-osmosis reduction standard; PFOA/PFOS reduction is a separately listed claim — confirm it on the model’s listing. A shower filter still does not soften hardness.
         </div>
+        <h2 style={h2Style}>Related city reports</h2>
+        <p style={pStyle}>
+          Hardness shows up in several city reports on this site, including{' '}
+          <Guide href="/water/san-antonio">San Antonio (~272 mg/L)</Guide>
+          {', '}
+          <Guide href="/water/phoenix">Phoenix (~288 mg/L)</Guide>
+          {', '}
+          <Guide href="/water/las-vegas">Las Vegas</Guide>
+          {', and '}
+          <Guide href="/water/san-diego">San Diego</Guide>
+          . Those figures come from each city’s water profile, not from UCMR5.
+        </p>
         <h2 style={h2Style}>Bottom line</h2>
         <p style={pStyle}>
-          Treat hard water when scale is costing you money or comfort. For drinking taste and purity, point-of-use RO is separate from whole-house softening — they solve different problems.
-          A shower filter does not soften water; if chlorine at the shower is the complaint, use the{' '}
-          <a href="/blog/best-shower-filter-2026" style={{ color: '#22d3ee', fontWeight: 600, textDecoration: 'none' }}>
+          Treat hard water when scale is costing you money or comfort. For drinking taste and purity, point-of-use RO is separate from whole-house softening — they solve different problems. Compare equipment in the{' '}
+          <Guide href="/blog/best-water-filter-hard-water">
+            hard water filter vs softener guide
+          </Guide>
+          . A shower filter does not soften water; if chlorine at the shower is the complaint, use the{' '}
+          <Guide href="/blog/best-shower-filter-2026">
             shower filter guide
-          </a>
+          </Guide>
           {' '}instead of buying a “softening” shower cartridge.
         </p>
       </>
@@ -190,37 +252,91 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
   },
 
   'how-to-test-your-tap-water-mail-in-labs-explained': {
-    title: 'How to Test Your Tap Water: Mail-In Labs, Strips, and What to Order',
+    title: 'Water Testing Near Me: Certified Lab or Mail-In Kit',
     excerpt:
-      'Test strips are not enough for lead or PFAS. Here is how to pick a certified lab panel, avoid contamination, and read the results.',
+      'Water testing near you: EPA/state certified labs or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
+    seo: {
+      title: 'Water Testing Near Me: Certified Lab or Mail-In Kit',
+      description:
+        'Water testing near you: EPA/state certified labs or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
+      canonical: 'https://watercheckup.com/blog/how-to-test-your-tap-water-mail-in-labs-explained',
+    },
     ...blogPostDateFields('how-to-test-your-tap-water-mail-in-labs-explained', '2026-04-08'),
-    readTime: '9 min read',
+    readTime: '10 min read',
     badge: 'Testing',
     badgeColor: '#2dd4bf',
     topPicks: TOP_3_RO,
+    faq: [
+      {
+        q: 'Where can I get water testing near me?',
+        a: 'Two honest routes: a state-certified drinking-water laboratory, or a mail-in panel from a lab that uses drinking-water methods. Use EPA’s laboratory-certification contacts to reach your state’s program, then confirm the lab is certified for the tests you need. WaterCheckup is not a lab and does not sell tests.',
+      },
+      {
+        q: 'Is city water testing the same as a Consumer Confidence Report?',
+        a: 'No. A CCR summarizes treated water and utility sampling. It cannot see lead, copper, or sediment from your service line or indoor plumbing. A certified first-draw tap sample is the address-level test.',
+      },
+      {
+        q: 'Are “free water testing” offers from filter companies real lab tests?',
+        a: 'Often they are a sales visit — hardness or TDS at the kitchen table — not a certified lab panel. Ask whether the person is collecting a chain-of-custody sample for a state-certified drinking-water lab, and which analytes that lab is certified to run.',
+      },
+      {
+        q: 'When is a mail-in kit enough?',
+        a: 'A mail-in kit is useful when you want a broader metals or PFAS panel and a lab that uses drinking-water methods. It is not a substitute for a state-certified chain of custody when a contract, medical decision, or real-estate requirement specifies one.',
+      },
+    ],
     content: (
       <>
         <GetWaterTestedHere variant="mail-in" page="blog-how-to-test-your-tap-water-mail-in-labs-explained" headingLevel="h2" />
+        <div style={calloutStyle}>
+          <strong style={strongStyle}>Water testing near me: </strong>
+          Start with a state-certified drinking-water lab, not a search-ad “testing company.” EPA publishes each state’s laboratory-certification contacts. Mail-in kits (including Tap Score city-water panels) are a second route when you want a packaged panel and a lab that uses drinking-water methods. Filter-company “free water testing” is often a sales visit. WaterCheckup does not sell tests.
+        </div>
         <p style={pStyle}>
-          If you drink from a <strong style={strongStyle}>public water system</strong>, your CCR is the baseline. If you want to know what is at <em>your faucet</em> — especially for lead — you need sampling that matches the question.
+          If you drink from a <strong style={strongStyle}>public water system</strong>, your CCR is the baseline for what the plant treats and monitors. If you want to know what is at <em>your faucet</em> — especially for lead — you need sampling that matches the question. City water testing and well-water testing are different jobs.
+        </p>
+        <h2 style={h2Style}>How to find a certified lab near you</h2>
+        <p style={pStyle}>
+          Use EPA’s{' '}
+          <a href="https://www.epa.gov/dwlabcert" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+            drinking-water laboratory certification program
+          </a>
+          {' '}and the{' '}
+          <a href="https://www.epa.gov/dwlabcert/contact-information-certification-programs-and-certified-laboratories-drinking-water" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+            state certification contacts list
+          </a>
+          . Certification is test-specific: a lab approved for bacteria is not automatically approved for PFAS. Call before you sample and ask for bottles and first-draw instructions.
+        </p>
+        <p style={pStyle}>
+          Maryland residents should start with the{' '}
+          <a href="https://mde.maryland.gov/programs/Water/water_supply/Pages/wsp-labcert.aspx" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+            Maryland Department of the Environment certified drinking-water lab list
+          </a>
+          . For Annapolis, Anne Arundel County, and Chestertown specifically, see{' '}
+          <Guide href="/blog/water-testing-annapolis-anne-arundel-chestertown-md">
+            water testing in Annapolis, Anne Arundel County, and Chestertown
+          </Guide>
+          .
+        </p>
+        <h2 style={h2Style}>City water testing vs a mail-in kit</h2>
+        <p style={pStyle}>
+          <strong style={strongStyle}>City water testing</strong> usually means one of three things: the utility’s Consumer Confidence Report, a household sample the utility or health department will arrange, or a certified-lab first-draw from your kitchen. A ZIP-code report on this site is a public-supplier snapshot — not a faucet result.
+        </p>
+        <p style={pStyle}>
+          <strong style={strongStyle}>Mail-in kits</strong> ship a bottle, you sample at the tap, and the lab emails results. Choose a lab that uses drinking-water methods. Common add-ons: <strong style={strongStyle}>lead</strong> (first-draw vs. flushed), <strong style={strongStyle}>copper</strong>, <strong style={strongStyle}>bacteria</strong>, <strong style={strongStyle}>nitrate</strong> (wells), <strong style={strongStyle}>arsenic</strong>, <strong style={strongStyle}>PFAS</strong> (EPA methods 533/537.1). In 2026 a household PFAS panel is still the only way to measure your tap against the 2024 MCLs if your supplier has not yet reported treated-water results on the 2029 compliance timeline.
         </p>
         <h2 style={h2Style}>What strips and TDS meters miss</h2>
         <p style={pStyle}>
-          TDS meters measure conductivity — not specific contaminants. Strips can hint at pH and some ions but are not reliable for lead, PFAS, arsenic, or bacteria.
+          TDS meters measure conductivity — not specific contaminants. Strips can hint at pH and some ions but are not reliable for lead, PFAS, arsenic, or bacteria. They are screening tools, not a certified panel.
         </p>
-        <h2 style={h2Style}>Mail-in lab panels</h2>
+        <h2 style={h2Style}>Tap Score mail-in panels</h2>
         <p style={pStyle}>
-          Choose a lab accredited for drinking water methods. Common add-ons: <strong style={strongStyle}>lead</strong> (first-draw vs. flushed), <strong style={strongStyle}>copper</strong>, <strong style={strongStyle}>bacteria</strong>, <strong style={strongStyle}>nitrate</strong> (wells), <strong style={strongStyle}>arsenic</strong>, <strong style={strongStyle}>PFAS</strong> (EPA methods 533/537.1). In 2026 a household PFAS panel is still the only way to measure your tap against the 2024 MCLs if your supplier has not yet reported treated-water results on the 2029 compliance timeline.
+          Tap Score (SimpleLab) city-water panels are a mail-in option this site links as an affiliate. Check the live listing for the current analyte list and sampling instructions. This is not a substitute for a state-certified chain of custody when a contract requires one.
         </p>
-        <div style={{ margin: '32px 0', padding: '18px 22px', background: 'rgba(124,58,237,0.08)', border: '1px solid rgba(124,58,237,0.25)', borderRadius: 10 }}>
-          <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: 2, color: '#a78bfa', marginBottom: 8 }}>🧪 CERTIFIED MAIL-IN TEST</div>
-          <p style={{ margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 }}>
-            Tap Score city-water panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.
-          </p>
-          <a href={tapScoreUrl('https://mytapscore.com/collections/city-water-tests')} target="_blank" rel="noopener noreferrer sponsored" data-product="Tap Score City Water Test" style={{ display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
-            Tap Score City Water Test — from $89 →
+        <p style={pStyle}>
+          <a href={tapScoreUrl('https://mytapscore.com/collections/city-water-tests')} target="_blank" rel="noopener noreferrer sponsored" data-product="Tap Score City Water Test" style={linkStyle}>
+            Tap Score city-water mail-in panel →
           </a>
-        </div>
+        </p>
         <h2 style={h2Style}>Sampling tips</h2>
         <p style={pStyle}>
           For lead, follow the kit instructions exactly — “first draw after 6+ hours without use” is different from a flushed sample. For bacteria, use sterile bottles and timing as directed.

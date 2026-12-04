@@ -279,6 +279,12 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           {params.slug === "annapolis" ? (
             <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
           ) : null}
+          {params.slug === "maryland-city-anne-arundel-co" ? (
+            <GetWaterTestedHere variant="city" page="utilities-md-maryland-city-anne-arundel-co" maryland />
+          ) : null}
+          {params.slug === "town-of-chestertown" ? (
+            <GetWaterTestedHere variant="city" page="utilities-md-town-of-chestertown" maryland />
+          ) : null}
 
           <p style={{ fontSize: 15, color: "#cbd5e1", margin: "0 0 20px", lineHeight: 1.6 }}>
             {stLabel} · PWSID {u.pwsid}

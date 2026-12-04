@@ -90,7 +90,7 @@ export default function SanAntonioWaterPage() {
 
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
-          San Antonio Water Quality: Contamination, PFAS & Hardness
+          PFAS in San Antonio Water: Contamination & Hardness
         </h1>
         <CityDirectAnswer
           cityName={CITIES['san-antonio'].name}
@@ -218,8 +218,8 @@ export default function SanAntonioWaterPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 18 }}>
             {[
               {
-                heading: 'San Antonio water contamination: PFAS in UCMR5',
-                body: 'EPA UCMR5 for SAWS lists historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those are monitoring peaks, not current tap readings or official compliance findings. None of the six EPA-regulated PFAS (PFOA, PFOS, PFNA, PFHxS, HFPO-DA) sit above April 2024 MCL benchmarks in this snapshot. NSF 58 reverse osmosis is the residential option with the broadest published PFAS claims; standard taste-and-odor carbon is not enough.',
+                heading: 'PFAS in San Antonio water',
+                body: 'EPA UCMR5 for SAWS (PWSID TX0150018) lists historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those are monitoring peaks, not current tap readings. This snapshot does not list monitoring results above one of EPA’s 2024 PFAS limits for the six regulated compounds (PFOA, PFOS, PFNA, PFHxS, HFPO-DA). That is not an official compliance finding. NSF/ANSI 58 reverse osmosis with a listed PFOA/PFOS claim is the residential option if you want reduction at the tap; standard taste-and-odor carbon is not enough.',
               },
               {
                 heading: 'San Antonio hard water (Edwards Aquifer)',
@@ -245,6 +245,8 @@ export default function SanAntonioWaterPage() {
             {[
               { href: '/blog/pfas-in-san-antonio-water', label: 'PFAS in San Antonio guide' },
               { href: '/blog/san-antonio-water-quality', label: 'Full SAWS water quality guide' },
+              { href: '/blog/hard-water-explained-scale-softeners-and-your-taps', label: 'What is hard water?' },
+              { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
               { href: '/water-hardness?zip=78205', label: 'San Antonio hardness lookup' },
               { href: '/quiz', label: 'Filter quiz for SAWS water' },
             ].map((link) => (
@@ -508,7 +510,9 @@ export default function SanAntonioWaterPage() {
               { href: '/blog/pfas-in-san-antonio-water', label: 'PFAS in San Antonio water — levels & filters' },
               { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — NSF certified options' },
               { href: '/blog/best-water-filter-for-lead-removal', label: 'Water filters that remove lead (NSF 53)' },
+              { href: '/blog/hard-water-explained-scale-softeners-and-your-taps', label: 'What is hard water? Scale, softeners & taps' },
               { href: '/blog/best-water-filter-hard-water', label: 'Best filters for hard water — San Antonio & more' },
+              { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me — certified lab or mail-in kit' },
               { href: '/pfas', label: 'PFAS in tap water — EPA limits & filters' },
               { href: '/worst-pfas', label: 'US water systems with the highest PFAS — ranked' },
               { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },

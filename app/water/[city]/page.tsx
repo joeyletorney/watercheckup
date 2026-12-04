@@ -212,31 +212,31 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
   },
   raleigh: {
     eyebrow: 'RALEIGH WATER QUALITY & PFAS',
-    title: 'Raleigh water quality: PFAS, GenX, THMs and Wake County data',
+    title: 'Is Raleigh tap water safe? PFAS, THMs and how to test',
     intro:
-      'Raleigh sits in North Carolina\'s Cape Fear River basin — a region with documented PFAS and GenX industrial history. This page summarizes historical monitoring; review Raleigh’s current annual report and notices to check current compliance.',
+      'Is Raleigh tap water safe? City of Raleigh Public Utilities (NC0392010) treats Falls Lake and Lake Benson water. This UCMR5 snapshot lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits. That peak is not a current tap reading and is not labeled a violation here. Review Raleigh Water’s current annual report, then test your own tap if you need an address-level answer.',
     sections: [
       {
-        heading: 'PFAS and GenX in Raleigh water',
+        heading: 'PFAS in Raleigh water',
         body:
-          'EPA UCMR5 data is the best public starting point for PFAS in Raleigh and Wake County systems. GenX and related compounds are why North Carolina water quality searches spiked nationally — reverse osmosis (NSF 58) or PFAS-certified pitchers are the residential technologies with credible removal data, not standard carbon filters alone.',
+          'EPA UCMR5 for City of Raleigh lists historical peaks of PFBA 9.0 ppt, PFOS 5.6 ppt, PFPeA 4.3 ppt, PFHxA 4.2 ppt, and PFBS 3.3 ppt. PFOS 5.6 ppt is a monitoring result above one of EPA’s 2024 PFAS limits (4 ppt). NSF/ANSI 58 reverse osmosis with a listed PFOA/PFOS claim is the residential option; a standard taste-and-odor carbon filter is not enough for this concern.',
       },
       {
         heading: 'Trihalomethanes and disinfection byproducts',
         body:
-          'Raleigh has logged THM violations linked to chlorination of surface water with organic load. Long-term DBP exposure is an epidemiology concern for some households. RO at the kitchen tap removes THMs and HAAs more completely than basic taste-and-odor filters.',
+          'Raleigh’s city profile notes disinfection byproducts from chlorination of surface water with organic load. Long-term DBP exposure is an epidemiology concern for some households. Reverse osmosis at the kitchen tap reduces THMs and HAAs more completely than basic taste-and-odor filters when the model lists those claims.',
       },
       {
         heading: 'Should you test Raleigh tap water?',
         body:
-          'Use this EPA-sourced report first, then test your kitchen tap if you are on an older plumbing system, have infants, or want address-level confirmation beyond city-wide averages. Two neighbors can be on different pressure zones with different monitoring histories.',
+          'Use this EPA-sourced report first, then a state-certified lab or a mail-in drinking-water panel if you are on older plumbing, have infants, or want address-level confirmation beyond city-wide averages. Two neighbors can be on different pressure zones with different monitoring histories. WaterCheckup does not sell tests.',
       },
     ],
     links: [
       { href: '/pfas', label: 'PFAS guide' },
+      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me' },
       { href: '/blog/what-water-filter-removes-pfas', label: 'Filters that remove PFAS' },
       { href: '/water/charlotte', label: 'Charlotte water report' },
-      { href: '/water/fairfax-county', label: 'Fairfax County water report' },
       { href: '/quiz', label: 'Find a Raleigh filter' },
     ],
   },

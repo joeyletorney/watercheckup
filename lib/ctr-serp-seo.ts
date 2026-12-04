@@ -51,7 +51,22 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/blog/waterdrop-g3p600-vs-aquasana-smartflow': {
     title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
     description:
-      'Aquasana vs Waterdrop in 2026: G3P600 is the current RO buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+      'Aquasana vs Waterdrop in 2026: G3P600 is the current buy. SmartFlow listings were unavailable. Compare flow, NSF/ANSI 58 claims, and who each filter fits.',
+  },
+  '/blog/reverse-osmosis-vs-distilled-water': {
+    title: 'Distilled vs RO Water: Which Should You Drink? (2026)',
+    description:
+      'Distilled vs reverse osmosis: RO for daily drinking; distillers for small-batch low TDS. NSF/ANSI 58 is a reduction standard — confirm listed claims.',
+  },
+  '/blog/hard-water-explained-scale-softeners-and-your-taps': {
+    title: 'What Is Hard Water? Scale, Softeners & Your Taps',
+    description:
+      'Hard water is calcium and magnesium — not a health hazard. How to read hardness, when a softener helps, and when drinking-water RO is separate.',
+  },
+  '/blog/water-testing-annapolis-anne-arundel-chestertown-md': {
+    title: 'Water Testing in Annapolis, Anne Arundel & Chestertown',
+    description:
+      'How to get water tested in Annapolis, Anne Arundel County, and Chestertown, MD: city vs well, MDE labs, and mail-in kits. We do not sell tests.',
   },
   '/water/gaithersburg': {
     title: 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead',
@@ -59,9 +74,14 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   '/water/san-antonio': {
-    title: 'San Antonio Water Quality: PFAS & Contamination 2026',
+    title: 'PFAS in San Antonio Water: Quality & Contamination',
     description:
       'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
+  },
+  '/water/raleigh': {
+    title: 'Is Raleigh Tap Water Safe? 2026 PFAS Report',
+    description:
+      "Is Raleigh tap water safe? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
   },
   '/water/baltimore': {
     title: 'Baltimore Water Testing: Free & Certified Options (2026)',
@@ -164,9 +184,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Find an EPA-listed certified lab or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
   },
   '/blog/how-to-test-your-tap-water-mail-in-labs-explained': {
-    title: 'How to Test Tap Water: Certified Lab or Mail-In Kit',
+    title: 'Water Testing Near Me: Certified Lab or Mail-In Kit',
     description:
-      'Get a certified lab panel or a Tap Score mail-in kit. Filter-company free water testing is often a sales visit. We do not sell tests.',
+      'Water testing near you: EPA/state certified labs or a Tap Score mail-in kit. Filter-company free tests are often sales visits. We do not sell tests.',
   },
 };
 

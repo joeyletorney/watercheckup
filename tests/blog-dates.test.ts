@@ -27,6 +27,8 @@ const TODAY_UPDATED = new Set([
 ]);
 const ALERTS = 'drinking-water-alerts-november-2026';
 const MAIL_IN = 'how-to-test-your-tap-water-mail-in-labs-explained';
+const MD_TESTING = 'water-testing-annapolis-anne-arundel-chestertown-md';
+const DEC4_UPDATED = new Set([MAIL_IN, MD_TESTING]);
 
 test('every indexed blog slug has a dateModified and a matching sitemap lastmod', () => {
   const map = sitemap();
@@ -37,8 +39,8 @@ test('every indexed blog slug has a dateModified and a matching sitemap lastmod'
       assert.equal(iso, '2026-11-19');
     } else if (slug === ALERTS) {
       assert.equal(iso, '2026-11-21');
-    } else if (slug === MAIL_IN) {
-      assert.equal(iso, '2026-12-01');
+    } else if (DEC4_UPDATED.has(slug)) {
+      assert.equal(iso, '2026-12-04');
     } else {
       assert.ok(MIX.has(iso), `${slug} dateModified ${iso} is not in the Oct/Nov mix`);
     }

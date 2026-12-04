@@ -148,7 +148,7 @@ test('sitemap lastmod is a real content date, not Date.now, and omits bulk utili
 test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and Maryland', () => {
   const latest = latestBlogLinks(4);
   assert.ok(latest.some((p) => p.slug === 'drinking-water-alerts-november-2026'));
-  assert.ok(latest.some((p) => p.slug === 'best-shower-filter-2026'));
+  assert.ok(latest.some((p) => p.slug === 'water-testing-annapolis-anne-arundel-chestertown-md'));
 
   const home = readFileSync(join(root, 'app/HomeLanding.tsx'), 'utf8');
   assert.match(home, /href="\/lead"/);

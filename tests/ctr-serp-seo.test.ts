@@ -76,7 +76,7 @@ test('Jersey City, Stamford, Indianapolis, and Nashville H1s use the safety ques
   for (const slug of ['jersey-city', 'stamford', 'indianapolis', 'nashville']) {
     assert.match(PRIORITY_CITY_H1[slug], /^Is .+ Tap Water Safe/);
   }
-  assert.equal(PRIORITY_CITY_H1['san-antonio'], 'San Antonio Water Quality: Contamination, PFAS & Hardness');
+  assert.equal(PRIORITY_CITY_H1['san-antonio'], 'PFAS in San Antonio Water: Contamination & Hardness');
   assert.equal(PRIORITY_CITY_H1.gaithersburg, 'Gaithersburg Water Quality & Testing: City vs Well');
 });
 

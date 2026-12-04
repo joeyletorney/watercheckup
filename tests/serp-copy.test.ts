@@ -109,7 +109,7 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
   assert.match(String(gaithersburg.description), /zip code report/i);
 
   const sanAntonio = cityMeta('san-antonio');
-  assert.equal(sanAntonio.title, 'San Antonio Water Quality: PFAS & Contamination 2026');
+  assert.equal(sanAntonio.title, 'PFAS in San Antonio Water: Quality & Contamination');
   assert.match(String(sanAntonio.description), /San Antonio water quality/i);
   assert.match(String(sanAntonio.description), /contamination/i);
   assert.match(String(sanAntonio.description), /3 PFAS compounds/i);
