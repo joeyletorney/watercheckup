@@ -12,6 +12,7 @@ import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrLead } from '@/lib/lcr-lead';
 import {
+  cachedBodyMatchesSupplierOverride,
   getZipSupplier,
   isLookupableZip,
   pickLocalCommunitySystem,
@@ -698,7 +699,11 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=7200' };
 
   const cached = refresh ? null : await getCachedWaterResponse(zip);
-  if (cached && cachedBodyMatchesPrivateWellOverride(zip, cached.body)) {
+  if (
+    cached &&
+    cachedBodyMatchesPrivateWellOverride(zip, cached.body) &&
+    cachedBodyMatchesSupplierOverride(zip, cached.body)
+  ) {
     logWaterLookup({ zip, outcome: 'cache_hit', ms: Date.now() - t0 });
     const body = cached.body && typeof cached.body === 'object' ? { ...cached.body } : cached.body;
     if (body && typeof body === 'object' && 'rawViolations' in body) {
@@ -1143,7 +1148,8 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     if (
       lastGood?.body &&
       typeof lastGood.body === 'object' &&
-      cachedBodyMatchesPrivateWellOverride(zip, lastGood.body)
+      cachedBodyMatchesPrivateWellOverride(zip, lastGood.body) &&
+      cachedBodyMatchesSupplierOverride(zip, lastGood.body)
     ) {
       const body = { ...lastGood.body } as Record<string, unknown>;
       delete body.rawViolations;

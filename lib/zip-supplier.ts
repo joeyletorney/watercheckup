@@ -10,11 +10,45 @@ const ZIP_LOOKUP = zipLookupRaw as Record<string, ZipRecord>;
  * the ZIP.
  *
  * `lib/zip-lookup.json` itself is a generated nearest-system map (no in-repo
- * builder). Towns with no municipal CWS — e.g. 02330 Carver — are flagged in
+ * builder). Do not edit that artifact for one-off remaps — put them here.
+ * Towns with no municipal CWS — e.g. 02330 Carver — are flagged in
  * `lib/zip-private-well.ts` rather than rewritten here, so the ZIP report can
  * say the mapped system is a neighbor, not the user’s.
+ *
+ * SE Massachusetts review (2026-12-04, `data/utilities.json` ECHO 2026-05-16):
+ * - 02346 Middleborough was mapped to Taunton (MA4293000); the town CWS is
+ *   MIDDLEBOROUGH WATER SUPPLY (MA4182000).
+ * - 02766 Norton was mapped to Taunton; the town CWS is NORTON WATER
+ *   DEPARTMENT (MA4218000).
+ * Left alone (already correct, mixed service, or more than one local CWS):
+ *   02324 Bridgewater MA4042000, 02333 East Bridgewater MA4083000,
+ *   02338 Halifax MA4118000, 02341 Hanson MA4123000, 02364 Kingston
+ *   MA4145000, 02379 West Bridgewater MA4322000, 02571/02538/02576 Wareham
+ *   Fire District MA4310000, 02738 Marion MA4169000, 02702 Freetown Water
+ *   Commission MA4102035, 02780/02718 Taunton MA4293000.
+ *   02347 Lakeville → Taunton (no Lakeville municipal CWS; parts of town
+ *   are on Taunton). 02717 East Freetown → New Bedford (Freetown CWS is at
+ *   02702; mixed). 02767 Raynham → Taunton (Raynham Center MA4245000 and
+ *   North Raynham MA4245002 both exist). 02367 Plympton / 02770 Rochester /
+ *   02779 Berkley have no municipal CWS (well-only list).
  */
 export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
+  '02346': {
+    p: 'MA4182000',
+    n: 'MIDDLEBOROUGH WATER SUPPLY',
+    c: 'MIDDLEBOROUGH',
+    s: 'MA',
+    pop: 15350,
+    src: 'GW',
+  },
+  '02766': {
+    p: 'MA4218000',
+    n: 'NORTON WATER DEPARTMENT',
+    c: 'NORTON',
+    s: 'MA',
+    pop: 19161,
+    src: 'GW',
+  },
   '90210': {
     p: 'CA1910156',
     n: 'BEVERLY HILLS-CITY, WATER DEPT.',
@@ -76,6 +110,21 @@ export function isLookupableZip(zip: string): boolean {
 export function getZipSupplier(zip: string): ZipRecord | undefined {
   if (!isLookupableZip(zip)) return undefined;
   return ZIP_SUPPLIER_OVERRIDES[zip] ?? ZIP_LOOKUP[zip];
+}
+
+export function packagedZipSupplier(zip: string): ZipRecord | undefined {
+  if (!isLookupableZip(zip)) return undefined;
+  return ZIP_LOOKUP[zip];
+}
+
+/** Skip a cached ZIP report whose PWSID is not this override’s system. */
+export function cachedBodyMatchesSupplierOverride(
+  zip: string,
+  body: { pwsid?: unknown } | null | undefined,
+): boolean {
+  const override = ZIP_SUPPLIER_OVERRIDES[zip];
+  if (!override) return true;
+  return String(body?.pwsid || '') === override.p;
 }
 
 const NON_COMMUNITY_NAME =
