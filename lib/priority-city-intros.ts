@@ -113,7 +113,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   austin: [
     'Austin\'s water comes from the Colorado River and the Highland Lakes — beautiful sources that still pick up PFAS and disinfection byproducts on the way to your tap. EPA UCMR5 data shows PFOS above the 4 ppt legal limit in Austin Water monitoring.',
     'Austin\'s growth means new neighborhoods may be on different treatment blends than central city zones. Do not assume your coworker\'s test results apply to your suburb — check your ZIP.',
-    'Chloramine and Texas heat produce DBPs in summer peaks. Music City and tech transplants often ask for "what filter tech employees use" — the answer is usually NSF 58 RO under the sink, not trendy alkaline machines without certifications.',
+    'Chloramine and Texas heat produce DBPs in summer peaks. Austin’s growth and tech transplants often ask for "what filter tech employees use" — the answer is usually NSF 58 RO under the sink, not trendy alkaline machines without certifications.',
   ],
   'fairfax-county': [
     'Fairfax County is one of the largest suburban counties in the US, served by multiple public water systems drawing from the Potomac watershed. EPA UCMR5 monitoring in the county\'s service area shows PFAS with PFOA and PFOS above federal MCLs.',

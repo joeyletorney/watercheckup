@@ -59,6 +59,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/terms',        priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/water',        priority: 0.82, changeFreq: 'weekly'  as const },
     { path: '/methodology',  priority: 0.8, changeFreq: 'monthly' as const },
+    { path: '/corrections',  priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/faq',          priority: 0.8, changeFreq: 'weekly'  as const },
     { path: '/contaminants', priority: 0.8, changeFreq: 'weekly'  as const },
     { path: '/blog',         priority: 0.85, changeFreq: 'weekly' as const },

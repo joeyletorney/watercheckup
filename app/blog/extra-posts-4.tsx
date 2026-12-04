@@ -8,7 +8,7 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet. IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976), 600 GPD. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
@@ -171,8 +171,19 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
     ),
   },
   'best-ro-system-for-pfas-removal': {
-    title: 'Best Reverse Osmosis Systems for PFAS Removal in 2026',
-    excerpt: 'Not all RO systems are certified to remove PFAS. Here are the ones that actually work, tested against NSF 58 standards, at every budget.',
+    title: 'Does Reverse Osmosis Remove PFAS? Certified RO Systems (2026)',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (NSF/ANSI 53 or 58) reduce PFAS. Check the listing.',
+    seo: {
+      title: 'Does Reverse Osmosis Remove PFAS? Yes — If Listed',
+      description:
+        'Yes. RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
+      canonical: 'https://watercheckup.com/blog/best-ro-system-for-pfas-removal',
+      openGraph: {
+        title: 'Does Reverse Osmosis Remove PFAS? Yes — If Listed',
+        description:
+          'Yes. RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
+      },
+    },
     ...blogPostDateFields('best-ro-system-for-pfas-removal', '2026-04-20'),
     readTime: '7 min read',
     badge: 'BUYING GUIDE',
@@ -180,9 +191,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
     topPicks: TOP_3_RO,
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'PFAS removal is not something you can assume -- you need to verify it. Many water filters marketed as removing "contaminants" have never been tested for PFAS. The certification that matters is ',
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI Standard 58'),
-        ', which specifically tests for PFAS reduction. Here are the systems that actually earn that certification and are worth your money.'
+        'Does reverse osmosis remove PFAS? Yes — reverse osmosis systems certified for PFOA/PFOS reduction (for example under NSF/ANSI 58 or 53) reduce PFAS at the drinking tap. Many basic pitchers aren’t certified for PFAS, so check the listing. Here are RO systems to compare, at every budget.'
       ),
 
       React.createElement('p', { style: pStyle },
@@ -193,7 +202,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'What to look for before buying'),
       React.createElement('p', { style: pStyle },
-        'NSF 58 certification is the non-negotiable baseline. It means the system has been independently tested and verified to reduce PFAS compounds including PFOA, PFOS, and in most cases GenX. Without this certification, you are guessing. Check the manufacturer\'s NSF certification page -- not just their marketing copy.'
+        'Look for an RO system with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or 53. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing — not just marketing copy.'
       ),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Quick tip: '),
@@ -204,12 +213,12 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, 'Waterdrop G3P600 -- Best overall'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 is tankless, meaning no bulky reservoir under your sink. At 600 gallons per day it runs fast -- no waiting. NSF 58 certified, removes PFAS, lead, nitrates, arsenic, and chloramine byproducts. Check current price. It installs in under an hour with no plumber needed. This is what most WaterCheckup users end up with.'
+        'The G3P600 is tankless, meaning no bulky reservoir under your sink. At 600 gallons per day it runs fast -- no waiting. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (file WC-14805) and to NSF/ANSI 58 for reverse osmosis (file WC-13976). Check current price. It installs in under an hour with no plumber needed. This is what most WaterCheckup users end up with.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'APEC ROES-50 -- Best budget pick'),
       React.createElement('p', { style: pStyle },
-        'APEC has been making RO systems since 1989 and the ROES-50 is their flagship under-sink unit. It uses a tank rather than tankless design -- bulkier but extremely reliable. NSF/ANSI 372 and 58 on the current Amazon listing — check current price. If you want a proven workhorse at lower cost, this is it. The 2024 PFAS MCLs (compliance due 2029) are why NSF 58 still belongs on the spec sheet.'
+        'APEC has been making RO systems since 1989 and the ROES-50 is their flagship under-sink unit. It uses a tank rather than tankless design -- bulkier but extremely reliable. NSF/ANSI 372 and 58 on the current Amazon listing — check current price. If you want a proven workhorse at lower cost, this is it. Confirm a listed PFOA/PFOS claim; NSF/ANSI 58 alone does not certify PFAS reduction.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'iSpring RCC7AK -- Best for remineralization'),

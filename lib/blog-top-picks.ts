@@ -15,6 +15,16 @@ import {
   FRIZZLIFE_PD1000_URL,
   FRIZZLIFE_SK99_URL,
 } from '@/lib/frizzlife-links';
+import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
+import {
+  KIND_WATER_E3000_BLURB,
+  WHATS_CERTIFIED_EXPRESS_WH300,
+  WHATS_CERTIFIED_FRIZZLIFE_JG40,
+  WHATS_CERTIFIED_ISPRING_WGB32B,
+  WHATS_CERTIFIED_KIND_E3000,
+  WHATS_CERTIFIED_RHINO,
+  WHATS_CERTIFIED_WATERDROP_WHF3T,
+} from '@/lib/whole-house-certifications';
 
 const WATERDROP_RO = WATERDROP_G3P600_URL;
 const AMAZON = 'watercheckup-20';
@@ -88,7 +98,7 @@ export const TOP_LEAD: TopPickRow[] = [
     brand: 'Waterdrop',
     price: 'Check current price',
     reason:
-      'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Removes 99%+ lead and PFAS; smart faucet TDS display.',
+      'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis including lead (WC-13976). Smart faucet TDS display.',
     link: WATERDROP_RO,
     amazon: '',
     badge: 'UNDER-SINK RO',
@@ -172,7 +182,7 @@ export const TOP_PFAS: TopPickRow[] = [
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
     price: 'Check current price',
-    reason: 'Tankless under-sink RO — NSF 58. Removes 99%+ PFAS, lead, and arsenic; smart TDS faucet.',
+    reason: 'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart TDS faucet.',
     link: WATERDROP_RO,
     amazon: '',
     badge: 'UNDER-SINK RO',
@@ -353,6 +363,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
     link: FRIZZLIFE_JG40_URL,
     amazon: '',
     badge: 'SEDIMENT PRE-FILTER',
+    whatsCertified: WHATS_CERTIFIED_FRIZZLIFE_JG40,
   },
   {
     product: 'Aquasana Whole House WH-1000-B',
@@ -362,24 +373,37 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
     link: 'https://www.aquasana.com/whole-house-water-filters/rhino/probypass-100365536.html',
     amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON}`,
     badge: 'WHOLE HOUSE',
+    whatsCertified: WHATS_CERTIFIED_RHINO,
+  },
+  {
+    product: 'Kind Water Systems E-3000',
+    brand: 'Kind Water Systems',
+    price: 'Check current price',
+    reason: `${KIND_WATER_E3000_BLURB} NSF-certified components — not an NSF certified system.`,
+    link: KIND_WATER_E3000_URL,
+    amazon: '',
+    badge: 'CARBON + SCALE CONDITIONER',
+    whatsCertified: WHATS_CERTIFIED_KIND_E3000,
   },
   {
     product: 'iSpring WGB32B 3-Stage',
     brand: 'iSpring',
     price: 'Check current price',
-    reason: 'Popular DIY whole-house sediment + dual carbon — NSF 42; strong value entry point.',
+    reason: 'Popular DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58), not this carbon chain.',
     link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20',
     amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON}`,
     badge: 'WHOLE HOUSE',
+    whatsCertified: WHATS_CERTIFIED_ISPRING_WGB32B,
   },
   {
     product: 'Express Water WH300SCKS',
     brand: 'Express Water',
     price: 'Check current price',
-    reason: 'NSF-certified filters — pressure gauges included; chloramine and chlorine at every tap.',
+    reason: 'Three-stage cartridge system with pressure gauges. NSF/ANSI 372 is lead-free materials only; chlorine and chloramine figures are manufacturer-tested, not certified.',
     link: 'https://www.expresswater.com/products/heavy-metal-whole-house',
     amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON}`,
     badge: 'WHOLE HOUSE',
+    whatsCertified: WHATS_CERTIFIED_EXPRESS_WH300,
   },
   {
     product: 'Waterdrop WHF3T-PG',
@@ -389,6 +413,7 @@ export const TOP_WHOLE_HOUSE: TopPickRow[] = [
     link: 'https://www.waterdropfilter.com/products/whole-house-water-filter-for-tap-water-wd-whf3t-pg?ref=anbyjkqb',
     amazon: '',
     badge: 'WHOLE HOUSE',
+    whatsCertified: WHATS_CERTIFIED_WATERDROP_WHF3T,
   },
 ];
 
@@ -490,6 +515,7 @@ export const TOP_HARD_WATER: TopPickRow[] = [
     amazon: `https://www.amazon.com/s?k=Aquasure+Harmony+AS-HS48D+48000+grain+water+softener&tag=${AMAZON}`,
     badge: 'SOFTENER',
   },
+  TOP_WHOLE_HOUSE[2],
   TOP_WHOLE_HOUSE[0],
   TOP_WHOLE_HOUSE[1],
   TOP_SHOWER[0],
@@ -627,7 +653,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       brand: 'Waterdrop',
       price: 'Check current price',
       reason:
-        'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
+        'Tankless under-sink RO — IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). 600 GPD, 2:1 pure-to-drain, smart TDS faucet. Best overall RO in this guide.',
       link: WATERDROP_RO,
       amazon: '',
       badge: 'BEST OVERALL',
@@ -671,6 +697,40 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       link: 'https://www.brita.com/faucet-systems/',
       amazon: `https://www.amazon.com/dp/B00006IV0P?tag=${AMAZON}`,
       badge: 'FAUCET FALLBACK',
+    },
+  ],
+  'best-whole-house-water-filter': [
+    {
+      product: 'Frizzlife JG40-100 Spin-Down Pre-Filter',
+      brand: 'Frizzlife',
+      price: 'Check current price',
+      reason:
+        'Reusable 40/100 micron spin-down sediment pre-filter with a pressure gauge. Captures sand, rust, and debris at the main line — not chlorine, PFAS, or dissolved contaminants.',
+      link: FRIZZLIFE_JG40_URL,
+      amazon: '',
+      badge: 'SEDIMENT PRE-FILTER',
+      whatsCertified: WHATS_CERTIFIED_FRIZZLIFE_JG40,
+    },
+    {
+      product: 'Aquasana Whole House WH-1000-B',
+      brand: 'Aquasana',
+      price: 'Check current price',
+      reason:
+        'Whole-house chlorine-focused carbon tank. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.',
+      link: 'https://www.aquasana.com/whole-house-water-filters/rhino/probypass-100365536.html',
+      amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON}`,
+      badge: 'WHOLE HOUSE CARBON',
+      whatsCertified: WHATS_CERTIFIED_RHINO,
+    },
+    {
+      product: 'Kind Water Systems E-3000',
+      brand: 'Kind Water Systems',
+      price: 'Check current price',
+      reason: `${KIND_WATER_E3000_BLURB} NSF-certified components — not an NSF certified system.`,
+      link: KIND_WATER_E3000_URL,
+      amazon: '',
+      badge: 'CARBON + SCALE CONDITIONER',
+      whatsCertified: WHATS_CERTIFIED_KIND_E3000,
     },
   ],
   'best-under-sink-water-filter': [

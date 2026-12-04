@@ -106,6 +106,10 @@ test('commercial comparisons expose active merchant links, scoped evidence and n
         } else if (choice.merchant.brand === 'Waterdrop') {
           assert.match(choice.merchant.href, /waterdropfilter\.com/);
           assert.match(choice.merchant.href, /ref=anbyjkqb/);
+        } else if (choice.merchant.brand === 'Kind Water Systems') {
+          assert.equal(destination.hostname, 'www.awin1.com');
+          assert.equal(destination.searchParams.get('awinmid'), '123784');
+          assert.equal(destination.searchParams.get('awinaffid'), '2847509');
         } else {
           const { clearlyFilteredAmazonUrl } = await import('../lib/waterdrop-buy');
           assert.equal(choice.merchant.brand, 'Clearly Filtered');

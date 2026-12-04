@@ -44,6 +44,7 @@ import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityLocalWaterStats } from '@/components/CityLocalWaterStats';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
+import { TapScoreHomePipesCta } from '@/components/TapScoreHomePipesCta';
 import { NearbyCities } from '@/components/NearbyCities';
 import { CityFAQ } from '@/components/CityFAQ';
 import { gaithersburgFAQs } from '@/lib/faq-gaithersburg';
@@ -995,6 +996,8 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             <CityFilterTechMatrix rows={contaminantRows} cityName={cd.name} />
 
             <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-mid" picks={conversionKind} />
+
+            <TapScoreHomePipesCta page={`/water/${slug}`} />
 
             <TestVsFilterCta
               contextLabel={cd.name}

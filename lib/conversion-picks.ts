@@ -9,6 +9,7 @@ import {
 } from '@/lib/filter-pick-clarity';
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
+import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
 
 export type ConversionPick = {
   product: string;
@@ -75,14 +76,21 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
   {
     product: 'Waterdrop WHF3T-PG',
     brand: 'Waterdrop',
-    reason: 'NSF 372 whole-house carbon with transparent housings and a pressure gauge.',
+    reason: 'NSF/ANSI 372 whole-house carbon (lead-free materials only); chlorine figures are lab tests, not NSF 42.',
     href: WATERDROP_DIRECT_BY_ID[34] ?? WATERDROP_G3P600_URL,
+    destination: 'direct',
+  },
+  {
+    product: 'Kind Water Systems E-3000',
+    brand: 'Kind Water Systems',
+    reason: 'Whole-house carbon filter plus salt-free scale conditioner. NSF-certified components; not an NSF certified system. Does not remove hardness.',
+    href: KIND_WATER_E3000_URL,
     destination: 'direct',
   },
   {
     product: 'iSpring WGB32B 3-Stage',
     brand: 'iSpring',
-    reason: 'DIY whole-house sediment + dual carbon — NSF 42.',
+    reason: 'DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58).',
     href: amazonDpUrl('B008GNRMYK'),
     destination: 'amazon',
   },

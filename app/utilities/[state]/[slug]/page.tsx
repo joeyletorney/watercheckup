@@ -22,6 +22,7 @@ import { cacheLife } from "next/cache";
 import { PLACE_TESTING_GUIDES } from "@/lib/place-water-testing";
 import { HowToTestYourWater } from "@/components/HowToTestYourWater";
 import { GetWaterTestedHere } from "@/components/GetWaterTestedHere";
+import { TapScoreHomePipesCta } from "@/components/TapScoreHomePipesCta";
 import { verifiedUtilityCcr } from "@/lib/official-reports";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
@@ -272,6 +273,8 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             {UTILITY_TESTING_H1[params.slug] ?? `Is ${u.name} Water Safe to Drink in 2026?`}
           </h1>
           {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
+
+          <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />
 
           {params.slug === "annapolis" ? (
             <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />

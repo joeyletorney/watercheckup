@@ -114,7 +114,7 @@ test('approved SERP titles match owner copy; H1/body titles stay on the page', (
   assert.ok(gaithersburg.description.length <= SERP_DESCRIPTION_MAX);
 
   const lead = CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'];
-  assert.equal(lead.title, 'Best Water Filters for Lead (NSF/ANSI 53 Certified): 2026 Comparison');
+  assert.equal(lead.title, 'Best Water Filters for Lead (NSF/ANSI 53): 2026 Comparison');
   assert.equal(POSTS['best-water-filter-for-lead-removal'].title, 'Top-Rated Lead Filters (NSF 53) — Best Affordable Picks 2026');
   assert.equal(COMMERCIAL_GUIDES['best-water-filter-for-lead-removal'].title, POSTS['best-water-filter-for-lead-removal'].title);
 

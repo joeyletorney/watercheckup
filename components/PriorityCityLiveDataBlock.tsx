@@ -6,6 +6,7 @@ import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityLocalWaterStats } from '@/components/CityLocalWaterStats';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
+import { TapScoreHomePipesCta } from '@/components/TapScoreHomePipesCta';
 import { buildCityContaminantDisplay } from '@/lib/city-contaminant-display';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { computeCityWaterScore } from '@/lib/city-water-score';
@@ -84,6 +85,8 @@ export function PriorityCityLiveDataBlock({ slug }: Props) {
       </div>
 
       <CityFilterTechMatrix rows={contaminantRows} cityName={cd.name} />
+
+      <TapScoreHomePipesCta page={`/water/${slug}`} />
 
       <TestVsFilterCta
         contextLabel={cd.name}

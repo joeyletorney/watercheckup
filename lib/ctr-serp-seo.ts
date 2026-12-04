@@ -24,7 +24,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
   },
   '/blog/best-water-filter-for-lead-removal': {
-    title: 'Best Water Filters for Lead (NSF/ANSI 53 Certified): 2026 Comparison',
+    title: 'Best Water Filters for Lead (NSF/ANSI 53): 2026 Comparison',
     description:
       'Top-rated NSF 53 lead and PFAS water filters — affordable 2026 picks, certified comparison, and buy links. G3P600 is the under-sink top pick.',
   },
@@ -129,9 +129,14 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Maryland tap water by city: Baltimore lead lines, WSSC PFAS monitoring, and Gaithersburg well vs city testing. Check your ZIP code — free EPA snapshot.',
   },
   '/blog/what-water-filter-removes-pfas': {
-    title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',
+    title: 'What Water Filter Removes PFAS? RO vs Pitchers',
     description:
-      'Only NSF 58 reverse osmosis & P473 pitchers remove PFAS reliably — not standard Brita. Compare top picks + free ZIP report.',
+      'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
+  },
+  '/blog/best-ro-system-for-pfas-removal': {
+    title: 'Does Reverse Osmosis Remove PFAS? Yes — If Listed',
+    description:
+      'Yes. RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
   },
   '/blog/is-new-york-city-tap-water-safe-2026': {
     title: 'Is NYC Tap Water Safe in 2026? Lead, PFAS & What to Know',
@@ -168,7 +173,6 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
 /** Owner-approved SERP titles that may exceed SERP_TITLE_MAX. */
 export const CTR_SERP_TITLE_MAX_EXCEPTIONS = new Set([
   '/water/gaithersburg',
-  '/blog/best-water-filter-for-lead-removal',
 ]);
 
 export function getCtrSerpOverride(path: string): CtrSerpCopy | undefined {

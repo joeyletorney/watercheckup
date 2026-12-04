@@ -15,8 +15,8 @@ type Row = {
 const ROWS: Row[] = [
   {
     product: 'Waterdrop G3P600 (under-sink RO)',
-    nsf53: 'Not listed — NSF/ANSI 42, 58, 372 per the manufacturer',
-    pfas: 'NSF/ANSI 58 reverse osmosis',
+    nsf53: 'Not NSF/ANSI 53 for lead. IAPMO R&T NSF/ANSI 58 (WC-13976) lists lead; NSF/ANSI 53 (WC-14805) is PFOA/PFOS.',
+    pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805)',
     price: 'Check current price',
     yearly: 'Catalog ~$150/year',
   },
@@ -36,8 +36,8 @@ const ROWS: Row[] = [
   },
   {
     product: 'ZeroWater 10-cup pitcher',
-    nsf53: 'Yes — NSF/ANSI 42 and 53 (lead, chromium, arsenic on listings)',
-    pfas: 'Manufacturer lab results discuss PFOA/PFOS; not treated here as NSF 58/P473',
+    nsf53: 'Yes — IAPMO R&T NSF/ANSI 53 for lead, hexavalent chromium, mercury, PFOA, and PFOS (W-14820). Arsenic is manufacturer-tested, not NSF 53.',
+    pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (W-14820)',
     price: 'Check current price',
     yearly: 'Check cartridge packs (catalog ~$100/year)',
   },
@@ -94,7 +94,7 @@ export function LeadGuideTopPick() {
         QUICK ANSWER · TOP-RATED NSF 53 LEAD AND PFAS PICK
       </p>
       <p style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
-        Best budget pick: ZeroWater 10-cup pitcher (NSF 42/53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFAS reduction (NSF/ANSI 58; 42 and 372 per the manufacturer).
+        NSF/ANSI 53 with an explicit lead-reduction claim is the listing that matters for lead. Best budget pick: ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFOA/PFOS reduction (IAPMO NSF/ANSI 53, listing WC-14805).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
         Check current prices. G3P600 catalog filter allowance is about $150/year.
@@ -137,10 +137,10 @@ export function LeadGuideArticle() {
     <>
       <h2>Best water filter for lead removal — comparison</h2>
       <p>
-        Certified water filters for lead need an explicit NSF/ANSI 53 (or equivalent IAPMO) lead-reduction claim for the
-        exact model and cartridge. NSF/ANSI 58 covers reverse osmosis (including PFAS claims on RO systems). NSF/ANSI 401
-        or P473 appears only where a listing says so. Prices and yearly filter costs are catalog or official-sheet figures
-        already used on WaterCheckup — check live listings.
+        NSF/ANSI 53 (or IAPMO equivalent) with an explicit lead-reduction claim is the listing that matters for lead.
+        For PFAS, look for a listed PFOA/PFOS claim under NSF/ANSI 53 or 58 — NSF/ANSI 58 alone is not enough. NSF/ANSI
+        401 or P473 appears only where a listing says so. Prices and yearly filter costs are catalog or official-sheet
+        figures already used on WaterCheckup — check live listings.
       </p>
       <div style={{ overflowX: 'auto', margin: '0 0 28px' }}>
         <table>
@@ -148,7 +148,7 @@ export function LeadGuideArticle() {
             <tr>
               <th scope="col">Product</th>
               <th scope="col">NSF/ANSI 53 lead</th>
-              <th scope="col">NSF 58 / 401 / P473 PFAS</th>
+              <th scope="col">PFAS listing</th>
               <th scope="col">Price</th>
               <th scope="col">Filter cost / year</th>
             </tr>
@@ -178,19 +178,21 @@ export function LeadGuideArticle() {
 
       <h2>Best water filter certified to remove lead and PFAS</h2>
       <p>
-        For lead plus PFAS, use a system with both a lead claim (NSF/ANSI 53 or IAPMO equivalent) and a PFAS-capable
-        listing — typically NSF/ANSI 58 reverse osmosis. AquaTru Classic (IAPMO
-        R&T to 42/53/58/372/401 on the Classic PDS) is the current pick on this site that meets that split. Waterdrop G3P600 is NSF/ANSI 42, 58, 372 per the manufacturer (NSF 58 for reverse osmosis); NSF 53 is not claimed here. Do not
-        infer PFAS reduction from NSF/ANSI 372 or from a chlorine (42) claim. Public systems have until 2029 to meet the
-        2024 PFAS MCLs; that deadline does not replace a tap filter in 2026.
+        For lead plus PFAS, use a system with both a lead claim (NSF/ANSI 53 or IAPMO equivalent) and a listed PFOA/PFOS
+        claim (NSF/ANSI 53 or 58). AquaTru Classic (IAPMO R&T to 42/53/58/372/401 on the Classic PDS) is the current pick
+        on this site that meets that split. Waterdrop G3P600 has IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and
+        NSF/ANSI 58 for reverse osmosis including lead (WC-13976). Do not infer PFAS reduction from NSF/ANSI 372 or from
+        a chlorine (42) claim. Public systems have until 2029 to meet the 2024 PFAS MCLs; that deadline does not replace
+        a tap filter in 2026.
       </p>
 
       <h2>Best water filter for lead and chlorine</h2>
       <p>
         Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. Products in the table that carry both include AquaTru
         Classic, Frizzlife SK99-NEW (IAPMO 42/53), Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name
-        42 and 53. G3P600 is NSF/ANSI 42, 58, and 372 per the manufacturer. A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city systems) is a
-        separate 42 claim — check the sheet.
+        42 and 53. G3P600 is IAPMO R&T NSF/ANSI 42 for chlorine and NSF/ANSI 58 for lead (WC-13976), plus NSF/ANSI 53 for
+        PFOA/PFOS (WC-14805). A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city
+        systems) is a separate 42 claim — check the sheet.
       </p>
 
       <h2>Match the treatment to your water</h2>

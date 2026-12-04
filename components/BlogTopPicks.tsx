@@ -8,6 +8,7 @@ import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { isKindWaterBrand } from '@/lib/kind-water-links';
 
 type Props = {
   picks: TopPickRow[];
@@ -60,7 +61,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
           const preferredAmazon = preferredAmazonPurchaseUrl(pick.amazon);
           const brandHref = pick.link && !preferredAmazonPurchaseUrl(pick.link) ? pick.link : undefined;
           const preferManufacturerDirect =
-            (pick.brand === 'Waterdrop' || /frizzlife/i.test(pick.brand)) && !!brandHref;
+            (pick.brand === 'Waterdrop' || /frizzlife/i.test(pick.brand) || isKindWaterBrand(pick.brand)) && !!brandHref;
           const showDirect =
             preferManufacturerDirect ||
             (!preferredAmazon &&
@@ -75,6 +76,8 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
               ? 'Check price at Waterdrop →'
               : /frizzlife/i.test(pick.brand)
                 ? 'Check price at FrizzLife →'
+              : isKindWaterBrand(pick.brand)
+                ? 'Check price at Kind Water →'
               : isClearlyFilteredBrand(pick.brand)
                 ? 'Check price on Amazon →'
                 : 'Check manufacturer price →';
@@ -109,6 +112,12 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                     {pick.brand} · Check current price
                   </div>
                   <div className="wc-blog-top-picks__reason">{!preserveOrder && pick === budget ? 'Lowest listed upfront cost among these options. ' : !preserveOrder && pick === renter ? 'No permanent plumbing changes; compare its tank or cartridge capacity. ' : !preserveOrder && pick === homeowner ? 'Under-sink option for a homeowner who can install a dedicated system. ' : ''}Compare the exact model and cartridge’s current contaminant-reduction listing, rated capacity, and annual replacement cost before buying.</div>
+                  {pick.whatsCertified ? (
+                    <p className="wc-blog-top-picks__cert">
+                      <strong>What&apos;s certified: </strong>
+                      {pick.whatsCertified}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="wc-blog-top-picks__actions">
