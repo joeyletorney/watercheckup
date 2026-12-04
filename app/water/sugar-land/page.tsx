@@ -1,4 +1,5 @@
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
@@ -13,6 +14,12 @@ import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -23,27 +30,38 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
-    name: 'Waterdrop G3P600 Reverse Osmosis',
-    badge: 'BEST FOR SUGAR LAND',
-    price: '~$399',
-    why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
-    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    name: 'Clearly Filtered 10-Cup Pitcher',
+    badge: 'BEST BUDGET PICK',
+    price: 'Check current price',
+    why: 'No-install pitcher option. Check the exact cartridge’s current independent certification, claimed compounds, and replacement capacity before purchasing.',
+    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
     best: true,
   },
   {
-    name: 'Clearly Filtered 10-Cup Pitcher',
-    badge: 'BEST NO-INSTALL',
-    price: '~$90',
-    why: 'No-install pitcher option. Check the exact cartridge’s current independent certification, claimed compounds, and replacement capacity before purchasing.',
-    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    name: 'Waterdrop G3P600 Reverse Osmosis',
+    badge: 'STRONGEST REMOVAL',
+    price: 'Check current price',
+    why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
+    link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },
 ];
 
+const sugarLandCity = CITIES['sugar-land'];
+const sugarLandPwsid = resolveCityPwsid('sugar-land', sugarLandCity.pwsid, sugarLandCity.zip);
+const sugarLandPfas = getCityPfasData(sugarLandPwsid);
+
 const FAQS = [
   {
     q: 'Is Sugar Land tap water safe to drink?',
-    a: 'This historical monitoring report does not establish current compliance. EPA UCMR5 data shows a 672 ppt peak of 6:2 FTS and a PFOA peak of 4.1 ppt; a peak is not an official compliance finding. For households concerned about forever chemicals, NSF 58 reverse osmosis at the kitchen tap is the most reliable fix.',
+    a: buildTapWaterSafeFaqAnswer({
+      cityName: sugarLandCity.name,
+      system: sugarLandCity.system,
+      pwsid: sugarLandPwsid,
+      zip: sugarLandCity.zip,
+      pfas: sugarLandPfas,
+      waterProfile: sugarLandCity.waterProfile,
+    }),
   },
   {
     q: 'What does 672 ppt PFAS mean for Sugar Land?',
@@ -64,15 +82,12 @@ const sugarLandFaqSchema = buildFaqPageSchema(
   'https://watercheckup.com/water/sugar-land'
 );
 
-const sugarLandBreadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-    { '@type': 'ListItem', position: 2, name: 'Water Quality by City', item: 'https://watercheckup.com/water' },
-    { '@type': 'ListItem', position: 3, name: 'Sugar Land Water Quality', item: 'https://watercheckup.com/water/sugar-land' },
-  ],
-};
+const sugarLandBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Water Quality by City', path: '/water' },
+  { name: 'Texas', path: '/water/state/texas' },
+  { name: 'Sugar Land Water Quality', path: '/water/sugar-land' },
+]);
 
 export default function SugarLandWaterPage() {
   return (
@@ -90,6 +105,14 @@ export default function SugarLandWaterPage() {
         </nav>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>Is Sugar Land Tap Water Safe?</h1>
+        <CityDirectAnswer
+          cityName={sugarLandCity.name}
+          system={sugarLandCity.system}
+          pwsid={sugarLandPwsid}
+          zip={sugarLandCity.zip}
+          pfas={sugarLandPfas}
+          waterProfile={sugarLandCity.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>City of Sugar Land Water Utility · Brazos River / groundwater · UCMR5 2023–2025</p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: EPA UCMR5 (PWSID TX0790005) · EPA SDWIS · Public water system CCR</p>
@@ -153,7 +176,7 @@ export default function SugarLandWaterPage() {
         </div>
 
         <PriorityCityEditorial slug="sugar-land" />
-        <CityFilterGuideLinks />
+        <CityFilterGuideLinks slug="sugar-land" name="Sugar Land" />
 
         <PriorityCityLiveDataBlock slug="sugar-land" />
 
@@ -180,13 +203,16 @@ export default function SugarLandWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={f.link.includes('amazon.com') ? 'amazon' : 'direct'} page="water/sugar-land" city="sugar-land" href={f.link} target="_blank" rel="noopener noreferrer sponsored" style={{ display: 'inline-block', padding: '8px 16px', background: f.best ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', border: f.best ? 'none' : '1px solid #1a3a5c', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
-                  Check price on Amazon →
+                  {merchantViewLabelForProduct(f.name, f.link)}
                 </AffiliateLink>
               </div>
             </div>
           ))}
         </div>
+
+        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-mid" picks="pfas" />
 
         <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 16 }}>FREQUENTLY ASKED QUESTIONS</div>
@@ -198,11 +224,7 @@ export default function SugarLandWaterPage() {
           ))}
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 32 }}>
-          <Link href="/" style={{ display: 'inline-block', padding: '14px 32px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 10, color: '#fff', fontSize: 16, fontWeight: 700, textDecoration: 'none' }}>
-            Check Your ZIP Code →
-          </Link>
-        </div>
+        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" picks="pfas" />
         <FounderCityAttribution />
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
           Data sourced from EPA UCMR5 (TX0790005), EPA SDWIS, and public water system CCRs. Not affiliated with the City of Sugar Land. Some filter links are affiliate links.

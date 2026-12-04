@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { USPS_STATE_NAMES } from "@/lib/us-state-names";
+import { shouldIndexUtility } from "@/lib/utility-indexability";
 
 export type UtilityCcrContent = {
   reportYear: number;
@@ -16,6 +18,8 @@ export type UtilityJsonRecord = {
   citiesServed: string | null;
   violationCount: number | null;
   primarySource: string | null;
+  /** SDWIS PWS_TYPE_CODE when present (CWS / NTNCWS / TNCWS). Older snapshots omit it. */
+  pwsType?: string | null;
   slug: string;
   isClaimed?: boolean;
   ccr?: UtilityCcrContent | null;
@@ -45,7 +49,15 @@ const LEGACY_SRC = path.join(process.cwd(), "data", "utilities.json");
 let legacyPayload: UtilitiesPayload | null = null;
 let indexMeta: IndexMeta | null = null;
 const stateCache = new Map<string, StateCache>();
-let sitemapTopCache: { state: string; slug: string }[] | null = null;
+type SitemapTopRow = {
+  state: string;
+  slug: string;
+  name?: string;
+  populationServed?: number | null;
+  pwsType?: string | null;
+};
+
+let sitemapTopCache: SitemapTopRow[] | null = null;
 let prerenderTopCache: { state: string; slug: string }[] | null = null;
 
 function hasIndexShards(): boolean {
@@ -154,10 +166,10 @@ export function getAllUtilityStaticParams(): { state: string; slug: string }[] {
   }));
 }
 
-function loadSitemapTopParams(): { state: string; slug: string }[] {
+function loadSitemapTopParams(): SitemapTopRow[] {
   if (sitemapTopCache) return sitemapTopCache;
   const p = path.join(INDEX_DIR, "sitemap-top.json");
-  sitemapTopCache = JSON.parse(fs.readFileSync(p, "utf8")) as { state: string; slug: string }[];
+  sitemapTopCache = JSON.parse(fs.readFileSync(p, "utf8")) as SitemapTopRow[];
   return sitemapTopCache;
 }
 
@@ -182,7 +194,10 @@ export function getSitemapUtilityParams(limit?: number): { state: string; slug: 
   if (!fs.existsSync(p)) return [];
   try {
     const raw = loadSitemapTopParams();
-    const filtered = raw.filter(isProductionSitemapUtility);
+    const filtered = raw.filter(isSitemapIndexableUtility).map((u) => ({
+      state: u.state,
+      slug: u.slug,
+    }));
     return limit ? filtered.slice(0, limit) : filtered;
   } catch {
     return [];
@@ -197,6 +212,18 @@ function isProductionSitemapUtility({ slug }: { slug: string }): boolean {
   return true;
 }
 
+/** Drop pages whose metadata is noindex (casinos, campuses, campgrounds, etc.). */
+function isSitemapIndexableUtility(row: SitemapTopRow): boolean {
+  if (!isProductionSitemapUtility(row)) return false;
+  if (!row.name) return true;
+  return shouldIndexUtility({
+    name: row.name,
+    populationServed: row.populationServed ?? 0,
+    slug: row.slug,
+    pwsType: row.pwsType,
+  });
+}
+
 export function getUniqueUtilityStatesLowercase(): string[] {
   if (hasIndexShards()) {
     return loadIndexMeta().states.map((s) => s.code.toLowerCase());
@@ -206,6 +233,22 @@ export function getUniqueUtilityStatesLowercase(): string[] {
     s.add(u.state.toLowerCase());
   }
   return Array.from(s).sort((a, b) => a.localeCompare(b, "en"));
+}
+
+const TERRITORY_CODES = new Set(["AS", "GU", "MP", "PR", "VI"]);
+
+/**
+ * State codes for the public sitemap. Uses the utilities-index meta when present
+ * (production build). Does not load the 400k-row catalog just to list states.
+ */
+export function getSitemapUtilityStateCodes(): string[] {
+  if (hasIndexShards()) {
+    return loadIndexMeta().states.map((s) => s.code.toLowerCase());
+  }
+  return Object.keys(USPS_STATE_NAMES)
+    .filter((code) => !TERRITORY_CODES.has(code))
+    .map((code) => code.toLowerCase())
+    .sort((a, b) => a.localeCompare(b, "en"));
 }
 
 export function getStateUtilityCount(stateLower: string): number {

@@ -1,26 +1,23 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { SiteHeader } from '../components/SiteHeader';
-import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
-import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
+import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
-import { quizEntryContext } from '@/lib/quiz-entry';
+import { quizEntryContext, quizWaterSourceFromParams } from '@/lib/quiz-entry';
+import { trackEvent } from '@/lib/track-event';
 
 import { getQuizRecommendation as getRec, type QuizPick as AltPick } from '@/lib/quiz-recommendations';
 
-function trackEvent(name: string, params: Record<string, string>) {
-  if (typeof window !== 'undefined' && window.gtag) window.gtag('event', name, params);
-}
 function showBuyDirectForBrand(brand: string) {
-  return brand === 'Waterdrop' || brand === 'Clearly Filtered';
+  return brand === 'Waterdrop' || brand === 'Frizzlife';
 }
 
 function directBuyLabelForBrand(brand: string) {
   if (brand === 'Waterdrop') return 'Waterdrop.com →';
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
+  if (brand === 'Frizzlife') return 'Frizzlife.com →';
   return 'Buy Direct →';
 }
 
@@ -72,28 +69,32 @@ function CertBadge({ cert }: { cert: string }) {
   );
 }
 
+function quizPrefill(params: { get(name: string): string | null }) {
+  const waterSource = quizWaterSourceFromParams(params);
+  const concern = params.get('concern');
+  const situation = params.get('situation');
+  if (!waterSource) return { answers: {} as Record<string, string>, step: 0 };
+  if (concern && !['pfas', 'lead', 'taste', 'general'].includes(concern)) {
+    return { answers: { source: waterSource }, step: 1 };
+  }
+  if (situation && !['renter', 'owner_simple', 'owner_full'].includes(situation)) {
+    return { answers: { source: waterSource }, step: 1 };
+  }
+  const answers: Record<string, string> = { source: waterSource };
+  if (concern) answers.concern = concern;
+  if (situation) answers.situation = situation;
+  return { answers, step: concern ? 2 : 1 };
+}
+
 export default function QuizPage() {
   const searchParams = useSearchParams();
-  const [answers, setAnswers] = useState<Record<string, string>>({});
-  const [step, setStep] = useState(0);
+  const prefill = quizPrefill(searchParams);
+  const [answers, setAnswers] = useState<Record<string, string>>(prefill.answers);
+  const [step, setStep] = useState(prefill.step);
   const [done, setDone] = useState(false);
-  const [fromReport, setFromReport] = useState(false);
+  const fromReport = searchParams.get('from') === 'results' || searchParams.get('from') === 'historical-report';
   const currentQ = QUESTIONS[step];
   const rec = done ? getRec(answers) : null;
-
-  useEffect(() => {
-    const source = searchParams.get('source');
-    const concern = searchParams.get('concern');
-    const situation = searchParams.get('situation');
-    if (!source || !concern) return;
-    if (source !== 'city' && source !== 'well') return;
-    if (!['pfas', 'lead', 'taste', 'general'].includes(concern)) return;
-    if (situation && !['renter', 'owner_simple', 'owner_full'].includes(situation)) return;
-    setAnswers({ source, concern });
-    setDone(false);
-    setStep(2);
-    setFromReport(searchParams.get('from') === 'results');
-  }, [searchParams]);
 
   const handleSelect = (value: string) => {
     const newAnswers = { ...answers, [currentQ.id]: value };
@@ -112,13 +113,16 @@ export default function QuizPage() {
     setAnswers({});
     setStep(0);
     setDone(false);
-    setFromReport(false);
   };
 
   const renderAltRows = (alts: AltPick[], keyPrefix: string) =>
     alts.map((alt, i) => {
-      const preferredAmazon = preferredAmazonPurchaseUrl(alt.amazon);
-      const showDirect = !preferredAmazon && showBuyDirectForBrand(alt.brand);
+      const buy = resolveProductBuyLink({
+        name: alt.product,
+        brand: alt.brand,
+        amazon: alt.amazon,
+        directLink: alt.link,
+      });
       return (
         <div key={`${keyPrefix}-${i}`} style={{ padding: '14px 16px', background: i === 0 ? 'rgba(8,145,178,0.08)' : 'rgba(255,255,255,0.02)', borderRadius: 10, border: i === 0 ? '1px solid rgba(8,145,178,0.3)' : '1px solid #0f2336' }}>
           {alt.categoryLabel && <div style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1.5, color: '#22d3ee', marginBottom: 6 }}>{alt.categoryLabel}</div>}
@@ -140,15 +144,9 @@ export default function QuizPage() {
               {alt.evidence && <a href={alt.evidence} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 8, color: '#67e8f9', fontSize: 13 }}>Check this model’s published evidence →</a>}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 5, flexShrink: 0 }}>
-              {showDirect ? (
-                <a data-wc-affiliate-tracked="true" className="wc-product-purchase" href={alt.link} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: 'direct', product: alt.product, page: 'quiz', brand: alt.brand, href: alt.link })} style={{ display: 'block', padding: '7px 14px', background: i === 0 ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', color: i === 0 ? '#fff' : '#cbd5e1', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap', border: i === 0 ? 'none' : '1px solid #1a3a5c' }}>
-                  {directBuyLabelForBrand(alt.brand)}
-                </a>
-              ) : (
-              <a data-wc-affiliate-tracked="true" className="wc-product-purchase" href={preferredAmazon ?? normalizeAmazonUrl(alt.amazon) ?? alt.amazon} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: 'amazon', product: alt.product, page: 'quiz', brand: alt.brand, href: preferredAmazon ?? normalizeAmazonUrl(alt.amazon) ?? alt.amazon })} style={{ display: 'block', padding: '7px 14px', background: i === 0 ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', color: i === 0 ? '#fff' : '#cbd5e1', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: i === 0 ? 700 : 600, textAlign: 'center', border: i === 0 ? 'none' : '1px solid #1a3a5c', whiteSpace: 'nowrap' }}>
-                Check price on Amazon →
+              <a data-wc-affiliate-tracked="true" className="wc-buy-cta" href={buy.href} target="_blank" rel="noopener noreferrer sponsored" onClick={() => trackAffiliateClick({ destination: buy.destination, product: alt.product, page: 'quiz', brand: alt.brand, href: buy.href })}>
+                {showBuyDirectForBrand(alt.brand) ? directBuyLabelForBrand(alt.brand) : buy.label}
               </a>
-              )}
             </div>
           </div>
         </div>
@@ -185,13 +183,22 @@ export default function QuizPage() {
         {!done ? (
           <div style={{ background: '#071828', border: '1px solid #1a3a5c', borderRadius: 16, padding: '32px', marginBottom: 64 }}>
             <div style={{ marginBottom: 24 }}>
+              {(() => {
+                const skipSource = step > 0 && Boolean(answers.source);
+                const questionNo = skipSource ? step : step + 1;
+                const questionTotal = skipSource ? QUESTIONS.length - 1 : QUESTIONS.length;
+                return (
+              <>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#cbd5e1', marginBottom: 8 }}>
-                <span>QUESTION {step + 1} OF {QUESTIONS.length}</span>
-                <span>{Math.round(((step + 1) / QUESTIONS.length) * 100)}%</span>
+                <span>QUESTION {questionNo} OF {questionTotal}</span>
+                <span>{Math.round((questionNo / questionTotal) * 100)}%</span>
               </div>
               <div style={{ height: 3, background: '#0f2336', borderRadius: 2 }}>
-                <div style={{ height: '100%', width: `${((step + 1) / QUESTIONS.length) * 100}%`, background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 2, transition: 'width 0.4s ease' }} />
+                <div style={{ height: '100%', width: `${(questionNo / questionTotal) * 100}%`, background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 2, transition: 'width 0.4s ease' }} />
               </div>
+              </>
+                );
+              })()}
             </div>
             {step > 0 && <button type="button" onClick={() => setStep(step - 1)} style={{ minHeight: 44, background: 'none', border: 'none', color: '#67e8f9', cursor: 'pointer', marginBottom: 8 }}>← Previous question</button>}
             <h2 aria-live="polite" style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', marginBottom: 6 }}>{currentQ.question}</h2>

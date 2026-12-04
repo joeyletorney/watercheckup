@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { AffiliateLink } from './AffiliateLink';
+import { BUDGET_PICK_BADGE, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import { TRUSTED_FILTER_CATEGORIES } from '@/lib/trusted-filter-categories';
 import {
   clearlyFilteredAmazonUrl,
@@ -13,7 +14,15 @@ import {
   resolveAffiliateAmazonUrl,
   waterdropDirectUrl,
 } from '@/lib/waterdrop-buy';
+import { frizzlifeUrlForName, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
+import {
+  assignQualitativeBadges,
+  certClaimsForProduct,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
+import { merchantViewLabel } from '@/lib/product-buy-url';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 
 export type TrustedFilterProduct = {
   id: number;
@@ -27,17 +36,16 @@ export type TrustedFilterProduct = {
   outOfStock?: boolean;
 };
 
-function certLine(certs?: string[]) {
-  if (!certs?.length) return '';
-  return certs
-    .slice(0, 4)
-    .map((c) => c.replace('NSF/ANSI ', 'NSF ').replace('NSF ', 'NSF '))
-    .join(' · ');
+
+function brandSiteLabel(brand?: string): string {
+  return merchantViewLabel({ destination: 'direct', brand });
 }
 
-function brandSiteLabel(brand: string): string {
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
-  return 'Brand site →';
+function flagsForTrustedCategory(id: string): FlaggedConcerns | undefined {
+  if (id === 'overall-ro' || id === 'value-ro') return { hasPfas: true, hasLead: true };
+  if (id === 'under-counter') return { hasLead: true };
+  if (id === 'shower') return { hasChlorine: true };
+  return undefined;
 }
 
 function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
@@ -77,23 +85,34 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         productId={String(p.id)}
         target="_blank"
         rel="noopener noreferrer sponsored"
-        style={{
-          fontSize: 12,
-          fontWeight: 800,
-          color: '#0f172a',
-          padding: '7px 12px',
-          borderRadius: 7,
-          textDecoration: 'none',
-          background: 'linear-gradient(135deg,#22d3ee,#06b6d4)',
-        }}
+        className="wc-buy-cta"
       >
-        Waterdrop.com →
+        {merchantViewLabel({ destination: 'direct', brand: 'Waterdrop', href: waterdropDirect })}
+      </AffiliateLink>
+    );
+  }
+
+  const frizzlifeDirect = isFrizzlifeBrand(p.brand) ? frizzlifeUrlForName(p.name, p.brandLink) : undefined;
+  if (frizzlifeDirect) {
+    return (
+      <AffiliateLink
+        href={frizzlifeDirect}
+        product={p.name}
+        brand={p.brand}
+        destination="direct"
+        page="trusted-picks"
+        productId={String(p.id)}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        className="wc-buy-cta"
+      >
+        {merchantViewLabel({ destination: 'direct', brand: 'FrizzLife', href: frizzlifeDirect })}
       </AffiliateLink>
     );
   }
 
   const preferredAmazon = preferredAmazonPurchaseUrl(p.amazon);
-  if (preferredAmazon) return <AffiliateLink href={preferredAmazon} product={p.name} brand={p.brand} destination="amazon" page="trusted-picks" target="_blank" rel="sponsored noopener noreferrer" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, padding: '10px 16px', borderRadius: 8, fontSize: 14, fontWeight: 800, background: '#fbbf24', color: '#162332', textDecoration: 'none' }}>Check price on Amazon →</AffiliateLink>;
+  if (preferredAmazon) return <AffiliateLink href={preferredAmazon} product={p.name} brand={p.brand} destination="amazon" page="trusted-picks" target="_blank" rel="sponsored noopener noreferrer" className="wc-buy-cta">{merchantViewLabel({ destination: 'amazon', href: preferredAmazon })}</AffiliateLink>;
 
   if (
     p.brandLink &&
@@ -111,15 +130,7 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         productId={String(p.id)}
         target="_blank"
         rel="noopener noreferrer sponsored"
-        style={{
-          fontSize: 12,
-          fontWeight: 800,
-          color: '#0f172a',
-          padding: '7px 12px',
-          borderRadius: 7,
-          textDecoration: 'none',
-          background: 'linear-gradient(135deg,#f59e0b,#d97706)',
-        }}
+        className="wc-buy-cta"
       >
         {brandSiteLabel(p.brand)}
       </AffiliateLink>
@@ -148,17 +159,9 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         target="_blank"
         rel="noopener noreferrer sponsored"
         onClick={() => track('amazon', clearlyDirect)}
-        style={{
-          fontSize: 12,
-          fontWeight: 800,
-          color: '#0f172a',
-          padding: '7px 12px',
-          borderRadius: 7,
-          textDecoration: 'none',
-          background: 'linear-gradient(135deg,#10b981,#059669)',
-        }}
+        className="wc-buy-cta"
       >
-        Check price on Amazon →
+        {merchantViewLabel({ destination: 'amazon', href: clearlyDirect })}
       </a>
     );
   }
@@ -169,15 +172,7 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         href={p.brandLink}
         target="_blank"
         rel="noopener noreferrer"
-        style={{
-          fontSize: 12,
-          fontWeight: 800,
-          color: '#0f172a',
-          padding: '7px 12px',
-          borderRadius: 7,
-          textDecoration: 'none',
-          background: 'linear-gradient(135deg,#f59e0b,#d97706)',
-        }}
+        className="wc-buy-cta"
       >
         {brandSiteLabel(p.brand)}
       </a>
@@ -185,25 +180,16 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
   }
 
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+    <div className="wc-product-cta-stack">
       {amazon ? (
         <a data-wc-affiliate-tracked="true"
           href={amazon}
           target="_blank"
           rel="noopener noreferrer sponsored"
           onClick={() => track('amazon', amazon)}
-          style={{
-            fontSize: 12,
-            fontWeight: 700,
-            color: '#cbd5e1',
-            padding: '7px 12px',
-            borderRadius: 7,
-            textDecoration: 'none',
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(255,255,255,0.12)',
-          }}
+          className="wc-buy-cta"
         >
-          {isAmazonSearch(amazon) ? "Browse Amazon results →" : "Check price on Amazon →"}
+          {merchantViewLabel({ destination: 'amazon', href: amazon })}
         </a>
       ) : null}
     </div>
@@ -228,9 +214,14 @@ export function TrustedFilterCategories({ productsById }: Props) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {TRUSTED_FILTER_CATEGORIES.map((cat) => {
           const open = openId === cat.id;
-          const picks = cat.productIds
-            .map((id) => productsById[id])
-            .filter((p): p is TrustedFilterProduct => !!p);
+          const flags = flagsForTrustedCategory(cat.id);
+          const picks = assignQualitativeBadges(
+            cat.productIds
+              .map((id) => productsById[id])
+              .filter((p): p is TrustedFilterProduct => !!p)
+              .map((p) => ({ ...p, certClaims: certClaimsForProduct(p.name, flags) })),
+            { name: (p) => p.name, flags },
+          );
 
           return (
             <div
@@ -303,22 +294,17 @@ export function TrustedFilterCategories({ productsById }: Props) {
                         <div style={{ flex: 1, minWidth: 200 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
                             <span style={{ fontSize: 11, fontWeight: 800, color: cat.accent }}>#{idx + 1}</span>
-                            {idx === 0 ? (
-                              <span
-                                style={{
-                                  fontSize: 9,
-                                  fontWeight: 800,
-                                  letterSpacing: 1,
-                                  color: cat.accent,
-                                  padding: '2px 6px',
-                                  borderRadius: 4,
-                                  background: `${cat.accent}18`,
-                                  border: `1px solid ${cat.accent}40`,
-                                }}
-                              >
-                                TOP PICK
-                              </span>
-                            ) : null}
+                            <FilterPickBadges
+                              badge={
+                                idx === 0
+                                  ? shouldLabelAsBudgetPick({ price: p.price, name: p.name })
+                                    ? BUDGET_PICK_BADGE
+                                    : 'TOP PICK'
+                                  : undefined
+                              }
+                              qualitativeBadge={p.qualitativeBadge}
+                              highlight={idx === 0}
+                            />
                             {p.catLabel ? (
                               <span style={{ fontSize: 11, color: '#94a3b8' }}>{p.catLabel}</span>
                             ) : null}
@@ -328,12 +314,12 @@ export function TrustedFilterCategories({ productsById }: Props) {
                           </div>
                           <div style={{ fontSize: 12, color: '#a8b4c4', marginBottom: 4 }}>
                             {p.brand}
-                            {certLine(p.cert) ? ` · ${certLine(p.cert)}` : ''}
                           </div>
+                          <FilterPickCertLine certClaims={p.certClaims} />
                         </div>
                         <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                          <div style={{ fontSize: 18, fontWeight: 900, color: '#f59e0b', marginBottom: 8 }}>
-                            {[11, 25, 27, 39, 40, 42, 43].includes(p.id) ? "Check current price" : `~$${p.price}`}
+                          <div style={{ fontSize: 13, fontWeight: 800, color: '#f59e0b', marginBottom: 8 }}>
+                            Check current price
                           </div>
                           <PickBuyButtons p={p} />
                         </div>

@@ -1,4 +1,5 @@
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
@@ -14,6 +15,11 @@ import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -24,40 +30,37 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
+    name: 'Clearly Filtered Pitcher',
+    badge: 'BEST BUDGET PICK',
+    price: 'Check current price',
+    why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
+    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    best: true,
+  },
+  {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR PHOENIX',
-    price: '~$399',
-    why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF 42/53/58 certified.",
-    link: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
-    best: true,
+    price: 'Check current price',
+    why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF/ANSI 42, 58, 372 per the manufacturer.",
+    link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
+    best: false,
   },
   {
     name: 'SpringWell Salt-Based Softener',
     badge: 'BEST FOR HARD WATER',
-    price: '~$799',
+    price: 'Check current price',
     why: "Essential for Phoenix's extreme hardness (288 mg/L). Protects pipes, appliances, and water heater from scale. Pair with RO for drinking water.",
     link: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
     best: false,
   },
-  {
-    name: 'Clearly Filtered Pitcher',
-    badge: 'BEST NO-INSTALL',
-    price: '~$90',
-    why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
-    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
-    best: false,
-  },
 ];
 
-const phoenixBreadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-    { '@type': 'ListItem', position: 2, name: 'Water Quality by City', item: 'https://watercheckup.com/water' },
-    { '@type': 'ListItem', position: 3, name: 'Phoenix Water Quality', item: 'https://watercheckup.com/water/phoenix' },
-  ],
-};
+const phoenixBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Water Quality by City', path: '/water' },
+  { name: 'Arizona', path: '/water/state/arizona' },
+  { name: 'Phoenix Water Quality', path: '/water/phoenix' },
+]);
 
 export default function PhoenixWaterPage() {
   return (
@@ -78,6 +81,14 @@ export default function PhoenixWaterPage() {
         </nav>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>Is Phoenix Tap Water Safe?</h1>
+        <CityDirectAnswer
+          cityName={CITIES.phoenix.name}
+          system={CITIES.phoenix.system}
+          pwsid={resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip)}
+          zip={CITIES.phoenix.zip}
+          pfas={getCityPfasData(resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip))}
+          waterProfile={CITIES.phoenix.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>Phoenix Water Services · Colorado River / Salt River Project · 2024–2026 data</p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database</p>
@@ -125,7 +136,7 @@ export default function PhoenixWaterPage() {
           </Link>
         </div>
         <PriorityCityEditorial slug="phoenix" />
-        <CityFilterGuideLinks />
+        <CityFilterGuideLinks slug="phoenix" name="Phoenix" />
         <PriorityCityLiveDataBlock slug="phoenix" />
         <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 16 }}>BEST FILTERS FOR PHOENIX WATER</div>
@@ -165,6 +176,7 @@ export default function PhoenixWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true, hasHardness: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={f.link.includes('amazon.com') ? 'amazon' : 'direct'} page="water/phoenix" city="phoenix"
                   href={f.link}
                   target="_blank"
@@ -181,32 +193,15 @@ export default function PhoenixWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {f.link.includes('springwellwater.com') ? 'SpringWell.com →' : 'Check price on Amazon →'}
+                  {merchantViewLabelForProduct(f.name, f.link)}
                 </AffiliateLink>
               </div>
             </div>
           ))}
         </div>
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-mid" picks="pfas" />
         <CityFAQ slug="phoenix" faqs={phoenixFAQs} />
-        <div style={{ textAlign: 'center', marginTop: 32 }}>
-          <Link
-            prefetch
-            href="/"
-            style={{
-              display: 'inline-block',
-              padding: '14px 32px',
-              background: 'linear-gradient(135deg,#0891b2,#06b6d4)',
-              borderRadius: 10,
-              color: '#fff',
-              fontSize: 16,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Check Your ZIP Code →
-          </Link>
-          <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 12 }}>Free · No account · Any US ZIP code</p>
-        </div>
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" />
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>

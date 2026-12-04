@@ -1,13 +1,37 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { brevoListIdsForSubscribe } from '@/lib/brevo-sync';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
+import { sendGa4ServerEvent } from '@/lib/ga4-server';
+import { sendZipReportEmail } from '@/lib/report-email-send';
 import { getSiteNotifyEmail } from '@/lib/site-notify-email';
+import { tapScoreUrl } from '@/lib/simplelab-links';
+import { isValidEmail } from '@/lib/valid-email';
+
+function clipState(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+  const text = value.trim().toUpperCase();
+  return /^[A-Z]{2}$/.test(text) ? text : undefined;
+}
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
 const BREVO = 'https://api.brevo.com/v3';
 
+/** Report capture may load the cached ZIP snapshot before sending mail. */
+export const maxDuration = 30;
+
 export async function POST(req: NextRequest) {
   try {
-    const { email, zip, weekly = true, source = 'unknown' } = await req.json();
+    const body = await req.json();
+    const {
+      email,
+      zip,
+      city,
+      weekly = true,
+      source = 'unknown',
+      pwsid,
+      state,
+      supplierName,
+    } = body;
     const normalizedSource = String(source || 'unknown').trim().toLowerCase();
     const isViolationAlert =
       normalizedSource === 'violation-alert' ||
@@ -19,7 +43,16 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Local violation alerts are not available. The signup form offers a general weekly water treatment newsletter.' }, { status: 422, headers: CORS });
     }
 
-    if (!email?.includes('@')) {
+    // Retired: leftover open tabs still POST source=results_updates with weekly:false.
+    // Do not add those contacts to BREVO_LIST_IDS or send newsletter/report mail.
+    if (normalizedSource === 'results_updates') {
+      return NextResponse.json(
+        { error: 'This signup is no longer available. Please refresh the page to get your water report and weekly tips.' },
+        { status: 410, headers: CORS },
+      );
+    }
+
+    if (!isValidEmail(email)) {
       return NextResponse.json({ error: 'Invalid email' }, { status: 400, headers: CORS });
     }
 
@@ -48,28 +81,38 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: 'Email service not configured.' }, { status: 503, headers: CORS });
     }
 
-    const listIds = (process.env.BREVO_LIST_IDS || '5')
-      .split(/[,;\s]+/)
-      .map(s => parseInt(s.trim(), 10))
-      .filter(n => Number.isFinite(n) && n > 0);
+    const listIds = brevoListIdsForSubscribe();
+    const zip5 = String(zip || '').replace(/\D/g, '').slice(0, 5);
+    const cityAttr = typeof city === 'string' ? city.trim().slice(0, 80) : undefined;
+    const stateAttr = clipState(state)
+      || clipState(typeof cityAttr === 'string' && cityAttr.includes(',') ? cityAttr.split(',').pop() : undefined);
+    const pwsidAttr = typeof pwsid === 'string' ? pwsid.trim().slice(0, 20).toUpperCase() : undefined;
+    const supplierAttr = typeof supplierName === 'string' ? supplierName.trim().slice(0, 120) : undefined;
+    const signupSourceAttr = normalizedSource === 'zip-report' ? 'report-email' : 'newsletter';
 
-    // Add/update contact in Brevo
+    const contactBody: Record<string, unknown> = {
+      email: email.trim(),
+      updateEnabled: true,
+      listIds,
+      attributes: {
+        ZIP: zip5 || zip || undefined,
+        CITY: cityAttr || undefined,
+        STATE: stateAttr || undefined,
+        PWSID: pwsidAttr || undefined,
+        SUPPLIER_NAME: supplierAttr || undefined,
+        SYSTEM_NAME: supplierAttr || undefined,
+        WEEKLY_OPT_IN: weekly ? 'true' : 'false',
+        VIOLATION_ALERT_OPT_IN: 'false',
+        SOURCE: source,
+        SIGNUP_SOURCE: signupSourceAttr,
+        SIGNUP_AT: new Date().toISOString(),
+      },
+    };
+
     const contactRes = await fetch(`${BREVO}/contacts`, {
       method: 'POST',
       headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email: email.trim(),
-        updateEnabled: true,
-        listIds,
-        attributes: {
-          ZIP: zip || undefined,
-          WEEKLY_OPT_IN: weekly ? 'true' : 'false',
-          VIOLATION_ALERT_OPT_IN: isViolationAlert ? 'true' : 'false',
-          SOURCE: source,
-          SIGNUP_SOURCE: isViolationAlert ? 'violation-alert' : 'newsletter',
-          SIGNUP_AT: new Date().toISOString(),
-        },
-      }),
+      body: JSON.stringify(contactBody),
     });
 
     if (!contactRes.ok && contactRes.status !== 204) {
@@ -134,6 +177,12 @@ export async function POST(req: NextRequest) {
 
       <a href="https://watercheckup.com" style="display:inline-block;padding:12px 20px;background:#0891b2;border-radius:8px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:700">Run my free water report →</a>
 
+      <div style="margin-top:24px;padding:14px 16px;background:#f5f3ff;border-left:4px solid #7c3aed;border-radius:6px">
+        <div style="font-size:14px;font-weight:700;color:#7c3aed;margin-bottom:4px">Want a lab test of your tap?</div>
+        <div style="font-size:13px;color:#475569;line-height:1.6;margin-bottom:10px">A Tap Score mail-in panel measures PFAS, lead, nitrates, bacteria, and 100+ contaminants at your faucet.</div>
+        <a href="${tapScoreUrl('https://mytapscore.com/collections/city-water-tests')}" style="display:inline-block;padding:8px 14px;background:#7c3aed;border-radius:6px;color:#ffffff;text-decoration:none;font-size:12px;font-weight:700">Compare Tap Score city tests →</a>
+      </div>
+
       <div style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:11px;color:#94a3b8;line-height:1.6">
         You're receiving this because you subscribed at watercheckup.com. We send one email per week, no spam. <a href="https://watercheckup.com/api/newsletter/unsubscribe?email=${encodeURIComponent(email.trim())}" style="color:#94a3b8">Unsubscribe</a>
       </div>
@@ -141,21 +190,51 @@ export async function POST(req: NextRequest) {
     </div>
     </body></html>`;
 
-    const sendRes = await fetch(`${BREVO}/smtp/email`, {
-      method: 'POST',
-      headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        sender: { name: senderName, email: senderEmail },
-        to: [{ email: email.trim() }],
-        bcc: [{ email: getSiteNotifyEmail() }],
-        subject: 'Welcome to the WaterCheckup weekly newsletter',
-        htmlContent: html,
-      }),
+    const isReportCapture = normalizedSource === 'zip-report';
+    void sendGa4ServerEvent(isReportCapture ? 'report_email_signup' : 'newsletter_signup', {
+      source: String(source || 'unknown').slice(0, 80),
+      signup_source: String(source || 'unknown').slice(0, 80),
+      method: isReportCapture ? 'report_email_form' : 'newsletter_form',
+      state: stateAttr || undefined,
+      pwsid: pwsidAttr || undefined,
+      engagement_time_msec: 1,
     });
+    if (isReportCapture) {
+      void sendGa4ServerEvent('newsletter_signup', {
+        source: String(source || 'unknown').slice(0, 80),
+        signup_source: String(source || 'unknown').slice(0, 80),
+        method: 'report_email_form',
+        state: stateAttr || undefined,
+        pwsid: pwsidAttr || undefined,
+        engagement_time_msec: 1,
+      });
+    }
 
-    if (!sendRes.ok) {
-      const err = await sendRes.json().catch(() => ({}));
-      return NextResponse.json({ error: (err as { message?: string }).message || 'Email could not be sent' }, { status: 502, headers: CORS });
+    // Mail is best-effort: the contact is already on the list. Failing the
+    // HTTP response here used to skip the client-side newsletter_signup GA event.
+    try {
+      if (isReportCapture && /^\d{5}$/.test(zip5)) {
+        await sendZipReportEmail({
+          apiKey,
+          email: email.trim(),
+          zip: zip5,
+          city: typeof city === 'string' ? city : undefined,
+        });
+      } else {
+        await fetch(`${BREVO}/smtp/email`, {
+          method: 'POST',
+          headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sender: { name: senderName, email: senderEmail },
+            to: [{ email: email.trim() }],
+            bcc: [{ email: getSiteNotifyEmail() }],
+            subject: 'Welcome to the WaterCheckup weekly newsletter',
+            htmlContent: html,
+          }),
+        });
+      }
+    } catch {
+      /* contact already saved */
     }
 
     return NextResponse.json({ success: true }, { headers: CORS });

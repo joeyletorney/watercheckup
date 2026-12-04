@@ -3,8 +3,23 @@ import { BLOG_POST_SLUGS, HIGH_PRIORITY_BLOG_SLUGS } from '@/lib/blog-post-slugs
 import { BLOG_POST_DATE_MODIFIED } from '@/lib/blog-post-dates'
 import { WATER_CITY_SLUGS, CITIES } from './water/[city]/cities-data'
 import { SITE_ORIGIN } from '@/lib/site-url'
+import {
+  CITY_FILTER_PAGE_LASTMOD,
+  CITY_PAGE_LASTMOD,
+  CONTAMINANT_PAGE_LASTMOD,
+  MD_UTILITY_GUIDE_LASTMOD,
+  STATE_PAGE_LASTMOD,
+  TESTING_PAGE_LASTMOD,
+  UTILITIES_DATA_LASTMOD,
+  staticPathLastmod,
+} from '@/lib/sitemap-dates'
+import { cityFilterPagePath, listCityFilterPageSlugs } from '@/lib/city-filter-pages'
+import { getSitemapUtilityParams, getSitemapUtilityStateCodes } from '@/lib/utilities-data'
+import { CONTAMINANT_HUB_LINKS } from '@/lib/contaminant-hub-links'
 
-/** Core + city + state + blog only. ZIP result pages and /utilities stay out of the index on purpose. */
+/** Core + city + state + blog, state utility indexes, and larger systems (sitemap-top.json).
+ *  ZIP result pages stay out of the sitemap on purpose (~40K URLs, noindex).
+ *  Tiny systems are omitted; only the precomputed larger-system list is included. */
 
 export const dynamic = 'force-static'
 export const revalidate = 86400
@@ -27,7 +42,7 @@ const HIGH_PRIORITY_CITIES = new Set([
   'sugar-land', 'miami', 'new-york', 'houston', 'san-antonio', 'phoenix',
   'los-angeles', 'philadelphia', 'chicago', 'columbus', 'pensacola',
   'parkersburg', 'fort-worth', 'dallas', 'sacramento', 'fresno', 'austin',
-  'fairfax-county', 'gaithersburg',
+  'fairfax-county', 'gaithersburg', 'honolulu',
 ]);
 
 function buildSitemap(): MetadataRoute.Sitemap {
@@ -36,11 +51,15 @@ function buildSitemap(): MetadataRoute.Sitemap {
   const staticEntries = [
     { path: '',              priority: 1.0, changeFreq: 'daily'   as const },
     { path: '/about',        priority: 0.5, changeFreq: 'monthly' as const },
+    { path: '/about/joe-letorney', priority: 0.55, changeFreq: 'monthly' as const },
+    { path: '/press',        priority: 0.6,  changeFreq: 'monthly' as const },
+    { path: '/widget',       priority: 0.5,  changeFreq: 'monthly' as const },
     { path: '/contact',      priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/privacy',      priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/terms',        priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/water',        priority: 0.82, changeFreq: 'weekly'  as const },
     { path: '/methodology',  priority: 0.8, changeFreq: 'monthly' as const },
+    { path: '/corrections',  priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/faq',          priority: 0.8, changeFreq: 'weekly'  as const },
     { path: '/contaminants', priority: 0.8, changeFreq: 'weekly'  as const },
     { path: '/blog',         priority: 0.85, changeFreq: 'weekly' as const },
@@ -61,9 +80,13 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/pfas',         priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/lead',         priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/rankings',     priority: 0.9,  changeFreq: 'weekly'  as const },
+    { path: '/state-of-tap-water-2026', priority: 0.95, changeFreq: 'monthly' as const },
     { path: '/water-hardness', priority: 0.7, changeFreq: 'monthly' as const },
+    { path: '/best-water-filter', priority: 0.86, changeFreq: 'weekly' as const },
+    { path: '/utilities',     priority: 0.7,  changeFreq: 'monthly' as const },
   ].map(p => ({
     url: `${base}${p.path}`,
+    lastModified: staticPathLastmod(p.path),
     changeFrequency: p.changeFreq,
     priority: p.priority,
   }))
@@ -77,8 +100,16 @@ function buildSitemap(): MetadataRoute.Sitemap {
 
   const cityEntries = WATER_CITY_SLUGS.map(slug => ({
     url: `${base}/water/${slug}`,
+    lastModified: CITY_PAGE_LASTMOD,
     changeFrequency: 'monthly' as const,
     priority: HIGH_PRIORITY_CITIES.has(slug) ? 0.85 : 0.7,
+  }))
+
+  const cityFilterEntries = listCityFilterPageSlugs().map(slug => ({
+    url: `${base}${cityFilterPagePath(slug)}`,
+    lastModified: CITY_FILTER_PAGE_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: HIGH_PRIORITY_CITIES.has(slug) ? 0.82 : 0.68,
   }))
 
   const stateAbbrMap: Record<string, boolean> = {}
@@ -88,30 +119,61 @@ function buildSitemap(): MetadataRoute.Sitemap {
     const slug = name.toLowerCase().replace(/\s+/g, '-')
     return {
       url: `${base}/water/state/${slug}`,
-        changeFrequency: 'monthly' as const,
+      lastModified: STATE_PAGE_LASTMOD,
+      changeFrequency: 'monthly' as const,
       priority: 0.72,
     }
   })
+
+  const contaminantEntries = CONTAMINANT_HUB_LINKS.map((link) => ({
+    url: `${base}${link.href}`,
+    lastModified: CONTAMINANT_PAGE_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.78,
+  }))
+
+  const utilityStateEntries = getSitemapUtilityStateCodes().map((st) => ({
+    url: `${base}/utilities/${st}`,
+    lastModified: UTILITIES_DATA_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.55,
+  }))
+
+  const largeUtilityEntries = getSitemapUtilityParams().map((u) => ({
+    url: `${base}/utilities/${u.state}/${u.slug}`,
+    lastModified: UTILITIES_DATA_LASTMOD,
+    changeFrequency: 'monthly' as const,
+    priority: 0.45,
+  }))
 
   const merged: MetadataRoute.Sitemap = [
     ...staticEntries,
     ...blogPostEntries,
     ...stateEntries,
     ...cityEntries,
+    ...cityFilterEntries,
+    ...contaminantEntries,
+    ...utilityStateEntries,
+    ...largeUtilityEntries,
   ]
 
   const pinned: MetadataRoute.Sitemap = [
-    { url: `${base}/water/san-antonio`, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${base}/water/gaithersburg`, changeFrequency: 'weekly', priority: 0.92 },
-    { url: `${base}/water/houston`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/water/phoenix`, changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${base}/water/sugar-land`, changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${base}/water/pensacola`, changeFrequency: 'weekly', priority: 0.88 },
-    { url: `${base}/water/fairfax-county`, changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${base}/water/miami`, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/water/san-antonio`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${base}/water/gaithersburg`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.92 },
+    { url: `${base}/water/baltimore`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/water/houston`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/water/phoenix`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/water/sugar-land`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${base}/water/pensacola`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.88 },
+    { url: `${base}/water/fairfax-county`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${base}/water/miami`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${base}/water/honolulu`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.86 },
     { url: `${base}/blog/top-10-most-pfas-contaminated-cities`, lastModified: BLOG_POST_DATE_MODIFIED['top-10-most-pfas-contaminated-cities'], changeFrequency: 'weekly', priority: 0.92 },
     { url: `${base}/blog/san-antonio-water-quality`, lastModified: BLOG_POST_DATE_MODIFIED['san-antonio-water-quality'], changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/blog/pfas-in-san-antonio-water`, lastModified: BLOG_POST_DATE_MODIFIED['pfas-in-san-antonio-water'], changeFrequency: 'weekly', priority: 0.89 },
+    { url: `${base}/utilities/md/annapolis`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/utilities/md/maryland-city-anne-arundel-co`, lastModified: MD_UTILITY_GUIDE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${base}/utilities/md/town-of-chestertown`, lastModified: MD_UTILITY_GUIDE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/blog/best-water-filter-hard-water`, lastModified: BLOG_POST_DATE_MODIFIED['best-water-filter-hard-water'], changeFrequency: 'monthly', priority: 0.85 },
     { url: `${base}/blog/best-shower-filter-2026`, lastModified: BLOG_POST_DATE_MODIFIED['best-shower-filter-2026'], changeFrequency: 'monthly', priority: 0.88 },
     { url: `${base}/blog/reverse-osmosis-vs-distilled-water`, lastModified: BLOG_POST_DATE_MODIFIED['reverse-osmosis-vs-distilled-water'], changeFrequency: 'monthly', priority: 0.86 },
@@ -120,7 +182,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
 
   const byUrl = new Map<string, MetadataRoute.Sitemap[number]>()
   for (const e of merged) byUrl.set(e.url, e)
-  for (const e of pinned) byUrl.set(e.url, e)
+  for (const e of pinned) byUrl.set(e.url, { ...byUrl.get(e.url), ...e })
   return Array.from(byUrl.values())
 }
 
@@ -130,9 +192,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   } catch (error) {
     console.error("Sitemap generation failed", error);
     return [
-      { url: SITE_ORIGIN, lastModified: new Date(), changeFrequency: 'daily', priority: 1 },
-      { url: `${SITE_ORIGIN}/water`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-      { url: `${SITE_ORIGIN}/blog`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
+      { url: SITE_ORIGIN, lastModified: staticPathLastmod(''), changeFrequency: 'daily', priority: 1 },
+      { url: `${SITE_ORIGIN}/water`, lastModified: staticPathLastmod('/water'), changeFrequency: 'weekly', priority: 0.8 },
+      { url: `${SITE_ORIGIN}/blog`, lastModified: staticPathLastmod('/blog'), changeFrequency: 'weekly', priority: 0.8 },
     ]
   }
 }

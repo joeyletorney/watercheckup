@@ -3,18 +3,23 @@
  * Optional: set BREVO_API_KEY. If missing, calls no-op.
  *
  * In Brevo → Contacts → Settings → Contact attributes, create TEXT (or number for WATER_SCORE):
- * ZIP, WEEKLY_OPT_IN, SOURCE, SIGNUP_AT, CITY, PWSID, ALERT_OPT_IN, WATER_SCORE, WATER_GRADE, SYSTEM_NAME, SIGNUP_SOURCE
+ * ZIP, WEEKLY_OPT_IN, SOURCE, SIGNUP_AT, CITY, STATE, PWSID, SUPPLIER_NAME, ALERT_OPT_IN, WATER_SCORE, WATER_GRADE, SYSTEM_NAME, SIGNUP_SOURCE
  * (Omit any you don’t use; unknown attributes may cause 400 — we retry with email + lists only.)
  */
 
 const BREVO_CONTACTS_URL = 'https://api.brevo.com/v3/contacts';
 
-function parseListIds(raw: string | undefined): number[] {
+export function parseBrevoListIds(raw: string | undefined): number[] {
   if (!raw?.trim()) return [];
   return raw
     .split(/[,;\s]+/)
     .map(s => parseInt(s.trim(), 10))
     .filter(n => Number.isFinite(n) && n > 0);
+}
+
+/** Newsletter and ZIP-report captures use BREVO_LIST_IDS, defaulting to list 5. */
+export function brevoListIdsForSubscribe(): number[] {
+  return parseBrevoListIds(process.env.BREVO_LIST_IDS || '5');
 }
 
 function buildAttributes(entries: Record<string, string | number | boolean | undefined | null>): Record<string, string | number> {
@@ -37,7 +42,7 @@ export async function syncContactToBrevo(input: BrevoSyncInput): Promise<void> {
   const apiKey = process.env.BREVO_API_KEY?.trim();
   if (!apiKey || !input.email?.includes('@')) return;
 
-  const listIds = parseListIds(process.env.BREVO_LIST_IDS);
+  const listIds = parseBrevoListIds(process.env.BREVO_LIST_IDS);
   const attributes = input.attributes ? buildAttributes(input.attributes) : {};
 
   const baseBody: Record<string, unknown> = {

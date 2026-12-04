@@ -16,7 +16,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'For Gaithersburg households, the practical split is lead at the tap (building-side risk) versus PFAS and DBPs (utility-side monitoring signals). NSF 53 carbon blocks handle lead in pitchers and faucet filters; PFAS removal requires NSF 58 reverse osmosis or NSF P473-certified pitchers. Under-sink RO covers all three for families staying in the home long term.',
   ],
   'new-york': [
-    'New York City receives water from NYCDEP’s New York City System, PWSID NY7003493. This packaged PFAS snapshot has no entry for that supplier. We do not substitute measurements from another New York water system. Check NYCDEP’s current annual report for the latest monitoring results.',
+    'New York City receives water from NYCDEP’s New York City System, PWSID NY7003493. This UCMR5 snapshot lists no reportable PFAS detections for this supplier. That does not prove every compound is absent or that a household tap was tested. Check NYCDEP’s current annual report for the latest monitoring results.',
     'Your building’s service line and interior plumbing can affect lead at the tap. A utility report describes a system, not every apartment. If the pipe material is unknown or you need an address-level answer, start with the city’s service-line resources and a certified laboratory test.',
     'A filter is an optional next step matched to a documented concern. Verify the exact model and cartridge’s certified reduction claim, capacity, and replacement schedule before buying.',
   ],
@@ -67,7 +67,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   ],
   boston: [
     'Greater Boston is served by the Massachusetts Water Resources Authority — Quabbin and Wachusett reservoir water that is among the best-treated municipal supplies in the US. MWRA\'s challenge is not source contamination; it is aging service lines and home plumbing in America\'s oldest housing stock.',
-    'Lead solder was legal until 1986. Boston\'s triple-deckers and Victorian homes are full of it. MWRA adds corrosion control, but pregnant households should still filter or test. This packaged UCMR5 snapshot has no matching PFAS record for this supplier — missing coverage does not establish detection or nondetection. Lead remains the primary urban Boston concern.',
+    'Lead solder was legal until 1986. Boston\'s triple-deckers and Victorian homes are full of it. MWRA adds corrosion control, but pregnant households should still filter or test. This UCMR5 snapshot lists no reportable PFAS detections for this supplier. That does not prove every compound is absent or that a household tap was tested. Lead remains the primary urban Boston concern.',
     'If you are on MWRA water, start with a lab test or ZIP report, then choose filtration matched to results. RO is powerful but not mandatory for every Boston address the way it is in PFAS-hot cities like Miami or Houston.',
   ],
   milwaukee: [
@@ -78,7 +78,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   detroit: [
     'Detroit\'s Great Lakes Water Authority supplies treated lake water, but the city\'s lead service line inventory is among the largest still unfinished in the US. Post-flint awareness means residents are right to be skeptical of "pass" letters without address-level data.',
     'PFAS has appeared in Michigan regional monitoring. Detroit\'s combined story is lead first, PFAS second, DBPs third. Do not buy a filter that only addresses taste and odor if your report flags lead or PFAS.',
-    'If you are in a rental, document filter maintenance and ask landlords about line material. Michigan law pushes disclosure, but enforcement varies. A $90 certified pitcher is cheap insurance while waiting for municipal line replacement.',
+    'If you are in a rental, document filter maintenance and ask landlords about line material. Michigan law pushes disclosure, but enforcement varies. A certified pitcher is inexpensive insurance while waiting for municipal line replacement.',
   ],
   stamford: [
     'Stamford sits on Long Island Sound and is served mainly by Aquarion Water Company of Connecticut. The public supply is treated to federal legal limits, but that is not the whole story for households in pre-1986 buildings or anyone watching Connecticut PFAS monitoring. Industrial shoreline history plus older solder and brass is why I tell Stamford clients to read the EPA snapshot and then decide whether the kitchen tap needs its own test.',
@@ -113,7 +113,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   austin: [
     'Austin\'s water comes from the Colorado River and the Highland Lakes — beautiful sources that still pick up PFAS and disinfection byproducts on the way to your tap. EPA UCMR5 data shows PFOS above the 4 ppt legal limit in Austin Water monitoring.',
     'Austin\'s growth means new neighborhoods may be on different treatment blends than central city zones. Do not assume your coworker\'s test results apply to your suburb — check your ZIP.',
-    'Chloramine and Texas heat produce DBPs in summer peaks. Music City and tech transplants often ask for "what filter tech employees use" — the answer is usually NSF 58 RO under the sink, not trendy alkaline machines without certifications.',
+    'Chloramine and Texas heat produce DBPs in summer peaks. Austin’s growth and tech transplants often ask for "what filter tech employees use" — the answer is usually NSF 58 RO under the sink, not trendy alkaline machines without certifications.',
   ],
   'fairfax-county': [
     'Fairfax County is one of the largest suburban counties in the US, served by multiple public water systems drawing from the Potomac watershed. EPA UCMR5 monitoring in the county\'s service area shows PFAS with PFOA and PFOS above federal MCLs.',
@@ -141,7 +141,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'Lead service lines exist in older neighborhoods like most Great Lakes-adjacent cities. Check the EPA inventory link on your report before assuming you only need a fridge filter.',
   ],
   sacramento: [
-    'Sacramento\'s American and Sacramento River sources face wildfire runoff, agricultural nitrate, and legacy mining metals in foothill tributaries. Lead and PFAS both appear in recent monitoring — a dual threat that pushes RO ahead of pitchers.',
+    'Sacramento\'s American and Sacramento River sources face wildfire runoff, agricultural nitrate, and legacy mining metals in foothill tributaries. PFAS appears in UCMR5 monitoring; the 2025 CCR lists lead 90th percentile as ND and reports no lead service lines.',
     'California lead testing in schools raised awareness statewide. Your home may have the same vintage fixtures as a failing school fountain. Test the tap, not the utility average.',
     'Sacramento heat increases DBP formation in summer. If you drink a lot of iced tap water, filter what you consume — boiling for coffee concentrates some contaminants rather than removing them.',
   ],
@@ -176,7 +176,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
     'Golf-course communities use irrigation water separate from domestic supply — do not confuse the two when reading reports.',
   ],
   pensacola: [
-    'Pensacola and ECUA water carry a PFAS legacy linked to Eglin Air Force Base AFFF use — 220 ppt total PFAS with multiple compounds above EPA MCLs in federal monitoring. This is among the highest profiles in Florida.',
+    'Pensacola and ECUA water carry a PFAS legacy linked to Eglin Air Force Base AFFF use — 220 ppt 6:2 FTS peak with multiple compounds above April 2024 comparison limits in federal monitoring. This is among the highest profiles in Florida.',
     'Military communities know the vocabulary of PFOA and PFOS already. Civilian neighborhoods downstream share the same aquifer and river influences.',
     'Do not rely on fridge filters shipped with the refrigerator. NSF 58 RO or P473 pitchers are the minimum serious response at these concentrations.',
   ],

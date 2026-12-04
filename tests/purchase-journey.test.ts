@@ -20,12 +20,17 @@ test('all 24 quiz paths respect installation limits and give one coherent primar
     }
     if (concern === 'taste') assert.match(rec.title, /Pitcher/);
     assert.equal(rec.title, rec.alts[0].product);
-    assert.equal(rec.alts.length, 2);
-    assert.equal(new Set(rec.alts.map(p => p.product)).size, 2);
+    assert.ok(rec.alts.length >= 2 && rec.alts.length <= 3);
+    assert.equal(new Set(rec.alts.map(p => p.product)).size, rec.alts.length);
     for (const pick of rec.alts) {
       assert.doesNotMatch(pick.product, /K19|Whole House/);
       assert.equal(new URL(pick.link).protocol, 'https:');
-      assert.equal(new URL(pick.amazon).searchParams.get('tag'), 'watercheckup-20');
+      if (/waterdrop/i.test(pick.brand) || /frizzlife/i.test(pick.brand)) {
+        assert.equal(pick.amazon, '');
+        assert.doesNotMatch(pick.link, /amazon\.com/i);
+      } else {
+        assert.equal(new URL(pick.amazon).searchParams.get('tag'), 'watercheckup-20');
+      }
       if (situation === 'renter') assert.doesNotMatch(pick.product, /Under-Sink|G3P600/);
     }
   }
@@ -90,7 +95,7 @@ test('commercial comparisons expose active merchant links, scoped evidence and n
     assert.match(html, /Setup limits/);
     assert.match(html, /Cost assumptions/);
     assert.match(html, /not hands-on testing/);
-    assert.doesNotMatch(guide.title, /Tested|10 Picks/);
+    assert.doesNotMatch(guide.title, /We Tested|10 Picks/);
     for (const choice of guide.choices) {
       assert.equal(new URL(choice.source).protocol, 'https:');
       if (choice.option.includes('K19-S')) assert.equal(choice.merchant, undefined);
@@ -98,10 +103,17 @@ test('commercial comparisons expose active merchant links, scoped evidence and n
         const destination = new URL(choice.merchant.href);
         if (destination.hostname === 'www.amazon.com') {
           assert.equal(destination.searchParams.get('tag'), 'watercheckup-20');
+        } else if (choice.merchant.brand === 'Waterdrop') {
+          assert.match(choice.merchant.href, /waterdropfilter\.com/);
+          assert.match(choice.merchant.href, /ref=anbyjkqb/);
+        } else if (choice.merchant.brand === 'Kind Water Systems') {
+          assert.equal(destination.hostname, 'www.awin1.com');
+          assert.equal(destination.searchParams.get('awinmid'), '123784');
+          assert.equal(destination.searchParams.get('awinaffid'), '2847509');
         } else {
-          const { clearlyFilteredDirectUrl } = await import('../lib/waterdrop-buy');
+          const { clearlyFilteredAmazonUrl } = await import('../lib/waterdrop-buy');
           assert.equal(choice.merchant.brand, 'Clearly Filtered');
-          assert.equal(choice.merchant.href, clearlyFilteredDirectUrl('https://clearlyfiltered.com/products/clean-water-pitcher'));
+          assert.equal(choice.merchant.href, clearlyFilteredAmazonUrl());
         }
       }
     }

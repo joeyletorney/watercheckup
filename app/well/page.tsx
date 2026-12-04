@@ -2,23 +2,27 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { AffiliateLink } from '@/components/AffiliateLink';
 import { SIMPLELAB_WELL_TESTS_URL } from '@/lib/simplelab-links';
 import { isAmazonSearch } from '@/lib/product-availability';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
+import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 
 const HERO_IMAGE = '/lookingdownwell.jpg';
 const HERO_ALT = 'Looking down into a water well — private well water quality';
 
+const wellSerp = getCtrSerpOverride('/well')!;
+
 export const metadata: Metadata = {
-  title: 'Well Water Filter Guide 2026: Test First, Then Treat',
-  description:
-    'Private wells are not EPA-regulated. See common well contaminants — bacteria, arsenic, nitrates, iron, radon — and certified filters. Test before you treat.',
+  title: wellSerp.title,
+  description: wellSerp.description,
   alternates: { canonical: 'https://watercheckup.com/well' },
   openGraph: {
-    title: 'Well Water Filter Guide 2026: Test First, Then Treat',
-    description:
-      'Private wells are not EPA-regulated. See common well contaminants — bacteria, arsenic, nitrates, iron, radon — and certified filters. Test before you treat.',
+    title: wellSerp.title,
+    description: wellSerp.description,
     images: [{ url: 'https://watercheckup.com/api/og?city=Well+Water&score=&grade=&violations=', width: 1200, height: 630 }],
   },
 };
@@ -111,20 +115,20 @@ const PRODUCTS = [
     rank: 1,
     name: 'Waterdrop G3P600 RO System',
     brand: 'Waterdrop',
-    price: '~$399',
+    price: 'Check current price',
     badge: 'BEST FOR ARSENIC, NITRATES & PFAS',
     badgeColor: '#0891b2',
     removes: ['Arsenic >99%', 'Nitrates >97%', 'PFAS >99%', 'Lead >99%', 'Heavy metals', 'TDS'],
     why: 'Reverse osmosis is the only affordable residential technology that handles arsenic, nitrates, and PFAS simultaneously. The G3P600 is the highest-rated under-sink RO on the market — 600 GPD, tankless, 10-stage filtration.',
-    cert: 'NSF/ANSI 42, 53, 58, 372',
+    cert: 'NSF/ANSI 42, 58, 372 per the manufacturer',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    amazon: '',
   },
   {
     rank: 2,
     name: 'HQUA-OWS-12 UV Sterilizer',
     brand: 'HQUA',
-    price: '~$200',
+    price: 'Check current price',
     badge: 'BEST FOR BACTERIA & VIRUSES',
     badgeColor: '#7c3aed',
     removes: ['Bacteria 99.99%', 'E. coli', 'Giardia', 'Cryptosporidium', 'Viruses'],
@@ -136,7 +140,7 @@ const PRODUCTS = [
     rank: 3,
     name: 'iSpring WCFM500K Iron & Sulfur Filter',
     brand: 'iSpring',
-    price: '~$1,870',
+    price: 'Check current price',
     badge: 'BEST FOR IRON, MANGANESE & SULFUR',
     badgeColor: '#d97706',
     removes: ['Iron up to 12 ppm', 'Manganese', 'Hydrogen sulfide', 'Rotten-egg odor'],
@@ -256,7 +260,7 @@ export default function WellWaterPage() {
               textShadow: '0 2px 12px rgba(0,0,0,0.4)',
             }}
           >
-            Well Water Quality Guide
+            How to test well water
           </h1>
           <p
             style={{
@@ -268,12 +272,14 @@ export default function WellWaterPage() {
               textShadow: '0 1px 8px rgba(0,0,0,0.35)',
             }}
           >
-            43 million Americans rely on private wells — is yours safe?
+            Certified lab or mail-in kit first — then match a filter to the result
           </p>
         </div>
       </section>
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px 100px' }}>
+
+        <GetWaterTestedHere variant="well" page="well" />
 
         <div className="well-intro-section" style={{ marginBottom: 96 }}>
           <Image
@@ -341,10 +347,10 @@ export default function WellWaterPage() {
             ))}
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
-            <a href={SIMPLELAB_WELL_TESTS_URL} target="_blank" rel="noopener noreferrer sponsored"
+            <AffiliateLink href={SIMPLELAB_WELL_TESTS_URL} product="SimpleLab Well Water Test" destination="simplelab" page="well" brand="Tap Score" target="_blank" rel="noopener noreferrer sponsored"
               style={{ padding: '12px 20px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
               SimpleLab Well Water Test — from $99 →
-            </a>
+            </AffiliateLink>
             <a href="https://www.epa.gov/dwlabcert/contact-information-certification-programs-and-certified-laboratories-drinking-water" target="_blank" rel="noopener noreferrer"
               style={{ padding: '12px 20px', background: '#0d2240', border: '1px solid #2d4a6c', borderRadius: 8, color: '#e2e8f0', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
               EPA certified lab finder →
@@ -378,6 +384,7 @@ export default function WellWaterPage() {
           <span style={s.label}>TOP 5 WELL WATER FILTERS — EXPERT PICKS</span>
           <h2 style={s.h2}>The best certified filters for well water</h2>
           <p style={s.p}>Matched to the most common well water contaminants. All NSF certified. Waterdrop picks link to Waterdrop.com; other brands link to Amazon.</p>
+          <AffiliateDisclosure />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {PRODUCTS.map(p => (
               <div key={p.rank} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>
@@ -398,15 +405,15 @@ export default function WellWaterPage() {
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
                     {p.brand === 'Waterdrop' && 'directLink' in p && p.directLink ? (
-                      <a href={p.directLink} target="_blank" rel="noopener noreferrer sponsored"
+                      <AffiliateLink href={p.directLink} product={p.name} brand={p.brand} destination="direct" page="well" target="_blank" rel="noopener noreferrer sponsored"
                         style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none', whiteSpace: 'nowrap' }}>
                         Waterdrop.com →
-                      </a>
+                      </AffiliateLink>
                     ) : (
-                      <a href={normalizeAmazonUrl(p.amazon) ?? p.amazon} target="_blank" rel="noopener noreferrer sponsored"
+                      <AffiliateLink href={normalizeAmazonUrl(p.amazon) ?? p.amazon} product={p.name} brand={p.brand} destination="amazon" page="well" target="_blank" rel="noopener noreferrer sponsored"
                         style={{ display: 'block', padding: '9px 16px', background: '#0d2240', color: '#e2e8f0', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: '1px solid #2d4a6c', whiteSpace: 'nowrap' }}>
                         {isAmazonSearch(p.amazon) ? "Browse Amazon results →" : "Check price on Amazon →"}
-                      </a>
+                      </AffiliateLink>
                     )}
                   </div>
                 </div>
@@ -453,6 +460,7 @@ export default function WellWaterPage() {
           <span style={s.label}>RELATED GUIDES</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {[
+              { href: '/water/gaithersburg', label: 'Gaithersburg well vs city water testing' },
               { href: '/pfas', label: 'PFAS in Drinking Water — EPA Limits & Filters' },
               { href: '/lead', label: 'Lead in Tap Water — LCR Data, Service Lines & Filters' },
               { href: '/blog/is-pfas-in-my-tap-water', label: 'Is PFAS in My Tap Water?' },

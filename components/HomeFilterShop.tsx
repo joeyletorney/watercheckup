@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AffiliateLink } from './AffiliateLink';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
+import { BUDGET_PICK_BADGE, catalogNumericPrice, liveCatalogProduct, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import type { HomeShoppingCategory, HomeShoppingProduct } from '@/lib/home-shopping';
 
 function ProductPhoto({ product }: { product: HomeShoppingProduct }) {
@@ -17,17 +18,17 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
   const category = categories.find(c => c.id === categoryId)!;
   return <section id="find-a-filter" className="wc-shop" aria-labelledby="wc-shop-heading">
     <div className="wc-shop-heading-row"><div><p className="wc-home-section-eyebrow">FIND A FILTER</p><h2 id="wc-shop-heading">Choose what fits your home</h2><p>Start with installation, then check the exact model’s reduction claims for your concern.</p></div><Link href="/quiz" className="wc-shop-quiz">Help me choose: 3-question quiz →</Link></div>
-    <figure style={{ margin: '1rem 0', maxWidth: 480 }}>
+    <figure className="wc-shop-video">
       <figcaption style={{ marginBottom: 8, fontWeight: 700 }}>Don’t buy a water filter yet · 25 seconds</figcaption>
       <video
         aria-label="Joe Letorney on choosing a water filter"
         controls
         playsInline
         preload="none"
-        poster="/media/filter-guide.jpg"
-        width={960}
-        height={540}
-        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
+        poster="/media/dont-buy-filter-poster.jpg"
+        width={1280}
+        height={720}
+        style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12, background: '#0b2234' }}
       >
         <source src="/media/filter-guide.mp4" type="video/mp4" />
         <a href="/media/filter-guide.mp4">Watch the filter guide</a>
@@ -38,14 +39,19 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
     <AffiliateDisclosure style={{ margin: '0 0 8px' }} />
     <p className="wc-shop-disclosure">As an Amazon Associate I earn from qualifying purchases. Check current prices, model and availability on Amazon.</p>
     <div id="wc-shop-products" className="wc-shop-products" aria-label={`${category.label}: compare ${category.picks.length} options`}>
-      {category.picks.map(pick => {
+      {category.picks.map((pick, idx) => {
         const product = pick.product;
         if (!product) return null;
+        const catalog = liveCatalogProduct(pick.id);
+        const price = catalogNumericPrice(catalog);
+        const budgetLabel = idx === 0 && shouldLabelAsBudgetPick({ price, cat: catalog?.cat, name: product.name })
+          ? BUDGET_PICK_BADGE
+          : null;
         return <article className="wc-shop-card" key={pick.id}>
           <ProductPhoto key={product.id} product={product} />
-          <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}</h3></div>
+          <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}{budgetLabel ? <span className="wc-shop-budget-badge">{budgetLabel}</span> : null}</h3></div>
           <dl className="wc-shop-decision"><div><dt>Why consider it</dt><dd>{pick.advantage}</dd></div><div><dt>Main trade-off</dt><dd>{pick.tradeoff}</dd></div><div><dt>Replacement upkeep</dt><dd>{pick.upkeep}</dd></div></dl>
-          <AffiliateLink href={product.amazon} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination="amazon" page="home-shop" className="wc-shop-buy" aria-label={`Check current price on Amazon for ${product.name}`}>Check current price on Amazon →</AffiliateLink>
+          <AffiliateLink href={product.href} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination={product.destination} page="home-shop" className="wc-shop-buy" aria-label={`${product.label.replace(/ →$/, '')} for ${product.name}`}>{product.label}</AffiliateLink>
           <details><summary>Evidence and ongoing costs</summary><p>{pick.limits}</p><a href={pick.evidenceUrl} target="_blank" rel="noopener noreferrer">Manufacturer specifications →</a><p><Link href={pick.guide ?? category.guide}>Compare evidence and maintenance →</Link></p></details>
         </article>;
       })}

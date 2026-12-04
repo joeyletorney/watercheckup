@@ -1,4 +1,6 @@
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { WaterSearch } from '@/components/WaterSearch';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
 import { FounderCityAttribution } from '@/components/FounderCityAttribution';
@@ -16,6 +18,12 @@ import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { AdSenseSlot } from '@/components/AdSenseLoader';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -28,15 +36,15 @@ const FILTER_PICKS = [
   {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR SA WATER',
-    price: '~$399',
+    price: 'Check current price',
     why: 'Removes 99%+ PFAS, radium, arsenic, sodium, and hardness minerals. NSF 58 certified. Tankless design fits under most SA kitchen sinks. Handles the full SA contaminant profile.',
-    dp: 'B07P1XFYJP',
+    directLink: WATERDROP_G3P600_URL,
     best: true,
   },
   {
     name: 'SpringWell Salt-Based Water Softener',
     badge: 'BEST FOR HARD WATER',
-    price: '~$799',
+    price: 'Check current price',
     why: "Whole-home solution for SA's extreme hardness. Removes calcium and magnesium throughout the house — protects pipes, appliances, and water heater. Pair with an RO for drinking.",
     directLink: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
     best: false,
@@ -44,22 +52,19 @@ const FILTER_PICKS = [
   {
     name: 'Clearly Filtered Pitcher',
     badge: 'BEST NO-INSTALL OPTION',
-    price: '~$90',
+    price: 'Check current price',
     why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, radium, and arsenic figures are published lab tests, not NSF listings. Best no-install option for renters in San Antonio.',
     dp: 'B0DFC22BHT',
     best: false,
   },
 ] as const;
 
-const saBreadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-    { '@type': 'ListItem', position: 2, name: 'Water Quality by City', item: 'https://watercheckup.com/water' },
-    { '@type': 'ListItem', position: 3, name: 'San Antonio Water Quality', item: 'https://watercheckup.com/water/san-antonio' },
-  ],
-};
+const saBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Water Quality by City', path: '/water' },
+  { name: 'Texas', path: '/water/state/texas' },
+  { name: 'San Antonio Water Quality', path: '/water/san-antonio' },
+]);
 
 export default function SanAntonioWaterPage() {
   return (
@@ -85,8 +90,16 @@ export default function SanAntonioWaterPage() {
 
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
-          Is San Antonio Tap Water Safe? PFAS in 2026
+          San Antonio Water Quality: Contamination, PFAS & Hardness
         </h1>
+        <CityDirectAnswer
+          cityName={CITIES['san-antonio'].name}
+          system={CITIES['san-antonio'].system}
+          pwsid={resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip)}
+          zip={CITIES['san-antonio'].zip}
+          pfas={getCityPfasData(resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip))}
+          waterProfile={CITIES['san-antonio'].waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <div
           style={{
@@ -123,47 +136,64 @@ export default function SanAntonioWaterPage() {
           pfas={getCityPfasData(resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip))}
           summary="San Antonio’s Edwards Aquifer supply is mineral-rich. This report shows historical monitoring and separately sourced hardness information. Check SAWS’s current report and notices for current compliance and household-specific guidance."
           stats={[
-            { label: 'Hardness', value: 'Very Hard', color: '#f97316' },
+            { label: 'Hardness', value: '~272 mg/L', color: '#f97316' },
           ]}
         />
 
         <div
           style={{
-            padding: '16px 20px',
-            background: '#0891b2',
-            borderRadius: 12,
-            marginBottom: 56,
             display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
             flexWrap: 'wrap',
-            gap: 12,
+            gap: 8,
+            margin: '0 0 18px',
           }}
         >
-          <div>
-            <div style={{ fontSize: 14, fontWeight: 700, color: '#fff' }}>Get your specific ZIP code report</div>
-            <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.8)' }}>78201, 78202, 78203 and all SA ZIP codes</div>
-          </div>
           <Link
             prefetch
-            href="/"
+            href="/blog/pfas-in-san-antonio-water"
             style={{
-              padding: '10px 20px',
-              background: '#fff',
-              borderRadius: 8,
-              color: '#0891b2',
-              fontWeight: 700,
-              textDecoration: 'none',
               fontSize: 14,
+              fontWeight: 800,
+              color: '#67e8f9',
+              textDecoration: 'none',
+              padding: '10px 14px',
+              background: 'rgba(8,145,178,0.16)',
+              border: '1px solid rgba(103,232,249,0.45)',
+              borderRadius: 10,
             }}
           >
-            Check My ZIP →
+            PFAS in San Antonio water →
+          </Link>
+          <Link
+            prefetch
+            href="/blog/best-water-filter-hard-water"
+            style={{
+              fontSize: 14,
+              fontWeight: 800,
+              color: '#67e8f9',
+              textDecoration: 'none',
+              padding: '10px 14px',
+              background: 'rgba(8,145,178,0.16)',
+              border: '1px solid rgba(103,232,249,0.45)',
+              borderRadius: 10,
+            }}
+          >
+            Hard-water filter guide →
           </Link>
         </div>
 
+        <ConversionNextStep
+          page="/water/san-antonio"
+          headingId="wc-san-antonio-next-top"
+          heading="Check your ZIP, then a hardness/PFAS filter"
+          intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter. A ZIP report is not a tap test."
+          zipSearch={<WaterSearch variant="compact" idPrefix="wc-san-antonio" />}
+          picks="pfas"
+        />
+
         <PriorityCityEditorial slug="san-antonio" />
 
-        <CityFilterGuideLinks />
+        <CityFilterGuideLinks slug="san-antonio" name="San Antonio" />
 
         <PriorityCityLiveDataBlock slug="san-antonio" />
 
@@ -172,28 +202,32 @@ export default function SanAntonioWaterPage() {
             SAN ANTONIO WATER CONTAMINATION
           </div>
           <h2 style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.25, margin: '0 0 12px' }}>
-            San Antonio water quality: PFAS, hard water, radium and SAWS data
+            San Antonio water quality and contamination (SAWS and EPA)
           </h2>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 18px' }}>
-            Searches for &quot;PFAS in San Antonio water,&quot; &quot;San Antonio water contamination,&quot; and
-            &quot;San Antonio water quality&quot; usually point to the same concern: SAWS water can meet federal
-            legal limits while still showing hardness, PFAS monitoring signals, radium context, and treatment
-            byproducts worth filtering at the tap.
+            San Antonio water quality and San Antonio water contamination are SAWS (PWSID TX0150018) plus EPA
+            UCMR5 — not a test of your kitchen tap. SAWS can meet federal legal limits while still showing
+            very hard Edwards Aquifer water, PFAS monitoring signals, and radium context. Compound-level PFAS
+            notes live on the{' '}
+            <Link prefetch href="/blog/pfas-in-san-antonio-water" style={{ color: '#67e8f9', fontWeight: 700 }}>
+              PFAS in San Antonio water
+            </Link>{' '}
+            article.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 18 }}>
             {[
               {
-                heading: 'PFAS in San Antonio water',
-                body: 'EPA UCMR5 monitoring is the federal dataset to watch for PFAS in SAWS water. If PFAS is detected, the most defensible home treatment is NSF 58 reverse osmosis or a filter specifically certified for PFAS reduction. Standard taste-and-odor carbon filters are not enough for this concern.',
+                heading: 'San Antonio water contamination: PFAS in UCMR5',
+                body: 'EPA UCMR5 for SAWS lists historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those are monitoring peaks, not current tap readings or official compliance findings. None of the six EPA-regulated PFAS (PFOA, PFOS, PFNA, PFHxS, HFPO-DA) sit above April 2024 MCL benchmarks in this snapshot. NSF 58 reverse osmosis is the residential option with the broadest published PFAS claims; standard taste-and-odor carbon is not enough.',
               },
               {
-                heading: 'San Antonio hard water treatment',
+                heading: 'San Antonio hard water (Edwards Aquifer)',
                 body: 'San Antonio is one of the harder large-city water supplies because the Edwards Aquifer is mineral-rich limestone. A softener can protect appliances and reduce scale, but it does not remove PFAS, radium, arsenic, nitrate, or lead. For drinking water, pair whole-home softening with RO at the kitchen tap when health contaminants matter.',
               },
               {
                 heading: 'Is San Antonio water safe to drink?',
-                body: 'Legal compliance is only one layer. This page combines EPA, UCMR5, SAWS and local water profile data so you can see the difference between "meets standards" and "what should I filter for my household."',
+                body: 'Legal compliance is only one layer. This page combines EPA UCMR5, SAWS’s water quality report, and the local hardness profile so you can see the difference between “meets standards” and what to filter for your household. A CCR is not a tap test.',
               },
             ].map((section) => (
               <div key={section.heading} style={{ padding: '16px 18px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10 }}>
@@ -316,6 +350,7 @@ export default function SanAntonioWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true, hasHardness: true })} />
                 <AffiliateLink className="wc-product-purchase" product={f.name} destination={'directLink' in f ? 'direct' : 'amazon'} page="water/san-antonio" city="san-antonio"
                   href={'directLink' in f ? f.directLink : `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
                   target="_blank"
@@ -332,7 +367,7 @@ export default function SanAntonioWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {(f as any).directLink ? 'Buy Direct →' : 'Check price on Amazon →'}
+                  {merchantViewLabelForProduct(f.name, 'directLink' in f ? f.directLink : undefined, 'directLink' in f ? 'direct' : 'amazon')}
                 </AffiliateLink>
               </div>
             </div>
@@ -410,6 +445,8 @@ export default function SanAntonioWaterPage() {
             </a>
           </div>
         </div>
+
+        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-mid" picks="pfas" />
 
         <div id="faq">
           <CityFAQ slug="san-antonio" faqs={sanAntonioFAQs} />
@@ -504,25 +541,7 @@ export default function SanAntonioWaterPage() {
           </div>
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 32 }}>
-          <Link
-            prefetch
-            href="/"
-            style={{
-              display: 'inline-block',
-              padding: '14px 32px',
-              background: 'linear-gradient(135deg,#0891b2,#06b6d4)',
-              borderRadius: 10,
-              color: '#fff',
-              fontSize: 16,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Check Your ZIP Code →
-          </Link>
-          <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 12 }}>Free · No account · Any US ZIP code</p>
-        </div>
+        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-end" picks="pfas" />
 
         <FounderCityAttribution />
 

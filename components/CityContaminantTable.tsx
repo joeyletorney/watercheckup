@@ -125,7 +125,14 @@ export function CityContaminantTable({ cityName, stateCode, rows, sourceNote }: 
                 marginBottom: 6,
               }}
             >
-              <span style={{ fontSize: 14, fontWeight: 700, color: '#e2e8f0' }}>{c.name}</span>
+              <span style={{ fontSize: 14, fontWeight: 700, color: '#e2e8f0' }}>
+                {c.name}
+                {c.source ? (
+                  <span style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#94a3b8', marginTop: 3 }}>
+                    {c.source}
+                  </span>
+                ) : null}
+              </span>
               <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: 13, color: '#cbd5e1' }}>{levelStr}</span>
                 {(c.ewgTimesOver ?? 0) >= 1 && c.ewgGuidelineLabel ? (
@@ -182,13 +189,16 @@ export function CityContaminantTable({ cityName, stateCode, rows, sourceNote }: 
               </p>
             ) : null}
 
+            {c.note ? (
+              <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px', lineHeight: 1.5 }}>
+                {c.note}
+              </p>
+            ) : null}
             {c.healthEffects ? (
               <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 6px', lineHeight: 1.6 }}>
                 {c.healthEffects}
               </p>
-            ) : (
-              <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 6px', lineHeight: 1.6 }}>{c.note}</p>
-            )}
+            ) : null}
 
             {tech ? (
               <p style={{ fontSize: 12, color: '#67e8f9', margin: 0, fontWeight: 600 }}>

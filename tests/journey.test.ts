@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { quizHrefFromReport, quizHrefFromCityPage } from '../lib/results-quiz-link';
-import { quizEntryContext } from '../lib/quiz-entry';
+import { quizEntryContext, quizWaterSourceFromParams, rewriteQuizSourceQuery } from '../lib/quiz-entry';
 import { guideQuizHref, GUIDE_STARTING_POINTS } from '../lib/guide-journey';
 import { resolveReportCityLink } from '../lib/report-city-link.server';
 import { trackWebVital } from '../lib/web-vitals-tracking';
@@ -14,6 +16,26 @@ test('report and city handoffs preserve context without diagnosing the tap or as
     assert.ok(url.searchParams.get('from'));
     for (const name of ['source', 'concern', 'situation']) assert.equal(url.searchParams.has(name), false);
   }
+});
+
+test('quiz water-source prefill uses from=city, never the GA4 source query param', () => {
+  assert.equal(quizWaterSourceFromParams(new URLSearchParams('from=city')), 'city');
+  assert.equal(quizWaterSourceFromParams(new URLSearchParams('from=well')), 'well');
+  assert.equal(quizWaterSourceFromParams(new URLSearchParams('from=results')), null);
+  assert.equal(quizWaterSourceFromParams(new URLSearchParams('source=city')), null);
+
+  const rewritten = rewriteQuizSourceQuery(new URL('https://watercheckup.com/quiz?source=city&zip=02108'));
+  assert.equal(rewritten?.searchParams.get('from'), 'city');
+  assert.equal(rewritten?.searchParams.has('source'), false);
+  assert.equal(rewritten?.searchParams.get('zip'), '02108');
+
+  const keepEntry = rewriteQuizSourceQuery(new URL('https://watercheckup.com/quiz?from=results&source=city'));
+  assert.equal(keepEntry?.searchParams.get('from'), 'results');
+  assert.equal(keepEntry?.searchParams.has('source'), false);
+
+  const quizPage = readFileSync(join(process.cwd(), 'app/quiz/page.tsx'), 'utf8');
+  assert.match(quizPage, /quizWaterSourceFromParams/);
+  assert.doesNotMatch(quizPage, /searchParams\.get\('source'\)/);
 });
 
 test('guide quiz handoffs retain allowlisted origin context and reject arbitrary query content', () => {
@@ -45,7 +67,7 @@ test('performance telemetry keeps metric units and the document entry path witho
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
   const calls: unknown[][] = [];
   try {
-    Object.defineProperty(globalThis, 'window', { configurable: true, value: { location: { origin: 'https://watercheckup.com' }, gtag: (...args: unknown[]) => calls.push(args) } });
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: { location: { origin: 'https://watercheckup.com', hostname: 'watercheckup.com' }, gtag: (...args: unknown[]) => calls.push(args) } });
     trackWebVital({ name: 'CLS', value: 0.01234, rating: 'good', id: 'metric-test', navigationType: 'navigate' }, '/quiz?email=private-test#answer');
     trackWebVital({ name: 'LCP', value: 1600.4, rating: 'good', id: 'metric-test-2', navigationType: 'navigate' }, '/');
     assert.equal(calls.length, 2);

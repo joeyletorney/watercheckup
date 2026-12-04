@@ -9,23 +9,30 @@ import EmailCapture from './EmailCapture';
 import { cacheLife } from 'next/cache'
 
 import { CITIES } from './cities-data';
+import { stateAbbrToName, stateAbbrToSlug } from '@/lib/cities';
 import ucmr5Raw from '../../../lib/ucmr5.json';
 import cityBlurbs from '@/lib/cityBlurbs';
 import { FounderCityAttribution } from '@/components/FounderCityAttribution';
 import { UtilityOperatorCcrCta } from '@/components/UtilityOperatorCcrCta';
-import { VIEW_ALL_WATER_SYSTEMS_LINK } from '@/lib/site-stats';
+import { AUTHOR_PAGE_URL, VIEW_ALL_WATER_SYSTEMS_LINK } from '@/lib/site-stats';
 import { CityPageHeroImage } from '@/components/CityPageHeroImage';
 import { PRIORITY_CITY_H1, PRIORITY_CITY_SEO } from '@/lib/priority-city-seo';
 import { buildCityPageH1, citySeoDisplayName } from '@/lib/serp-copy';
 import { getPriorityCityIntroParagraphs } from '@/lib/priority-city-intros';
 import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { CITY_PAGE_LASTMOD } from '@/lib/sitemap-dates';
 import { AuthorByline } from '@/components/AuthorByline';
+import { buildTapWaterSafeFaqAnswer } from '@/lib/city-short-answer';
+import { echoFacilityUrl, sdwisPublicReportUrl } from '@/lib/epa-data';
+import { OFFICIAL_LINKS } from '@/lib/water-data-meta';
 import { ArticleSchema } from '@/components/ArticleSchema';
 import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { isDedicatedWaterCitySlug } from '@/lib/dedicated-water-city-routes';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { buildCityPageMetadata } from '@/lib/city-seo-metadata';
 import { computeCityWaterScore, concernLevelFromScore, getCityKeyFinding } from '@/lib/city-water-score';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
@@ -37,9 +44,13 @@ import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityLocalWaterStats } from '@/components/CityLocalWaterStats';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
+import { TapScoreHomePipesCta } from '@/components/TapScoreHomePipesCta';
 import { NearbyCities } from '@/components/NearbyCities';
 import { CityFAQ } from '@/components/CityFAQ';
 import { gaithersburgFAQs } from '@/lib/faq-gaithersburg';
+import { jerseyCityFAQs } from '@/lib/faq-jersey-city';
+import { indianapolisFAQs } from '@/lib/faq-indianapolis';
+import { atlantaFAQs } from '@/lib/faq-atlanta';
 import { raleighFAQs } from '@/lib/faq-raleigh';
 import { baltimoreFAQs } from '@/lib/faq-baltimore';
 import { chicagoFAQs } from '@/lib/faq-chicago';
@@ -55,12 +66,26 @@ import { quizHrefFromCityPage, shouldEmphasizeLabTest } from '@/lib/results-quiz
 import { Fragment } from 'react/jsx-runtime';
 import { Suspense } from 'react';
 import {
-  GAITHERSBURG_TESTING_SOURCES,
   type CityLocalSearchIntent,
 } from '@/lib/city-water-testing';
+import { GAITHERSBURG_TREATMENT_SECTIONS, PLACE_TESTING_GUIDES } from '@/lib/place-water-testing';
+import { HowToTestYourWater } from '@/components/HowToTestYourWater';
+import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
+import { CityOfficialReport } from '@/components/CityOfficialReport';
+import { WellVsCityTesting } from '@/components/WellVsCityTesting';
+import { buildWellVsCityTestingGuide } from '@/lib/well-vs-city-testing';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { getCityFilterPage } from '@/lib/city-filter-pages';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
+import { FRIZZLIFE_PD1000_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { WaterSearch } from '@/components/WaterSearch';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 
 const CITY_FAQS: Record<string, { question: string; answer: string }[]> = {
   gaithersburg: gaithersburgFAQs,
+  'jersey-city': jerseyCityFAQs,
+  indianapolis: indianapolisFAQs,
+  atlanta: atlantaFAQs,
   raleigh: raleighFAQs,
   baltimore: baltimoreFAQs,
   chicago: chicagoFAQs,
@@ -93,32 +118,43 @@ function getPfasData(pwsid: string) {
   return getCityPfasData(pwsid);
 }
 
-const RO_PICKS = [
+const ZERO_WATER_PICK = { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'BEST BUDGET PICK' };
+const CLEARLY_FILTERED_PICK = { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: amazonDpUrl('B0DFC22BHT'), badge: 'BEST BUDGET PICK' };
 
-  { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: "https://www.frizzlife.com/products/sk99-new", amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+const RO_PICKS = [
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Top pick for PFAS, lead, and dissolved contaminants. Confirm the live listing before you buy.', link: WATERDROP_G3P600_URL, amazon: '', badge: 'UNDER-SINK RO' },
+  { product: 'Frizzlife PD1000-TAM4', brand: 'Frizzlife', price: 'Check current price', reason: 'Tankless 1000 GPD under-sink RO with TAM4 remineralization. NSF/ANSI 372; tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. Alternative to Waterdrop, not a replacement top pick.', link: FRIZZLIFE_PD1000_URL, amazon: '', badge: 'ALT UNDER-SINK RO' },
+  { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 
 const PITCHER_PICKS = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: 'https://clearlyfiltered.com/products/clean-water-pitcher', amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20', badge: 'BEST FOR PFAS & LEAD' },
-  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: 'https://www.amazon.com/dp/B07C3P2RZP?tag=watercheckup-20', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'REMOVES TDS' },
+  ZERO_WATER_PICK,
+  CLEARLY_FILTERED_PICK,
+  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
 ];
 
+function withBudgetFirst<T extends { product: string }>(budget: T, picks: T[]): T[] {
+  return [budget, ...picks.filter((p) => p.product !== budget.product)];
+}
+
+const PFAS_RO_PICKS = withBudgetFirst(CLEARLY_FILTERED_PICK, RO_PICKS);
+const LEAD_RO_PICKS = withBudgetFirst(ZERO_WATER_PICK, RO_PICKS);
+
 const TOP_PICKS: Record<string, { label: string; picks: typeof RO_PICKS; why?: string }> = {
-  'chicago':       { label: 'Lead detected in tap water', picks: RO_PICKS, why: 'Chosen for Chicago because it removes lead at the tap — the primary concern for homes with older plumbing in Chicago.' },
-  'los-angeles':   { label: 'Chromium-6 flagged in LADWP water', picks: RO_PICKS, why: 'Chosen for LA because reverse osmosis is the residential technology with published chromium-6 reduction data. This UCMR5 snapshot lists no reportable PFAS for LADWP (CA1910067).' },
-  'houston':       { label: 'Elevated THMs in tap water', picks: RO_PICKS, why: 'Chosen for Houston because RO is the most effective method for removing trihalomethanes and disinfection byproducts.' },
+  'chicago':       { label: 'Lead detected in tap water', picks: LEAD_RO_PICKS, why: 'Chosen for Chicago because it removes lead at the tap — the primary concern for homes with older plumbing in Chicago.' },
+  'los-angeles':   { label: 'Chromium-6 flagged in LADWP water', picks: LEAD_RO_PICKS, why: 'Chosen for LA because reverse osmosis is the residential technology with published chromium-6 reduction data. This UCMR5 snapshot lists no reportable PFAS for LADWP (CA1910067).' },
+  'houston':       { label: 'Elevated THMs in tap water', picks: LEAD_RO_PICKS, why: 'Chosen for Houston because RO is the most effective method for removing trihalomethanes and disinfection byproducts.' },
   'new-york':      { label: 'Lead risk from building pipes', picks: PITCHER_PICKS, why: 'Chosen for NYC because building pipe lead risk is the main concern — a certified pitcher is practical for renters and apartment dwellers.' },
-  'phoenix':       { label: 'PFAS + high TDS detected', picks: RO_PICKS, why: 'Chosen for Phoenix because it removes both PFAS and the high dissolved solids common in Arizona groundwater.' },
-  'philadelphia':  { label: 'PFAS from Delaware River', picks: RO_PICKS, why: 'Chosen for Philadelphia because it removes PFAS from the Delaware River source — the primary concern for Philly residents.' },
-  'san-antonio':   { label: 'Hard water + DBP violations', picks: RO_PICKS, why: 'Chosen for San Antonio because it specifically addresses disinfection byproducts and hard water — the two primary concerns for SAWS customers.' },
-  'gaithersburg':  { label: 'DBPs + PFAS monitoring', picks: RO_PICKS, why: 'Chosen for Gaithersburg/WSSC customers because under-sink RO removes PFAS, lead at the tap, and disinfection byproducts in one certified system.' },
-  'dallas':        { label: 'Elevated THMs + HAA5', picks: RO_PICKS, why: 'Chosen for Dallas because RO reliably removes trihalomethanes and haloacetic acids logged in Dallas water violations.' },
-  'miami':         { label: 'PFAS + aging infrastructure', picks: RO_PICKS, why: 'Chosen for Miami because it removes PFAS and protects against contaminants from aging South Florida infrastructure.' },
+  'phoenix':       { label: 'PFAS + high TDS detected', picks: PFAS_RO_PICKS, why: 'Chosen for Phoenix because it removes both PFAS and the high dissolved solids common in Arizona groundwater.' },
+  'philadelphia':  { label: 'PFAS from Delaware River', picks: PFAS_RO_PICKS, why: 'Chosen for Philadelphia because it removes PFAS from the Delaware River source — the primary concern for Philly residents.' },
+  'san-antonio':   { label: 'Hard water + DBP violations', picks: PFAS_RO_PICKS, why: 'Chosen for San Antonio because it specifically addresses disinfection byproducts and hard water — the two primary concerns for SAWS customers.' },
+  'gaithersburg':  { label: 'DBPs + PFAS monitoring', picks: PFAS_RO_PICKS, why: 'Chosen for Gaithersburg/WSSC customers because under-sink RO removes PFAS, lead at the tap, and disinfection byproducts in one certified system.' },
+  'dallas':        { label: 'Elevated THMs + HAA5', picks: LEAD_RO_PICKS, why: 'Chosen for Dallas because RO reliably removes trihalomethanes and haloacetic acids logged in Dallas water violations.' },
+  'miami':         { label: 'PFAS + aging infrastructure', picks: PFAS_RO_PICKS, why: 'Chosen for Miami because it removes PFAS and protects against contaminants from aging South Florida infrastructure.' },
   'seattle':       { label: 'Building pipe lead risk', picks: PITCHER_PICKS, why: 'Chosen for Seattle because building pipe lead risk is the main concern — a certified pitcher is practical for renters.' },
 };
-const DEFAULT_PICKS = { label: 'Contaminants detected in local water', picks: RO_PICKS, why: '' };
+const DEFAULT_PICKS = { label: 'Contaminants detected in local water', picks: LEAD_RO_PICKS, why: '' };
 
 /** Build a city-specific recommendation reason from its data profile. */
 function getCityWhy(_slug: string, cd: typeof CITIES[string] | undefined, pfas?: { compounds: [string, number, number, number][]; maxPpt: number } | null): string {
@@ -144,69 +180,7 @@ const SERVICE_LINE_URLS: Record<string, { url: string; label: string; hasAddress
 };
 
 const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
-  gaithersburg: {
-    eyebrow: 'HOW TO TEST YOUR WATER IN GAITHERSBURG, MD',
-    title: 'How to test your water in Gaithersburg, MD',
-    intro:
-      'A water test in Gaithersburg, MD starts with knowing who supplies the tap. Most in-town addresses are on WSSC Water. The annual Consumer Confidence Report (CCR) is a system-wide summary, not a test of your kitchen faucet. Use this page for the free WSSC/EPA snapshot, then decide between a home kit and a Maryland-certified laboratory for address-level results.',
-    sections: [
-      {
-        heading: 'WSSC Water is the public utility',
-        body:
-          'Gaithersburg is served by WSSC Water (Washington Suburban Sanitary Commission), which treats Potomac and Patuxent River water for Montgomery and Prince George’s counties. Searches for “WSSC Gaithersburg” and “water test Gaithersburg MD” should start with WSSC’s own water quality report, then this page’s EPA/UCMR5 snapshot. WSSC monitoring does not see lead, copper, or other metals your building plumbing can add after the water leaves the plant.',
-        sources: [GAITHERSBURG_TESTING_SOURCES.wsscCcr, GAITHERSBURG_TESTING_SOURCES.wsscWqr],
-      },
-      {
-        heading: 'How to request and read the CCR',
-        body:
-          'WSSC publishes its Water Quality Report — the Consumer Confidence Report required under the Safe Drinking Water Act — each year (WSSC aims for April 1, ahead of EPA’s July 1 deadline). Read it on WSSC’s water-quality page or download the current PDF. Ask WSSC for a printed copy if you need one. In the CCR, look for detections versus EPA limits, the disinfectant used, lead/copper sampling context, and any violation language. A CCR average is not your faucet. EPA’s CCR finder is another route if you are comparing systems.',
-        sources: [
-          GAITHERSBURG_TESTING_SOURCES.readCcr,
-          GAITHERSBURG_TESTING_SOURCES.ccrFinder,
-          GAITHERSBURG_TESTING_SOURCES.wsscCcr,
-        ],
-      },
-      {
-        heading: 'Maryland certified-lab guidance',
-        body:
-          'For results you can use in real-estate, medical, or treatment decisions, use a laboratory certified by the Maryland Department of the Environment — not a brand name from a search ad. MDE’s Laboratory Certification Program publishes the current list of certified drinking-water labs and which tests each lab is approved for (microbiology, metals, PFAS, and others). Certification is test-specific: a lab approved for bacteria is not automatically approved for PFAS. We do not name a “best” local lab here because that list changes; use MDE’s page and confirm the lab is certified for the analytes you need.',
-        sources: [GAITHERSBURG_TESTING_SOURCES.mdeLabs, GAITHERSBURG_TESTING_SOURCES.mdeLabsPdf],
-      },
-      {
-        heading: 'Home test kit vs certified lab',
-        body:
-          'A store or mail-in home kit is a screening tool: useful for hardness, chlorine taste, or a first look at metals. It is not a substitute for a Maryland-certified lab when you need lead, PFAS, or bacteria results you can rely on. Certified labs issue chain-of-custody instructions, method codes, and reporting limits. Home kits vary in quality and often cannot report PFAS at parts-per-trillion. WaterCheckup is not a laboratory and does not sell tests. If you only need a supplier snapshot, this free WSSC/EPA page is the place to start.',
-        sources: [GAITHERSBURG_TESTING_SOURCES.tapTest],
-      },
-      {
-        heading: 'What to test for in Gaithersburg',
-        body:
-          'On WSSC city water: lead and copper (first-draw after water sits overnight, especially in pre-1986 plumbing), PFAS if you want address-level confirmation beyond UCMR5, and disinfection byproducts if taste/odor or pregnancy is a concern. Hardness is a comfort/scale issue, not a toxicity test. On a private well: bacteria and nitrate at least yearly, plus a broader panel (arsenic, radon, PFAS, metals, iron, manganese, hardness) every few years or after flooding, a new well, or a change in taste or color. Match any filter to those documented results — not a neighbor’s setup.',
-      },
-      {
-        heading: 'Well water vs WSSC city water',
-        body:
-          'Private wells on the rural edge of Montgomery County are not covered by EPA municipal monitoring or by WSSC’s CCR. If you are on a well, skip the city-water snapshot as your only answer and use a certified well panel. Most in-town Gaithersburg addresses are WSSC.',
-      },
-      {
-        heading: 'If you choose a filter after you test',
-        body:
-          'WaterCheckup is not a treatment company. Match any filter to a documented result: NSF 53 carbon for lead at the tap; NSF 58 reverse osmosis or a PFAS-certified pitcher for PFAS and disinfection byproducts; a softener only for hardness. Whole-house gear is for wells with iron, sulfur, or bacteria — not a substitute for kitchen treatment on WSSC water.',
-      },
-    ],
-    links: [
-      { href: GAITHERSBURG_TESTING_SOURCES.wsscCcr.href, label: 'WSSC water quality report' },
-      { href: GAITHERSBURG_TESTING_SOURCES.mdeLabs.href, label: 'Maryland certified lab list' },
-      { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Mail-in tap test guide' },
-      { href: '/well', label: 'Private well testing guide' },
-      { href: '/blog/best-water-filter-gaithersburg-md', label: 'Best filters for Gaithersburg' },
-      { href: '/water/rockville', label: 'Rockville (WSSC) water report' },
-      { href: '/water/silver-spring', label: 'Silver Spring (WSSC) water report' },
-      { href: '/water/bethesda', label: 'Bethesda (WSSC) water report' },
-      { href: '/water-hardness?zip=20877', label: 'Check Gaithersburg hardness' },
-      { href: '/quiz', label: 'Find a certified filter' },
-    ],
-  },
+  ...PLACE_TESTING_GUIDES,
   'san-antonio': {
     eyebrow: 'SAN ANTONIO WATER CONTAMINATION',
     title: 'San Antonio water quality: PFAS, hard water, radium and SAWS data',
@@ -234,35 +208,6 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
       { href: '/blog/san-antonio-water-quality', label: 'Full SAWS water quality guide' },
       { href: '/water-hardness?zip=78205', label: 'San Antonio hardness lookup' },
       { href: '/quiz', label: 'Filter quiz for SAWS water' },
-    ],
-  },
-  baltimore: {
-    eyebrow: 'BALTIMORE CITY WATER TESTING',
-    title: 'City water testing in Baltimore, MD: lead, PFAS and older plumbing',
-    intro:
-      'Searches for "city water testing Baltimore MD" usually come from residents who want to know whether the risk is the public water supply or their building plumbing. In Baltimore, both matter: the city treats public water, but older service lines, rowhouse plumbing, and main disturbances can change what reaches your tap.',
-    sections: [
-      {
-        heading: 'Water quality report vs a lab tap test',
-        body:
-          'Baltimore DPW’s Consumer Confidence Report (CCR) is a city-wide summary of treated water leaving the plants and of utility sampling in the distribution system. It is not a test of your kitchen faucet. A certified lab first-draw sample after water sits overnight is the address-level answer for lead, copper, and metals from building plumbing. Use this page for the EPA/UCMR5 snapshot first, then test the tap if the home is older, the service line is unknown, or children or a pregnancy are in the house.',
-      },
-      {
-        heading: 'How to get lead testing in Baltimore',
-        body:
-          'DPW’s 2025 Water Quality Report tells residents concerned about lead to contact the City and Ashburton Laboratory at (410) 396-0150 to arrange water testing. The same report points to the Baltimore Service Line Partnership (servicelinepartnership.baltimorecity.gov) for pipe-material inventory. Certified mail-in labs are another option when you want a broader metals or PFAS panel. This site does not sell tests or run a lab.',
-      },
-      {
-        heading: 'Baltimore PFAS and city water quality',
-        body:
-          'UCMR5 and EPA monitoring help identify PFAS and regulated violation history for the public water system. Those datasets are useful, but they do not replace address-level tap testing when the concern is lead, copper, sediment, or building plumbing.',
-      },
-    ],
-    links: [
-      { href: '/lead', label: 'Lead in water guide' },
-      { href: '/blog/best-water-filter-for-lead-removal', label: 'Best lead filters' },
-      { href: '/quiz', label: 'Find a Baltimore filter' },
-      { href: '/water-hardness?zip=21201', label: 'Baltimore hardness lookup' },
     ],
   },
   raleigh: {
@@ -524,6 +469,11 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
       { href: '/pfoa-at-epa-limit', label: 'Cities at the EPA PFOA limit' },
       { href: '/pfas', label: 'PFAS guide' },
       { href: '/blog/what-water-filter-removes-pfas', label: 'Filters that remove PFAS' },
+      { href: '/water/state/west-virginia', label: 'West Virginia tap water hub' },
+      { href: '/water/pittsburgh', label: 'Pittsburgh water report' },
+      { href: '/water/columbus', label: 'Columbus water report' },
+      { href: '/water/cincinnati', label: 'Cincinnati water report' },
+      { href: '/rankings', label: 'Best tap water by city' },
       { href: '/quiz', label: 'Find a Parkersburg filter' },
     ],
   },
@@ -586,7 +536,17 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const contaminantRows = cd
     ? buildCityContaminantDisplay(slug, cd.pwsid, cd.waterProfile, 18, cd.zip, cd.state)
     : [];
-  const cityPicks = TOP_PICKS[slug] || DEFAULT_PICKS;
+  const filterPage = getCityFilterPage(slug);
+  const hasPfas =
+    (pfas?.compounds?.length ?? 0) > 0 ||
+    Boolean(filterPage?.concerns.hasPfas) ||
+    (cd?.issues ?? []).some((issue) => /pfas/i.test(issue));
+  const cityPicks =
+    TOP_PICKS[slug] ||
+    (hasPfas
+      ? { label: 'PFAS detected in monitoring data', picks: PFAS_RO_PICKS, why: '' }
+      : DEFAULT_PICKS);
+  const conversionKind = /Clearly Filtered/i.test(cityPicks.picks[0]?.product ?? '') ? 'pfas' : 'default';
   const cityWhyText = getCityWhy(slug, cd, pfas);
   const webPageAuthorLd = {
     '@context': 'https://schema.org',
@@ -594,7 +554,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     author: {
       '@type': 'Person',
       name: 'Joe Letorney',
-      url: 'https://watercheckup.com/about',
+      url: AUTHOR_PAGE_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -603,20 +563,29 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     },
   };
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-      { '@type': 'ListItem', position: 2, name: 'Water Quality by City', item: 'https://watercheckup.com/water' },
-      { '@type': 'ListItem', position: 3, name: `${cd?.name ?? cityName} Water Quality`, item: `https://watercheckup.com/water/${slug}` },
-    ],
-  };
+  const cityCrumbName = `${cd?.name || cityName} Water Quality`.trim();
+  const breadcrumbLd = breadcrumbListJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Water Quality by City', path: '/water' },
+    ...(cd?.state
+      ? [{ name: stateAbbrToName(cd.state), path: `/water/state/${stateAbbrToSlug(cd.state)}` }]
+      : []),
+    { name: cityCrumbName, path: `/water/${slug}` },
+  ]);
 
   const waterScore = cd ? computeCityWaterScore(cd, pfas) : null;
   const keyFinding = cd ? getCityKeyFinding(cd.urgency, cd.issues, pfas) : '';
 
+  const tapWaterSafeAnswer = buildTapWaterSafeFaqAnswer({
+    cityName: cd.name,
+    system: cd.system,
+    pwsid: pwsidResolved,
+    zip: cd.zip,
+    pfas,
+    waterProfile: cd.waterProfile,
+  });
   const faqSchema = buildFaqPageSchema([
+    { name: `Is ${cd.name} tap water safe to drink?`, text: tapWaterSafeAnswer },
     { name: `What does this ${cd.name} water report show?`, text: 'This report summarizes available historical supplier monitoring. It is not a household tap test or a determination of legal compliance. Confirm the supplier and review its current annual report.' },
     { name: `Does ${cd.name} water have PFAS?`, text: !pfas ? `There is no matching record for PWSID ${pwsidResolved} in this packaged snapshot; that gap does not establish detection or nondetection.` : `${pfas.compounds.length} compounds are listed in this historical snapshot for PWSID ${pwsidResolved}. Individual peaks do not determine compliance or describe current water at every tap.` },
     { name: 'How should I decide whether to test or filter?', text: 'Identify a documented concern. A certified laboratory can test your household tap or private well. For treatment, verify the exact model and cartridge’s certified reduction claims, capacity, and replacement interval.' },
@@ -643,7 +612,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             {cd?.state && (
               <>
                 <span style={{ margin: '0 6px' }}>›</span>
-                <span>{cd.state}</span>
+                <Link prefetch href={`/water/state/${stateAbbrToSlug(cd.state)}`} style={{ color: '#a8b4c4', textDecoration: 'none' }}>{stateAbbrToName(cd.state)}</Link>
               </>
             )}
             <span style={{ margin: '0 6px' }}>›</span>
@@ -660,6 +629,24 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               ?? buildCityPageH1(cd ? citySeoDisplayName(slug, cd.name) : cityName)}
           </h1>
 
+          {slug === 'gaithersburg' && (
+            <GetWaterTestedHere variant="city" page="water-gaithersburg" maryland />
+          )}
+          {slug === 'baltimore' && (
+            <GetWaterTestedHere variant="city" page="water-baltimore" maryland />
+          )}
+
+          {cd && (
+            <CityDirectAnswer
+              cityName={cd.name}
+              system={cd.system}
+              pwsid={pwsidResolved}
+              zip={cd.zip}
+              pfas={pfas}
+              waterProfile={cd.waterProfile}
+            />
+          )}
+
           {slug === 'gaithersburg' ? (
             <>
               <AuthorByline />
@@ -667,7 +654,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 headline={PRIORITY_CITY_H1.gaithersburg ?? 'Is Gaithersburg Tap Water Safe?'}
                 slug="gaithersburg"
                 datePublished="2026-01-01"
-                dateModified="2026-11-19"
+                dateModified={CITY_PAGE_LASTMOD}
               />
             </>
           ) : (
@@ -677,32 +664,41 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           {slug === 'gaithersburg' && (
             <>
               <h2 style={{ fontSize: 20, fontWeight: 800, color: '#e2e8f0', margin: '0 0 18px', lineHeight: 1.3 }}>
-                Gaithersburg water quality (WSSC Water)
+                Gaithersburg city and well water testing (WSSC Water)
               </h2>
               <p style={{ fontSize: 15, color: '#cbd5e1', margin: '0 0 18px', lineHeight: 1.8 }}>
                 Gaithersburg is served by{' '}
                 <strong style={{ color: '#e2e8f0' }}>WSSC Water</strong> (Washington Suburban Sanitary Commission).
-                Below: EPA violation history, UCMR5 PFAS monitoring, lead risk in older homes, and NSF-certified filters
-                for Montgomery County tap water.
+                This page covers Gaithersburg water testing — city / municipal water and well water — plus WSSC water
+                quality context for Montgomery County. WaterCheckup is not a laboratory or a water treatment company
+                and does not install or service equipment.
               </p>
               <div style={{ padding: '16px 18px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 12, margin: '0 0 22px' }}>
                 <h2 style={{ fontSize: 16, fontWeight: 800, color: '#e2e8f0', margin: '0 0 8px', lineHeight: 1.35 }}>
-                  Well water vs city (WSSC) water in Gaithersburg
+                  Well water vs city water testing in Gaithersburg
                 </h2>
                 <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>
                   Most in-town Gaithersburg addresses are on WSSC municipal water — the EPA/UCMR5 snapshot on this page.
-                  Private wells on the rural edge of Montgomery County are not in that city data and need their own lab
-                  tests (bacteria and nitrate yearly; a broader metals/PFAS panel every few years or after flooding).
-                  WaterCheckup publishes public-supplier reports and filter comparisons. It is not a water-treatment company
-                  and does not install, service, or sell whole-house systems.
+                  Private wells on the rural edge of Montgomery County are not in that city data. Well owners should test
+                  bacteria and nitrate yearly through a Maryland-certified lab (Montgomery County DPS: 240-777-0311 for
+                  permitting questions).                   WaterCheckup publishes public-supplier reports; it is not a lab or a
+                  water-treatment company.
                 </p>
               </div>
+              <ConversionNextStep
+                page="/water/gaithersburg"
+                headingId="wc-gaithersburg-next-top"
+                heading="Get your Gaithersburg ZIP report or matching filter"
+                intro="City (WSSC) vs well is the first split. Enter your ZIP for a free report, then pick a matching filter — or use a Maryland-certified lab for a tap test. A ZIP report is not a test of your own tap."
+                zipSearch={<WaterSearch variant="compact" idPrefix="wc-gaithersburg" />}
+                picks={conversionKind}
+              />
             </>
           )}
 
           {cd && getPriorityCityIntroParagraphs(slug) && <PriorityCityEditorial slug={slug} />}
 
-          {cd && <CityFilterGuideLinks />}
+          {cd && <CityFilterGuideLinks slug={slug} name={cd.name} />}
 
           <ReportEvidenceSummary supplier={cd.system} pwsid={pwsidResolved} hardness={cd.waterProfile?.hardness} />
 
@@ -809,8 +805,8 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             return (
               <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
                 {/* Score circle */}
-                <div style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20, flex: '0 0 auto' }}>
-                  <div style={{ position: 'relative', width: 88, height: 88 }}>
+                <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
+                  <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
                     <svg width="88" height="88" style={{ transform: 'rotate(-90deg)' }}>
                       <circle cx="44" cy="44" r="36" fill="none" stroke="#1a3a5c" strokeWidth="8" />
                       <circle
@@ -826,13 +822,13 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                       <span style={{ fontSize: 9, color: '#a8b4c4', letterSpacing: 1, marginTop: 2 }}>/ 88</span>
                     </div>
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
                       WATERCHECKUP SAFETY SCORE
                     </div>
                     <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }}>Grade: {ws.grade}</div>
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
-                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: 420 }} />
+                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
                     <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
                       Same score for your ZIP —{' '}
                       <Link prefetch href="/" style={{ color: '#67e8f9', textDecoration: 'none' }}>look up your ZIP</Link> for the full contaminant report
@@ -893,7 +889,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     cityName={cd.name}
                     stateCode={cd.state}
                     rows={contaminantRows}
-                    sourceNote="EPA UCMR5 PFAS plus utility/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
+                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Latest utility report rows are CCR/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
                   />
                 </>
               ) : null}
@@ -955,8 +951,8 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                   </div>
 
                   {hasDetections && (
-                    <div style={{ background: '#071828', border: '1px solid #1a3a5c', borderRadius: 10, overflow: 'hidden', marginBottom: 16 }}>
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 100px 120px 120px', gap: 0 }}>
+                    <div className="wc-table-scroll" style={{ background: '#071828', border: '1px solid #1a3a5c', borderRadius: 10, marginBottom: 16 }}>
+                      <div className="wc-pfas-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 100px 120px 120px', gap: 0 }}>
                         {['Compound', 'Level (ppt)', 'EPA MCL', 'Interpretation'].map((h, i) => (
                           <div key={h} style={{ padding: '10px 14px', fontSize: 13, fontWeight: 800, color: '#a8b4c4', letterSpacing: 1, background: '#040d14', borderBottom: '1px solid #1a3a5c', textAlign: i > 0 ? 'center' : 'left' }}>
                             {h}
@@ -999,6 +995,10 @@ export default async function CityPage(props: { params: Promise<{ city: string }
 
             <CityFilterTechMatrix rows={contaminantRows} cityName={cd.name} />
 
+            <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-mid" picks={conversionKind} />
+
+            <TapScoreHomePipesCta page={`/water/${slug}`} />
+
             <TestVsFilterCta
               contextLabel={cd.name}
               filterHref={quizHrefFromCityPage({
@@ -1015,82 +1015,36 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               filterCtaLabel="Take the 3-question filter quiz →"
             />
 
-            {LOCAL_SEARCH_INTENT[slug] && (
+            {slug === 'gaithersburg' && (
               <section style={{ margin: '0 0 72px', padding: '22px 24px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 14 }}>
                 <div style={{ fontSize: 13, fontWeight: 800, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>
-                  {LOCAL_SEARCH_INTENT[slug].eyebrow}
+                  WATER TREATMENT IN GAITHERSBURG, MD
                 </div>
                 <h2 style={{ fontSize: 24, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.25, margin: '0 0 12px' }}>
-                  {LOCAL_SEARCH_INTENT[slug].title}
+                  Water treatment in Gaithersburg and Montgomery County, MD
                 </h2>
                 <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 18px' }}>
-                  {LOCAL_SEARCH_INTENT[slug].intro}
+                  Searches for water treatment, a water treatment company, water filtration, or reverse osmosis in
+                  Gaithersburg, MD should start with WSSC water quality — then a written test — then equipment that
+                  matches that result. WaterCheckup is not a treatment company and does not name local installers.
                 </p>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 18 }}>
-                  {LOCAL_SEARCH_INTENT[slug].sections.map((section) => (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {GAITHERSBURG_TREATMENT_SECTIONS.map((section) => (
                     <div key={section.heading} style={{ padding: '16px 18px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10 }}>
                       <h3 style={{ fontSize: 16, fontWeight: 800, color: '#e2e8f0', margin: '0 0 8px', lineHeight: 1.35 }}>
                         {section.heading}
                       </h3>
-                      <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>
-                        {section.body}
-                      </p>
-                      {section.sources && section.sources.length > 0 ? (
-                        <p style={{ fontSize: 13, margin: '10px 0 0', lineHeight: 1.7 }}>
-                          {section.sources.map((source, index) => (
-                            <span key={source.href}>
-                              {index > 0 ? ' · ' : null}
-                              {source.external ? (
-                                <a
-                                  href={source.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  style={{ color: '#67e8f9', fontWeight: 600, textDecoration: 'none' }}
-                                >
-                                  {source.label} →
-                                </a>
-                              ) : (
-                                <Link
-                                  prefetch
-                                  href={source.href}
-                                  style={{ color: '#67e8f9', fontWeight: 600, textDecoration: 'none' }}
-                                >
-                                  {source.label} →
-                                </Link>
-                              )}
-                            </span>
-                          ))}
-                        </p>
-                      ) : null}
+                      <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>{section.body}</p>
                     </div>
                   ))}
                 </div>
-
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                  {LOCAL_SEARCH_INTENT[slug].links.map((link) => {
-                    const external = /^https?:\/\//.test(link.href);
-                    const style = {
-                      fontSize: 13,
-                      fontWeight: 700,
-                      color: '#67e8f9',
-                      textDecoration: 'none',
-                      padding: '7px 10px',
-                      background: 'rgba(8,145,178,0.12)',
-                      borderRadius: 8,
-                    } as const;
-                    return external ? (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" style={style}>
-                        {link.label} →
-                      </a>
-                    ) : (
-                      <Link prefetch key={link.href} href={link.href} style={style}>
-                        {link.label} →
-                      </Link>
-                    );
-                  })}
-                </div>
               </section>
+            )}
+
+            {LOCAL_SEARCH_INTENT[slug] ? (
+              <HowToTestYourWater guide={LOCAL_SEARCH_INTENT[slug]} />
+            ) : (
+              cd && <WellVsCityTesting guide={buildWellVsCityTestingGuide(cd.name, cd.state)} />
             )}
 
             {/* ── STEP 3: FILTER RECOMMENDATION ── */}
@@ -1128,6 +1082,19 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                   </div>
                 ))}
               </div>
+              <p style={{ fontSize: 13, color: '#94a3b8', margin: '14px 0 0', lineHeight: 1.6 }}>
+                <a href={sdwisPublicReportUrl(pwsid)} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  EPA SDWIS public report
+                </a>
+                {' · '}
+                <a href={echoFacilityUrl(pwsid)} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  EPA ECHO
+                </a>
+                {' · '}
+                <a href={OFFICIAL_LINKS.ccr} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+                  Consumer Confidence Report finder
+                </a>
+              </p>
             </div>
           </>
         ) : (
@@ -1154,50 +1121,12 @@ export default async function CityPage(props: { params: Promise<{ city: string }
         </div>
         )}
 
-        {/* ── LEAD SERVICE LINE ── */}
-        <div style={{ marginBottom: 64, padding: '20px 22px', background: 'linear-gradient(135deg,#0a1e35,#071525)', border: '1px solid #1a3a5c', borderRadius: 14 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#f59e0b', letterSpacing: 2, marginBottom: 10 }}>LEAD SERVICE LINE RISK</div>
-          <div style={{ fontSize: 17, fontWeight: 800, color: '#f1f5f9', marginBottom: 8 }}>Does your street have lead pipes?</div>
-          <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 22px' }}>
-            As of October 2024, all US public water systems must publish a public inventory of their lead service lines —
-            the pipes connecting the water main to your home. Even if your public water system water tests clean at the treatment plant,
-            lead can leach from these pipes into your tap. Homes built before 1986 are most at risk.
-          </p>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            {(() => {
-              const custom = SERVICE_LINE_URLS[params.city];
-              const pwsid = cd?.pwsid;
-              return (
-                <>
-                  {custom && (
-                    <a href={custom.url} target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', borderRadius: 9, textDecoration: 'none' }}>
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: '#fbbf24' }}>{custom.label} →</div>
-                        <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
-                          {custom.hasAddress ? 'Enter your address to check your exact service line material' : 'Lead pipe replacement info and local resources'}
-                        </div>
-                      </div>
-                    </a>
-                  )}
-                  {pwsid && (
-                    <a href={'https://sdwis.epa.gov/ords/sfdw_pub/r/sfdw/sdwis_fed_reports_public/service-line-inventory?pwsid=' + pwsid}
-                      target="_blank" rel="noopener noreferrer"
-                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 16px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 9, textDecoration: 'none' }}>
-                      <div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: '#cbd5e1' }}>EPA Official Service Line Inventory →</div>
-                        <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>Federal LCRR inventory data for {cd?.system} · PWSID {pwsid}</div>
-                      </div>
-                    </a>
-                  )}
-                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4, lineHeight: 1.6 }}>
-                    💡 Homes built before 1986 may have lead solder or service lines. A filter certified NSF/ANSI 53 removes lead at the tap regardless of pipe material.
-                  </div>
-                </>
-              );
-            })()}
-          </div>
-        </div>
+        <CityOfficialReport
+          citySlug={slug}
+          systemName={cd?.system}
+          pwsid={cd?.pwsid}
+          serviceLine={SERVICE_LINE_URLS[params.city]}
+        />
 
         {slug === 'gaithersburg' && cd && (
           <NewsletterSignup
@@ -1212,18 +1141,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
         {/* ── STEP 4: EMAIL CAPTURE ── */}
         <EmailCapture cityName={cd?.name ?? cityName} slug={params.city} />
 
-        {/* ── STEP 5: ZIP CTA ── */}
-        <div style={{ background: 'linear-gradient(135deg, #071828, #040d14)', border: '1px solid #0f2d40', borderRadius: 16, padding: '32px 28px', textAlign: 'center', marginBottom: 96 }}>
-          <div style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', marginBottom: 10 }}>
-            Check your specific address
-          </div>
-          <p style={{ fontSize: 15, color: '#cbd5e1', marginBottom: 24, lineHeight: 1.6 }}>
-            City-wide data is just the start. Enter your ZIP to see your exact water system&apos;s EPA report, PFAS levels, and violation history — then get the right filter for your home.
-          </p>
-          <Link prefetch href="/" style={{ display: 'inline-block', padding: '14px 32px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 10, color: '#fff', fontSize: 16, fontWeight: 700, textDecoration: 'none', boxShadow: '0 4px 20px #0891b244' }}>
-            Fix My Water — Free →
-          </Link>
-        </div>
+        <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-end" heading="Check your specific address" picks={conversionKind} />
 
         {/* ── RELATED BLOG POSTS ── */}
         <div style={{ marginBottom: 72 }}>

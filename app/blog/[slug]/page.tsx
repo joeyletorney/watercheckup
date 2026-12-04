@@ -1,8 +1,11 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { BlogNextSteps } from '@/components/BlogNextSteps';
-import { articleNextSteps } from '@/lib/blog-next-steps';
+import { articleNextSteps, isShoppingGuide } from '@/lib/blog-next-steps';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { conversionKindForSlug } from '@/lib/conversion-picks';
 import { BlogCommercialComparison } from '@/components/BlogCommercialComparison';
 import { COMMERCIAL_GUIDES } from '../commercial-guide-data';
+import { LeadGuideTopPick } from '../lead-guide-content';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -10,7 +13,7 @@ import { POSTS } from '../posts';
 import { SiteHeader } from '../../components/SiteHeader';
 import { BlogFeaturedImage } from '@/components/BlogFeaturedImage';
 import { getBlogFeaturedImageUrl } from '@/lib/unsplash-images';
-import { BLOG_AUTHOR_BYLINE, VIEW_ALL_WATER_SYSTEMS_LINK } from '@/lib/site-stats';
+import { AUTHOR_PAGE_URL, BLOG_AUTHOR_BYLINE, VIEW_ALL_WATER_SYSTEMS_LINK } from '@/lib/site-stats';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { BlogTopPicks } from '@/components/BlogTopPicks';
@@ -19,6 +22,7 @@ import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 import { withoutBrandSuffix } from '@/lib/serp-copy';
 import { PitcherCartridgeVideo } from '@/components/PitcherCartridgeVideo';
 import { TikTokEmbed } from '@/components/TikTokEmbed';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 
 // export async function generateStaticParams() {
 //   return Object.keys(POSTS).map(slug => ({ slug }));
@@ -88,15 +92,11 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
   const topPicksSubtitle = getTopPicksSubtitle(params.slug, topPicks);
   const preserveTopPicksOrder = hasExplicitTopPicks(params.slug);
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://watercheckup.com/blog' },
-      { '@type': 'ListItem', position: 3, name: post.title, item: `https://watercheckup.com/blog/${params.slug}` },
-    ],
-  };
+  const breadcrumbLd = breadcrumbListJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog' },
+    { name: post.title, path: `/blog/${params.slug}` },
+  ]);
 
   const articleLd = {
     '@context': 'https://schema.org',
@@ -108,7 +108,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
     author: {
       '@type': 'Person',
       name: 'Joe Letorney',
-      url: 'https://watercheckup.com/about',
+      url: AUTHOR_PAGE_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -168,7 +168,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
           </div>
           <h1 className="wc-reading-title">{post.title}</h1>
           <p className="wc-reading-meta" style={{ margin: '0 0 12px' }}>
-            By <Link prefetch href="/about">{BLOG_AUTHOR_BYLINE.name}</Link>
+            By <Link prefetch href={BLOG_AUTHOR_BYLINE.href}>{BLOG_AUTHOR_BYLINE.name}</Link>
             {' | '}
             {BLOG_AUTHOR_BYLINE.credentials}
           </p>
@@ -186,7 +186,15 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
           </>
         )}
 
-        {/* Check ZIP CTA — top (slug-specific copy for high-impression posts) */}
+        <div className="wc-reading-prose" style={{ fontSize: 16 }}>
+          {/k19|smartflow|waterdrop d6|aquatru under.sink/i.test(`${post.title} ${articleText(post.content)}`) && <aside style={{ padding: 16, marginBottom: 24, border: '1px solid #64748b', borderRadius: 8 }}>
+            <strong>Purchase options updated November 18, 2026.</strong> Waterdrop K19 is discontinued; D6, Aquasana SmartFlow and AquaTru Under-Sink listings were unavailable at our check. Older comparisons below may still discuss them. Use the current options above or <Link href="/quiz">compare available filters</Link>. Replacement models have their own specifications; stock can change.
+          </aside>}
+          {post.content}
+        </div>
+
+        {params.slug === 'best-water-filter-for-lead-removal' ? <LeadGuideTopPick /> : null}
+
         <BlogCommercialComparison slug={params.slug} />
 
         {(() => {
@@ -217,6 +225,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
             btn: 'Check My ZIP →',
           };
           return (
+            <>
             <div className="wc-reading-cta">
               <div>
                 <div className="wc-reading-cta__title">{cta.headline}</div>
@@ -226,15 +235,17 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
                 {cta.btn}
               </Link>
             </div>
+            {isShoppingGuide(params.slug) ? (
+              <ConversionNextStep
+                page={`/blog/${params.slug}`}
+                headingId="wc-guide-next-mid"
+                tone="light"
+                picks={conversionKindForSlug(params.slug)}
+              />
+            ) : null}
+            </>
           );
         })()}
-
-        <div className="wc-reading-prose" style={{ fontSize: 16 }}>
-          {/k19|smartflow|waterdrop d6|aquatru under.sink/i.test(`${post.title} ${articleText(post.content)}`) && <aside style={{ padding: 16, marginBottom: 24, border: '1px solid #64748b', borderRadius: 8 }}>
-            <strong>Purchase options updated November 18, 2026.</strong> Waterdrop K19 is discontinued; D6, Aquasana SmartFlow and AquaTru Under-Sink listings were unavailable at our check. Older comparisons below may still discuss them. Use the current options above or <Link href="/#find-a-filter">compare available filters</Link>. Replacement models have their own specifications; stock can change.
-          </aside>}
-          {post.content}
-        </div>
 
         {nextSteps ? <BlogNextSteps slug={params.slug} guidance={nextSteps} /> : params.slug !== 'best-shower-filter-2026' && (!COMMERCIAL_GUIDES[params.slug] || preserveTopPicksOrder) ? <BlogTopPicks picks={topPicks} subtitle={topPicksSubtitle} page={`/blog/${params.slug}`} preserveOrder={preserveTopPicksOrder} /> : null}
 

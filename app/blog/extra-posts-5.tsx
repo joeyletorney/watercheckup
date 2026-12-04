@@ -2,22 +2,43 @@ import { commercialPost } from './commercial-guide-data';
 import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { tapScoreUrl } from '@/lib/simplelab-links';
+import { FRIZZLIFE_JG40_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { KIND_WATER_E3000_URL, KIND_WATER_WQA_DIRECTORY_URL } from '@/lib/kind-water-links';
+import { WATERDROP_WHF3T_URL } from '@/lib/waterdrop-buy';
+import {
+  AQUASANA_RHINO_URL,
+  EXPRESS_WATER_WH300_URL,
+  HEALTHSHIELD_PDS_URL,
+  IAPMO_PLD_URL,
+  KIND_WATER_E3000_BLURB,
+  NSF_ISPRING_LISTINGS_URL,
+  WHATS_CERTIFIED_EXPRESS_WH300,
+  WHATS_CERTIFIED_FRIZZLIFE_JG40,
+  WHATS_CERTIFIED_HEALTHSHIELD,
+  WHATS_CERTIFIED_ISPRING_WGB32B,
+  WHATS_CERTIFIED_KIND_E3000,
+  WHATS_CERTIFIED_RHINO,
+  WHATS_CERTIFIED_WATERDROP_WHF3T,
+  WQA_FIND_PRODUCTS_URL,
+} from '@/lib/whole-house-certifications';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
-const TAP_SCORE_CITY_URL = 'https://www.awin1.com/cread.php?awinmid=92253&awinaffid=2847509&ued=https%3A%2F%2Fmytapscore.com%2Fcollections%2Fcity-water-tests';
-const TAP_SCORE_WELL_URL = 'https://mytapscore.com/collections/well-water-tests?utm_source=watercheckup';
+const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-water-tests');
 const WATERDROP_TAG = 'anbyjkqb';
 
 const TOP_3_WHOLE_HOUSE = [
-  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: 'https://www.aquasana.com/whole-house-water-filters/rhino/probypass-100365536.html', amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
-  { product: 'Express Water WH300SCKS 3-Stage', brand: 'Express Water', price: '~$500', reason: 'NSF-certified filters — sediment + carbon. Pressure gauges included. Strong DIY option for chloramine and chlorine at every tap.', link: 'https://www.expresswater.com/products/heavy-metal-whole-house', amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON_TAG}`, badge: 'HIGH FLOW' },
-  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: '~$359', reason: 'Popular DIY whole-house sediment + dual carbon — NSF 42; strong value entry point.', link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20', amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: AQUASANA_RHINO_URL, amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK', whatsCertified: WHATS_CERTIFIED_RHINO },
+  { product: 'Express Water WH300SCKS 3-Stage', brand: 'Express Water', price: 'Check current price', reason: 'Three-stage cartridge system with pressure gauges. NSF/ANSI 372 is lead-free materials only; chlorine and chloramine figures are manufacturer-tested, not certified.', link: EXPRESS_WATER_WH300_URL, amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON_TAG}`, badge: 'HIGH FLOW', whatsCertified: WHATS_CERTIFIED_EXPRESS_WH300 },
+  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: 'Check current price', reason: 'Popular DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58), not this carbon chain.', link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20', amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON_TAG}`, badge: 'BEST VALUE', whatsCertified: WHATS_CERTIFIED_ISPRING_WGB32B },
+  { product: 'Frizzlife JG40-100 Spin-Down Pre-Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'Reusable 40/100 micron sediment pre-filter with a pressure gauge. Captures sand, rust, and debris — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems.', link: FRIZZLIFE_JG40_URL, amazon: '', badge: 'SEDIMENT PRE-FILTER', whatsCertified: WHATS_CERTIFIED_FRIZZLIFE_JG40 },
+  { product: 'Kind Water Systems E-3000', brand: 'Kind Water Systems', price: 'Check current price', reason: `${KIND_WATER_E3000_BLURB} NSF-certified components — not an NSF certified system.`, link: KIND_WATER_E3000_URL, amazon: '', badge: 'CARBON + SCALE CONDITIONER', whatsCertified: WHATS_CERTIFIED_KIND_E3000 },
 ];
 
 const TOP_3_UNDERSINK = [
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`, badge: 'BEST VALUE' },
-  { product: 'Frizzlife SK99-NEW Under-Sink Filter', brand: 'Frizzlife', price: '~$126', reason: 'IAPMO certified to NSF/ANSI 42, 53, and 372. Quick-change carbon — not NSF 401. Best budget under-sink.', link: 'https://www.frizzlife.com/products/sk99-new', amazon: `https://www.amazon.com/dp/B08NDYVZV5?tag=${AMAZON_TAG}`, badge: 'BEST BUDGET' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Frizzlife SK99-NEW Under-Sink Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58. Best budget under-sink.', link: FRIZZLIFE_SK99_URL, amazon: '', badge: 'BEST BUDGET' },
   { product: 'Epic Smart Shield', brand: 'Epic Water Filters', price: 'Check current price', reason: 'Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.', link: 'https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system', amazon: 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20', badge: 'DIRECT-CONNECT CARBON' },
 ];
 
@@ -28,6 +49,16 @@ const strongStyle: React.CSSProperties = { color: '#e2e8f0', fontWeight: 700 };
 const calloutStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const warnStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px', background: '#ef444410', border: '1px solid #ef444430', borderRadius: 10, fontSize: 15, color: '#cbd5e1', lineHeight: 1.75 };
 const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' };
+
+function whatsCertifiedLine(text: string, href: string, label: string) {
+  return React.createElement('p', { style: pStyle },
+    React.createElement('strong', { style: strongStyle }, "What's certified: "),
+    text,
+    ' ',
+    React.createElement('a', { href, target: '_blank', rel: 'noopener noreferrer', style: linkStyle }, label),
+    '.',
+  );
+}
 
 export const EXTRA_POSTS_5: Record<string, Post> = {
 
@@ -53,15 +84,19 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#7c3aed',
     topPicks: TOP_3_WHOLE_HOUSE,
     faq: [
-      { q: 'What does a whole-house water filter actually remove?', a: 'A quality whole-house carbon filter removes chlorine, chloramine, THMs, VOCs, PFAS (in some systems), sediment, and heavy metals at every tap and shower. It does NOT soften hard water or remove nitrates — those require different systems. Check the specific NSF certifications of any system you consider.' },
+      { q: 'What does a whole-house water filter actually remove?', a: 'A whole-house carbon filter can reduce chlorine (and sometimes chloramine or THMs) only when the exact model has a contaminant-reduction listing. NSF/ANSI 61, 372, and CSA B483.1 are materials-only — not reduction claims. It does NOT soften hard water or remove nitrates. Read the “What’s certified” line on each pick.' },
       { q: 'Do whole-house water filters remove PFAS?', a: "Some specifically tested systems can reduce PFAS, but the WH-1000 chlorine-reduction sheet does not establish PFAS reduction. Choose treatment from exact-model, compound-specific performance evidence at the required household flow; a chlorine claim is not a PFAS claim." },
       { q: 'How long do whole-house water filters last?', a: 'Entry-level systems need filter replacement every 3–6 months. Premium systems like the Aquasana Rhino advertise 10 years / 1 million gallons. Actual life depends on water quality and household usage. Higher sediment levels shorten filter life.' },
       { q: 'Is a whole-house filter worth it?', a: 'For homeowners in cities with chloramine treatment, PFAS contamination, or elevated THMs, a whole-house system protects your skin and lungs from chlorine in showers — not just your drinking water. For PFAS specifically, a drinking water RO under the sink is often the better targeted investment.' },
       { q: 'What is the difference between a water filter and a water softener?', a: 'A water filter removes contaminants. A water softener removes hardness (calcium and magnesium) through ion exchange. They serve different purposes. If you have both hard water and contamination concerns, you may need both — a softener for scale protection and a whole-house filter (or under-sink RO) for contaminant removal.' },
     ],
     content: React.createElement(React.Fragment, null,
+      React.createElement('div', { style: calloutStyle },
+        React.createElement('strong', { style: strongStyle }, 'Quick answer. '),
+        'A whole-house carbon filter treats chlorine/chloramine taste at every tap and shower. It does not replace a salt-based softener for hardness, and it is not NSF 58 reverse osmosis for PFAS, nitrate, or fluoride at the kitchen tap. Start here if showers and laundry are the complaint; add under-sink RO if the city report lists dissolved contaminants.'
+      ),
       React.createElement('p', { style: pStyle },
-        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current catalog prices: Aquasana WH-1000-B is check-current-price; iSpring WGB32B about $359; Express Water WH300SCKS about $500. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
+        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current whole-house options: Aquasana WH-1000-B, Aquasana HealthShield, Waterdrop WHF3T-PG, iSpring WGB32B, Express Water WH300SCKS, Kind Water Systems E-3000, and Frizzlife JG40-100 (sediment only). Check current prices. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What a Whole-House Filter Does — and Doesn\'t Do'),
@@ -77,34 +112,73 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The NSF Certifications That Matter for Whole-House Systems'),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI 42 '),
-        '— chlorine taste and odor reduction. The baseline — virtually all whole-house carbon filters have this.',
+        React.createElement('strong', { style: strongStyle }, 'Certified contaminant reduction: '),
+        'NSF/ANSI 42 (chlorine taste/odor), 53 (health effects such as lead or named PFAS), 401 (emerging contaminants), and 58 (reverse osmosis). A listing must name the exact model and claim.',
         React.createElement('br', null),
-        React.createElement('strong', { style: strongStyle }, 'NSF/ANSI 61 '),
-        '— the system\'s components don\'t leach contaminants into water. Required for drinking water contact.',
+        React.createElement('strong', { style: strongStyle }, 'Materials-only — not a reduction claim: '),
+        'NSF/ANSI 61 (materials safety), NSF/ANSI 372 (lead-free materials), and CSA B483.1 (drinking-water system components). These do not prove chlorine, PFAS, or lead reduction.',
         React.createElement('br', null),
-        React.createElement('strong', { style: strongStyle }, 'WQA Gold Seal '),
-        "— independent validation by the Water Quality Association. Verify the exact model and certified claim; a seal alone does not establish PFAS reduction.",
+        React.createElement('strong', { style: strongStyle }, 'Manufacturer-tested / “tested to”: '),
+        'A lab report or “tested to NSF methods” is not a certified listing. We label those as manufacturer-tested, not certified.',
       ),
 
       React.createElement('h2', { style: h2Style }, 'Aquasana Whole House WH-1000-B — Chlorine-Focused Option'),
       React.createElement('p', { style: pStyle },
         "The linked WH-1000-B package is a whole-house chlorine-focused option. The manufacturer advertises up to 10 years or 1 million gallons for the main tank; pre/post filters still need scheduled changes. Its chlorine-reduction evidence does not establish PFAS or chloramine reduction. Confirm the exact package, flow, fittings and performance sheet before buying."
       ),
+      whatsCertifiedLine(WHATS_CERTIFIED_RHINO, AQUASANA_RHINO_URL, 'Aquasana Rhino product page'),
       React.createElement('p', { style: pStyle },
         React.createElement('a', { href: '/worst-pfas', style: linkStyle }, 'Check if your city has PFAS violations →')
       ),
 
+      React.createElement('h2', { style: h2Style }, 'Aquasana HealthShield — Certified PFAS Reduction at Point of Entry'),
+      React.createElement('p', { style: pStyle },
+        'HealthShield (WH-HS) is a different Aquasana whole-house model from the Rhino WH-1000-B. The current performance data sheet is the listing we could verify for certified contaminant reduction at the main line. Chlorine and chloramine are still internally tested only.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_HEALTHSHIELD, HEALTHSHIELD_PDS_URL, 'HealthShield performance data sheet'),
+
+      React.createElement('h2', { style: h2Style }, 'Waterdrop WHF3T-PG — Materials Listing, Lab-Tested Chlorine'),
+      React.createElement('p', { style: pStyle },
+        'The WHF3T-PG is a three-stage cartridge system with transparent housings and a pressure gauge. NSF/ANSI 372 on this model is lead-free materials only. The chlorine reduction percentages Waterdrop publishes are its own third-party lab tests, not NSF/ANSI 42 or 53.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_WATERDROP_WHF3T, IAPMO_PLD_URL, 'IAPMO Product Listing Directory'),
+      React.createElement('p', { style: pStyle },
+        React.createElement('a', { href: WATERDROP_WHF3T_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Check price at Waterdrop →')
+      ),
+
       React.createElement('h2', { style: h2Style }, 'iSpring WGB32B — Best Value Whole-House Entry'),
       React.createElement('p', { style: pStyle },
-        'About 30% of US public water systems use chloramine instead of chlorine as a disinfectant. Chloramine is harder to remove than chlorine and often needs catalytic or multi-stage carbon. The iSpring WGB32B is a popular DIY whole-house sediment + carbon chain at a lower price point than premium tanks — pair it with an under-sink RO for drinking water if you need PFAS or lead removal at the tap.'
+        'About 30% of US public water systems use chloramine instead of chlorine as a disinfectant. Chloramine is harder to remove than chlorine and often needs catalytic or multi-stage carbon. The iSpring WGB32B is a popular DIY whole-house sediment + carbon chain at a lower price point than premium tanks — pair it with an under-sink RO for drinking water if you need PFAS or lead removal at the tap. Do not treat “NSF 42” marketing for this model as a certified reduction listing.'
       ),
+      whatsCertifiedLine(WHATS_CERTIFIED_ISPRING_WGB32B, NSF_ISPRING_LISTINGS_URL, 'NSF iSpring DWTU listings'),
+
+      React.createElement('h2', { style: h2Style }, 'Express Water WH300SCKS — Pressure Gauges, Materials-Only NSF'),
+      React.createElement('p', { style: pStyle },
+        'The WH300SCKS is a three-stage sediment-plus-carbon cartridge system with pressure gauges. “NSF-certified filters” on this model means NSF/ANSI 372 lead-free materials, not certified chlorine, chloramine, or heavy-metal reduction.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_EXPRESS_WH300, WQA_FIND_PRODUCTS_URL, 'WQA product directory'),
+
+      React.createElement('h2', { style: h2Style }, 'Kind Water Systems E-3000 — Carbon Plus Salt-Free Scale Conditioner'),
+      React.createElement('p', { style: pStyle },
+        KIND_WATER_E3000_BLURB,
+        ' Some site links may be affiliate links.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_KIND_E3000, KIND_WATER_WQA_DIRECTORY_URL, 'WQA product directory'),
+      React.createElement('p', { style: pStyle },
+        React.createElement('a', { href: KIND_WATER_E3000_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Check price at Kind Water →')
+      ),
+
+      React.createElement('h2', { style: h2Style }, 'Frizzlife JG40-100 — Budget Sediment Pre-Filter (Not Carbon)'),
+      React.createElement('p', { style: pStyle },
+        'If the problem is sand, rust flakes, or visible debris at the main line — not chlorine, PFAS, or dissolved salts — Frizzlife’s JG40-100 is a reusable 40/100 micron spin-down pre-filter with a built-in scraper, flush valve, and pressure gauge. The product page lists up to 20 GPM and 1-inch / 3/4-inch NPT adapters. It is not a whole-house carbon system and does not replace Aquasana, iSpring, or Waterdrop carbon filters for disinfectant or chemical reduction.'
+      ),
+      whatsCertifiedLine(WHATS_CERTIFIED_FRIZZLIFE_JG40, 'https://www.frizzlife.com/products/jg40-100', 'FrizzLife JG40-100 product page'),
 
       React.createElement('h2', { style: h2Style }, 'Do You Need Whole-House or Just Under-Sink?'),
       React.createElement('p', { style: pStyle },
         'Most people overestimate how much they need whole-house filtration. If your only concern is drinking and cooking water quality — PFAS, lead, nitrates — an ',
         React.createElement('a', { href: '/blog/best-under-sink-water-filter', style: linkStyle }, 'under-sink RO system'),
-        ' (Waterdrop G3P600, about $399) provides more thorough contaminant removal than any whole-house filter at a fraction of the total cost. Whole-house makes sense when chlorine or chloramine in shower water is a real concern, or when you want consistent filtered water at every faucet. If the shower is the only room that bothers you, a ',
+        ' (Waterdrop G3P600) provides more thorough contaminant removal than any whole-house filter at a fraction of the total cost. Whole-house makes sense when chlorine or chloramine in shower water is a real concern, or when you want consistent filtered water at every faucet. If the shower is the only room that bothers you, a ',
         React.createElement('a', { href: '/blog/best-shower-filter-2026', style: linkStyle }, 'shower filter'),
         ' is the cheaper first step — with honest limits on chloramine, hardness, lead, and PFAS.'
       ),
@@ -125,7 +199,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
   // ─── POST 3: BEST UNDER-SINK WATER FILTER ────────────────────────────────
   'best-under-sink-water-filter': {
     title: 'Best Under-Sink Water Filters 2026: What Actually Works',
-    excerpt: 'Under-sink filters range from $126 carbon filters to $399 RO systems. Here\'s which one you actually need based on what\'s in your water — and which certifications matter.',
+    excerpt: 'Under-sink filters range from budget carbon to reverse osmosis. Here\'s which one you actually need based on what\'s in your water — and which certifications matter.',
     seo: {
       title: 'Best Under-Sink Water Filters 2026: Carbon vs RO',
       description: 'Compare under-sink carbon filters and reverse osmosis by model claims, installation needs, and upkeep. Match the filter to your water.',
@@ -141,29 +215,29 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#0891b2',
     topPicks: TOP_3_UNDERSINK,
     faq: [
-      { q: 'What is the best under-sink water filter?', a: 'For comprehensive contaminant removal including PFAS and lead, the Waterdrop G3P600 RO is our top pick — NSF 42/53/58 certified, tankless, and 600 GPD. For the best budget option, the Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42, 53, and 372 (not NSF 401) at $126.' },
-      { q: 'Do I need reverse osmosis or will a carbon filter work?', a: 'It depends on your water. If you have PFAS, nitrates, arsenic, or high TDS, reverse osmosis is the only certified solution. If your main concerns are lead and chlorine, an IAPMO-certified carbon filter like the Frizzlife SK99-NEW (NSF/ANSI 42, 53, and 372) works at much lower cost. Check your water at WaterCheckup first.' },
+      { q: 'What is the best under-sink water filter?', a: 'For comprehensive contaminant removal including PFAS and lead, the Waterdrop G3P600 RO is our top pick — NSF/ANSI 42, 58, 372 per the manufacturer, tankless, and 600 GPD. For the best budget option, the Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 (not NSF 401 or 58). Check current price.' },
+      { q: 'Do I need reverse osmosis or will a carbon filter work?', a: 'It depends on your water. If you have PFAS, nitrates, arsenic, or high TDS, reverse osmosis is the only certified solution. If your main concerns are lead and chlorine, an IAPMO-certified carbon filter like the Frizzlife SK99-NEW (NSF/ANSI 42 and 53) works at much lower cost. Check your water at WaterCheckup first.' },
       { q: 'How hard is it to install an under-sink water filter?', a: 'Most under-sink filters require connecting to the cold water line under your sink and drilling a small hole for the dedicated faucet. Most homeowners can install in 30–60 minutes with basic tools. The Waterdrop G3P600 includes an installation kit and video guide. If you rent, ask your landlord — most allow it since it\'s reversible.' },
       { q: 'Do under-sink RO systems waste a lot of water?', a: 'Traditional RO systems waste 3–4 gallons for every 1 gallon purified. Newer tankless systems like the Waterdrop G3P600 use a 2:1 ratio — 2 gallons purified per 1 wasted, which is significantly more efficient. Look for tankless RO systems for better water efficiency.' },
-      { q: 'How much does an under-sink water filter cost per year?', a: 'Entry-level carbon filters (Frizzlife SK99-NEW): about $126 upfront + about $60/year in filters. Premium RO (Waterdrop G3P600): about $399 upfront + about $170/year. Aquasana SmartFlow listings were unavailable at our November 2026 check — do not treat $449 as a live price. Over 5 years, certified carbon or RO is still dramatically cheaper than bottled water.' },
+      { q: 'How much does an under-sink water filter cost per year?', a: 'Entry-level carbon filters (Frizzlife SK99-NEW): check current price plus about $60/year in filters. Premium RO (Waterdrop G3P600): check current price plus about $170/year. Aquasana SmartFlow listings were unavailable at our November 2026 check — do not treat a retired listing as a live price. Over 5 years, certified carbon or RO is still dramatically cheaper than bottled water.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Under-sink water filters are the most popular home water treatment option — and the most confusing to buy. There are $126 carbon filters and $399 reverse osmosis systems, and the marketing on both sounds similar. The difference is what they actually remove. This guide cuts through the noise.'
+        'Under-sink water filters are the most popular home water treatment option — and the most confusing to buy. There are budget carbon filters and reverse osmosis systems, and the marketing on both sounds similar. The difference is what they actually remove. This guide cuts through the noise.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Under-Sink Carbon Filter vs. Reverse Osmosis: The Real Difference'),
       React.createElement('div', { style: calloutStyle },
-        React.createElement('strong', { style: strongStyle }, 'Under-sink carbon filter (e.g., Frizzlife SK99-NEW, $126): '),
+        React.createElement('strong', { style: strongStyle }, 'Under-sink carbon filter (e.g., Frizzlife SK99-NEW): '),
         'Removes lead, chlorine, chloramine, PFAS, cysts, and VOCs. Does NOT remove nitrates, arsenic, fluoride, or TDS. Best for homes where lead and chlorine are the primary concerns.',
         React.createElement('br', null), React.createElement('br', null),
-        React.createElement('strong', { style: strongStyle }, 'Under-sink reverse osmosis (e.g., Waterdrop G3P600, $399): '),
+        React.createElement('strong', { style: strongStyle }, 'Under-sink reverse osmosis (e.g., Waterdrop G3P600): '),
         'Removes 99%+ of virtually all contaminants — PFAS, lead, arsenic, nitrates, fluoride, TDS, radium, and more. The most comprehensive drinking water solution available for residential use.',
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Waterdrop G3P600 — Best Overall Under-Sink RO'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 is the best-selling under-sink RO for a reason. Tankless design means no bulky storage tank under your sink. 600 GPD flow rate — you won\'t wait for water. NSF 42/53/58 certified. 2:1 pure-to-drain ratio. Smart LED faucet displays real-time TDS so you can see the system is working. Twist-off sealed cartridges make filter changes tool-free and mess-free.'
+        'The G3P600 is the best-selling under-sink RO for a reason. Tankless design means no bulky storage tank under your sink. 600 GPD flow rate — you won\'t wait for water. NSF/ANSI 42, 58, 372 per the manufacturer. 2:1 pure-to-drain ratio. Smart LED faucet displays real-time TDS so you can see the system is working. Twist-off sealed cartridges make filter changes tool-free and mess-free.'
       ),
       React.createElement('p', { style: pStyle },
         'Installation takes about an hour and a basic understanding of plumbing. Waterdrop provides a detailed video guide. If you have PFAS in your city water, lead pipes in an older home, or you simply want the cleanest possible drinking and cooking water, this is the right system.'
@@ -171,12 +245,12 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Aquasana SmartFlow — Historical comparison only'),
       React.createElement('p', { style: pStyle },
-        'Retail listings for Aquasana SmartFlow were unavailable at our November 2026 product check, so we no longer treat it as a current buy. Historically it carried WQA Gold Seal plus NSF 42/53/58/401, including NSF 401 for emerging contaminants. If you already own one, keep replacing filters on schedule; new buyers should use the G3P600 (~$399) or Frizzlife SK99-NEW (~$126) instead.'
+        'Retail listings for Aquasana SmartFlow were unavailable at our November 2026 product check, so we no longer treat it as a current buy. Historically it carried WQA Gold Seal plus NSF 42/53/58/401, including NSF 401 for emerging contaminants. If you already own one, keep replacing filters on schedule; new buyers should use the G3P600 or Frizzlife SK99-NEW instead. Check current prices.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Frizzlife SK99-NEW — Best Budget Under-Sink Filter (No RO Needed)'),
       React.createElement('p', { style: pStyle },
-        'If your main concerns are lead and chlorine — not PFAS, nitrates, or arsenic — the Frizzlife SK99-NEW is exceptional value at $126. IAPMO certified to NSF/ANSI 42, 53, and 372 — not NSF 401. Quick-change twist-off cartridges swap in seconds. About $60/year in filter replacement.'
+        'If your main concerns are lead and chlorine — not PFAS, nitrates, or arsenic — the Frizzlife SK99-NEW is the budget under-sink carbon option. Check current price. IAPMO certified to NSF/ANSI 42 and 53 — not NSF 401 or 58. Quick-change twist-off cartridges swap in seconds. About $60/year in filter replacement on the catalog snapshot.'
       ),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#f59e0b' } }, 'Important: '),
@@ -202,7 +276,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         React.createElement('p', { style: { margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 } },
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
-        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
+        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
           'Tap Score City Water Test — from $89 →'
         )
       ),
@@ -220,15 +294,15 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
   // ─── POST 4: WATERDROP G3P600 vs AQUASANA SMARTFLOW ──────────────────────
   'waterdrop-g3p600-vs-aquasana-smartflow': {
-    title: 'Waterdrop vs Aquasana (2026): Which Filter Is Better?',
-    excerpt: 'Waterdrop vs Aquasana in 2026: G3P600 is the current under-sink RO buy (~$399). SmartFlow listings were unavailable. Honest comparison of flow, NSF claims, and who each filter fits.',
+    title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
+    excerpt: 'Aquasana vs Waterdrop in 2026: G3P600 is the current under-sink RO buy. SmartFlow listings were unavailable. Honest comparison of flow, NSF claims, and who each filter fits.',
     seo: {
-      title: 'Waterdrop vs Aquasana (2026): Which Filter Is Better?',
-      description: 'Waterdrop vs Aquasana in 2026: G3P600 is the current buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+      title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
+      description: 'Aquasana vs Waterdrop in 2026: G3P600 is the current buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
       canonical: 'https://watercheckup.com/blog/waterdrop-g3p600-vs-aquasana-smartflow',
       openGraph: {
-        title: 'Waterdrop vs Aquasana (2026): Which Filter Is Better?',
-        description: 'G3P600 is the current buy at about $399. SmartFlow listings were unavailable at our November 2026 check. Compare flow, NSF claims, and who each filter fits.',
+        title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
+        description: 'G3P600 is the current buy. SmartFlow listings were unavailable at our November 2026 check. Compare flow, NSF claims, and who each filter fits.',
       },
     },
     ...blogPostDateFields('waterdrop-g3p600-vs-aquasana-smartflow', '2026-06-01'),
@@ -236,27 +310,27 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badge: 'Comparison',
     badgeColor: '#7c3aed',
     topPicks: [
-      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. NSF 42/53/58 certified. Best if you want instant-flow water and real-time quality monitoring.', link: WATERDROP, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`, badge: 'FASTEST FLOW' },
-      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: "https://www.frizzlife.com/products/sk99-new", amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. NSF/ANSI 42, 58, 372 per the manufacturer. Best if you want instant-flow water and real-time quality monitoring.', link: WATERDROP, amazon: '', badge: 'FASTEST FLOW' },
+      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
-      { q: 'Is Waterdrop or Aquasana better in 2026?', a: 'For a new under-sink RO purchase, Waterdrop G3P600 is the current buy at about $399. Aquasana SmartFlow listings were unavailable at our November 2026 check, so it is not a live shopping option here. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on 600 GPD tankless flow and a smart TDS faucet.' },
-      { q: 'Is the Waterdrop G3P600 or Aquasana SmartFlow a better buy?', a: 'G3P600 is the current buy at about $399. SmartFlow listings were unavailable at our November 2026 check. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on flow (600 GPD) and has a smart TDS faucet.' },
+      { q: 'Is Waterdrop or Aquasana better in 2026?', a: 'For a new under-sink RO purchase, Waterdrop G3P600 is the current buy. Check current price. Aquasana SmartFlow listings were unavailable at our November 2026 check, so it is not a live shopping option here. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on 600 GPD tankless flow and a smart TDS faucet.' },
+      { q: 'Is the Waterdrop G3P600 or Aquasana SmartFlow a better buy?', a: 'G3P600 is the current buy. Check current price. SmartFlow listings were unavailable at our November 2026 check. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on flow (600 GPD) and has a smart TDS faucet.' },
       { q: 'Does the Aquasana SmartFlow remove PFAS?', a: 'Yes. The SmartFlow is NSF/ANSI 58 certified, which covers reverse osmosis performance including PFAS removal. It also holds NSF 401 certification for emerging contaminants — a certification the G3P600 does not have.' },
-      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'G3P600 is certified to NSF/ANSI 58 (plus 42 and 53). NSF 58 is the reverse-osmosis standard used for PFAS reduction claims on RO systems. Confirm the current performance data sheet for the exact model and replacement cartridges before buying.' },
+      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'G3P600 is certified to NSF/ANSI 58 (plus 42 and 372 per the manufacturer). NSF 58 is the reverse-osmosis standard used for PFAS reduction claims on RO systems. Confirm the current performance data sheet for the exact model and replacement cartridges before buying.' },
       { q: 'What is the difference in flow rate between the G3P600 and SmartFlow?', a: 'The Waterdrop G3P600 produces 600 gallons per day — fast enough that you never wait for water. The Aquasana SmartFlow produces roughly 50 GPD, which is typical for non-tankless RO systems and is adequate for drinking and cooking but noticeably slower at the faucet.' },
       { q: 'Which has better filter replacement costs?', a: 'Both run $130–170/year in filter replacement. The G3P600 uses Waterdrop\'s sealed cartridge system (no mess, no tools). The SmartFlow uses standard quick-connect filters. Long-term costs are similar. Check current price on replacement packs; catalog figures can change.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Verdict: '),
-        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is about $399, tankless at 600 GPD, NSF 42/53/58, with a smart TDS faucet. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check — treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
+        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is tankless at 600 GPD, NSF/ANSI 42, 58, 372 per the manufacturer, with a smart TDS faucet. Check current price. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check — treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
       ),
       React.createElement('p', { style: pStyle },
-        'The Waterdrop G3P600 and Aquasana SmartFlow have been two of the most compared under-sink RO systems — but they target different buyers. The G3P600 remains current at about $399. SmartFlow retail listings were unavailable at our November 2026 check, so treat the sections below as a historical comparison if you already own one, not a current shopping list.'
+        'The Waterdrop G3P600 and Aquasana SmartFlow have been two of the most compared under-sink RO systems — but they target different buyers. The G3P600 remains the current buy. Check current price. SmartFlow retail listings were unavailable at our November 2026 check, so treat the sections below as a historical comparison if you already own one, not a current shopping list.'
       ),
 
-      React.createElement('h2', { style: h2Style }, 'Waterdrop vs Aquasana comparison table'),
+      React.createElement('h2', { style: h2Style }, 'Aquasana vs Waterdrop comparison table'),
       React.createElement('div', { style: { overflowX: 'auto', margin: '0 0 28px', border: '1px solid #e2e8f0', borderRadius: 12, background: '#fff' } },
         React.createElement('table', { style: { width: '100%', borderCollapse: 'collapse', fontSize: 14, color: '#334155' } },
           React.createElement('thead', null,
@@ -268,10 +342,10 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
           ),
           React.createElement('tbody', null,
             [
-              ['Current availability (Nov 2026)', 'Current catalog pick, about $399', 'Retail listings unavailable at our check'],
+              ['Current availability (Nov 2026)', 'Current catalog pick — check price', 'Retail listings unavailable at our check'],
               ['Type', 'Tankless under-sink RO', 'Traditional under-sink RO'],
               ['Flow rate', '600 GPD (tankless)', '~50 GPD'],
-              ['Certifications cited here', 'NSF/ANSI 42, 53, 58', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401'],
+              ['Certifications cited here', 'NSF/ANSI 42, 58, 372 per the manufacturer', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401'],
               ['PFAS', 'NSF 58 reverse osmosis', 'NSF 58 plus NSF 401 emerging contaminants'],
               ['TDS monitoring', 'Smart LED TDS faucet', 'No onboard TDS display'],
               ['Filter changes', 'Sealed cartridges; no tools', 'Quick-connect filters'],
@@ -291,7 +365,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'The Core Difference: Speed vs. Certifications'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Waterdrop G3P600: '),
-        '600 GPD tankless flow, NSF 42/53/58, smart LED TDS faucet. Best if you want fast water and real-time quality monitoring.',
+        '600 GPD tankless flow, NSF/ANSI 42, 58, 372 per the manufacturer, smart LED TDS faucet. Best if you want fast water and real-time quality monitoring.',
         React.createElement('br', null), React.createElement('br', null),
         React.createElement('strong', { style: strongStyle }, 'Aquasana SmartFlow: '),
         'WQA Gold Seal + NSF 42/53/58/401, ~50 GPD. Best if you want maximum third-party certification coverage at lower cost. The NSF 401 covers emerging contaminants the G3P600 isn\'t specifically tested for.',
@@ -299,7 +373,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Certifications — Aquasana Wins'),
       React.createElement('p', { style: pStyle },
-        'The SmartFlow holds WQA Gold Seal, NSF 42, NSF 53, NSF 58, and NSF 401 — the most certifications of any under-sink RO at its price. NSF 401 specifically covers emerging contaminants including certain microplastics and pharmaceuticals. The G3P600 holds NSF 42, 53, and 58 but lacks NSF 401 and WQA Gold Seal.'
+        'The SmartFlow holds WQA Gold Seal, NSF 42, NSF 53, NSF 58, and NSF 401 — the most certifications of any under-sink RO at its price. NSF 401 specifically covers emerging contaminants including certain microplastics and pharmaceuticals. The G3P600 holds NSF/ANSI 42, 58, and 372 per the manufacturer but lacks NSF 401 and WQA Gold Seal.'
       ),
       React.createElement('p', { style: pStyle },
         'For most people this doesn\'t matter — both systems remove PFAS, lead, arsenic, nitrates, and TDS at comparable rates. But if you specifically want the broadest certified coverage on paper, Aquasana wins.'
@@ -322,7 +396,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'If you already own a SmartFlow: '),
-        'keep replacing filters on schedule. New buyers should not hunt a $449 listing — that SKU was unavailable at our November 2026 check. Use G3P600 (~$399) or a non-RO carbon block (Frizzlife SK99-NEW ~$126) instead.'
+        'keep replacing filters on schedule. New buyers should not hunt a retired listing as a current buy. Use G3P600 or a non-RO carbon block (Frizzlife SK99-NEW) instead. Check current prices.'
       ),
 
       React.createElement('p', { style: { ...pStyle, marginTop: 28 } },
@@ -338,14 +412,14 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
   // ─── POST 5: WATERDROP K19-S vs AQUATRU CLASSIC ───────────────────────────
   'waterdrop-k19s-vs-aquatru-classic': {
     title: 'Waterdrop K19-S vs AquaTru Classic: Which Countertop RO Should You Buy?',
-    excerpt: 'K19-S is discontinued. AquaTru Classic (~$380) is the current plug-in countertop RO — certifications, tank size, and filter cost compared.',
+    excerpt: 'K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO — certifications, tank size, and filter cost compared.',
     seo: {
       title: 'Waterdrop K19-S vs AquaTru Classic: 2026 Comparison',
-      description: 'Waterdrop K19-S is discontinued; AquaTru Classic is about $380. Plug-in countertop RO compared on certifications, tank size, filter cost, and contaminant removal.',
+      description: 'Waterdrop K19-S is discontinued; AquaTru Classic is the current plug-in countertop RO. Compared on certifications, tank size, filter cost, and contaminant removal.',
       canonical: 'https://watercheckup.com/blog/waterdrop-k19s-vs-aquatru-classic',
       openGraph: {
         title: 'Waterdrop K19-S vs AquaTru Classic: Which Countertop RO Wins? (2026)',
-        description: 'K19-S is discontinued. AquaTru Classic is about $380. Honest comparison of certifications, tank size, and long-term filter costs.',
+        description: 'K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO. Honest comparison of certifications, tank size, and long-term filter costs.',
       },
     },
     ...blogPostDateFields('waterdrop-k19s-vs-aquatru-classic', '2026-06-01'),
@@ -354,17 +428,17 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#0891b2',
     topPicks: [
       { product: "AquaTru Classic Countertop RO", brand: "AquaTru", price: "Check current price", reason: "Countertop reverse osmosis without plumbing changes. Requires an outlet, manual tank refills and cleaning. Check the exact Classic model’s performance data and replacement costs.", link: "https://aquatru.com/products/countertop-reverse-osmosis-water-purifier", amazon: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20", badge: "COUNTERTOP RO" },
-      { product: 'AquaTru Classic Countertop RO', brand: 'AquaTru', price: '~$380', reason: 'Best certification coverage: NSF 42/53/58/401. Adds NSF 401 for emerging contaminants beyond standard RO scope. Quick-change filters. Worth it if you want the widest certified coverage.', link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier', amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON_TAG}`, badge: 'MOST CERTIFIED' },
+      { product: 'AquaTru Classic Countertop RO', brand: 'AquaTru', price: 'Check current price', reason: 'Best certification coverage: NSF 42/53/58/401. Adds NSF 401 for emerging contaminants beyond standard RO scope. Quick-change filters. Worth it if you want the widest certified coverage.', link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier', amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON_TAG}`, badge: 'MOST CERTIFIED' },
     ],
     faq: [
-      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic at about $380 (catalog), not a $249 vs $475 matchup. AquaTru adds NSF 401 on the Classic PDS. Existing K19 owners can still buy K19RF replacements (about $68.99, checked Nov. 11, 2026).' },
-      { q: 'Which is better for renters?', a: 'AquaTru Classic is the current no-install countertop RO we list (~$380). K19-S is discontinued. Both were plug-in designs; do not buy a used K19 expecting the same support as a current Classic listing.' },
+      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic. Check current price. AquaTru adds NSF 401 on the Classic PDS. Existing K19 owners can still buy K19RF replacements (about $68.99, checked Nov. 11, 2026).' },
+      { q: 'Which is better for renters?', a: 'AquaTru Classic is the current no-install countertop RO we list. Check current price. K19-S is discontinued. Both were plug-in designs; do not buy a used K19 expecting the same support as a current Classic listing.' },
       { q: 'How do filter replacement costs compare?', a: 'The Waterdrop K19-S runs about $110/year in filters. The AquaTru Classic runs about $130/year. The AquaTru uses a 4-stage system with quick-change cartridges; the K19-S uses 4 stages as well. Annual running costs are similar.' },
       { q: 'Do both remove PFAS?', a: 'Yes. Both are reverse osmosis systems certified to NSF/ANSI 58, which covers PFAS removal. The AquaTru additionally holds NSF 401 for emerging contaminants. Check your city\'s PFAS levels for free at WaterCheckup.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Both the Waterdrop K19-S and AquaTru Classic sit on your countertop, plug into a standard outlet, and remove PFAS, lead, and arsenic through reverse osmosis — no installation, no plumber, no landlord permission. As of the November 2026 catalog check, K19-S is discontinued. AquaTru Classic is about $380, not $475. The rest of this comparison is for existing K19 owners and anyone still seeing old listings.'
+        'Both the Waterdrop K19-S and AquaTru Classic sit on your countertop, plug into a standard outlet, and remove PFAS, lead, and arsenic through reverse osmosis — no installation, no plumber, no landlord permission. As of the November 2026 catalog check, K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO. Check current price. The rest of this comparison is for existing K19 owners and anyone still seeing old listings.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What They Have in Common'),
@@ -424,7 +498,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     topPicks: [
 
       { product: "AquaTru Classic Countertop RO", brand: "AquaTru", price: "Check current price", reason: "Countertop reverse osmosis without plumbing changes. Requires an outlet, manual tank refills and cleaning. Check the exact Classic model’s performance data and replacement costs.", link: "https://aquatru.com/products/countertop-reverse-osmosis-water-purifier", amazon: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20", badge: "COUNTERTOP RO" },
-      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: "https://www.frizzlife.com/products/sk99-new", amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
+      { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
       { q: 'Is Gaithersburg tap water safe to drink?', a: 'WSSC water meets all federal EPA standards and has no active violations. However, EPA UCMR5 monitoring detected PFAS at 6.7 ppt in the WSSC system — above EWG health guidelines. Homes built before 1986 also face lead risk from premise plumbing. For the cleanest possible drinking water, a reverse osmosis filter certified to NSF 58 removes PFAS and lead at the tap.' },
@@ -434,7 +508,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Gaithersburg residents are served by WSSC Water — one of the largest public water systems in the US, drawing from the Potomac and Patuxent rivers. By federal standards, WSSC water is compliant. But EPA UCMR5 monitoring tells a more complete story: PFAS has been detected, disinfection byproducts from Potomac source water are present, and homes built before 1986 carry lead risk from in-building plumbing. Here\'s what the data shows and the right filter for Gaithersburg. WSSC still has until 2029 to meet the 2024 PFAS MCLs; the Lead and Copper Rule Improvements require lead service line replacement within 10 years. Current homeowner pick: Waterdrop G3P600 about $399.'
+        'Gaithersburg residents are served by WSSC Water — one of the largest public water systems in the US, drawing from the Potomac and Patuxent rivers. By federal standards, WSSC water is compliant. But EPA UCMR5 monitoring tells a more complete story: PFAS has been detected, disinfection byproducts from Potomac source water are present, and homes built before 1986 carry lead risk from in-building plumbing. Here\'s what the data shows and the right filter for Gaithersburg. WSSC still has until 2029 to meet the 2024 PFAS MCLs; the Lead and Copper Rule Improvements require lead service line replacement within 10 years. Current homeowner pick: Waterdrop G3P600. Check current price.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What EPA Data Shows for WSSC / Gaithersburg'),
@@ -456,12 +530,12 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'For Homeowners: Waterdrop G3P600'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting — instant-pressure filtered water. NSF 42/53/58 certified. Smart LED faucet displays TDS in real time so you can verify it\'s working. Filter replacement runs about $170/year. Takes about an hour to install and Waterdrop includes a video guide.'
+        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting — instant-pressure filtered water. NSF/ANSI 42, 58, 372 per the manufacturer. Smart LED faucet displays TDS in real time so you can verify it\'s working. Filter replacement runs about $170/year. Takes about an hour to install and Waterdrop includes a video guide.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'For Renters: AquaTru Classic'),
       React.createElement('p', { style: pStyle },
-        'If you can\'t drill under the sink, AquaTru Classic sits on the counter and plugs in. NSF 42/53/58/401 on the Classic PDS — PFAS, lead, and DBPs. About $380. Waterdrop K19-S is discontinued. Public systems have until 2029 to meet the 2024 PFAS MCLs, so a tap filter still matters in Gaithersburg in 2026.'
+        'If you can\'t drill under the sink, AquaTru Classic sits on the counter and plugs in. NSF 42/53/58/401 on the Classic PDS — PFAS, lead, and DBPs. Check current price. Waterdrop K19-S is discontinued. Public systems have until 2029 to meet the 2024 PFAS MCLs, so a tap filter still matters in Gaithersburg in 2026.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Check Your Specific Address'),
@@ -474,7 +548,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         React.createElement('p', { style: { margin: '0 0 12px', color: '#cbd5e1', fontSize: 14, lineHeight: 1.6 } },
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
-        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
+        React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
           'Tap Score City Water Test — from $89 →'
         )
       ),

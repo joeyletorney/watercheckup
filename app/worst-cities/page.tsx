@@ -6,15 +6,17 @@ import { RankingRelatedLinks } from '@/components/RankingRelatedLinks';
 import { buildWorstCitiesBySafetyScore } from '@/lib/city-rankings';
 import { SearchDemandCities } from '@/components/SearchDemandCities';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
+import { WaterSearch } from '@/components/WaterSearch';
 
 export const metadata: Metadata = {
-  title: '25 Worst Cities for Tap Water 2026 — Safety Grades',
+  title: 'Worst Drinking Water by City (2026)',
   description:
-    'Lowest Water Safety Scores (0–88): PFAS, lead, hardness & EPA violations by city. Free 2026 tap water reports with NSF filter picks for each metro.',
+    'Worst drinking water by city (2026): lowest Water Safety Scores for PFAS, lead, hardness, and EPA flags. Check your ZIP and see the matching filter.',
   alternates: { canonical: 'https://watercheckup.com/worst-cities' },
   openGraph: {
-    title: '25 Worst Cities for Tap Water — 2026 Water Safety Score',
-    description: 'Ranked by our 0–88 exposure profile score across tracked city water reports.',
+    title: 'Worst Drinking Water by City (2026)',
+    description: 'Ranked by our 0–88 exposure profile score across tracked city water reports. Check your ZIP for a matching filter.',
   },
 };
 
@@ -33,13 +35,17 @@ export default function WorstCitiesPage() {
             WATER SAFETY SCORE · 0–88
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-            25 worst cities for tap water quality
+            Worst Drinking Water by City (2026)
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 22px' }}>
             Ranked by our <strong style={{ color: '#e2e8f0' }}>Water Safety Score</strong> — the same 0–88 exposure
             profile used on each city report. Regulatory PFAS MCL violations weigh heaviest; monitoring detections and
             lead, DBP, and chromium flags in our profiles add smaller penalties. This is not your ZIP&apos;s live SDWIS
-            compliance score.
+            compliance score. For the opposite view — best tap water by city and 50-state comparison — see the{' '}
+            <Link prefetch href="/rankings" style={{ color: '#22d3ee', fontWeight: 700 }}>
+              best tap water by city rankings
+            </Link>
+            .
           </p>
           <p style={{ fontSize: 14, color: '#a8b4c4', lineHeight: 1.65, margin: '0 0 14px' }}>
             Only tracked metros with WaterCheckup city guides ({cities.length} shown). For PFAS-only leaderboards see{' '}
@@ -50,6 +56,14 @@ export default function WorstCitiesPage() {
         </div>
 
         <SearchDemandCities title="Popular city water reports" compact />
+
+        <ConversionNextStep
+          page="/worst-cities"
+          headingId="wc-worst-cities-next-mid"
+          heading="If your city is on this list, check your ZIP code and see the filter that matches"
+          intro="A city score is not your tap. Enter your ZIP for a free supplier snapshot, then compare the filter that matches that report."
+          zipSearch={<WaterSearch variant="compact" idPrefix="wc-worst-cities" />}
+        />
 
         <CityRankingList
           items={cities.map((c) => ({
@@ -63,6 +77,8 @@ export default function WorstCitiesPage() {
             rightColor: c.gradeColor,
           }))}
         />
+
+        <ConversionNextStep page="/worst-cities" headingId="wc-worst-cities-next-end" />
 
         <RankingRelatedLinks
           links={[

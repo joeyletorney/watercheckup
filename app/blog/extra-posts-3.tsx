@@ -2,33 +2,36 @@ import React from 'react';
 import type { Post } from './post-types';
 import { commercialPost } from './commercial-guide-data';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
+import { tapScoreUrl } from '@/lib/simplelab-links';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372 certified, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`, badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet. IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976), 600 GPD. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: 'https://clearlyfiltered.com/products/clean-water-pitcher', amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
+  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
 
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
 ];
 const TOP_3_PITCHER = [
-  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: 'https://clearlyfiltered.com/products/clean-water-pitcher', amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
-  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: `https://www.amazon.com/dp/B07C3P2RZP?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: '~$23', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
+  { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
+  { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
 ];
 const TOP_3_PFAS = [
   {
     product: 'Clearly Filtered Water Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$90',
+    price: 'Check current price',
     reason:
       'NSF/ANSI 42 and 372 certified. Broader PFAS figures are published lab tests, not NSF listings. Most basic pitcher filters don\'t publish PFAS data — this one does.',
-    link: 'https://clearlyfiltered.com/products/clean-water-pitcher',
+    link: amazonDpUrl('B0DFC22BHT'),
     amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
     badge: 'PITCHER',
   },
@@ -45,22 +48,22 @@ const TOP_3_PFAS = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    price: '~$399',
+    price: 'Check current price',
     reason:
-      'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD, removes 99%+ PFAS including PFOA, PFOS, and emerging PFAS variants. Smart TDS display.',
+      'Tankless RO, 600 GPD. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976).',
     link: WATERDROP,
-    amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`,
+    amazon: '',
     badge: 'UNDER-COUNTER',
   },
 ];
 const PFAS_FILTER_FAQ = [
   {
     q: 'What water filters remove PFAS?',
-    a: 'Reverse osmosis systems and activated carbon filters certified for PFAS removal are the most effective. The Waterdrop G3P600 (~$399) and AquaTru Classic countertop RO (~$380) are the current RO options; Waterdrop K19-S is discontinued. The Clearly Filtered pitcher (~$90) is the best no-install option with published PFAS lab tests (NSF 42/372 certified).',
+    a: 'Reverse osmosis systems and activated carbon filters certified for PFAS removal are the most effective. The Waterdrop G3P600 and AquaTru Classic countertop RO are the current RO options; Waterdrop K19-S is discontinued. The Clearly Filtered pitcher is the best no-install option with published PFAS lab tests (NSF 42/372 certified). Check current prices.',
   },
   {
     q: 'Do Brita or PUR filters remove PFAS?',
-    a: 'Standard Brita and PUR pitcher filters are not certified to remove PFAS. You need a filter specifically certified for PFAS reduction such as the Clearly Filtered pitcher or a reverse osmosis system.',
+    a: 'Many basic Brita and PUR pitcher filters aren’t certified for PFAS, so check the listing for the exact cartridge. Some pitcher cartridges carry NSF/ANSI 53 PFOA/PFOS certification. Reverse osmosis with a listed PFOA/PFOS claim is the broader option.',
   },
   {
     q: 'What are PFAS and why are they dangerous?',
@@ -72,7 +75,7 @@ const PFAS_FILTER_FAQ = [
   },
   {
     q: 'Is reverse osmosis the best way to remove PFAS?',
-    a: 'Yes. Reverse osmosis is considered the gold standard for PFAS removal, capable of removing 99%+ of PFAS compounds including PFOA and PFOS. Activated carbon filters certified for PFAS can also be effective but vary by brand and certification.',
+    a: 'RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) are the most consistent option. NSF/ANSI 58 alone does not certify PFAS reduction. Some carbon pitchers carry NSF/ANSI 53 PFOA/PFOS — check the listing.',
   },
 ] as const;
 
@@ -181,7 +184,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     topPicks: TOP_3_RO,
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Bad-tasting tap water is one of the most common reasons people switch to bottled water — spending thousands of dollars a year on something that can almost always be fixed at the tap for a fraction of the cost. The key is diagnosing the specific cause, because different tastes have different solutions. Chlorine vs chloramine still matters in 2026: check your CCR, then pick NSF 42 carbon for free chlorine or catalytic carbon / vitamin C for chloramine. Current pitcher prices: Waterdrop PT-07B check-current-price (NSF 42/372 only); ZeroWater 10-cup about $23 (NSF 42/53).'
+        'Bad-tasting tap water is one of the most common reasons people switch to bottled water — spending thousands of dollars a year on something that can almost always be fixed at the tap for a fraction of the cost. The key is diagnosing the specific cause, because different tastes have different solutions. Chlorine vs chloramine still matters in 2026: check your CCR, then pick NSF 42 carbon for free chlorine or catalytic carbon / vitamin C for chloramine. Current pitcher options: Waterdrop PT-07B (NSF 42/372 only); ZeroWater 10-cup (NSF 42/53). Check current prices.'
       ),
 
       React.createElement('h2', { style: h2Style }, '1. Chlorine or Bleach Taste'),
@@ -262,6 +265,13 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Quick diagnosis: '),
         'Chemical/bleach → chlorine or chloramine. Metallic/bitter → dissolved metals or high TDS. Rotten egg → hydrogen sulfide. Earthy/musty → algae compounds. Salty → high TDS or sodium. The fix depends on correctly identifying the cause.'
       ),
+      React.createElement('p', { style: pStyle },
+        'Want a next step? ',
+        React.createElement('a', { href: '/', style: linkStyle }, 'Check your ZIP'),
+        ' for a free tap-water snapshot, or ',
+        React.createElement('a', { href: '/quiz', style: linkStyle }, 'take the filter quiz'),
+        '.',
+      ),
     ),
   },
 
@@ -303,7 +313,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'The US Public Health Service recommends ',
         React.createElement('strong', { style: strongStyle }, '0.7 mg/L'),
-        ' as the optimal fluoride level — reduced from the previous range of 0.7–1.2 mg/L in 2015 based on newer research. The EPA\'s enforceable maximum is 4.0 mg/L, with a secondary non-enforceable limit of 2.0 mg/L for cosmetic effects (dental fluorosis). Those numbers are unchanged in 2026; they are separate from the 2024 PFAS MCLs. Pitcher filters certified only to NSF 42 (Waterdrop PT-07B, check-current-price) do not remove fluoride — NSF 58 RO does (Waterdrop G3P600 about $399, AquaTru Classic about $380).'
+        ' as the optimal fluoride level — reduced from the previous range of 0.7–1.2 mg/L in 2015 based on newer research. The EPA\'s enforceable maximum is 4.0 mg/L, with a secondary non-enforceable limit of 2.0 mg/L for cosmetic effects (dental fluorosis). Those numbers are unchanged in 2026; they are separate from the 2024 PFAS MCLs. Pitcher filters certified only to NSF 42 (Waterdrop PT-07B) do not remove fluoride — NSF 58 RO does (Waterdrop G3P600, AquaTru Classic). Check current prices.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Emerging Concerns'),
@@ -393,7 +403,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('h3', { style: h3Style }, 'Long-term cost savings vs. bottled water'),
       React.createElement('p', { style: pStyle },
-        'An under-sink RO system currently lists around $399 for the Waterdrop G3P600, plus roughly $170/year in replacement filters. AquaTru Classic countertop RO is about $380. At $1-2 per bottle, a household drinking 2 gallons/day spends $730-1,460/year on bottled water. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why NSF 58 still matters more than taste-only carbon.'
+        'An under-sink RO system like the Waterdrop G3P600 typically needs roughly $170/year in replacement filters. AquaTru Classic is the current countertop RO we list. Check current unit prices. At $1-2 per bottle, a household drinking 2 gallons/day spends $730-1,460/year on bottled water. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why NSF 58 still matters more than taste-only carbon.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Cons'),
@@ -442,7 +452,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#ef4444' } }, '⚠ No safe level: '),
-        'The CDC states explicitly that there is no known safe blood lead level in children. Even low-level chronic exposure causes irreversible cognitive effects. The EPA\'s "action level" of 15 ppb in water is a trigger for public water system action — not a threshold below which lead is safe. The Lead and Copper Rule Improvements require systems to replace lead service lines within 10 years; that does not treat water already in your kitchen plumbing, so NSF 53 filters (Frizzlife SK99-NEW about $126, ZeroWater 10-cup about $23) still matter in 2026.'
+        'The CDC states explicitly that there is no known safe blood lead level in children. Even low-level chronic exposure causes irreversible cognitive effects. The EPA\'s "action level" of 15 ppb in water is a trigger for public water system action — not a threshold below which lead is safe. The Lead and Copper Rule Improvements require systems to replace lead service lines within 10 years; that does not treat water already in your kitchen plumbing, so NSF 53 filters (Frizzlife SK99-NEW, ZeroWater 10-cup) still matter in 2026. Check current prices.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How Lead Gets Into Tap Water'),
@@ -544,8 +554,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Certified lab test kits:'),
-        ' State radon programs often offer subsidized testing. The National Radon Hotline (1-800-SOS-RADON) can direct you to certified labs in your state. Many well water testing services (Tap Score, National Testing Laboratories) offer radon add-ons.'
+        ' State radon programs often offer subsidized testing. The National Radon Hotline (1-800-SOS-RADON) can direct you to certified labs in your state. Many well water testing services (',
+        React.createElement('a', { href: tapScoreUrl('https://mytapscore.com/collections/well-water-tests'), target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Tap Score'),
+        ', National Testing Laboratories) offer radon add-ons.'
       ),
+      React.createElement(AffiliateDisclosure),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Combined well water panels:'),
         ' If you are testing your well for the first time, a comprehensive panel that includes radon, arsenic, bacteria, nitrates, and PFAS gives you the full picture in one step.'
@@ -563,21 +576,26 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'Note: under-sink RO and pitcher filters are not designed for radon removal from water, and point-of-use filters do not address the inhalation pathway (shower steam, dishwashing).'
       ),
+      React.createElement('p', { style: pStyle },
+        'On city water rather than a well? ',
+        React.createElement('a', { href: '/', style: linkStyle }, 'Check your ZIP'),
+        ' for a free supplier snapshot.',
+      ),
     ),
   },
 
   'what-water-filter-removes-pfas': {
-    title: 'What Water Filters Actually Remove PFAS? (Not All of Them Do)',
-    excerpt: 'PFAS are in more tap water than most people realize. See which filter types are proven to remove them — and which ones don\'t cut it.',
+    title: 'Does Reverse Osmosis Remove PFAS? What Filter Actually Works',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (NSF/ANSI 53 or 58) reduce PFAS. Check the listing.',
     seo: {
-      title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',
+      title: 'What Water Filter Removes PFAS? RO vs Pitchers',
       description:
-        'Only NSF 58 reverse osmosis & P473 pitchers remove PFAS reliably — not standard Brita. Compare top picks + free ZIP report.',
+        'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
       canonical: 'https://watercheckup.com/blog/what-water-filter-removes-pfas',
       openGraph: {
-        title: 'What Filter Removes PFAS? (Most Pitchers Don’t) — 2026',
+        title: 'What Water Filter Removes PFAS? RO vs Pitchers',
         description:
-          'Only NSF 58 reverse osmosis & P473 pitchers remove PFAS reliably — not standard Brita. Compare top picks + free ZIP report.',
+          'RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
       },
     },
     ...blogPostDateFields('what-water-filter-removes-pfas', '2026-04-22'),
@@ -588,7 +606,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     faq: [...PFAS_FILTER_FAQ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'PFAS contamination affects roughly 45% of US tap water. But not every filter removes PFAS — in fact, most popular filters do almost nothing. This guide tells you exactly which filter technologies work, which certifications to look for, and how to match the right solution to your specific situation.'
+        'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) reduce PFAS. Many basic pitchers aren’t certified for PFAS, so check the listing. This guide names which filter types actually work, and which ones don\'t.'
       ),
 
       React.createElement('p', { style: pStyle },
@@ -638,7 +656,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, '🥇 Countertop — AquaTru Classic Countertop RO'),
       React.createElement('p', { style: pStyle },
-        'Reverse osmosis is the gold standard for PFAS removal. No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS; about $380. Waterdrop K19-S is discontinued. Best current no-install RO for renters.'
+        'Reverse osmosis is the gold standard for PFAS removal. No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. Check current price. Waterdrop K19-S is discontinued. Best current no-install RO for renters.'
       ),
       React.createElement('p', { style: { ...pStyle, marginBottom: 56 } },
         '👉 ',
@@ -647,11 +665,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, '🥇 Under-Counter — Waterdrop G3P600'),
       React.createElement('p', { style: pStyle },
-        'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD, removes 99%+ PFAS including PFOA, PFOS, and emerging PFAS variants. Smart TDS display so you always know your water quality.'
+        'The most thorough PFAS solution for homeowners. Tankless RO, 600 GPD. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart TDS display so you always know your water quality.'
       ),
       React.createElement('p', { style: { ...pStyle, marginBottom: 56 } },
         '👉 ',
-        React.createElement('a', { href: `https://www.amazon.com/dp/B07P1XFYJP?tag=${AMAZON_TAG}`, style: linkStyle, target: '_blank', rel: 'noopener noreferrer' }, 'Buy on Amazon')
+        React.createElement('a', { href: WATERDROP, style: linkStyle, target: '_blank', rel: 'noopener noreferrer sponsored' }, 'Check price at Waterdrop')
       ),
 
       React.createElement('p', { style: pStyle },
@@ -668,7 +686,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Filters That Do NOT Remove PFAS'),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#ef4444' } }, '⚠ These filters do NOT reliably remove PFAS: '),
-        'Standard Brita (non-Longlast+), standard PUR, most refrigerator filters, boiling, UV filters, water softeners, and sediment filters. If PFAS is your primary concern, none of these provide meaningful protection.'
+        'Many basic pitcher, fridge, UV, softener, and sediment filters aren’t certified for PFAS — check the listing. Boiling, UV, softeners, and sediment filters do not remove PFAS.'
       ),
       React.createElement('p', { style: pStyle },
         'Boiling is particularly important to address: ',
@@ -679,7 +697,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'How to Choose'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Decision guide: '),
-        'If you have multiple contaminants (PFAS + lead + nitrates + arsenic): under-sink RO (Waterdrop G3P600, about $399) is the most comprehensive solution. If you are a renter and cannot install under-sink: AquaTru Classic (~$380) or Clearly Filtered pitcher (~$90; NSF 42/372, PFAS figures from published lab tests). If you want under-sink without RO: Frizzlife SK99-NEW (~$126, IAPMO 42/53/372) or Epic Smart Shield (check current price). Always verify the specific certification for PFAS — not all systems are certified even if they advertise PFAS removal.'
+        'If you have multiple contaminants (PFAS + lead + nitrates + arsenic): under-sink RO (Waterdrop G3P600) is the most comprehensive solution. If you are a renter and cannot install under-sink: AquaTru Classic or Clearly Filtered pitcher (NSF 42/372, PFAS figures from published lab tests). If you want under-sink without RO: Frizzlife SK99-NEW (IAPMO 42/53) or Epic Smart Shield. Check current prices. Always verify the specific certification for PFAS — not all systems are certified even if they advertise PFAS removal.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How to Know If You Have PFAS in Your Water'),

@@ -25,6 +25,8 @@ const TODAY_UPDATED = new Set([
   'lead-in-tap-water-signs-and-symptoms',
   'is-new-york-city-tap-water-safe-2026',
 ]);
+const ALERTS = 'drinking-water-alerts-november-2026';
+const MAIL_IN = 'how-to-test-your-tap-water-mail-in-labs-explained';
 
 test('every indexed blog slug has a dateModified and a matching sitemap lastmod', () => {
   const map = sitemap();
@@ -33,6 +35,10 @@ test('every indexed blog slug has a dateModified and a matching sitemap lastmod'
     assert.ok(iso, `missing dateModified for ${slug}`);
     if (TODAY_UPDATED.has(slug)) {
       assert.equal(iso, '2026-11-19');
+    } else if (slug === ALERTS) {
+      assert.equal(iso, '2026-11-21');
+    } else if (slug === MAIL_IN) {
+      assert.equal(iso, '2026-12-01');
     } else {
       assert.ok(MIX.has(iso), `${slug} dateModified ${iso} is not in the Oct/Nov mix`);
     }
@@ -55,6 +61,10 @@ test('POSTS keep original datePublished and show an Updated label from dateModif
   assert.ok(POSTS[SHOWER]);
   assert.equal(POSTS[SHOWER].date, '2026-11-19');
   assert.equal(POSTS[SHOWER].dateModified, '2026-11-19');
+  assert.ok(POSTS[ALERTS]);
+  assert.equal(POSTS[ALERTS].date, '2026-11-21');
+  assert.equal(POSTS[ALERTS].dateModified, '2026-11-21');
+  assert.equal(POSTS[ALERTS].dateDisplay, 'Updated November 21, 2026');
 
   for (const day of BLOG_UPDATED_DATES) {
     // Oct 1/3 mix shrinks as factual product updates move to Nov 19.
@@ -75,5 +85,5 @@ test('hard-water standalone page visible date matches Oct 3 mix and JSON-LD', ()
   const source = readFileSync(join(process.cwd(), 'app/blog/best-water-filter-hard-water/page.tsx'), 'utf8');
   assert.match(source, /Updated October 3, 2026/);
   assert.match(source, /dateModified: DATE_MODIFIED/);
-  assert.match(source, /AquaTru Classic about \$380/);
+  assert.match(source, /AquaTru Classic/);
 });

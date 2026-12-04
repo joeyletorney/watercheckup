@@ -7,12 +7,112 @@ import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-l
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
+import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
+import { buildZipFilterPicks, type ZipFilterPick } from '@/lib/zip-filter-picks';
 import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
+import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 
-const TAG = 'watercheckup-20';
+function ZipBuyButtons({
+  prod,
+  highlight,
+  zip,
+}: {
+  prod: Pick<ZipFilterPick, 'name' | 'brand' | 'amazon' | 'directLink'>;
+  highlight: boolean;
+  zip: string;
+}) {
+  const buy = resolveProductBuyLink({
+    name: prod.name,
+    brand: prod.brand,
+    amazon: prod.amazon,
+    directLink: prod.directLink,
+  });
+  const buttonStyle = (primary: boolean, destination: 'direct' | 'amazon') => ({
+    display: 'inline-flex' as const,
+    alignItems: 'center' as const,
+    justifyContent: 'center' as const,
+    minHeight: 44,
+    padding: '10px 16px',
+    background: primary
+      ? destination === 'direct' && /clearly/i.test(prod.name)
+        ? 'linear-gradient(135deg,#059669,#10b981)'
+        : 'linear-gradient(135deg,#0891b2,#06b6d4)'
+      : '#0d2240',
+    border: primary ? 'none' : '1px solid #1a3a5c',
+    borderRadius: 8,
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: 800,
+    textDecoration: 'none',
+  });
+  return (
+    <div className="wc-matching-pick-buys">
+      <a
+        data-wc-affiliate-tracked="true"
+        href={buy.href}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        onClick={() =>
+          trackAffiliateClick({
+            product: prod.name,
+            destination: buy.destination,
+            page: 'results',
+            brand: prod.brand,
+            zip,
+            href: buy.href,
+          })
+        }
+        style={buttonStyle(highlight, buy.destination)}
+      >
+        {buy.label}
+      </a>
+    </div>
+  );
+}
+
+function ZipMatchingPick({ pick, zip, quizHref }: { pick: ZipFilterPick; zip: string; quizHref: string }) {
+  return (
+    <aside className="wc-matching-pick" aria-labelledby="wc-matching-pick-heading">
+      <p className="wc-matching-pick-eyebrow">YOUR MATCHING FILTER PICK</p>
+      <h2 id="wc-matching-pick-heading" style={{ fontSize: 22, fontWeight: 900, color: '#f8fafc', lineHeight: 1.25, margin: '0 0 6px' }}>
+        {pick.name}
+      </h2>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0 0 8px' }}>
+        <FilterPickBadges badge={pick.badge} qualitativeBadge={pick.qualitativeBadge} highlight />
+      </div>
+      <FilterPickCertLine certClaims={pick.certClaims} />
+      {pick.matchedOn.length > 0 ? (
+        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 8px' }}>
+          Matched to {pick.matchedOn.join(', ')} in this ZIP’s records.{' '}
+          <Link href={pick.guideHref} style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
+            {pick.guideLabel} →
+          </Link>
+        </p>
+      ) : (
+        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 8px' }}>
+          EPA records look relatively clean.{' '}
+          <Link href={pick.guideHref} style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
+            {pick.guideLabel} →
+          </Link>
+        </p>
+      )}
+      <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 8px' }}>{pick.price}</p>
+      <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 16px' }}>{pick.reason}</p>
+      <ZipBuyButtons prod={pick} highlight zip={zip} />
+      <Link href={quizHref} className="wc-report-quiz-cta">
+        Find the right filter in 60 seconds →
+      </Link>
+      <p style={{ fontSize: 12, color: '#94a3b8', margin: '12px 0 0', lineHeight: 1.5 }}>
+        Confirm the live listing, model, and certification. We may earn a commission if you buy through links on this page, at no extra cost to you.
+      </p>
+    </aside>
+  );
+}
 
 const SCORE_COLOR = (s: number) =>
   s >= 80 ? '#22d3ee' : s >= 62 ? '#86efac' : s >= 50 ? '#f59e0b' : s >= 35 ? '#f97316' : '#ef4444';
@@ -226,19 +326,19 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     } catch { /* storage unavailable */ }
     if (pending?.zip === zip && typeof pending.startedAt === 'number' && Date.now() - pending.startedAt < 300000) {
       const epaDown = data?.lookupStatus === 503 || /temporarily unavailable/i.test(String(data?.lookupError || ''));
-      window.gtag?.('event', 'water_search_result', {
+      trackEvent('water_search_result', {
         result_status: !data || data.lookupError ? (epaDown ? 'epa_unavailable' : 'no_match') : 'report_displayed',
         elapsed_ms: Math.max(0, Date.now() - pending.startedAt),
       });
     }
     if (!data || data.lookupError) {
       if (data?.lookupStatus === 503 || /temporarily unavailable/i.test(String(data?.lookupError || ''))) {
-        window.gtag?.('event', 'epa_data_fetch', { fetch_status: 'failed', page: 'zip-report' });
+        trackEvent('epa_data_fetch', { fetch_status: 'failed', page: 'zip-report' });
       }
       return;
     }
-    window.gtag?.('event', 'water_report_view', { report_status: data.violationCoverage === 'unavailable' ? 'historical_only' : 'current_records_available', page: 'zip-report' });
-  }, [data]);
+    trackEvent('water_report_view', { report_status: data.violationCoverage === 'unavailable' ? 'historical_only' : 'current_records_available', page: 'zip-report' });
+  }, [data, zip]);
 
   const retryCurrentRecords = async () => {
     if (retrying) return;
@@ -246,19 +346,19 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     setRetryMessage('');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20_000);
-    window.gtag?.('event', 'water_report_retry', { retry_status: 'started', page: 'zip-report' });
+      trackEvent('water_report_retry', { retry_status: 'started', page: 'zip-report' });
     try {
       const response = await fetch(`/api/water?zip=${encodeURIComponent(zip)}&refresh=1`, { cache: 'no-store', signal: controller.signal });
       if (!response.ok) throw new Error(response.status === 429 ? 'Too many requests. Please wait a minute and retry.' : 'The report service is temporarily unavailable.');
       const updated = await response.json();
       if (updated.lookupError || updated.error) throw new Error(updated.lookupError || updated.error);
       setData(updated);
-      window.gtag?.('event', 'water_report_retry', { retry_status: updated.violationCoverage === 'unavailable' ? 'historical_only' : 'recovered', page: 'zip-report' });
+      trackEvent('water_report_retry', { retry_status: updated.violationCoverage === 'unavailable' ? 'historical_only' : 'recovered', page: 'zip-report' });
       if (updated.violationCoverage === 'unavailable') setRetryMessage('The EPA is still not providing current violation records. Historical information remains available. Please try later.');
     } catch (error) {
       const timedOut = controller.signal.aborted;
       setRetryMessage(timedOut ? 'This check took too long. Your existing report is still available. Please try again shortly.' : error instanceof Error ? error.message : 'Unable to refresh current records.');
-      window.gtag?.('event', 'water_report_retry', { retry_status: timedOut ? 'timeout' : 'failed', page: 'zip-report' });
+      trackEvent('water_report_retry', { retry_status: timedOut ? 'timeout' : 'failed', page: 'zip-report' });
     } finally {
       clearTimeout(timeout);
       setRetrying(false);
@@ -273,12 +373,17 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
       const response = await fetch('/api/newsletter/subscribe', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: alertEmail, zip, source: 'weekly-newsletter' }),
+        body: JSON.stringify({
+          email: alertEmail,
+          zip,
+          city: typeof data?.city === 'string' ? data.city : undefined,
+          source: 'zip-report',
+        }),
       });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || 'Subscription failed. Please try again.');
       setAlertSent(true);
-      window.gtag?.('event', 'newsletter_signup', { source: 'zip-report', method: 'newsletter_form' });
+      trackReportEmailSignup('zip-report');
     } catch (error) { setAlertError(error instanceof Error ? error.message : 'Could not subscribe. Please try again.'); }
     finally { setAlertSending(false); }
   };
@@ -433,6 +538,35 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </section>
         )}
 
+        <SupplierUpdatesSignup
+          zip={zip}
+          supplierName={typeof data.systemName === 'string' ? data.systemName : ''}
+          city={typeof data.city === 'string' ? data.city : undefined}
+          state={typeof data.stateCode === 'string' ? data.stateCode : undefined}
+          pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
+        />
+
+        {scoreReady ? (
+          <>
+            <AffiliateDisclosure />
+            <ZipMatchingPick
+              pick={buildZipFilterPicks({
+                pfasCount: data.pfasCount,
+                pfasAboveMcl: data.pfasAboveMcl,
+                openViolations: data.openViolations,
+                score: cappedScore,
+                contaminants: data.contaminants,
+              }, cappedScore)[0]!}
+              zip={zip}
+              quizHref={quizHref}
+            />
+          </>
+        ) : (
+          <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
+            Find the right filter in 60 seconds →
+          </Link>
+        )}
+
         <ReportNextSteps zip={zip} historicalOnly={liveViolationsDown} supplierReportHref={data.dataFreshness?.links?.ccr} />
 
         {/* Quick share */}
@@ -471,16 +605,18 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             }}
           >
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1.2, marginBottom: 6 }}>
-              OFFICIAL EPA TOOLS — VIEW ON WATERCHECKUP
+              OFFICIAL EPA TOOLS
             </div>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 18px', lineHeight: 1.5 }}>
-              Open EPA&apos;s own pages inside our site (your address bar stays on watercheckup.com). PWSID{' '}
+              Open these records on EPA.gov. PWSID{' '}
               <span style={{ color: '#cbd5e1', fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>{data.pwsid}</span>
-              . If a page is blank, EPA may block embedding — use the direct EPA link at the bottom.
+              .
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-              <Link
-                href={`/epa/sdwis/${encodeURIComponent(data.pwsid)}?return=${encodeURIComponent(`/results/${zip}`)}`}
+              <a
+                href={sdwisPublicReportUrl(data.pwsid)}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   fontSize: 13,
                   padding: '8px 14px',
@@ -492,10 +628,12 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   boxShadow: '0 2px 10px rgba(8,145,178,0.2)',
                 }}
               >
-                EPA SDWIS federal record (in-site) →
-              </Link>
-              <Link
-                href={`/epa/ccr-finder?return=${encodeURIComponent(`/results/${zip}`)}`}
+                Open SDWIS record on EPA.gov ↗
+              </a>
+              <a
+                href={EPA_CCR_FINDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{
                   fontSize: 13,
                   padding: '7px 12px',
@@ -507,24 +645,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   textDecoration: 'none',
                 }}
               >
-                Find Your Local CCR (in-site) →
-              </Link>
+                Open CCR finder on EPA.gov ↗
+              </a>
             </div>
-            <p style={{ fontSize: 13, color: '#94a3b8', margin: '10px 0 0', lineHeight: 1.5 }}>
-              Direct (new tab):{' '}
-              <a
-                href={`https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH::::::PWSID:${encodeURIComponent(data.pwsid)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: '#a8b4c4' }}
-              >
-                SDWIS ↗
-              </a>
-              {' · '}
-              <a href="https://sdwis.epa.gov/fylccr" target="_blank" rel="noopener noreferrer" style={{ color: '#a8b4c4' }}>
-                CCR finder ↗
-              </a>
-            </p>
           </div>
         ) : null}
       </div>
@@ -629,88 +752,16 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </div>
           </div>
 
-          {/* Top filter recommendation */}
+          {/* Additional filter options — matching top pick is already shown above the tabs */}
           {(() => {
-            const hasPfas = data.pfasCount > 0;
-            const hasViolations = data.openViolations > 0;
-            const needsRO = hasPfas || hasViolations || cappedScore < 57;
-
-            const roTopReason = `Removes ${hasPfas ? 'PFAS, ' : ''}lead, and disinfection byproducts — the primary concerns for this water supply.`;
-            const baseProducts = [
-              {
-                key: 'waterdrop',
-                name: 'Waterdrop G3P600 RO',
-                brand: 'Waterdrop',
-                price: '~$399',
-                amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${TAG}`,
-                directLink: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
-                reasonDefault: 'Removes 99%+ PFAS, lead, and disinfection byproducts. Tankless, 600 GPD, smart TDS display.',
-              },
-              {
-                key: 'frizzlife',
-                name: "Frizzlife SK99-NEW",
-                price: "Check current price",
-                amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
-                reasonDefault: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-              },
-              {
-                key: 'pitcher',
-                name: 'Clearly Filtered Pitcher',
-                brand: 'Clearly Filtered',
-                price: '~$90',
-                amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${TAG}`,
-                reasonDefault: 'Pitcher option without plumbing changes. Verify the exact cartridge’s published reduction claims and replacement schedule.',
-              },
-            ] as const;
-
-            const picks: {
-              prod: (typeof baseProducts)[number];
-              badge: string;
-              reason: string;
-              highlight: boolean;
-            }[] = needsRO
-              ? [
-                  { prod: baseProducts[0], badge: 'TOP PICK FOR YOUR WATER', reason: roTopReason, highlight: true },
-                  { prod: baseProducts[1], badge: 'DIRECT-CONNECT CARBON', reason: baseProducts[1].reasonDefault, highlight: false },
-                  { prod: baseProducts[2], badge: 'BEST NO-INSTALL', reason: baseProducts[2].reasonDefault, highlight: false },
-                ]
-              : [
-                  {
-                    prod: baseProducts[2],
-                    badge: 'TOP PICK FOR YOUR WATER',
-                    reason:
-                      'NSF-certified for lead, chlorine, and 365+ contaminants — strongest pitcher option when EPA data looks relatively clean.',
-                    highlight: true,
-                  },
-                  {
-                    prod: baseProducts[0],
-                    badge: 'MAXIMUM COVERAGE',
-                    reason: 'Adds RO-level removal for PFAS and DBPs if you want extra margin beyond what EPA shows today.',
-                    highlight: false,
-                  },
-                  {
-                    prod: baseProducts[1],
-                    badge: 'MOST CERTIFIED RO',
-                    reason: baseProducts[1].reasonDefault,
-                    highlight: false,
-                  },
-                ];
-
+            const picks = buildZipFilterPicks(data, cappedScore);
             return (
               <div style={{ marginBottom: 20 }}>
                 <FilterRecommendationsBanner />
-                <AffiliateDisclosure />
                 <div style={{ padding: '20px 22px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '2px solid rgba(8,145,178,0.35)', borderRadius: 12 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>RECOMMENDED FOR YOUR WATER</div>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>MORE FILTER OPTIONS FOR YOUR WATER</div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {picks.map(({ prod, badge, reason, highlight }) => {
-                    const buy = resolveProductBuyLink({
-                      name: prod.name,
-                      brand: 'brand' in prod ? prod.brand : undefined,
-                      amazon: prod.amazon,
-                      directLink: 'directLink' in prod ? prod.directLink : undefined,
-                    });
-                    return (
+                  {picks.map((prod) => (
                     <div
                       key={prod.key}
                       style={{
@@ -718,8 +769,8 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                         gap: 14,
                         alignItems: 'flex-start',
                         padding: '14px 16px',
-                        background: highlight ? 'rgba(8,145,178,0.08)' : '#071828',
-                        border: highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
+                        background: prod.highlight ? 'rgba(8,145,178,0.08)' : '#071828',
+                        border: prod.highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
                         borderRadius: 10,
                       }}
                     >
@@ -727,60 +778,19 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
                           <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
-                          <span
-                            style={{
-                              fontSize: 9,
-                              fontWeight: 800,
-                              letterSpacing: 1,
-                              padding: '2px 7px',
-                              borderRadius: 4,
-                              background: highlight ? '#0891b2' : '#1e3a5f',
-                              color: '#fff',
-                            }}
-                          >
-                            {badge}
-                          </span>
+                          <FilterPickBadges
+                            badge={prod.badge}
+                            qualitativeBadge={prod.qualitativeBadge}
+                            highlight={prod.highlight}
+                          />
                         </div>
+                        <FilterPickCertLine certClaims={prod.certClaims} />
                         <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
-                        <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 18px' }}>{reason}</p>
-                        <a data-wc-affiliate-tracked="true"
-                          href={buy.href}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                          onClick={() =>
-                            trackAffiliateClick({
-                              product: prod.name,
-                              destination: buy.destination,
-                              page: 'results',
-                              brand: 'brand' in prod ? prod.brand : undefined,
-                              zip,
-                              href: buy.href,
-                            })
-                          }
-                          style={{
-                            display: 'inline-block',
-                            padding: '8px 14px',
-                            background: highlight
-                              ? buy.destination === 'direct'
-                                ? /clearly/i.test(prod.name)
-                                  ? 'linear-gradient(135deg,#059669,#10b981)'
-                                  : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                                : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                              : '#0d2240',
-                            border: highlight ? 'none' : '1px solid #1a3a5c',
-                            borderRadius: 8,
-                            color: '#fff',
-                            fontSize: 13,
-                            fontWeight: 700,
-                            textDecoration: 'none',
-                          }}
-                        >
-                          {buy.label}
-                        </a>
+                        <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 18px' }}>{prod.reason}</p>
+                        <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
                       </div>
                     </div>
-                    );
-                  })}
+                  ))}
                 </div>
                 <button
                   type="button"
@@ -903,111 +913,53 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
             Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}score {cappedScore}/88 — here are the right filters for your home.
           </p>
-          {[
-            {
-              name: 'Waterdrop G3P600 RO',
-              brand: 'Waterdrop',
-              badge: 'EDITORS PICK',
-              price: '~$399',
-              reason: 'Removes 99%+ PFAS, lead, and disinfection byproducts. Tankless, 600 GPD, smart TDS display.',
-              amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=${TAG}`,
-              directLink: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`,
-              best: true,
-            },
-            {
-              name: "Frizzlife SK99-NEW",
-              badge: "DIRECT-CONNECT CARBON",
-              price: "Check current price",
-              reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-              amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
-              best: false,
-            },
-            {
-              name: 'Clearly Filtered Pitcher',
-              brand: 'Clearly Filtered',
-              badge: 'BEST NO-INSTALL',
-              price: '~$90',
-              reason: 'Pitcher option without plumbing changes. Verify the exact cartridge’s published reduction claims and replacement schedule.',
-              amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${TAG}`,
-              best: false,
-            },
-          ].map((f, i) => {
-            const buy = resolveProductBuyLink(f);
-            return (
-            <div key={i} style={{
+          {buildZipFilterPicks(data, cappedScore).map((prod) => (
+            <div key={prod.key} style={{
               display: 'flex', gap: 14, alignItems: 'flex-start', padding: '16px 18px',
-              background: f.best ? 'rgba(8,145,178,0.08)' : '#071828',
-              border: f.best ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
+              background: prod.highlight ? 'rgba(8,145,178,0.08)' : '#071828',
+              border: prod.highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
               borderRadius: 12, marginBottom: 12,
             }}>
               <div style={{ fontSize: 28, flexShrink: 0 }}>💧</div>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
-                  <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{f.name}</span>
-                  <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, padding: '2px 7px', borderRadius: 4, background: f.best ? '#0891b2' : '#1e3a5f', color: '#fff' }}>{f.badge}</span>
+                  <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
+                  <FilterPickBadges
+                    badge={prod.badge}
+                    qualitativeBadge={prod.qualitativeBadge}
+                    highlight={prod.highlight}
+                  />
                 </div>
-                <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
-                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.reason}</div>
-                <a data-wc-affiliate-tracked="true"
-                  href={buy.href}
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  onClick={() =>
-                    trackAffiliateClick({
-                      product: f.name,
-                      destination: buy.destination,
-                      page: 'results',
-                      brand: f.brand,
-                      zip,
-                      href: buy.href,
-                    })
-                  }
-                  style={{
-                    display: 'inline-block',
-                    padding: '8px 16px',
-                    background: f.best
-                      ? buy.destination === 'direct'
-                        ? /clearly/i.test(f.name)
-                          ? 'linear-gradient(135deg,#059669,#10b981)'
-                          : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                        : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-                      : '#0d2240',
-                    border: f.best ? 'none' : '1px solid #1a3a5c',
-                    borderRadius: 8,
-                    color: '#fff',
-                    fontSize: 13,
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                  }}
-                >
-                  {buy.label}
-                </a>
+                <FilterPickCertLine certClaims={prod.certClaims} />
+                <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
+                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{prod.reason}</div>
+                <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
               </div>
             </div>
-            );
-          })}
+          ))}
           <div style={{ marginTop: 16, padding: '14px 18px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 10 }}>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: 0 }}>
               Not sure which is right for you?{' '}
-              <Link href="/quiz" style={{ color: '#0891b2', fontWeight: 700, textDecoration: 'none' }}>Take the 3-question filter quiz →</Link>
+              <Link href={quizHref} style={{ color: '#0891b2', fontWeight: 700, textDecoration: 'none' }}>Find the right filter in 60 seconds →</Link>
             </p>
           </div>
         </div>
       )}
 
-      {/* ── EMAIL ALERTS ── */}
+      {/* ── EMAIL MY REPORT ── */}
       <div style={{ marginTop: 72, padding: '24px 24px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 14 }}>
-        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Weekly water treatment newsletter</div>
+        <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
+        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
         <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          Practical water testing, filtration, and maintenance guidance. One general email per week; this does not monitor local emergencies.
+          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings, the matching filter pick, and a link back to the full report. You also join the weekly newsletter list.
         </p>
         {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
         {alertSent ? (
-          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>✅ You're on the list. Watch your inbox.</div>
+          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>Check your inbox — we emailed your report summary for ZIP {zip}.</div>
         ) : (
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <input
-              aria-label="Email address for the weekly newsletter"
+              aria-label="Email address to save this ZIP report"
               value={alertEmail}
               onChange={e => setAlertEmail(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && sendAlert()}
@@ -1031,11 +983,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 opacity: alertSending || !alertEmail.includes('@') ? 0.55 : 1,
               }}
             >
-              {alertSending ? '…' : 'Subscribe'}
+              {alertSending ? '…' : 'Email me my report'}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '10px 0 0' }}>No spam. Unsubscribe anytime.</p>
+        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '10px 0 0' }}>No spam. Unsubscribe anytime. Same list as the weekly newsletter.</p>
       </div>
 
       {/* ── CHECK ANOTHER ZIP ── */}

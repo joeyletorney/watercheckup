@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { HOME_SHOPPING_CATEGORIES, homeShoppingProduct, preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 import { resolveProductBuyLink } from '../lib/product-buy-url';
 
-test('short home categories contain three distinct available exact-model Amazon destinations each', () => {
+test('short home categories contain three distinct available exact-model destinations each', () => {
   assert.equal(HOME_SHOPPING_CATEGORIES.length, 3);
   for (const category of HOME_SHOPPING_CATEGORIES) {
     assert.equal(category.picks.length, 3);
@@ -11,12 +11,26 @@ test('short home categories contain three distinct available exact-model Amazon 
     for (const pick of category.picks) {
       const product = homeShoppingProduct(pick.id);
       assert.ok(product);
-      const url = new URL(product.amazon);
-      assert.equal(url.hostname, 'www.amazon.com');
-      assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
-      assert.match(url.pathname, /^\/dp\/[A-Z0-9]{10}$/);
+      const url = new URL(product.href);
       assert.doesNotMatch(product.name, /K19-S/);
       if (category.id === 'no-install') assert.doesNotMatch(product.name, /Under-Sink|Whole House/);
+      if (product.brand === 'Waterdrop') {
+        assert.equal(url.hostname, 'www.waterdropfilter.com');
+        assert.equal(url.searchParams.get('ref'), 'anbyjkqb');
+        assert.equal(product.destination, 'direct');
+      } else if (/frizzlife/i.test(product.brand)) {
+        assert.equal(product.destination, 'direct');
+        if (url.hostname === 'www.awin1.com') {
+          assert.equal(url.searchParams.get('awinaffid'), '2847509');
+          assert.match(url.searchParams.get('ued') ?? '', /frizzlife\.com\/products\//);
+        } else {
+          assert.equal(url.hostname, 'www.frizzlife.com');
+        }
+      } else {
+        assert.equal(url.hostname, 'www.amazon.com');
+        assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
+        assert.match(url.pathname, /^\/dp\/[A-Z0-9]{10}$/);
+      }
     }
   }
 });
@@ -25,16 +39,35 @@ test('Amazon preference never promotes missing, mismatched, unverified or search
   for (const href of [undefined, '', '#', 'not-a-url', 'https://www.amazon.com/s?k=water+filter', 'https://www.amazon.com/dp/B0BHQRNGZ8', 'https://www.amazon.com/dp/B0FYCRPXLZ', 'https://example.com/dp/B07P1XFYJP']) {
     assert.equal(preferredAmazonPurchaseUrl(href), undefined, String(href));
   }
-  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20');
+  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B07P1XFYJP?tag=watercheck20-20'), undefined);
+  assert.equal(preferredAmazonPurchaseUrl('https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheck20-20'), 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20');
   assert.equal(homeShoppingProduct(6), undefined);
   assert.equal(homeShoppingProduct(999), undefined);
+});
+
+test('FrizzLife models prefer Awin manufacturer links over Amazon', () => {
+  const sk99 = resolveProductBuyLink({
+    name: 'Frizzlife SK99-NEW',
+    brand: 'Frizzlife',
+    amazon: 'https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20',
+  });
+  assert.equal(sk99.destination, 'direct');
+  assert.equal(sk99.label, 'View at FrizzLife →');
+  const url = new URL(sk99.href);
+  if (url.hostname === 'www.awin1.com') {
+    assert.equal(url.searchParams.get('awinaffid'), '2847509');
+    assert.equal(url.searchParams.get('ued'), 'https://www.frizzlife.com/products/sk99-new');
+  } else {
+    assert.equal(url.hostname, 'www.frizzlife.com');
+    assert.equal(url.searchParams.get('utm_source'), 'watercheckup');
+  }
 });
 
 test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', () => {
   const g3 = resolveProductBuyLink({ name: 'Waterdrop G3P600', brand: 'Waterdrop', amazon: 'https://www.amazon.com/dp/B07P1XFYJP', directLink: 'https://www.waterdropfilter.com/' });
   assert.equal(g3.destination, 'direct');
   assert.equal(g3.href, 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb');
-  assert.equal(g3.label, 'Check price at Waterdrop →');
+  assert.equal(g3.label, 'View at Waterdrop →');
   const pt = resolveProductBuyLink({
     name: 'Waterdrop PT-07B Pitcher',
     brand: 'Waterdrop',
@@ -46,7 +79,7 @@ test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', ()
   assert.equal(new URL(pt.href).searchParams.get('ref'), 'anbyjkqb');
   const k19 = resolveProductBuyLink({ name: 'Waterdrop K19-S', brand: 'Waterdrop', amazon: '' });
   assert.equal(k19.destination, 'direct');
-  assert.equal(k19.href, '/#find-a-filter');
+  assert.equal(k19.href, '/quiz');
 });
 
 test('current home picks exclude unavailable models and preserve RO versus carbon distinctions', () => {

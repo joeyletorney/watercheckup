@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { ABOUT_WATER_BG, ABOUT_WATER_BG_ALT } from '@/lib/unsplash-images';
-import { SITE_COMPARISON_ROWS } from '@/lib/site-stats';
+import { AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL, SITE_COMPARISON_ROWS } from '@/lib/site-stats';
 import { ComparisonCellDisplay } from '@/components/ComparisonCellDisplay';
 import { UserTestimonials } from '@/components/UserTestimonials';
 
@@ -173,7 +173,7 @@ const personLd = {
   description:
     'Joe Letorney is a water treatment professional with over 30 years of experience. Former WQA Certified Water Treatment Specialist Level VI and Certified Installer. Published author in Water Technology Magazine and Water Conditioning and Purification Magazine. Founder of WaterCheckup.',
   image: 'https://watercheckup.com/joe-letorney.jpeg',
-  sameAs: ['https://watercheckup.com/about'],
+  sameAs: ['https://watercheckup.com/about', AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL],
 };
 
 function PullQuote() {
@@ -271,10 +271,15 @@ export default function AboutPage() {
             >
               I&apos;ve Spent Most of My Life in Water. This Site is Why.
             </h1>
-            <p style={{ ...p, fontSize: 17, color: '#cbd5e1', marginBottom: 0 }}>
+            <p style={{ ...p, fontSize: 17, color: '#cbd5e1', marginBottom: 16 }}>
               Honestly, water has just always been part of my life. I grew up around it, worked in it for over 30 years,
               and somewhere along the way realized I knew things that most people really needed to know but had no easy
               way to find out.
+            </p>
+            <p style={{ margin: 0 }}>
+              <a href={AUTHOR_TIKTOK_URL} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 800 }}>
+                Follow on TikTok
+              </a>
             </p>
           </div>
             </section>
@@ -484,6 +489,12 @@ export default function AboutPage() {
         </div>
 
         <UserTestimonials compact />
+        <p style={{ ...p, marginTop: 28, marginBottom: 0, textAlign: 'center' }}>
+          <Link prefetch href="/" style={{ color: '#67e8f9', fontWeight: 700 }}>
+            Check your ZIP
+          </Link>
+          {' for a free tap-water snapshot.'}
+        </p>
       </main>
     </div>
   );

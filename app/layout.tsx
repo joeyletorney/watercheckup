@@ -8,7 +8,7 @@ import { AffiliateClickFallback } from './components/AffiliateClickFallback'
 import { GaPageView } from './components/GaPageView'
 import { WebVitals } from './components/WebVitals'
 import { SiteFooter } from './components/SiteFooter'
-import { SITE_HOME_META_DESCRIPTION } from '@/lib/site-stats'
+import { AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL, SITE_HOME_META_DESCRIPTION } from '@/lib/site-stats'
 import { HOME_SEO_TITLE } from '@/lib/serp-copy'
 const inter = Inter({
   subsets: ['latin'],
@@ -86,7 +86,7 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       '@id': 'https://watercheckup.com/#website',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       name: 'WaterCheckup',
       description: 'Free EPA water quality reports for any US ZIP code.',
       potentialAction: {
@@ -99,13 +99,13 @@ const jsonLd = {
       '@type': 'Organization',
       '@id': 'https://watercheckup.com/#organization',
       name: 'WaterCheckup',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       logo: 'https://watercheckup.com/icon.png',
       description: SITE_HOME_META_DESCRIPTION,
       founder: {
         '@type': 'Person',
         name: 'Joe Letorney',
-        url: 'https://watercheckup.com/about',
+        url: AUTHOR_PAGE_URL,
       },
       areaServed: 'United States',
       knowsAbout: [
@@ -115,12 +115,12 @@ const jsonLd = {
         'Water Filtration',
         'EPA Water Standards',
       ],
-      sameAs: ['https://twitter.com/watercheckup'],
+      sameAs: ['https://twitter.com/watercheckup', AUTHOR_TIKTOK_URL],
     },
     {
       '@type': 'WebPage',
       '@id': 'https://watercheckup.com/#webpage',
-      url: 'https://watercheckup.com',
+      url: 'https://watercheckup.com/',
       name: HOME_SEO_TITLE,
       isPartOf: { '@id': 'https://watercheckup.com/#website' },
       about: { '@id': 'https://watercheckup.com/#organization' },
@@ -142,20 +142,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga-init" strategy="beforeInteractive">
-              {`
+          <Script id="ga-init" strategy="beforeInteractive">
+            {`
+              (function () {
+                var host = (location.hostname || '').replace(/:\\d+$/, '').toLowerCase();
+                if (host !== 'watercheckup.com') return;
+                if ((location.pathname || '').indexOf('/embed/') === 0) return;
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
+                window.gtag = gtag;
                 gtag('js', new Date());
                 gtag('config', '${GA_ID}', { send_page_view: false });
-              `}
-            </Script>
-          </>
+                var s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
+                document.head.appendChild(s);
+              })();
+            `}
+          </Script>
         )}
       </head>
       <body className="wc-ocean-bg">

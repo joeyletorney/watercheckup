@@ -47,7 +47,10 @@ test('lithium never becomes hardness and decoding does not mutate source records
 test('missing or malformed monitoring is a coverage gap, not an all-clear', () => {
   assert.equal(decodePfasMonitoring(undefined), null);
   assert.equal(decodePfasMonitoring([0, 0, null]), null);
-  assert.equal(getCityPfasData('NY7003493'), null);
+  assert.equal(getCityPfasData('ZZ-NOT-A-PWSID'), null);
+  const nyc = getCityPfasData('NY7003493');
+  assert.ok(nyc);
+  assert.equal(nyc.compounds.length, 0);
   assert.equal(computeWaterScore('low', [], null).grade, '—');
 });
 
@@ -135,8 +138,8 @@ test('a successful lookup normalizes sample units and does not invent PFAS cover
     assert.equal(data.pwsid, 'NY7003493');
     assert.match(String(data.city), /New York City/i);
     assert.doesNotMatch(String(data.city), /WEST LAKE|DRIVE/i);
-    assert.equal(data.pfasCoverage, 'unavailable');
-    assert.equal(data.grade, '—');
+    assert.equal(data.pfasCoverage, 'available');
+    assert.notEqual(data.grade, '—');
     assert.equal(data.nationalPercentile, null);
     assert.equal(data.contaminants.find((row: { name: string }) => row.name === 'Lead')?.level, 5);
     assert.equal(data.contaminants.some((row: { name: string }) => row.name === 'PFAS (Total)'), false);
@@ -203,7 +206,15 @@ test('state aliases do not shadow NYC, and excluded ZIP pages are absent from th
   assert.equal(rewrites.some(rule => rule.source === '/water/new-york'), false);
   const map = sitemap();
   assert.equal(map.some(row => row.url.includes('/results/')), false);
-  assert.equal(map.some(row => row.url.includes('/utilities')), false);
+  const utilityUrls = map.filter(row => row.url.includes('/utilities')).map(row => row.url);
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/annapolis'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/maryland-city-anne-arundel-co'));
+  assert.ok(utilityUrls.includes('https://watercheckup.com/utilities/md/town-of-chestertown'));
+  const systemPages = utilityUrls.filter((url) => /\/utilities\/[a-z]{2}\/[^/]+$/.test(url));
+  assert.ok(systemPages.length >= 3);
+  assert.ok(systemPages.length <= 1600);
   assert.ok(map.some(row => row.url.endsWith('/water/boston')));
   assert.ok(map.some(row => row.url.includes('/water/state/')));
   assert.ok(map.some(row => row.url.includes('/blog/')));

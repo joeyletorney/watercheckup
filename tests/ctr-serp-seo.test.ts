@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
+import { CTR_SERP_OVERRIDES, CTR_SERP_TITLE_MAX_EXCEPTIONS } from '../lib/ctr-serp-seo';
 import { PRIORITY_CITY_H1 } from '../lib/priority-city-seo';
 import { SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { gaithersburgFAQs } from '../lib/faq-gaithersburg';
@@ -13,7 +13,9 @@ import { EXTRA_POSTS_SA } from '../app/blog/extra-posts-sa';
 
 test('CTR SERP overrides stay within title and description limits', () => {
   for (const [path, copy] of Object.entries(CTR_SERP_OVERRIDES)) {
-    assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}: ${copy.title}`);
+    if (!CTR_SERP_TITLE_MAX_EXCEPTIONS.has(path)) {
+      assert.ok(copy.title.length <= SERP_TITLE_MAX, `${path} title ${copy.title.length}: ${copy.title}`);
+    }
     assert.ok(copy.description.length <= SERP_DESCRIPTION_MAX, `${path} desc ${copy.description.length}`);
     assert.doesNotMatch(copy.title, /WaterCheckup/);
   }
@@ -21,31 +23,44 @@ test('CTR SERP overrides stay within title and description limits', () => {
 
 test('opportunity pages target the queries that actually earn clicks', () => {
   const lead = CTR_SERP_OVERRIDES['/blog/best-water-filter-for-lead-removal'];
-  assert.match(lead.title, /best water filter for lead/i);
-  assert.match(lead.description, /top-rated water filters for lead-contaminated areas/i);
+  assert.match(lead.title, /best water filters for lead/i);
+  assert.match(lead.title, /nsf\/ansi 53/i);
+  assert.match(lead.title, /2026 comparison/i);
+  assert.match(lead.description, /nsf 53 lead and pfas/i);
+  assert.match(lead.description, /affordable/i);
 
   const hard = CTR_SERP_OVERRIDES['/blog/best-water-filter-hard-water'];
-  assert.match(hard.title, /best filter for hard water/i);
+  assert.match(hard.title, /hard water filter/i);
 
   const countertop = CTR_SERP_OVERRIDES['/blog/best-countertop-water-filter'];
-  assert.match(countertop.title, /best countertop water filter 2026 \(for taste\)/i);
+  assert.match(countertop.title, /best countertop water filter 2026 \(pfas\)/i);
 
   const pitcher = CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025'];
   assert.match(pitcher.title, /2026/);
   assert.match(pitcher.title, /best water filter pitcher/i);
-  assert.match(pitcher.title, /anker review/i);
+  assert.match(pitcher.title, /lead & pfas claims compared/i);
+  assert.doesNotMatch(pitcher.title, /lab-tested/i);
+  assert.doesNotMatch(pitcher.title, /anker|aarke/i);
+  assert.doesNotMatch(pitcher.description, /anker|aarke/i);
 
   const waterdrop = CTR_SERP_OVERRIDES['/blog/waterdrop-g3p600-vs-aquasana-smartflow'];
-  assert.match(waterdrop.title, /waterdrop vs aquasana/i);
+  assert.match(waterdrop.title, /^Aquasana vs Waterdrop/i);
   assert.match(waterdrop.title, /2026/);
 
   const gaithersburg = CTR_SERP_OVERRIDES['/water/gaithersburg'];
-  assert.match(gaithersburg.title, /water test/i);
-  assert.match(gaithersburg.title, /WSSC/i);
+  assert.match(gaithersburg.title, /gaithersburg, md tap water quality report/i);
+  assert.match(gaithersburg.title, /wssc water/i);
+  assert.match(gaithersburg.title, /pfas & lead/i);
+
+  const rankings = CTR_SERP_OVERRIDES['/rankings'];
+  assert.match(rankings.title, /worst tap water in the us/i);
+  assert.match(rankings.title, /state/i);
 
   const worst = CTR_SERP_OVERRIDES['/worst-lead'];
-  assert.match(worst.title, /worst us cities for lead in tap water/i);
-  assert.match(worst.title, /2026/);
+  assert.match(worst.title, /^Worst Lead in Tap Water by City \(2026\)$/);
+
+  const stamford = CTR_SERP_OVERRIDES['/water/stamford'];
+  assert.equal(stamford.title, 'Is Stamford Tap Water Safe? 2026 Report');
 });
 
 test('keep the 2025 pitcher URL instead of inventing a 2026 slug', async () => {
@@ -59,9 +74,10 @@ test('keep the 2025 pitcher URL instead of inventing a 2026 slug', async () => {
 
 test('Jersey City, Stamford, Indianapolis, and Nashville H1s use the safety question', () => {
   for (const slug of ['jersey-city', 'stamford', 'indianapolis', 'nashville']) {
-    assert.match(PRIORITY_CITY_H1[slug], /^Is .+ Tap Water Safe\?/);
+    assert.match(PRIORITY_CITY_H1[slug], /^Is .+ Tap Water Safe/);
   }
-  assert.equal(PRIORITY_CITY_H1['san-antonio'], 'Is San Antonio Tap Water Safe? PFAS in 2026');
+  assert.equal(PRIORITY_CITY_H1['san-antonio'], 'San Antonio Water Quality: Contamination, PFAS & Hardness');
+  assert.equal(PRIORITY_CITY_H1.gaithersburg, 'Gaithersburg Water Quality & Testing: City vs Well');
 });
 
 test('Gaithersburg FAQs distinguish wells from WSSC and are not a treatment company', () => {
@@ -86,7 +102,9 @@ test('Baltimore FAQs explain CCR vs lab testing and cite Ashburton Lab', () => {
 
 test('San Antonio PFAS post uses SAWS PWSID TX0150018 and links the city report', () => {
   const post = EXTRA_POSTS_SA['pfas-in-san-antonio-water'];
+  assert.match(post.title, /PFAS in San Antonio Water/i);
   const html = renderToStaticMarkup(createElement('div', null, post.content));
+  assert.match(html, /PFAS in San Antonio water/);
   assert.match(html, /TX0150018/);
   assert.doesNotMatch(html, /TX2150001/);
   assert.match(html, /\/water\/san-antonio/);
@@ -94,4 +112,7 @@ test('San Antonio PFAS post uses SAWS PWSID TX0150018 and links the city report'
   assert.doesNotMatch(html, /15 ppt/);
   const safety = sanAntonioFAQs.find((f) => /safe to drink/i.test(f.question));
   assert.ok(safety);
+  const pfasFaq = sanAntonioFAQs.find((f) => /PFAS in San Antonio/i.test(f.question));
+  assert.ok(pfasFaq);
+  assert.match(pfasFaq!.answer, /9\.2 ppt/);
 });

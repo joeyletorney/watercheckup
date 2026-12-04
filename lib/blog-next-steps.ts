@@ -13,13 +13,27 @@ const HARDNESS_GUIDES = new Set(['hard-water-explained-scale-softeners-and-your-
 const TESTING = '/blog/how-to-test-your-tap-water-mail-in-labs-explained';
 export type ArticleNextSteps = { title: string; description: string; links: { href: string; label: string; detail: string; step: string }[] };
 
+export function isShoppingGuide(slug: string): boolean {
+  return SHOPPING_GUIDES.has(slug);
+}
+
 export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
-  if (SHOPPING_GUIDES.has(slug)) return undefined;
+  if (isShoppingGuide(slug)) return undefined;
   if (slug === 'boil-water-advisory-what-to-do-and-how-long') return {
     title: 'Start with the current advisory', description: 'Follow your water supplier or local health department’s instructions, including when the advisory ends. A shopping recommendation does not resolve an active advisory.',
     links: [
       { href: 'https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html', label: 'Read CDC advisory guidance', detail: 'Understand the different types of drinking-water advisory.', step: 'advisory_guidance' },
       { href: '/utilities', label: 'Find my water supplier', detail: 'Confirm your supplier and look for its current local notices.', step: 'supplier_directory' },
+    ],
+  };
+  if (slug === 'drinking-water-alerts-november-2026') return {
+    title: 'Start with your local notice',
+    description:
+      'Follow your water supplier or local health department’s current instructions. A shopping recommendation does not resolve an active advisory, a lead action-level result, or a PFAS finding.',
+    links: [
+      { href: '/', label: 'Check my ZIP', detail: 'See available public-supplier records for your system.', step: 'supplier_report' },
+      { href: 'https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html', label: 'Read CDC advisory guidance', detail: 'Understand boil, do-not-drink, and do-not-use notices.', step: 'advisory_guidance' },
+      { href: '/blog/boil-water-advisory-what-to-do-and-how-long', label: 'Boil-advisory playbook', detail: 'What to do, what to avoid, and how long notices last.', step: 'boil_guide' },
     ],
   };
   if (WELL_GUIDES.has(slug)) return {
@@ -40,14 +54,14 @@ export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
     title: 'Choose a test for your water source', description: 'Decide what you need measured before buying treatment. Confirm the panel, sampling instructions, laboratory credentials and total price.',
     links: [
       { href: '/well', label: 'I use a private well', detail: 'Review well-water testing and laboratory options.', step: 'well_testing' },
-      { href: '/#wc-hero-anchor', label: 'I use a public water supplier', detail: 'Check available supplier records for context; they are not a test of your tap.', step: 'supplier_report' },
+      { href: '/', label: 'I use a public water supplier', detail: 'Check available supplier records for context; they are not a test of your tap.', step: 'supplier_report' },
       { href: 'https://www.epa.gov/dwlabcert', label: 'Find a certified laboratory', detail: 'Use EPA’s laboratory-certification resources for your state.', step: 'certified_laboratory' },
     ],
   };
   return {
     title: 'Turn this information into a next step', description: 'Check the source and date of the information, then decide whether you need a household test or a treatment comparison. A supplier record does not measure your own tap.',
     links: [
-      { href: '/#wc-hero-anchor', label: 'Check my supplier’s records', detail: 'Find available public-water records by ZIP or city.', step: 'supplier_report' },
+      { href: '/', label: 'Check my supplier’s records', detail: 'Find available public-water records by ZIP or city.', step: 'supplier_report' },
       { href: TESTING, label: 'Understand tap-water testing', detail: 'See when a household measurement can answer a different question.', step: 'testing_guide' },
       { href: '/quiz', label: 'Help me choose a filter', detail: 'Compare options for your water source, concern and installation needs.', step: 'filter_quiz' },
     ],

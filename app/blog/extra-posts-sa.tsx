@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { amazonDpUrl } from '@/lib/amazon-affiliate';
 
 const AMAZON_TAG = 'watercheckup-20';
 
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: '~$399', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF 42/53/58/372, 600 GPD, removes 99%+ PFAS and radium. Best value for SA homeowners.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: `https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20`, badge: 'BEST VALUE' },
-  { product: 'Clearly Filtered Pitcher', brand: 'Clearly Filtered', price: '~$90', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, radium, and arsenic figures are published lab tests, not NSF listings. Best no-install option for SA renters.', link: 'https://clearlyfiltered.com/products/clean-water-pitcher', amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR RENTERS' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and radium. Best value for SA homeowners.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Clearly Filtered Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, radium, and arsenic figures are published lab tests, not NSF listings. Best no-install option for SA renters.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR RENTERS' },
 ];
 
 const h2Style: React.CSSProperties = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '56px 0 18px', lineHeight: 1.3 };
@@ -21,15 +22,15 @@ const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, text
 export const EXTRA_POSTS_SA: Record<string, Post> = {
 
   'san-antonio-water-quality': {
-    title: 'San Antonio Water Quality Report 2026 — Is SAWS Water Safe?',
-    excerpt: 'San Antonio tap water meets EPA standards but contains PFAS, radium, and some of the hardest water in the US. Here\'s what the 2024 SAWS data actually shows.',
+    title: 'San Antonio Water Quality: SAWS Hardness & PFAS',
+    excerpt: 'San Antonio water quality from SAWS and EPA data: hardness, radium, and PFAS monitoring. Not a tap test — see the city report and PFAS guide.',
     seo: {
-      title: 'Is San Antonio Tap Water Safe? Free SAWS Report (2026)',
+      title: 'San Antonio Water Quality: SAWS Hardness & PFAS',
       description:
         'PFAS in UCMR5 · 272 mg/L hardness · radium from Edwards Aquifer. What SAWS & EPA data show — free guide, no signup.',
       canonical: 'https://watercheckup.com/blog/san-antonio-water-quality',
       openGraph: {
-        title: 'Is San Antonio Tap Water Safe? Free SAWS Report (2026)',
+        title: 'San Antonio Water Quality: SAWS Hardness & PFAS',
         description:
           'PFAS in UCMR5 · 272 mg/L hardness · radium from Edwards Aquifer. What SAWS & EPA data show — free guide, no signup.',
       },
@@ -44,7 +45,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'San Antonio Water System (SAWS) serves 1.5 million residents from the ',
         React.createElement('strong', { style: strongStyle }, 'Edwards Aquifer'),
-        ' — a limestone aquifer under the Texas Hill Country. The source water is generally safe by EPA standards, but it comes with a specific set of concerns: extreme hardness, naturally occurring radium, detected PFAS, and elevated sodium. Here\'s what the 2024 SAWS / UCMR5 snapshot shows and what to do about it in 2026. SAWS still has until 2029 to meet the April 2024 PFAS MCLs; hardness is unchanged by that rule. Current drinking-water RO: Waterdrop G3P600 about $399.'
+        ' — a limestone aquifer under the Texas Hill Country. The source water is generally safe by EPA standards, but it comes with a specific set of concerns: extreme hardness, naturally occurring radium, detected PFAS, and elevated sodium. Here\'s what the 2024 SAWS / UCMR5 snapshot shows and what to do about it in 2026. SAWS still has until 2029 to meet the April 2024 PFAS MCLs; hardness is unchanged by that rule. Current drinking-water RO: Waterdrop G3P600. Check current price.'
       ),
 
       React.createElement('p', { style: pStyle },
@@ -159,7 +160,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         { q: 'Why does San Antonio water taste different?', a: 'The Edwards Aquifer water has naturally high mineral content — calcium, magnesium, and sodium — which gives it a distinctive taste. The hardness (272 mg/L) is one of the highest of any major US city. An RO filter removes these minerals and significantly improves taste.' },
         { q: 'Why is San Antonio water so hard?', a: 'Rainwater percolates through Texas Hill Country limestone before reaching the Edwards Aquifer. As it travels through porous rock, it dissolves calcium and magnesium — the minerals that cause hardness. At 272 mg/L, SA water is classified as "very hard."' },
         { q: 'Does San Antonio water have PFAS contamination?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not official compliance findings. None of the six EPA-regulated PFAS sit above April 2024 MCL benchmarks in this snapshot. NSF 58 RO or a PFAS-certified pitcher is the residential option if you want reduction at the tap.' },
-        { q: 'What is the best water filter for San Antonio water?', a: 'For San Antonio\'s full contaminant profile (PFAS, radium, arsenic, hardness), a reverse osmosis system is the gold standard. For whole-home hard water, pair it with a salt-based softener. Renters can use the Clearly Filtered pitcher (~$90; NSF 42/372, with published lab tests for PFAS/radium/arsenic) — no installation.' },
+        { q: 'What is the best water filter for San Antonio water?', a: 'For San Antonio\'s full contaminant profile (PFAS, radium, arsenic, hardness), a reverse osmosis system is the gold standard. For whole-home hard water, pair it with a salt-based softener. Renters can use the Clearly Filtered pitcher (NSF 42/372, with published lab tests for PFAS/radium/arsenic) — no installation. Check current price.' },
       ].map(({ q, a }) =>
         React.createElement(React.Fragment, { key: q },
           React.createElement('h3', { style: h3Style }, q),
@@ -170,15 +171,15 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
   },
 
   'pfas-in-san-antonio-water': {
-    title: 'PFAS in San Antonio Water: 2026 EPA Data & What To Do',
-    excerpt: 'PFAS "forever chemicals" have been detected in San Antonio tap water. Here\'s exactly what was found, what the levels mean, and which filters actually remove PFAS from SAWS water.',
+    title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
+    excerpt: 'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
     seo: {
-      title: 'PFAS in San Antonio Water: 2026 EPA Data & What To Do',
+      title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
       description:
-        'Which PFAS compounds showed up in SAWS UCMR5 monitoring, how they compare with EPA limits, and which NSF filters are built to remove them.',
+        'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
       canonical: 'https://watercheckup.com/blog/pfas-in-san-antonio-water',
       openGraph: {
-        title: 'PFAS in San Antonio Water: 2026 EPA Data & What To Do',
+        title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
         description:
           'Which PFAS compounds showed up in SAWS UCMR5 monitoring, how they compare with EPA limits, and which NSF filters are built to remove them.',
       },
@@ -191,7 +192,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
     content: React.createElement(React.Fragment, null,
 
       React.createElement('p', { style: pStyle },
-        'The EPA\'s UCMR5 national monitoring program (2023–2025) tested public water systems for PFAS forever chemicals. This site\'s San Antonio report uses San Antonio Water System (SAWS, PWSID TX0150018). Here is what that UCMR5 snapshot lists, what it means, and what you can do about it. The April 2024 PFAS drinking-water limits (PFOA/PFOS 4 ppt) have a 2029 compliance deadline, so a historical peak is not the same as a treated-water violation in 2026.'
+        'PFAS in San Antonio water is documented in EPA UCMR5 monitoring for San Antonio Water System (SAWS, PWSID TX0150018). This article answers that query with the UCMR5 snapshot: historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not current tap readings. The April 2024 PFAS drinking-water limits (PFOA/PFOS 4 ppt) have a 2029 compliance deadline, so a historical peak is not a treated-water violation in 2026. For hardness, radium, and the city safety grade, use the San Antonio water quality report.'
       ),
 
       React.createElement('div', { style: calloutStyle },

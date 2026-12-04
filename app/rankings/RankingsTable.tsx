@@ -5,7 +5,21 @@ import { useMemo, useState } from 'react';
 import type { CSSProperties } from 'react';
 import type { StateRankingRowSerializable } from '@/lib/water-rankings';
 
-type SortKey = 'rank' | 'state' | 'grade' | 'atRisk' | 'safe' | 'worst';
+type SortKey = 'worstFirst' | 'rank' | 'state' | 'grade' | 'atRisk' | 'safe' | 'worst';
+
+const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: 'worstFirst', label: 'Worst first' },
+  { key: 'rank', label: 'Best rank' },
+  { key: 'state', label: 'State' },
+  { key: 'grade', label: 'Grade' },
+  { key: 'atRisk', label: 'Cities at risk' },
+  { key: 'safe', label: 'Cities safer' },
+  { key: 'worst', label: 'Worst contaminant' },
+];
+
+function defaultDir(key: SortKey): number {
+  return key === 'atRisk' || key === 'safe' || key === 'worstFirst' ? -1 : 1;
+}
 
 const thBase: CSSProperties = {
   padding: '12px 10px',
@@ -24,6 +38,10 @@ function compare(a: StateRankingRowSerializable, b: StateRankingRowSerializable,
   let va: string | number;
   let vb: string | number;
   switch (key) {
+    case 'worstFirst':
+      va = a.totalCities === 0 ? Number.NEGATIVE_INFINITY : a.pctAtRisk;
+      vb = b.totalCities === 0 ? Number.NEGATIVE_INFINITY : b.pctAtRisk;
+      break;
     case 'rank':
       va = a.rank;
       vb = b.rank;
@@ -67,8 +85,8 @@ function compare(a: StateRankingRowSerializable, b: StateRankingRowSerializable,
 }
 
 export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] }) {
-  const [sortKey, setSortKey] = useState<SortKey>('rank');
-  const [sortDir, setSortDir] = useState(1);
+  const [sortKey, setSortKey] = useState<SortKey>('worstFirst');
+  const [sortDir, setSortDir] = useState(-1);
 
   const sorted = useMemo(() => {
     const out = [...rows];
@@ -85,7 +103,7 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
           if (sortKey === key) setSortDir((d) => -d);
           else {
             setSortKey(key);
-            setSortDir(key === 'state' || key === 'worst' ? 1 : key === 'rank' || key === 'grade' ? 1 : -1);
+            setSortDir(defaultDir(key));
           }
         }}
       >
@@ -96,7 +114,34 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
   }
 
   return (
-    <div style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid #1a3a5c' }}>
+    <div className="wc-rankings-wrap">
+    <div className="wc-rankings-sort">
+      <label htmlFor="wc-rankings-sort-key">Sort by</label>
+      <select
+        id="wc-rankings-sort-key"
+        value={sortKey}
+        onChange={(event) => {
+          const key = event.target.value as SortKey;
+          setSortKey(key);
+          setSortDir(defaultDir(key));
+        }}
+      >
+        {SORT_OPTIONS.map((option) => (
+          <option key={option.key} value={option.key}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+      <button
+        type="button"
+        className="wc-rankings-sort-dir"
+        onClick={() => setSortDir((dir) => -dir)}
+        aria-label={sortDir > 0 ? 'Sort descending' : 'Sort ascending'}
+      >
+        {sortDir > 0 ? 'Ascending' : 'Descending'}
+      </button>
+    </div>
+    <div className="wc-rankings-table-scroll" style={{ overflowX: 'auto', borderRadius: 12, border: '1px solid #1a3a5c' }}>
       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
         <thead>
           <tr style={{ background: '#071828' }}>
@@ -104,7 +149,7 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
             {header('STATE', 'state')}
             {header('GRADE', 'grade')}
             {header('CITIES AT RISK', 'atRisk')}
-            {header('CITIES SAFE', 'safe')}
+            {header('CITIES SAFER*', 'safe')}
             {header('WORST CONTAMINANT', 'worst')}
           </tr>
         </thead>
@@ -137,6 +182,29 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
           ))}
         </tbody>
       </table>
+    </div>
+    <ul className="wc-rankings-cards">
+      {sorted.map((r) => (
+        <li key={`card-${r.stateAbbr}`}>
+          {r.totalCities > 0 ? (
+            <Link prefetch href={`/water/state/${r.stateSlug}`} className="wc-rankings-card">
+              <span className="wc-rankings-card-rank">#{r.rank}</span>
+              <span className="wc-rankings-card-name">{r.stateName}</span>
+              <span className="wc-rankings-card-grade" style={{ color: r.gradeColor }}>Grade {r.grade}</span>
+              <span className="wc-rankings-card-meta">
+                {r.citiesAtRisk} at risk · {r.citiesSafe} safer · {r.worstContaminant}
+              </span>
+            </Link>
+          ) : (
+            <div className="wc-rankings-card wc-rankings-card--muted">
+              <span className="wc-rankings-card-rank">#{r.rank}</span>
+              <span className="wc-rankings-card-name">{r.stateName}</span>
+              <span className="wc-rankings-card-meta">No city data yet</span>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
     </div>
   );
 }

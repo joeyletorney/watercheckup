@@ -1,12 +1,14 @@
 import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability';
 import Image from 'next/image';
+import Link from 'next/link';
 import type { TopPickRow } from '@/app/blog/post-types';
-import { getBlogTopPicksHeading } from '@/lib/blog-top-picks';
+import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-picks';
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { isKindWaterBrand } from '@/lib/kind-water-links';
 
 type Props = {
   picks: TopPickRow[];
@@ -20,14 +22,13 @@ type Props = {
 
 export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = false }: Props) {
   const available = picks.filter((p, i) => !p.outOfStock && !unavailablePurchase(p.product, p.amazon) && picks.findIndex(other => other.product === p.product) === i);
-  const budget = [...available].sort((a, b) =>
-    (Number(a.price.replace(/[^0-9.]/g, '')) || Infinity) -
-    (Number(b.price.replace(/[^0-9.]/g, '')) || Infinity))[0];
+  const budgetOrdered = orderPicksBudgetFirst(available);
+  const budget = budgetOrdered[0];
   const renter = available.find(p => /countertop|pitcher|no.install/i.test(`${p.product} ${p.badge}`));
   const homeowner = available.find(p => /under.sink|under.counter/i.test(`${p.product} ${p.badge}`));
   const visible = preserveOrder
     ? available.slice(0, 3)
-    : Array.from(new Set([budget, renter, homeowner, ...available].filter((p): p is TopPickRow => !!p))).slice(0, 3);
+    : Array.from(new Set([budget, renter, homeowner, ...budgetOrdered].filter((p): p is TopPickRow => !!p))).slice(0, 3);
   const skipped = picks.filter(p => p.outOfStock || unavailablePurchase(p.product, p.amazon)).length;
   const tabLabel = getBlogTopPicksHeading(visible.length);
 
@@ -37,7 +38,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
         <div className="wc-blog-top-picks__tab">TOP PICKS</div>
         <p className="wc-blog-top-picks__empty-msg">
           Product links are being updated. Use the{' '}
-          <a href="/quiz">filter quiz</a> or <a href="/">ZIP report</a> to compare options and evidence.
+          <Link href="/quiz">filter quiz</Link> or <Link href="/">ZIP report</Link> to compare options and evidence.
         </p>
       </div>
     );
@@ -59,9 +60,10 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
         {visible.map((pick, i) => {
           const preferredAmazon = preferredAmazonPurchaseUrl(pick.amazon);
           const brandHref = pick.link && !preferredAmazonPurchaseUrl(pick.link) ? pick.link : undefined;
-          const preferWaterdropDirect = pick.brand === 'Waterdrop' && !!brandHref;
+          const preferManufacturerDirect =
+            (pick.brand === 'Waterdrop' || /frizzlife/i.test(pick.brand) || isKindWaterBrand(pick.brand)) && !!brandHref;
           const showDirect =
-            preferWaterdropDirect ||
+            preferManufacturerDirect ||
             (!preferredAmazon &&
               !isAmazonSearch(pick.amazon) &&
               !!brandHref &&
@@ -72,6 +74,10 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
           const directLabel =
             pick.brand === 'Waterdrop'
               ? 'Check price at Waterdrop →'
+              : /frizzlife/i.test(pick.brand)
+                ? 'Check price at FrizzLife →'
+              : isKindWaterBrand(pick.brand)
+                ? 'Check price at Kind Water →'
               : isClearlyFilteredBrand(pick.brand)
                 ? 'Check price on Amazon →'
                 : 'Check manufacturer price →';
@@ -103,9 +109,15 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                     ) : null}
                   </div>
                   <div className="wc-blog-top-picks__meta">
-                    {pick.brand} · {/WH-1000-B|MWT3|PD1000|PUR PLUS 11-Cup|Epic Smart Shield|Fleck|Aquasure|AFWFilters/.test(pick.product) ? "Check current price" : pick.price}
+                    {pick.brand} · Check current price
                   </div>
                   <div className="wc-blog-top-picks__reason">{!preserveOrder && pick === budget ? 'Lowest listed upfront cost among these options. ' : !preserveOrder && pick === renter ? 'No permanent plumbing changes; compare its tank or cartridge capacity. ' : !preserveOrder && pick === homeowner ? 'Under-sink option for a homeowner who can install a dedicated system. ' : ''}Compare the exact model and cartridge’s current contaminant-reduction listing, rated capacity, and annual replacement cost before buying.</div>
+                  {pick.whatsCertified ? (
+                    <p className="wc-blog-top-picks__cert">
+                      <strong>What&apos;s certified: </strong>
+                      {pick.whatsCertified}
+                    </p>
+                  ) : null}
                 </div>
               </div>
               <div className="wc-blog-top-picks__actions">

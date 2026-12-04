@@ -11,8 +11,8 @@ export const SITE_PUBLIC_WATER_SYSTEM_COUNT = '50K+';
 
 export const SITE_PUBLIC_WATER_SYSTEM_LABEL = 'Community Water Systems';
 
-/** UCMR5 PFAS monitoring systems in lib/ucmr5.json (federal 2023–2025 round). */
-export const SITE_UCMR5_PFAS_SYSTEM_COUNT = '6,151';
+/** UCMR5 systems with any result in lib/ucmr5.json (EPA final dataset; 2023–2025 round). */
+export const SITE_UCMR5_PFAS_SYSTEM_COUNT = '10,313';
 
 export const SITE_DATA_FRESHNESS_LABEL = 'historical snapshots; dates vary by source';
 
@@ -47,7 +47,7 @@ export const SITE_HERO_TAGLINE =
   'Free tap water report in seconds — Water Safety Score (0–88), PFAS, lead, hardness, and NSF filter picks for your ZIP.';
 
 export const SITE_HOME_META_DESCRIPTION =
-  'Check water quality by ZIP code. Free water quality report by ZIP code with PFAS, lead, and EPA data plus NSF filter picks. No signup.';
+  "Free water quality report by ZIP code. See your utility's EPA records for lead, PFAS, and violations. No signup. From a 30-year water treatment expert.";
 
 export const SITE_FOOTER_TAGLINE =
   'WaterCheckup — Free tap water reports by ZIP. Built by a real water expert, not a tech company.';
@@ -109,7 +109,15 @@ export const AUTHOR_FORMER_WQA_CREDENTIAL =
 
 export const CITY_EXPERT_TRUST_BADGE = AUTHOR_REVIEW_BYLINE;
 
+export const AUTHOR_PAGE_PATH = '/about/joe-letorney';
+export const AUTHOR_PAGE_URL = `https://watercheckup.com${AUTHOR_PAGE_PATH}`;
+export const AUTHOR_TIKTOK_URL = 'https://www.tiktok.com/@joethewaterpro';
+/** Tagged homepage URL for the TikTok profile bio so visits are not counted as Direct. */
+export const TIKTOK_BIO_UTM_URL =
+  'https://watercheckup.com/?utm_source=tiktok&utm_medium=social&utm_campaign=bio';
+
 export const BLOG_AUTHOR_BYLINE = {
   name: 'Joe Letorney',
   credentials: `30-year water treatment expert · ${AUTHOR_FORMER_WQA_CREDENTIAL}`,
+  href: AUTHOR_PAGE_PATH,
 } as const;

@@ -11,6 +11,7 @@ export function WaterCanvas() {
   useEffect(() => {
     // The CSS ocean gradient supplies the background on small screens and for reduced motion.
     // Avoid allocating and drawing a full-screen bitmap during mobile hydration.
+    if ((window.location.pathname || '').startsWith('/embed/')) return;
     if (window.matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)').matches) return;
     const canvas = canvasRef.current;
     if (!canvas) return;

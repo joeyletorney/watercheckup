@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { PriorityDiscoveryLinks } from '@/components/PriorityDiscoveryLinks';
 
 export const metadata = {
   title: 'Water Quality Reports by City',
@@ -230,7 +231,7 @@ export default function WaterDirectoryPage() {
             href="/water/gaithersburg"
             className="font-semibold text-blue-700 hover:text-blue-900 underline-offset-2 hover:underline"
           >
-            Gaithersburg water quality →
+            Gaithersburg well vs city water testing →
           </Link>
           <Link
             prefetch
@@ -262,6 +263,10 @@ export default function WaterDirectoryPage() {
         </div>
       </div>
 
+      <div className="mb-12">
+        <PriorityDiscoveryLinks title="Guides, states, and latest reports" compact />
+      </div>
+
       {/* City grid by region */}
       {Object.entries(cities).map(([region, regionCities]) => (
         <section key={region} className="mb-12">
@@ -290,7 +295,11 @@ export default function WaterDirectoryPage() {
         </h2>
         <p className="text-gray-600 mb-5">
           Answer 3 quick questions and get a personalized recommendation based
-          on your water report.
+          on your water report. Or open a{' '}
+          <Link prefetch href="/best-water-filter" className="font-semibold text-blue-700 hover:underline">
+            city filter guide
+          </Link>{' '}
+          matched to that city&apos;s measured contaminants.
         </p>
         <Link
           prefetch

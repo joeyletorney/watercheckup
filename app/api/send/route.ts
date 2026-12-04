@@ -1,10 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { AMAZON_ASSOCIATE_TAG } from '@/lib/amazon-affiliate';
 import { syncContactToBrevoAsync } from '@/lib/brevo-sync';
 import { getOrCreateWatercheckupAudienceId, resendRequest } from '../newsletter/resend-audience';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
+import { tapScoreUrl } from '@/lib/simplelab-links';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Content-Type': 'application/json' };
-const TAG = process.env.AMAZON_AFFILIATE_TAG || 'watercheckup-20';
+const TAG = AMAZON_ASSOCIATE_TAG;
 
 async function addContact(apiKey: string, email: string, city: string, pwsid: string, alertOptIn: boolean) {
   try {
@@ -69,9 +72,9 @@ export async function POST(req: NextRequest) {
       : totalViolations > 0 ? `✅ ${totalViolations} resolved — no open issues` : `✅ No violations on record`;
 
     const products = [
-      { name: 'iSpring RCC7AK', price: '$190', cert: 'NSF/ANSI 58', removes: 'Lead >98.9%, PFAS >96%, Fluoride >97%', asin: 'B005LJ8EXU' },
-      { name: 'APEC ROES-50',   price: '$145', cert: 'WQA Gold Seal', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM' },
-      { name: 'Waterdrop G3P600', price: '$399', cert: 'NSF 42+53+58+372', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', asin: 'B07P1XFYJP' },
+      { name: 'iSpring RCC7AK', price: 'Check current price', cert: 'NSF/ANSI 58', removes: 'Lead >98.9%, PFAS >96%, Fluoride >97%', asin: 'B005LJ8EXU', cta: 'Check current price →' },
+      { name: 'APEC ROES-50',   price: 'Check current price', cert: 'NSF/ANSI 372 & 58', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM', cta: 'Check current price →' },
+      { name: 'Waterdrop G3P600', price: 'Check current price', cert: 'NSF/ANSI 42, 58, 372 per the manufacturer', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
     ];
 
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -105,10 +108,15 @@ export async function POST(req: NextRequest) {
       </td>
       <td align="right" style="white-space:nowrap;vertical-align:middle;">
         <div style="font-size:20px;font-weight:900;color:#22d3ee;margin-bottom:6px;">${p.price}</div>
-        <a href="https://www.amazon.com/dp/${p.asin}?tag=${TAG}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:5px;color:#000;font-size:10px;font-weight:800;text-decoration:none;">Buy on Amazon →</a>
+        <a href="${'href' in p && p.href ? p.href : `https://www.amazon.com/dp/${p.asin}?tag=${TAG}`}" style="display:inline-block;padding:8px 14px;background:#f59e0b;border-radius:5px;color:#000;font-size:10px;font-weight:800;text-decoration:none;">${'cta' in p && p.cta ? p.cta : 'Check current price →'}</a>
       </td>
     </tr></table>
   </div>`).join('')}
+  <div style="background:#12081f;border:1px solid #7c3aed44;border-radius:8px;padding:14px 16px;margin:16px 0;">
+    <div style="font-size:11px;letter-spacing:2px;color:#a78bfa;font-weight:800;margin-bottom:8px;">CERTIFIED LAB TEST</div>
+    <div style="font-size:13px;color:#cbd5e1;line-height:1.6;margin-bottom:10px;">A mail-in Tap Score panel measures what's at your faucet — PFAS, lead, nitrates, bacteria, and 100+ contaminants — instead of guessing from the city average.</div>
+    <a href="${tapScoreUrl('https://mytapscore.com/collections/city-water-tests')}" style="display:inline-block;padding:8px 14px;background:#7c3aed;border-radius:5px;color:#fff;font-size:10px;font-weight:800;text-decoration:none;">Tap Score city water test →</a>
+  </div>
   ${alertOptIn ? `
   <div style="background:#07111a;border:1px solid #0891b244;border-radius:8px;padding:14px 16px;margin:16px 0;font-size:11px;color:#64748b;line-height:1.7;">
     🔔 <strong style="color:#22d3ee;">Local alerts unavailable</strong>.<br>

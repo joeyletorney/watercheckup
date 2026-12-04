@@ -1,4 +1,5 @@
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { ConversionNextStep } from '@/components/ConversionNextStep';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
@@ -8,12 +9,19 @@ import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
 import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { CityFAQ } from '@/components/CityFAQ';
+import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
+import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { houstonFAQs } from '@/lib/faq-houston';
 import { CITIES } from '../[city]/cities-data';
 import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { FilterPickCertLine } from '@/components/FilterPickMeta';
+import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
+import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -24,11 +32,11 @@ export function generateMetadata(): Metadata {
 
 const FILTER_PICKS = [
   {
-    name: 'Waterdrop G3P600 Reverse Osmosis',
-    badge: 'BEST FOR HOUSTON WATER',
-    price: '~$399',
-    why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF 42/53/58 certified. The right choice for Houston's high PFAS and arsenic levels.",
-    dp: 'B07P1XFYJP',
+    name: 'Clearly Filtered Pitcher',
+    badge: 'BEST BUDGET PICK',
+    price: 'Check current price',
+    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS and arsenic figures are published lab tests, not NSF listings. Good no-install option for renters.',
+    dp: 'B0DFC22BHT',
     best: true,
   },
   {
@@ -36,28 +44,25 @@ const FILTER_PICKS = [
     badge: "DIRECT-CONNECT CARBON",
     price: "Check current price",
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    dp: "B08NDYVZV5",
+    directLink: FRIZZLIFE_SK99_URL,
     best: false,
   },
   {
-    name: 'Clearly Filtered Pitcher',
-    badge: 'BEST NO-INSTALL',
-    price: '~$90',
-    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS and arsenic figures are published lab tests, not NSF listings. Good no-install option for renters.',
-    dp: 'B0DFC22BHT',
+    name: 'Waterdrop G3P600 Reverse Osmosis',
+    badge: 'STRONGEST REMOVAL',
+    price: 'Check current price',
+    why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF/ANSI 42, 58, 372 per the manufacturer. The right choice for Houston's high PFAS and arsenic levels.",
+    directLink: WATERDROP_G3P600_URL,
     best: false,
   },
 ] as const;
 
-const houstonBreadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://watercheckup.com' },
-    { '@type': 'ListItem', position: 2, name: 'Water Quality by City', item: 'https://watercheckup.com/water' },
-    { '@type': 'ListItem', position: 3, name: 'Houston Water Quality', item: 'https://watercheckup.com/water/houston' },
-  ],
-};
+const houstonBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Water Quality by City', path: '/water' },
+  { name: 'Texas', path: '/water/state/texas' },
+  { name: 'Houston Water Quality', path: '/water/houston' },
+]);
 
 export default function HoustonWaterPage() {
   return (
@@ -81,6 +86,14 @@ export default function HoustonWaterPage() {
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
           Is Houston Tap Water Safe?
         </h1>
+        <CityDirectAnswer
+          cityName={CITIES.houston.name}
+          system={CITIES.houston.system}
+          pwsid={resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip)}
+          zip={CITIES.houston.zip}
+          pfas={getCityPfasData(resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip))}
+          waterProfile={CITIES.houston.waterProfile}
+        />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>
           Houston Water · Trinity River / Lake Houston source · 2024–2026 data
@@ -136,7 +149,7 @@ export default function HoustonWaterPage() {
 
         <PriorityCityEditorial slug="houston" />
 
-        <CityFilterGuideLinks />
+        <CityFilterGuideLinks slug="houston" name="Houston" />
 
         <PriorityCityLiveDataBlock slug="houston" />
 
@@ -167,7 +180,7 @@ export default function HoustonWaterPage() {
           </div>
           {FILTER_PICKS.map((f, i) => (
             <div
-              key={f.dp}
+              key={f.name}
               style={{
                 display: 'flex',
                 gap: 14,
@@ -201,8 +214,9 @@ export default function HoustonWaterPage() {
                 </div>
                 <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{f.price}</div>
                 <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{f.why}</div>
-                <AffiliateLink className="wc-product-purchase" product={f.name} destination={(f as any).directLink ? 'direct' : 'amazon'} page="water/houston" city="houston"
-                  href={(f as any).directLink || `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
+                <FilterPickCertLine certClaims={certClaimsForProductName(f.name, { hasPfas: true })} />
+                <AffiliateLink className="wc-product-purchase" product={f.name} destination={'directLink' in f ? 'direct' : 'amazon'} page="water/houston" city="houston"
+                  href={'directLink' in f ? f.directLink : `https://www.amazon.com/dp/${f.dp}?tag=${AMAZON_TAG}`}
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   style={{
@@ -217,12 +231,14 @@ export default function HoustonWaterPage() {
                     textDecoration: 'none',
                   }}
                 >
-                  {(f as any).directLink ? 'Buy Direct →' : 'Check price on Amazon →'}
+                  {merchantViewLabelForProduct(f.name, 'directLink' in f ? f.directLink : undefined, 'directLink' in f ? 'direct' : 'amazon')}
                 </AffiliateLink>
               </div>
             </div>
           ))}
         </div>
+
+        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-mid" picks="pfas" />
 
         <CityFAQ slug="houston" faqs={houstonFAQs} />
 
@@ -263,25 +279,7 @@ export default function HoustonWaterPage() {
           </a>
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: 32 }}>
-          <Link
-            prefetch
-            href="/"
-            style={{
-              display: 'inline-block',
-              padding: '14px 32px',
-              background: 'linear-gradient(135deg,#0891b2,#06b6d4)',
-              borderRadius: 10,
-              color: '#fff',
-              fontSize: 16,
-              fontWeight: 700,
-              textDecoration: 'none',
-            }}
-          >
-            Check Your ZIP Code →
-          </Link>
-          <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 12 }}>Free · No account · Any US ZIP code</p>
-        </div>
+        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-end" picks="pfas" />
 
         <FounderCityAttribution />
 

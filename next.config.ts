@@ -14,6 +14,26 @@ const STATE_SLUGS = [
   'west-virginia', 'wisconsin', 'wyoming', 'washington-dc', 'dc',
 ];
 
+/** States with no `/water/<city>` reports — state hubs 404 (`StatePage` notFound). */
+const STATE_ABBRS_WITHOUT_CITY_PAGES = ['de', 'mt', 'vt', 'wy'];
+
+/** `/water/ca` → `/water/state/california` (no 2-letter city slug clashes). */
+const STATE_ABBR_TO_SLUG: Record<string, string> = {
+  al: 'alabama', ak: 'alaska', az: 'arizona', ar: 'arkansas', ca: 'california',
+  co: 'colorado', ct: 'connecticut', de: 'delaware', fl: 'florida', ga: 'georgia',
+  hi: 'hawaii', id: 'idaho', il: 'illinois', in: 'indiana', ia: 'iowa',
+  ks: 'kansas', ky: 'kentucky', la: 'louisiana', me: 'maine', md: 'maryland',
+  ma: 'massachusetts', mi: 'michigan', mn: 'minnesota', ms: 'mississippi',
+  mo: 'missouri', mt: 'montana', ne: 'nebraska', nv: 'nevada', nh: 'new-hampshire',
+  nj: 'new-jersey', nm: 'new-mexico', ny: 'new-york', nc: 'north-carolina',
+  nd: 'north-dakota', oh: 'ohio', ok: 'oklahoma', or: 'oregon', pa: 'pennsylvania',
+  ri: 'rhode-island', sc: 'south-carolina', sd: 'south-dakota', tn: 'tennessee',
+  tx: 'texas', ut: 'utah', vt: 'vermont', va: 'virginia', wa: 'washington',
+  wv: 'west-virginia', wi: 'wisconsin', wy: 'wyoming', dc: 'washington-dc',
+};
+
+const EMPTY_STATE_SLUGS = STATE_ABBRS_WITHOUT_CITY_PAGES.map((abbr) => STATE_ABBR_TO_SLUG[abbr]);
+
 const nextConfig: NextConfig = {
   reactStrictMode: false,
   reactCompiler: true,
@@ -39,7 +59,6 @@ const nextConfig: NextConfig = {
       'www.aquasana.com',
       'www.epicwaterfilters.com',
       'www.pur.com',
-      'shop.culligan.com',
       'www.ispringwatersystems.com',
       'www.expresswater.com',
       'www.hquatech.com',
@@ -55,7 +74,7 @@ const nextConfig: NextConfig = {
   /** Default 60s — many ZIP/city pages exceed that on 2-core Vercel builders and get SIGTERM. */
   // staticPageGenerationTimeout: 180,
   async rewrites() {
-    return STATE_SLUGS.filter((slug) => slug !== 'new-york').map((slug) => ({
+    return STATE_SLUGS.filter((slug) => slug !== 'new-york' && !EMPTY_STATE_SLUGS.includes(slug)).map((slug) => ({
       source: `/water/${slug}`,
       destination: `/water/state/${slug}`,
     }));
@@ -79,6 +98,21 @@ const nextConfig: NextConfig = {
         destination: '/blog/waterdrop-g3p600-vs-aquasana-smartflow',
         permanent: true,
       },
+      {
+        source: '/report/2026',
+        destination: '/state-of-tap-water-2026',
+        permanent: true,
+      },
+      ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
+        source: `/water/${abbr}`,
+        // DE/MT/VT/WY have no city reports, so `/water/state/<slug>` 404s.
+        destination: STATE_ABBRS_WITHOUT_CITY_PAGES.includes(abbr) ? '/water' : `/water/state/${slug}`,
+        permanent: true,
+      })),
+      ...EMPTY_STATE_SLUGS.flatMap((slug) => [
+        { source: `/water/${slug}`, destination: '/water', permanent: true },
+        { source: `/water/state/${slug}`, destination: '/water', permanent: true },
+      ]),
     ];
   },
 };

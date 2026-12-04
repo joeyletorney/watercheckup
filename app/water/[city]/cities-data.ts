@@ -1682,7 +1682,7 @@ export const CITIES: Record<string, {
   'miami': {
     name: 'Miami', state: 'FL', zip: '33101', population: '2.8M',
     system: 'Miami-Dade Water and Sewer Authority (MDWASA)', pwsid: 'FL4130871',
-    issues: ['PFAS violations across 4 compounds', 'PFOS at 33 ppt — 8x EPA limit', 'Biscayne Aquifer contamination', 'Lead risk in pre-1986 buildings'],
+    issues: ['4 PFAS monitoring results above the limit', 'PFOS at 33 ppt — 8x EPA limit', 'Biscayne Aquifer contamination', 'Lead risk in pre-1986 buildings'],
     facts: [
       'Miami-Dade water has PFOS at 33 ppt — over 8x the EPA\'s 4 ppt legal limit — detected in EPA UCMR5 monitoring.',
       'Four PFAS compounds exceeded EPA MCLs: PFOS (33 ppt), PFOA (14 ppt), PFHxS (9.4 ppt), and PFNA (6.5 ppt).',
@@ -1696,7 +1696,7 @@ export const CITIES: Record<string, {
   'fort-worth': {
     name: 'Fort Worth', state: 'TX', zip: '76102', population: '936K',
     system: 'City of Fort Worth Water Department', pwsid: 'TX2200012',
-    issues: ['PFAS above EPA limits', 'PFHxS and PFOS violations', 'Trinity River source water', 'Lead risk in older neighborhoods'],
+    issues: ['PFAS above EPA limits', 'PFHxS and PFOS above comparison limits', 'Trinity River source water', 'Lead risk in older neighborhoods'],
     facts: [
       'Fort Worth water tested at 102 ppt total PFAS in EPA UCMR5 monitoring, with PFHxS (4.5 ppt) and PFOS (4.8 ppt) above EPA MCLs.',
       'Fort Worth draws water from the Trinity River and Eagle Mountain Lake — surface water sources susceptible to PFAS from upstream industrial and military sources.',
@@ -1709,7 +1709,7 @@ export const CITIES: Record<string, {
   'columbus': {
     name: 'Columbus', state: 'OH', zip: '43201', population: '905K',
     system: 'Columbus Division of Water', pwsid: 'OH2504412',
-    issues: ['Regulated PFAS above EPA limits', 'PFOA and PFOS violations in UCMR5', 'Scioto River industrial contamination', 'Lead risk in aging infrastructure'],
+    issues: ['Regulated PFAS above EPA limits', 'PFOA and PFOS above comparison limits in UCMR5', 'Scioto River industrial contamination', 'Lead risk in aging infrastructure'],
     facts: [
       'Columbus Public Water System (PWSID OH2504412) had regulated PFAS above EPA MCLs in UCMR5 monitoring, with a peak reading of 18.2 ppt.',
       'PFOA and PFOS exceeded federal limits in the dataset tied to this public water system. The Scioto River, Columbus\'s main source, has documented PFAS from upstream industrial discharges.',
@@ -1722,7 +1722,7 @@ export const CITIES: Record<string, {
   'dallas': {
     name: 'Dallas', state: 'TX', zip: '75201', population: '1.3M',
     system: 'Dallas Water Utilities', pwsid: 'TX0570004',
-    issues: ['PFAS above EPA MCL', 'PFOA, PFOS, PFHxS violations', 'Trinity River industrial contamination', 'TTHMs from surface water treatment'],
+    issues: ['PFAS above EPA MCL', 'PFOA, PFOS, PFHxS above comparison limits', 'Trinity River industrial contamination', 'TTHMs from surface water treatment'],
     facts: [
       'Dallas water tested at 18.2 ppt PFAS in EPA UCMR5 monitoring, with PFOA (6.3 ppt), PFOS (5.1 ppt), and PFHxS (3.8 ppt) all above or near EPA MCLs.',
       'Dallas draws from the Trinity River and East Fork — surface water sources with documented industrial PFAS contamination upstream.',
@@ -1735,12 +1735,12 @@ export const CITIES: Record<string, {
   'sacramento': {
     name: 'Sacramento', state: 'CA', zip: '95814', population: '524K',
     system: 'City of Sacramento Main', pwsid: 'CA3410020',
-    issues: ['PFAS 41 ppt — 3 MCL violations', 'Lead at 70 ppb — above EPA action level', 'American River PFAS contamination', 'Arsenic from groundwater blending'],
+    issues: ['PFAS 41 ppt — 3 monitoring results above the limit', '2025 CCR lead 90th percentile ND (no lead service lines)', 'American River PFAS contamination', 'Arsenic from groundwater blending'],
     facts: [
-      'Sacramento water has LEAD at 70 ppb — nearly 5 times the EPA action level of 15 ppb. This is one of the highest lead readings of any major California city.',
-      'PFAS was also detected at 41.4 ppt with 3 MCL violations: PFOS (41.4 ppt), PFOA (17.3 ppt), and PFHxS (19.1 ppt) — all well above EPA limits.',
+      'The City of Sacramento 2025 Consumer Confidence Report lists lead 90th percentile as ND (56 samples, 0 above the 15 ppb action level) and says the system has no lead service lines.',
+      'UCMR5 monitoring listed PFOS (41.4 ppt), PFOA (17.3 ppt), and PFHxS (19.1 ppt) above April 2024 comparison limits — historical peaks, not official MCL violations.',
       'Sacramento blends American River surface water with groundwater. Both sources have documented PFAS contamination from upstream military and industrial sites.',
-      'If you drink Sacramento tap water, filtering is strongly recommended. Lead AND PFAS both require NSF 58 certified reverse osmosis for reliable removal.',
+      'If you drink Sacramento tap water, filtering is strongly recommended for PFAS. NSF 58 reverse osmosis is the residential option with published claims for those compounds; household plumbing can still add lead at the tap.',
     ],
     urgency: 'high',
     waterProfile: { hardness: 85, tds: 175, pH: 7.6, treatment: 'chloramine', fluoride: 0.7, nitrate: 2.2, source: 'Sacramento Regional Water Authority CCR 2024' },
@@ -1748,11 +1748,11 @@ export const CITIES: Record<string, {
   'pensacola': {
     name: 'Pensacola', state: 'FL', zip: '32501', population: '55K',
     system: 'Emerald Coast Utilities Authority (ECUA)', pwsid: 'FL1170525',
-    issues: ['PFAS at 220 ppt — 4 MCL violations', 'Eglin Air Force Base PFAS legacy', 'PFHxS at 55 ppt — 5x EPA limit', 'Lead above action level'],
+    issues: ['PFAS at 220 ppt — 4 monitoring results above the limit', 'Eglin Air Force Base PFAS legacy', 'PFHxS at 55 ppt — 5x EPA limit', 'Lead 90th percentile below the action level in EPA PB90'],
     facts: [
-      'Pensacola water has PFHxS at 55 ppt — over 5 times the EPA limit of 10 ppt — linked to decades of AFFF firefighting foam use at Eglin Air Force Base.',
-      'Four PFAS compounds exceeded EPA MCLs: PFHxS (55.3 ppt), PFOS (35.7 ppt), PFOA (25.8 ppt), and PFNA (16.2 ppt). Total PFAS: 220 ppt.',
-      'Lead was detected at 20 ppb at the 90th percentile — above the EPA action level of 15 ppb. Military-adjacent communities face dual contamination risk.',
+      'Pensacola water has PFHxS at 55 ppt — over 5 times the EPA 10 ppt comparison limit — linked to decades of AFFF firefighting foam use at Eglin Air Force Base.',
+      'Four PFAS compounds were above April 2024 comparison limits in UCMR5 monitoring: PFHxS (55.3 ppt), PFOS (35.7 ppt), PFOA (25.8 ppt), and PFNA (16.2 ppt). 6:2 FTS peaked at 220 ppt (no individual EPA MCL).',
+      'EPA Envirofacts latest PB90 for ECUA is 0.6 ppb — below the 15 ppb action level. Household plumbing can still differ from the system 90th percentile.',
       'ECUA serves Escambia County. The Pensacola area is one of the most PFAS-contaminated communities in the US due to military base proximity.',
     ],
     urgency: 'high',
@@ -1761,7 +1761,7 @@ export const CITIES: Record<string, {
   fresno: {
     name: 'Fresno', state: 'CA', zip: '93701', population: '546K',
     system: 'City of Fresno', pwsid: 'CA1010007',
-    issues: ['PFAS at 47 ppt — 3 MCL violations', 'PFOS and PFOA above EPA limits', 'San Joaquin Valley agricultural runoff', '1,2,3-TCP in groundwater'],
+    issues: ['PFAS at 47 ppt — 3 monitoring results above the limit', 'PFOS and PFOA above EPA limits', 'San Joaquin Valley agricultural runoff', '1,2,3-TCP in groundwater'],
     facts: [
       'Fresno water tested at 47 ppt total PFAS in EPA UCMR5 monitoring — with PFOS (30 ppt), PFOA (16 ppt), and PFHxS (30 ppt) above EPA MCLs.',
       'The City of Fresno draws primarily from surface water in the San Joaquin Valley — one of the most agriculturally intensive regions in the US.',
@@ -1774,7 +1774,7 @@ export const CITIES: Record<string, {
   austin: {
     name: 'Austin', state: 'TX', zip: '78701', population: '1.1M',
     system: 'Austin Water Utility', pwsid: 'TX2270001',
-    issues: ['PFAS detected above EPA limits', 'PFOS violation in UCMR5', 'Disinfection byproducts', 'Lake Austin algal bloom risk'],
+    issues: ['PFAS detected above EPA limits', 'PFOS above the comparison limit in UCMR5', 'Disinfection byproducts', 'Lake Austin algal bloom risk'],
     facts: [
       'Austin water tested at 8.4 ppt total PFAS in EPA UCMR5 monitoring, with PFOS (4.8 ppt) above the EPA\'s 4 ppt legal limit.',
       'Austin draws from the Colorado River, Lake Austin, and Lake Travis — surface sources vulnerable to drought, runoff, and algal blooms.',

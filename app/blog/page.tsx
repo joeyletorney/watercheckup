@@ -28,6 +28,15 @@ const POST_BY_SLUG: Record<
   string,
   { title: string; excerpt: string; date: string; readTime: string; badge: string; badgeColor: string }
 > = {
+  'drinking-water-alerts-november-2026': {
+    title: 'Drinking Water Alerts This Week (Nov 2026): Spartanburg, Watertown, Marshfield & What to Do',
+    excerpt:
+      'A calm weekly roundup of current drinking-water notices: Spartanburg’s boil advisory, Watertown lead, Marshfield PFAS, and what actually helps at the tap.',
+    date: 'November 21, 2026',
+    readTime: '11 min read',
+    badge: 'Safety',
+    badgeColor: '#ef4444',
+  },
   'top-10-most-pfas-contaminated-cities': {
     title: 'Top 10 Most PFAS-Contaminated Cities in America (2026 EPA Data)',
     excerpt:
@@ -38,16 +47,16 @@ const POST_BY_SLUG: Record<
     badgeColor: '#ef4444',
   },
   'san-antonio-water-quality': {
-    title: 'San Antonio Water Quality Report 2026 — Is SAWS Water Safe?',
-    excerpt: 'San Antonio tap water meets EPA standards but contains PFAS, radium, and some of the hardest water in the US. Here\'s what the 2024 SAWS data actually shows.',
+    title: 'San Antonio Water Quality: SAWS Hardness & PFAS',
+    excerpt: 'San Antonio water quality from SAWS and EPA data: hardness, radium, and PFAS monitoring. Not a tap test — see the city report and PFAS guide.',
     date: 'May 27, 2026',
     readTime: '9 min read',
     badge: 'San Antonio',
     badgeColor: '#0891b2',
   },
   'pfas-in-san-antonio-water': {
-    title: 'PFAS in San Antonio Water: 2026 EPA Data & What To Do',
-    excerpt: 'PFAS "forever chemicals" have been detected in San Antonio tap water. Here\'s exactly what was found, what the levels mean, and which filters actually remove PFAS from SAWS water.',
+    title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
+    excerpt: 'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
     date: 'May 27, 2026',
     readTime: '8 min read',
     badge: 'PFAS',
@@ -241,8 +250,8 @@ const POST_BY_SLUG: Record<
     badgeColor: '#0891b2',
   },
   'what-water-filter-removes-pfas': {
-    title: 'What Water Filter Removes PFAS? Best 3 Picks (2026)',
-    excerpt: 'PFAS are in more tap water than most people realize. See which filter types are proven to remove them — and which ones don\'t cut it.',
+    title: 'Does Reverse Osmosis Remove PFAS? What Filter Actually Works',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (NSF/ANSI 53 or 58) reduce PFAS. Check the listing.',
     date: 'April 22, 2026',
     readTime: '9 min read',
     badge: 'PFAS',
@@ -257,8 +266,8 @@ const POST_BY_SLUG: Record<
     badgeColor: '#a855f7',
   },
   'waterdrop-g3p600-vs-aquasana-smartflow': {
-    title: 'Waterdrop vs Aquasana (2026): Which Filter Is Better?',
-    excerpt: 'Waterdrop vs Aquasana: G3P600 is the current under-sink RO buy (~$399). SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
+    title: 'Aquasana vs Waterdrop: 2026 Comparison & Verdict',
+    excerpt: 'Aquasana vs Waterdrop: G3P600 is the current under-sink RO buy. SmartFlow listings were unavailable. Compare flow, NSF claims, and who each filter fits.',
     date: 'June 1, 2026',
     readTime: '8 min read',
     badge: 'Comparison',
@@ -266,7 +275,7 @@ const POST_BY_SLUG: Record<
   },
   'waterdrop-k19s-vs-aquatru-classic': {
     title: 'Waterdrop K19-S vs AquaTru Classic: Which Countertop RO Should You Buy?',
-    excerpt: 'K19-S is discontinued. AquaTru Classic (~$380) is the current plug-in countertop RO — certifications, tank size, and long-term filter costs compared.',
+    excerpt: 'K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO — certifications, tank size, and long-term filter costs compared.',
     date: 'June 1, 2026',
     readTime: '7 min read',
     badge: 'Comparison',
@@ -298,7 +307,7 @@ const POST_BY_SLUG: Record<
   },
   'best-under-sink-water-filter': {
     title: 'Best Under-Sink Water Filters 2026: What Actually Works',
-    excerpt: 'From $126 carbon filters to $399 RO systems — here\'s which under-sink filter you actually need based on what\'s in your water and which certifications matter.',
+    excerpt: 'From budget carbon filters to reverse osmosis — here\'s which under-sink filter you actually need based on what\'s in your water and which certifications matter.',
     date: 'June 1, 2026',
     readTime: '10 min read',
     badge: 'Filters',
@@ -314,8 +323,8 @@ const POST_BY_SLUG: Record<
     badgeColor: '#a78bfa',
   },
   'best-water-filter-pitcher-2025': {
-    title: 'Best Water Filter Pitchers 2026 (Incl. Anker Review)',
-    excerpt: 'Best water filter pitchers of 2026, including an Anker review. Compare documented lead and PFAS claims — not just taste.',
+    title: 'Best Water Filter Pitchers 2026: Lead & PFAS Claims Compared',
+    excerpt: 'Best water filter pitchers of 2026 — lead and PFAS claims compared. Compare documented claims — not just taste.',
     date: 'April 20, 2026',
     readTime: '9 min read',
     badge: 'Filters',
@@ -387,8 +396,8 @@ const POST_BY_SLUG: Record<
     badgeColor: '#8b5cf6',
   },
   'best-ro-system-for-pfas-removal': {
-    title: 'Best Reverse Osmosis Systems for PFAS Removal in 2026',
-    excerpt: 'Not all RO systems are equal for PFAS. Here are the certified options that actually work, at every budget.',
+    title: 'Does Reverse Osmosis Remove PFAS? Certified RO Systems (2026)',
+    excerpt: 'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (NSF/ANSI 53 or 58) reduce PFAS. Check the listing.',
     date: 'April 19, 2026',
     readTime: '9 min read',
     badge: 'Filters',
@@ -417,6 +426,7 @@ const POST_BY_SLUG: Record<
  * then filters & testing, contaminants & health, wells, then broader home / purity guides.
  */
 const BLOG_INDEX_ORDER = [
+  'drinking-water-alerts-november-2026',
   'top-10-most-pfas-contaminated-cities',
   'san-antonio-water-quality',
   'pfas-in-san-antonio-water',
@@ -486,7 +496,7 @@ const CATEGORIES: { label: string; icon: string; slugs: string[] }[] = [
   {
     label: 'Safety & Health',
     icon: '🏥',
-    slugs: ['is-new-york-city-tap-water-safe-2026', 'tap-water-safety-during-pregnancy', 'is-tap-water-safe-to-drink', 'boil-water-advisory-what-to-do-and-how-long', 'fluoride-in-tap-water-safe-or-not', 'microplastics-in-drinking-water-what-we-know'],
+    slugs: ['drinking-water-alerts-november-2026', 'is-new-york-city-tap-water-safe-2026', 'tap-water-safety-during-pregnancy', 'is-tap-water-safe-to-drink', 'boil-water-advisory-what-to-do-and-how-long', 'fluoride-in-tap-water-safe-or-not', 'microplastics-in-drinking-water-what-we-know'],
   },
   {
     label: 'Filter Guides',
@@ -519,7 +529,7 @@ const CATEGORIES: { label: string; icon: string; slugs: string[] }[] = [
   },
 ];
 
-const FEATURED_SLUGS = ['is-pfas-in-my-tap-water', 'best-water-filter-for-lead-removal', 'tap-water-safety-during-pregnancy'];
+const FEATURED_SLUGS = ['drinking-water-alerts-november-2026', 'is-pfas-in-my-tap-water', 'best-water-filter-for-lead-removal', 'tap-water-safety-during-pregnancy'];
 
 export default function BlogIndex() {
   const featuredPosts = FEATURED_SLUGS.map(s => POSTS.find(p => p.slug === s)!).filter(Boolean);

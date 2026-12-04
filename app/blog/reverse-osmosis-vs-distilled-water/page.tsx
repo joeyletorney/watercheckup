@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
-import { BLOG_AUTHOR_BYLINE } from '@/lib/site-stats';
+import { AUTHOR_PAGE_URL, BLOG_AUTHOR_BYLINE } from '@/lib/site-stats';
 import { BlogTopPicks } from '@/components/BlogTopPicks';
 import { getTopPicksSubtitle, resolveBlogTopPicks } from '@/lib/blog-top-picks';
 
@@ -76,7 +76,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
     author: {
       '@type': 'Person',
       name: BLOG_AUTHOR_BYLINE.name,
-      url: 'https://watercheckup.com/about',
+      url: AUTHOR_PAGE_URL,
     },
     publisher: {
       '@type': 'Organization',
@@ -113,7 +113,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           actually performs — and which one makes sense for drinking, cooking, and everyday home use.
         </p>
         <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 32px' }}>
-          By {BLOG_AUTHOR_BYLINE.name} · {BLOG_AUTHOR_BYLINE.credentials} · 10 min read · Updated October 1, 2026
+          By <Link prefetch href={BLOG_AUTHOR_BYLINE.href}>{BLOG_AUTHOR_BYLINE.name}</Link> · {BLOG_AUTHOR_BYLINE.credentials} · 10 min read · Updated October 1, 2026
         </p>
 
         <div
@@ -130,7 +130,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           </div>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>
             <strong style={{ color: '#f1f5f9' }}>For most households, reverse osmosis wins.</strong> It delivers
-            near-distilled purity at the kitchen sink with enough flow for drinking and cooking. Current catalog: Waterdrop G3P600 about $399; AquaTru Classic about $380; CO-Z 4L distiller about $119. The 2024 PFAS MCLs (compliance 2029) are a reason to prefer NSF 58 RO for family drinking water.{' '}
+            near-distilled purity at the kitchen sink with enough flow for drinking and cooking. Current catalog options: Waterdrop G3P600, AquaTru Classic, and the CO-Z 4L distiller. Check current prices. The 2024 PFAS MCLs (compliance 2029) are a reason to prefer NSF 58 RO for family drinking water.{' '}
             <strong style={{ color: '#f1f5f9' }}>Choose distillation</strong> when you specifically need ultra-low-TDS
             water in smaller batches (CPAP, certain appliances, lab-style purity) and accept higher energy use and slower
             output.

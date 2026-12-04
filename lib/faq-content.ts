@@ -1,3 +1,5 @@
+import { SITE_UCMR5_PFAS_SYSTEM_COUNT } from '@/lib/site-stats';
+
 export const FAQ_PAGE_URL = 'https://watercheckup.com/faq';
 
 export type FaqItem = {
@@ -116,7 +118,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
     items: [
       {
         q: 'Where does WaterCheckup\'s data come from?',
-        a: 'WaterCheckup pulls from six authoritative data sources — five from the EPA and one from the Environmental Working Group (EWG). (1) EPA Violation Records — live violation history and system data for 150,000+ community water systems via the EPA Envirofacts API. (2) EPA PFAS Testing Data — federal PFAS monitoring results from 2023–2025 covering 6,151 water systems, the most comprehensive PFAS dataset ever collected. (3) EPA Enforcement History — inspection records, formal actions, and penalty data from the EPA enforcement database. (4) EPA Lead Tap Sampling — actual measured lead levels at the tap from EPA Lead & Copper Rule testing. (5) EPA Lead Pipe Inventory — federal lead service line inventory data, which all US public water systems were required to publish as of October 2024. (6) EWG Health Guidelines — the Environmental Working Group\'s independent health benchmarks, which are stricter than EPA legal limits and used to flag contaminants that are legal but still a concern. Your ZIP code is matched to your specific water system and all available data is combined into a single free report.',
+        a: `WaterCheckup pulls from six authoritative data sources — five from the EPA and one from the Environmental Working Group (EWG). (1) EPA Violation Records — live violation history and system data for 150,000+ community water systems via the EPA Envirofacts API. (2) EPA PFAS Testing Data — federal PFAS monitoring results from 2023–2025 covering ${SITE_UCMR5_PFAS_SYSTEM_COUNT} water systems, the most comprehensive PFAS dataset ever collected. (3) EPA Enforcement History — inspection records, formal actions, and penalty data from the EPA enforcement database. (4) EPA Lead Tap Sampling — actual measured lead levels at the tap from EPA Lead & Copper Rule testing. (5) EPA Lead Pipe Inventory — federal lead service line inventory data, which all US public water systems were required to publish as of October 2024. (6) EWG Health Guidelines — the Environmental Working Group\'s independent health benchmarks, which are stricter than EPA legal limits and used to flag contaminants that are legal but still a concern. Your ZIP code is matched to your specific water system and all available data is combined into a single free report.`,
       },
       {
         q: 'How is the Water Safety Score calculated?',
@@ -134,6 +136,24 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         q: 'Is WaterCheckup affiliated with the EPA or my public water system?',
         a: 'No. WaterCheckup is an independent consumer tool. We aggregate publicly available EPA and other third-party datasets to make them easier to read; we do not speak for the EPA, your state regulator, or your water provider. Always confirm critical decisions (health, pregnancy, infants, legal compliance) with your public water system, a certified lab, or a licensed professional. Official enforcement and billing questions belong to your water system directly.',
+      },
+      {
+        q: 'How do I compare the best tap water by city?',
+        a: 'Use the rankings table to compare best tap water by city and by state (it defaults to best rank first). The worst-cities list ranks the lowest Water Safety Scores among tracked metros. Both use EPA monitoring and our city profiles — not a test of your kitchen faucet.',
+        links: [
+          { href: '/rankings', label: 'Best tap water by city rankings' },
+          { href: '/worst-cities', label: 'Worst drinking water by city' },
+        ],
+      },
+      {
+        q: 'Where can I get well water testing in Gaithersburg, MD?',
+        a: 'Most in-town Gaithersburg addresses are on WSSC city water, not a private well. If you are on a well, use a Maryland Department of the Environment certified drinking-water lab and test bacteria and nitrate at least yearly. Montgomery County DPS (240-777-0311) handles well permits; it does not replace homeowner testing. The Gaithersburg city page walks through well vs municipal testing.',
+        links: [{ href: '/water/gaithersburg', label: 'Gaithersburg well vs city water testing' }],
+      },
+      {
+        q: 'Why is Parkersburg, WV in PFAS discussions?',
+        a: 'Parkersburg Utility Board (PWSID WV3305407) is in the Ohio River PFOA corridor associated with DuPont’s Washington Works plant. Nearby Lubeck PSD is a separate supplier — do not mix their results. The city report is a historical EPA snapshot, not a current tap test.',
+        links: [{ href: '/water/parkersburg', label: 'Parkersburg tap water report' }],
       },
     ],
   },

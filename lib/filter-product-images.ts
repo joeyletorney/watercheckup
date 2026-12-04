@@ -25,7 +25,7 @@ const IMG_BY_ASIN: Record<string, string> = {
   B076S1W5QY: 'https://www.epicwaterfilters.com/cdn/shop/files/Smartshieldmexicowhitebox.png?v=1767726801',
   B0DFC22BHT:
     'https://cdn.shopify.com/s/files/1/1011/0318/files/NewPitcher_PDP_1_33692813-0a8f-4ee9-9f9c-4de3c5a6e397.png?v=1724107995',
-  B0DWTTYTQN: 'https://shop.culligan.com/cdn/shop/files/UMC_10C_White_Zoom_IAPMO.jpg?v=1769531157',
+  B0DWTTYTQN: '/products/zerowater-10-cup.jpg',
   B09LKTLVNR: 'https://www.pur.com/wp-content/uploads/product_ppt111w_pour_digital.png',
   B07C3P2RZP: 'https://m.media-amazon.com/images/I/71J2Klen7iL._AC_SL1500_.jpg',
   B01JSJFBNE: 'https://m.media-amazon.com/images/I/71J2Klen7iL._AC_SL1500_.jpg',
@@ -58,6 +58,9 @@ const IMG_BY_PRODUCT_KEY: Record<string, string> = {
   'aquatru under-sink ro': IMG_BY_ASIN.B0GGTSFZMY,
   'waterdrop d6': IMG_BY_ASIN.B08746G2XX,
   'frizzlife pd1000-tam4': IMG_BY_ASIN.B083DFW1QS,
+  'frizzlife pd1000-tam4 + mwt3 / imc-1 bundle': IMG_BY_ASIN.B083DFW1QS,
+  'frizzlife jg40-100 spin-down pre-filter':
+    'https://cdn.shopify.com/s/files/1/0159/8429/5990/files/2025-02-08_10.49.31_2x_23f27bd4-03d6-4d06-9132-e0a89206037f.png?v=1741059378',
   'waterdrop k19-s countertop ro': IMG_BY_ASIN.B0BHQRNGZ8,
   'aquatru classic': IMG_BY_ASIN.B0CQS3HQ8F,
   'frizzlife sk99': IMG_BY_ASIN.B08NDYVZV5,
@@ -125,7 +128,6 @@ export const FILTER_PRODUCT_IMAGE_HOSTS = [
   'cdn.shopify.com',
   'www.epicwaterfilters.com',
   'www.pur.com',
-  'shop.culligan.com',
   'images.ctfassets.net',
   'www.ispringwatersystems.com',
   'www.expresswater.com',

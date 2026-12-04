@@ -187,10 +187,10 @@ export function WaterHardnessClient() {
         if (ppm === undefined) {
           setZipError(
             res.ok
-              ? "We found your public water system but no hardness value is attached to this ZIP in our EPA/EWG snapshot yet. Use the manual calculator with a reading from your public water system’s Consumer Confidence Report or a home test."
+              ? "No record found. This ZIP has no hardness value in our city CCR sample. Use the manual calculator with a reading from your public water system’s Consumer Confidence Report or a home test."
               : typeof data.error === "string"
                 ? data.error
-                : "Could not look up that ZIP. Try another code or the manual calculator.",
+                : "No record found. Could not look up that ZIP. Try another code or the manual calculator.",
           );
           if (slug) {
             setZipExtra(
@@ -284,8 +284,9 @@ export function WaterHardnessClient() {
           LOOKUP BY ZIP
         </div>
         <p style={{ fontSize: 14, color: "#cbd5e1", margin: "0 0 14px", lineHeight: 1.6 }}>
-          Uses WaterCheckup&apos;s water API (EPA SDWIS, EWG Atlas hardness where published for your ZIP, and USGS state
-          snapshots). If no hardness row is bundled for your public water system yet, use the manual calculator.
+          Looks up hardness only when this site already has a value for the ZIP (city CCR sample or API hardness row).
+          USGS does not publish a current state-average table we can cite here. If no record is found, use the manual
+          calculator with your utility’s Consumer Confidence Report.
         </p>
         <form onSubmit={submitZip} style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center", marginBottom: 16 }}>
           <label style={{ display: "block", width: "100%", fontSize: 13, fontWeight: 700, color: "#cbd5e1" }}>

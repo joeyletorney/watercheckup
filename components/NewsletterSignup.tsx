@@ -1,24 +1,36 @@
 'use client';
 
 import { useState } from 'react';
+import { trackNewsletterSignup, trackReportEmailSignup } from '@/lib/track-event';
 
 type Props = {
   source: string;
   zip?: string;
+  city?: string;
   title?: string;
   description?: string;
   compact?: boolean;
   /** Use on light article panels (blog) */
   variant?: 'dark' | 'light';
+  /** ZIP report capture: fires report_email_signup in addition to newsletter_signup. */
+  intent?: 'newsletter' | 'report-email';
+  eyebrow?: string;
+  buttonLabel?: string;
+  successLabel?: string;
 };
 
 export function NewsletterSignup({
   source,
   zip,
+  city,
   title = 'Weekly water treatment newsletter',
   description = 'Practical water treatment guidance and filter maintenance tips — one general email per week.',
   compact = false,
   variant = 'dark',
+  intent = 'newsletter',
+  eyebrow = 'STAY INFORMED',
+  buttonLabel = 'Subscribe free',
+  successLabel = "You're subscribed — watch for weekly updates.",
 }: Props) {
   const light = variant === 'light';
   const [email, setEmail] = useState('');
@@ -37,6 +49,7 @@ export function NewsletterSignup({
         body: JSON.stringify({
           email: email.trim(),
           zip: zip?.trim() || undefined,
+          city: city?.trim() || undefined,
           weekly: true,
           source,
         }),
@@ -44,7 +57,8 @@ export function NewsletterSignup({
       const data = await res.json();
       if (res.ok && data.success) {
         setSent(true);
-        window.gtag?.('event', 'newsletter_signup', { source, method: 'newsletter_form' });
+        if (intent === 'report-email') trackReportEmailSignup(source);
+        else trackNewsletterSignup(source);
       }
       else setErr(data.error || 'Could not subscribe. Try again.');
     } catch {
@@ -76,7 +90,7 @@ export function NewsletterSignup({
           marginBottom: 8,
         }}
       >
-        STAY INFORMED
+        {eyebrow}
       </div>
       <div
         className={light ? 'wc-newsletter-light__title' : undefined}
@@ -101,7 +115,7 @@ export function NewsletterSignup({
         {description}
       </p>
       {sent ? (
-        <div style={{ fontSize: 14, fontWeight: 700, color: '#4ade80' }}>You&apos;re subscribed — watch for weekly updates.</div>
+        <div style={{ fontSize: 14, fontWeight: 700, color: '#4ade80' }}>{successLabel}</div>
       ) : (
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <input
@@ -137,7 +151,7 @@ export function NewsletterSignup({
               cursor: email.includes('@') ? 'pointer' : 'not-allowed',
             }}
           >
-            {sending ? '…' : 'Subscribe free'}
+            {sending ? '…' : buttonLabel}
           </button>
         </div>
       )}

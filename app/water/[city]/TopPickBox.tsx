@@ -2,19 +2,30 @@
 import Link from 'next/link';
 import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsHero';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { trackAffiliateClick } from '@/lib/affiliate-tracking';
+import {
+  assignQualitativeBadges,
+  certClaimsForProductName,
+  type FlaggedConcerns,
+} from '@/lib/filter-pick-clarity';
+import { merchantViewLabel } from '@/lib/product-buy-url';
 
 type Pick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge?: string; outOfStock?: boolean };
 
 function showBuyDirectBrand(brand: string) {
-  return brand === 'Waterdrop';
+  return brand === 'Waterdrop' || /frizzlife/i.test(brand);
 }
 
-function directBuyLabel(brand: string) {
-  if (brand === 'Waterdrop') return 'Buy Direct →';
-  if (brand === 'Clearly Filtered') return 'ClearlyFiltered.com →';
-  return 'Buy Direct →';
+function flagsFromLabel(label: string): FlaggedConcerns {
+  return {
+    hasPfas: /pfas/i.test(label),
+    hasLead: /lead/i.test(label),
+    hasHardness: /hard/i.test(label),
+    hasChlorine: /thm|dbp|chlorine|disinfect/i.test(label),
+    hasDbp: /thm|dbp|disinfect/i.test(label),
+  };
 }
 
 const UTM_SOURCE = 'watercheckup';
@@ -69,7 +80,13 @@ export default function TopPickBox({
 }) {
   const slug = citySlug ?? cityName.toLowerCase().replace(/\s+/g, '-');
   // Filter out any out-of-stock picks — next in line is automatically promoted to #1
-  const availablePicks = picks.filter(p => !p.outOfStock);
+  const availablePicks = assignQualitativeBadges(
+    picks.filter(p => !p.outOfStock).map((pick) => ({
+      ...pick,
+      certClaims: certClaimsForProductName(pick.product, flagsFromLabel(label)),
+    })),
+    { name: (pick) => pick.product, flags: flagsFromLabel(label) },
+  );
   const skippedCount = picks.length - availablePicks.length;
 
   return (
@@ -115,13 +132,14 @@ export default function TopPickBox({
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                     <div style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{pick.product}</div>
-                    {pick.badge && (
-                      <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, background: i === 0 ? '#0891b2' : '#1e3a5f', color: '#fff', padding: '2px 7px', borderRadius: 4 }}>
-                        {pick.badge}
-                      </span>
-                    )}
+                    <FilterPickBadges
+                      badge={pick.badge}
+                      qualitativeBadge={pick.qualitativeBadge}
+                      highlight={i === 0}
+                    />
                   </div>
                   <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>{pick.brand} &nbsp;·&nbsp; {pick.price}</div>
+                  <FilterPickCertLine certClaims={pick.certClaims} />
                   <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4, lineHeight: 1.5 }}>{pick.reason}</div>
                   {/* "Why this for [city]" — only shown on top pick */}
                   {i === 0 && whyText && (
@@ -133,16 +151,16 @@ export default function TopPickBox({
                 </div>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
+              <div className="wc-product-cta-stack">
                 {showDirect ? (
                   <a data-wc-affiliate-tracked="true"
                     href={directUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     onClick={() => trackClick(pick.product, 'direct', slug, pick.brand, directUrl)}
-                    style={{ display: 'block', padding: '8px 16px', background: i === 0 ? 'linear-gradient(135deg,#0891b2,#06b6d4)' : '#0d2240', color: i === 0 ? '#fff' : '#cbd5e1', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap', border: i === 0 ? 'none' : '1px solid #1a3a5c' }}
+                    className="wc-buy-cta"
                   >
-                    {directBuyLabel(pick.brand)}
+                    {merchantViewLabel({ destination: 'direct', brand: pick.brand, href: directUrl })}
                   </a>
                 ) : (
                 <a data-wc-affiliate-tracked="true"
@@ -150,9 +168,9 @@ export default function TopPickBox({
                   target="_blank"
                   rel="noopener noreferrer sponsored"
                   onClick={() => trackClick(pick.product, 'amazon', slug, pick.brand, amazonUrl)}
-                  style={{ display: 'block', padding: '6px 12px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 600, textAlign: 'center', border: 'none', whiteSpace: 'nowrap' }}
+                  className="wc-buy-cta"
                 >
-                  Amazon →
+                  {merchantViewLabel({ destination: 'amazon', brand: pick.brand, href: amazonUrl })}
                 </a>
                 )}
               </div>

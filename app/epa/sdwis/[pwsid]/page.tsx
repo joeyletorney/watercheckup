@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '../../../components/SiteHeader';
 import { EpaIframeShell } from '../../components/EpaIframeShell';
+import { sdwisPublicReportUrl } from '@/lib/epa-data';
 
 export const metadata: Metadata = {
   title: 'EPA federal water system record',
@@ -17,7 +18,7 @@ export default async function EpaSdwisEmbedPage(
   const searchParams = await props.searchParams;
   const params = await props.params;
   const pwsid = decodeURIComponent(params.pwsid);
-  const src = `https://sdwis.epa.gov/ords/sfdw_pub/f?p=SDWIS_FED_REPORTS_PUBLIC:PWS_SEARCH::::::PWSID:${encodeURIComponent(pwsid)}`;
+  const src = sdwisPublicReportUrl(pwsid);
   const back =
     typeof searchParams.return === 'string' && searchParams.return.startsWith('/') && !searchParams.return.startsWith('//')
       ? searchParams.return

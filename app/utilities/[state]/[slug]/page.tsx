@@ -10,7 +10,7 @@ import { UtilityClaimTopBanner } from "@/components/UtilityClaimTopBanner";
 import { UtilityOperatorCcrCta } from "@/components/UtilityOperatorCcrCta";
 import EmailCapture from "@/app/water/[city]/EmailCapture";
 import TopPickBox from "@/app/water/[city]/TopPickBox";
-import { sdwisPublicReportUrl } from "@/lib/epa-data";
+import { echoFacilityUrl, sdwisPublicReportUrl } from "@/lib/epa-data";
 import { stateLabel } from "@/lib/us-state-names";
 import { computeUtilityWaterScore } from "@/lib/city-water-score";
 import ucmr5Raw from "@/lib/ucmr5.json";
@@ -19,6 +19,21 @@ import { shouldIndexUtility } from "@/lib/utility-indexability";
 import { getCtrSerpOverride } from "@/lib/ctr-serp-seo";
 import { withoutBrandSuffix } from "@/lib/serp-copy";
 import { cacheLife } from "next/cache";
+import { PLACE_TESTING_GUIDES } from "@/lib/place-water-testing";
+import { HowToTestYourWater } from "@/components/HowToTestYourWater";
+import { GetWaterTestedHere } from "@/components/GetWaterTestedHere";
+import { TapScoreHomePipesCta } from "@/components/TapScoreHomePipesCta";
+import { verifiedUtilityCcr } from "@/lib/official-reports";
+import { PageFaq } from "@/components/PageFaq";
+import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
+import { amazonDpUrl } from "@/lib/amazon-affiliate";
+import { FRIZZLIFE_SK99_URL } from "@/lib/frizzlife-links";
+
+const UTILITY_TESTING_H1: Record<string, string> = {
+  annapolis: "Annapolis Well Water Testing: City vs Private Wells",
+  "maryland-city-anne-arundel-co": "City Water Testing in Anne Arundel County, MD",
+  "town-of-chestertown": "Chestertown MD Water Testing: Certified Labs",
+};
 
 /** Prerender top utilities at build; all other `/utilities/[state]/[slug]` paths ISR on first request. */
 // export const dynamicParams = true;
@@ -45,11 +60,11 @@ const RO_PICKS = [
   {
     product: "Waterdrop G3P600 RO",
     brand: "Waterdrop",
-    price: "~$399",
+    price: "Check current price",
     reason:
       "Tankless 600 GPD, removes 99%+ PFAS & lead, 10-stage filtration. Smart faucet TDS display.",
     link: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb",
-    amazon: "https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20",
+    amazon: '',
     badge: "EDITORS PICK",
   },
   {
@@ -58,8 +73,8 @@ const RO_PICKS = [
     price: "Check current price",
     reason:
       "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    link: "https://www.frizzlife.com/products/sk99-new",
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    link: FRIZZLIFE_SK99_URL,
+    amazon: '',
     badge: "DIRECT-CONNECT CARBON",
   },
   {
@@ -78,12 +93,12 @@ const PITCHER_PICKS = [
   {
     product: "Clearly Filtered 10-Cup Pitcher",
     brand: "Clearly Filtered",
-    price: "~$90",
+    price: "Check current price",
     reason:
       "NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.",
-    link: "https://clearlyfiltered.com/products/clean-water-pitcher",
-    amazon: "https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20",
-    badge: "BEST FOR PFAS & LEAD",
+    link: amazonDpUrl("B0DFC22BHT"),
+    amazon: amazonDpUrl("B0DFC22BHT"),
+    badge: "BEST BUDGET PICK",
   },
   {
     product: "Waterdrop PT-07B Pitcher",
@@ -92,13 +107,13 @@ const PITCHER_PICKS = [
     reason:
       "Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.",
     link: "https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb",
-    amazon: "https://www.amazon.com/dp/B07C3P2RZP?tag=watercheckup-20",
+    amazon: '',
     badge: "BEST VALUE",
   },
   {
     product: "ZeroWater 10-Cup Pitcher",
     brand: "ZeroWater",
-    price: "~$23",
+    price: "Check current price",
     reason:
       "Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.",
     link: "https://zerowater.com/collections/water-filter-pitchers-dispensers",
@@ -211,12 +226,16 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
         ? "PFAS detected (UCMR5)"
         : "Recommended protection for municipal tap water";
 
+  const budgetPitcher =
+    pfas && pfas.compounds.length > 0 ? PITCHER_PICKS[0]! : PITCHER_PICKS[2]!;
   const picks =
-    pfas && pfas.compounds.length > 0 && vc < 5 ? PITCHER_PICKS : RO_PICKS;
+    pfas && pfas.compounds.length > 0 && vc < 5
+      ? PITCHER_PICKS
+      : [budgetPitcher, ...RO_PICKS.filter((p) => p.product !== budgetPitcher.product)];
   const whyText = getUtilityWhy(u, pfas);
 
   const hasPfasTable = pfas && pfas.compounds.length > 0;
-  const echoFacilityUrl = `https://echo.epa.gov/sdwa/facility-info?p_pwsid=${encodeURIComponent(u.pwsid)}`;
+  const echoUrl = echoFacilityUrl(u.pwsid);
 
   return (
     <div style={{ minHeight: "100vh", color: "#e2e8f0", fontFamily: "'Inter', sans-serif" }}>
@@ -251,8 +270,15 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             PUBLIC WATER SYSTEM REPORT
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2, margin: "0 0 22px" }}>
-            Is {u.name} Water Safe to Drink in 2026?
+            {UTILITY_TESTING_H1[params.slug] ?? `Is ${u.name} Water Safe to Drink in 2026?`}
           </h1>
+          {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
+
+          <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />
+
+          {params.slug === "annapolis" ? (
+            <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
+          ) : null}
 
           <p style={{ fontSize: 15, color: "#cbd5e1", margin: "0 0 20px", lineHeight: 1.6 }}>
             {stLabel} · PWSID {u.pwsid}
@@ -371,8 +397,8 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           {!hasPfasTable ? (
             <div style={{ padding: "18px 20px", background: "#0d2240", border: "1px solid #1a3a5c", borderRadius: 12 }}>
               <p style={{ fontSize: 14, color: "#cbd5e1", lineHeight: 1.8, margin: 0 }}>
-                No UCMR5 PFAS detects on file for this PWS in our bundled national dataset — the system may be smaller than
-                UCMR5 thresholds, had non-detects, or results are not yet linked to this ID. Your retailer Annual Water Quality
+                No UCMR5 PFAS detections on file for this water system in the packaged national snapshot — the system may be smaller than
+                UCMR5 thresholds, had non-detects, or results are not yet linked to this ID. Your utility&apos;s Annual Water Quality
                 Report lists other regulated contaminants (chlorine, DBPs, nitrates, etc.).
               </p>
             </div>
@@ -486,7 +512,22 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           )}
         </div>
 
-        <UtilityCcrSection utilityName={u.name} isClaimed={u.isClaimed === true} ccr={u.ccr} />
+        <UtilityCcrSection
+          utilityName={u.name}
+          isClaimed={u.isClaimed === true}
+          ccr={u.ccr}
+          officialCcr={verifiedUtilityCcr(params.slug)}
+        />
+
+        {PLACE_TESTING_GUIDES[params.slug] ? (
+          <>
+            <HowToTestYourWater guide={PLACE_TESTING_GUIDES[params.slug]} />
+            <PageFaq
+              faqs={PLACE_TESTING_GUIDES[params.slug].faqs}
+              pageUrl={`https://watercheckup.com/utilities/${params.state.toLowerCase()}/${params.slug}`}
+            />
+          </>
+        ) : null}
 
         {/* Violations */}
         <div style={{ marginBottom: 72 }}>
@@ -512,7 +553,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <a
-                href={echoFacilityUrl}
+                href={echoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

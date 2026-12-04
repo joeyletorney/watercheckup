@@ -1,29 +1,45 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { AffiliateLink } from '@/components/AffiliateLink';
+import { PageFaq } from '@/components/PageFaq';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
+import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import {
+  EPA_LEAD_ACTION_LEVEL_UGL,
+  EPA_LEAD_MCLG_UGL,
+  EPA_LCRI_ACTION_LEVEL_UGL,
+  EPA_REFERENCE_LINKS,
+} from '@/lib/epa-data';
+import { LEAD_PAGE_FAQS } from '@/lib/faq-lead';
+import { LEAD_SEO_DESCRIPTION, LEAD_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
+import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
+import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
 
 export const metadata: Metadata = {
-  title: 'Lead in Tap Water: Pipes, EPA Limits & Filters',
-  description:
-    'Lead has no safe level. See how it enters tap water from service lines, what EPA sampling shows, and which certified filters reduce lead. Free ZIP lookup.',
+  title: LEAD_SEO_TITLE,
+  description: LEAD_SEO_DESCRIPTION,
   alternates: { canonical: 'https://watercheckup.com/lead' },
   openGraph: {
-    title: 'Lead in Tap Water: Pipes, EPA Limits & Filters',
-    description:
-      'Lead has no safe level. See how it enters tap water from service lines, what EPA sampling shows, and which certified filters reduce lead. Free ZIP lookup.',
+    title: LEAD_SEO_TITLE,
+    description: LEAD_SEO_DESCRIPTION,
     images: [{ url: 'https://watercheckup.com/api/og?city=Lead+Guide&score=&grade=&violations=', width: 1200, height: 630 }],
   },
 };
+
+const leadBreadcrumbLd = breadcrumbListJsonLd([
+  { name: 'Home', path: '/' },
+  { name: 'Lead in Tap Water', path: '/lead' },
+]);
 
 const p = { fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 22px' } as React.CSSProperties;
 const h2 = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 18px' } as React.CSSProperties;
 const label = { fontSize: 13, fontWeight: 700, letterSpacing: 2, color: '#f59e0b', marginBottom: 14, display: 'block' } as React.CSSProperties;
 
 const LEAD_FACTS = [
-  { stat: '0 ppb', desc: 'EPA maximum contaminant level goal (MCLG) for lead — no safe exposure level' },
-  { stat: '15 µg/L', desc: '90th percentile action level under the Lead & Copper Rule (system-wide tap sampling)' },
+  { stat: `${EPA_LEAD_MCLG_UGL} ppb`, desc: 'EPA maximum contaminant level goal (MCLG) for lead — no safe exposure level' },
+  { stat: `${EPA_LEAD_ACTION_LEVEL_UGL} µg/L`, desc: '90th percentile action level under the Lead & Copper Rule (system-wide tap sampling)' },
   { stat: '9M+', desc: 'estimated lead service lines still in use in the US (EPA estimates)' },
   { stat: '1986', desc: 'Safe Drinking Water Act banned new lead pipes & high-lead solder; older buildings still at risk' },
 ];
@@ -75,26 +91,24 @@ type FilterPick = {
 const FILTERS: FilterPick[] = [
   {
     rank: 1,
-    name: 'Waterdrop G3P600 Under-Sink RO',
-    brand: 'Waterdrop',
-    price: '~$399',
-    badge: 'STRONGEST REMOVAL',
-    badgeColor: '#0891b2',
-    why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
-    cert: 'NSF/ANSI 42, 53, 58, 372',
-    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
-    amazon: 'https://www.amazon.com/dp/B07P1XFYJP?tag=watercheckup-20',
+    name: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    price: 'Check current price',
+    badge: budgetPickBadgeForProductId(10),
+    badgeColor: '#059669',
+    why: 'NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. No-install pitcher with a TDS meter — the first easy-yes option when lead is the concern.',
+    cert: 'NSF/ANSI 42, 53',
+    amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   },
   {
     rank: 2,
     name: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
-    price: '~$90',
+    price: 'Check current price',
     badge: 'BEST PITCHER',
     badgeColor: '#059669',
     why: 'NSF/ANSI 42 and 372 certified. Broader lead-reduction figures are published lab tests, not NSF listings — a practical option if you cannot install under-sink RO.',
     cert: 'NSF/ANSI 42, 372 (lab tests cover broader claims)',
-    directLink: 'https://clearlyfiltered.com/products/clean-water-pitcher',
     amazon: 'https://www.amazon.com/dp/B0DFC22BHT?tag=watercheckup-20',
   },
   {
@@ -106,7 +120,20 @@ const FILTERS: FilterPick[] = [
     badgeColor: '#d97706',
     why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
     cert: "Check exact model performance data",
-    amazon: "https://www.amazon.com/dp/B08NDYVZV5?tag=watercheckup-20",
+    amazon: '',
+    directLink: FRIZZLIFE_SK99_URL,
+  },
+  {
+    rank: 4,
+    name: 'Waterdrop G3P600 Under-Sink RO',
+    brand: 'Waterdrop',
+    price: 'Check current price',
+    badge: 'STRONGEST REMOVAL',
+    badgeColor: '#0891b2',
+    why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
+    cert: 'NSF/ANSI 42, 58, 372 per the manufacturer',
+    directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
+    amazon: '',
   },
 ];
 
@@ -118,18 +145,23 @@ const CITIES_HIGH_LSL = [
 export default function LeadPage() {
   return (
     <div style={{ minHeight: '100vh', color: '#e2e8f0', fontFamily: "'Inter', sans-serif" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(leadBreadcrumbLd) }} />
       <SiteHeader variant="inner" showCta ctaLabel="Check My ZIP →" />
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '48px 24px 100px' }}>
 
         <div style={{ marginBottom: 96 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#f59e0b', letterSpacing: 2, marginBottom: 12 }}>LEAD IN DRINKING WATER</div>
           <h1 style={{ fontSize: 36, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-            Lead in Tap Water — What It Is, How It Gets In, and What Actually Removes It
+            Lead in Tap Water: EPA Limits, Pipes &amp; How to Check by ZIP
           </h1>
           <p style={p}>
             Lead is invisible, tasteless, and odorless. It usually does <strong style={{ color: '#e2e8f0' }}>not</strong> come from the river or reservoir — it leaches from
             <strong style={{ color: '#e2e8f0' }}> lead service lines, older building plumbing, and fixtures</strong> on the way to your tap.
-            The EPA&apos;s health goal for lead in drinking water is <strong style={{ color: '#e2e8f0' }}>zero</strong>.
+            The{' '}
+            <a href={EPA_REFERENCE_LINKS.leadInfo} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+              EPA health goal (MCLG) for lead in drinking water is {EPA_LEAD_MCLG_UGL}
+            </a>
+            . Enter your ZIP code for a free public-supplier snapshot.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
             {LEAD_FACTS.map(f => (
@@ -196,11 +228,15 @@ export default function LeadPage() {
           <span style={{ ...label, color: '#f59e0b' }}>LEAD &amp; COPPER RULE (BASICS)</span>
           <h2 style={h2}>Action level vs. the health goal</h2>
           <p style={p}>
-            The <strong style={{ color: '#e2e8f0' }}>15 µg/L (ppb) “action level”</strong> applies to a statistical measure of public water system tap samples (the 90th percentile), not to every individual tap every day.
+            The Lead and Copper Rule <strong style={{ color: '#e2e8f0' }}>{EPA_LEAD_ACTION_LEVEL_UGL} µg/L (ppb) action level</strong> applies to a statistical measure of public water system tap samples (the 90th percentile), not to every individual tap every day.
             If a system exceeds it, corrosion control and other responses are triggered — but <strong style={{ color: '#e2e8f0' }}>your tap can still have lead</strong> if you have a lead service line or lead-bearing plumbing, even when the system is “in compliance.”
           </p>
           <p style={{ ...p, margin: 0 }}>
-            EPA has proposed strengthening the Lead and Copper Rule over time (sampling, line replacement timelines, and communication). Always read your public water system&apos;s latest CCR for local status.
+            EPA finalized the{' '}
+            <a href={EPA_REFERENCE_LINKS.lcri} target="_blank" rel="noopener noreferrer" style={{ color: '#67e8f9', fontWeight: 700 }}>
+              Lead and Copper Rule Improvements
+            </a>
+            {' '}in October 2024, lowering the action level to {EPA_LCRI_ACTION_LEVEL_UGL} µg/L and requiring replacement of lead service lines. Always read your public water system&apos;s latest CCR for local status.
           </p>
         </div>
 
@@ -239,15 +275,18 @@ export default function LeadPage() {
                     <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, margin: 0 }}>{f.why}</p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
-                    {f.brand === 'Waterdrop' && f.directLink ? (
-                      <a href={f.directLink} target="_blank" rel="noopener noreferrer sponsored"
-                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Waterdrop.com →</a>
+                    {isFrizzlifeBrand(f.brand) && f.directLink ? (
+                      <AffiliateLink href={f.directLink} product={f.name} brand={f.brand} destination="direct" page="lead" target="_blank" rel="noopener noreferrer sponsored"
+                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Frizzlife.com →</AffiliateLink>
+                    ) : f.brand === 'Waterdrop' && f.directLink ? (
+                      <AffiliateLink href={f.directLink} product={f.name} brand={f.brand} destination="direct" page="lead" target="_blank" rel="noopener noreferrer sponsored"
+                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Waterdrop.com →</AffiliateLink>
                     ) : isClearlyFilteredBrand(f.brand) ? (
-                      <a href={clearlyFilteredAmazonUrl()} target="_blank" rel="noopener noreferrer sponsored"
-                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#059669,#10b981)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Check price on Amazon →</a>
+                      <AffiliateLink href={clearlyFilteredAmazonUrl()} product={f.name} brand={f.brand} destination="amazon" page="lead" target="_blank" rel="noopener noreferrer sponsored"
+                        style={{ display: 'block', padding: '9px 16px', background: 'linear-gradient(135deg,#059669,#10b981)', color: '#fff', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: 'none' }}>Check price on Amazon →</AffiliateLink>
                     ) : (
-                      <a href={normalizeAmazonUrl(f.amazon) ?? f.amazon} target="_blank" rel="noopener noreferrer sponsored"
-                        style={{ display: 'block', padding: '9px 16px', background: '#0d2240', color: '#cbd5e1', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: '1px solid #1a3a5c' }}>Amazon →</a>
+                      <AffiliateLink href={normalizeAmazonUrl(f.amazon) ?? f.amazon} product={f.name} brand={f.brand} destination="amazon" page="lead" target="_blank" rel="noopener noreferrer sponsored"
+                        style={{ display: 'block', padding: '9px 16px', background: '#0d2240', color: '#cbd5e1', textDecoration: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, textAlign: 'center', border: '1px solid #1a3a5c' }}>Amazon →</AffiliateLink>
                     )}
                   </div>
                 </div>
@@ -267,23 +306,11 @@ export default function LeadPage() {
           </Link>
         </div>
 
-        <div style={{ marginBottom: 96 }}>
-          <span style={label}>FREQUENTLY ASKED QUESTIONS</span>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-            {[
-              { q: 'Does boiling water remove lead?', a: 'No. Boiling does not remove lead and can concentrate contaminants if water evaporates. Use a certified filter or bottled water from a trusted source, or fix the lead source (line replacement).' },
-              { q: 'Does a Brita filter remove lead?', a: 'Some Brita filters are certified for lead reduction for specific standards — check the exact model and its NSF certification listing. Many basic pitchers are not sufficient for high lead risk. NSF/ANSI 53 (lead) or NSF/ANSI 58 (RO) are the certifications to verify.' },
-              { q: 'If my public water system is “in compliance,” can I still have lead?', a: 'Yes. Compliance is based on system-wide sampling protocols. Lead is highly localized to plumbing and service lines. A lead gooseneck or lead service line at your property can cause exposure even when the system passes LCR sampling.' },
-              { q: 'How do I know if I have a lead service line?', a: 'Check your public water system’s public service line inventory or map, or inspection guidance they publish. Many public water systems offer verification or replacement programs. Your WaterCheckup ZIP report summarizes EPA data for your system but cannot see your private plumbing.' },
-              { q: 'Should I test my own tap water?', a: 'If you are pregnant, have young children, or suspect a lead line, a certified lab test of your tap is the most direct answer for your home. Public data is a strong starting point but is not a substitute for sampling your own tap in high-risk situations.' },
-            ].map(({ q, a }) => (
-              <div key={q} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>
-                <div style={{ fontSize: 15, fontWeight: 700, color: '#f1f5f9', marginBottom: 8 }}>{q}</div>
-                <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: 0 }}>{a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        <PageFaq
+          faqs={LEAD_PAGE_FAQS.map((faq) => ({ question: faq.question, answer: faq.answer }))}
+          pageUrl="https://watercheckup.com/lead"
+          heading="Frequently asked questions"
+        />
 
         <div>
           <span style={label}>RELATED GUIDES</span>
@@ -292,6 +319,10 @@ export default function LeadPage() {
               { href: '/worst-lead', label: 'US water systems with the highest lead — ranked' },
               { href: '/pfas', label: 'PFAS in Drinking Water — EPA Limits & Best Filters' },
               { href: '/well', label: 'Well Water Filter Guide — Private Well Risks by State' },
+              { href: '/water/state/maryland', label: 'Maryland water quality — PFAS, lead & city testing' },
+              { href: '/water/gaithersburg', label: 'Gaithersburg water testing — well vs city (WSSC)' },
+              { href: '/rankings', label: 'Best tap water by city — state rankings' },
+              { href: '/worst-cities', label: 'Worst drinking water by city' },
               { href: '/blog/best-water-filter-for-lead-removal', label: 'Best Water Filters for Lead Removal 2026' },
               { href: '/contaminants', label: 'Water Contaminant Guide' },
               { href: '/', label: 'Check Your ZIP — Full EPA Water Report' },

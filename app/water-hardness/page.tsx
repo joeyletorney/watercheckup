@@ -5,7 +5,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { SiteHeader } from "@/app/components/SiteHeader";
-import { buildStateHardnessTable } from "@/lib/water-hardness";
+import { buildCityHardnessTable, buildStateHardnessTable } from "@/lib/water-hardness";
+import { USGS_HARDNESS_URL } from "@/lib/certified-labs";
+import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
 
 import { WaterHardnessClient } from "./WaterHardnessClient";
 import { SiteTrustedFilterPicks } from "@/components/SiteTrustedFilterPicks";
@@ -43,6 +45,7 @@ const AMAZON = (q: string) => `https://www.amazon.com/s?k=${encodeURIComponent(q
 
 export default function WaterHardnessPage() {
   const stateRows = buildStateHardnessTable();
+  const cityRows = buildCityHardnessTable();
 
   return (
     <div style={{ minHeight: "100vh", color: "#e2e8f0", fontFamily: "'Inter', sans-serif" }}>
@@ -160,6 +163,8 @@ export default function WaterHardnessPage() {
           <WaterHardnessClient />
         </Suspense>
 
+        <AffiliateDisclosure />
+
         <h2 style={{ ...sectionTitle, marginTop: 44 }}>What does water hardness mean?</h2>
         <p style={pStyle}>
           “Hard” water contains higher levels of dissolved calcium and magnesium, picked up as rainwater percolates through
@@ -210,11 +215,16 @@ export default function WaterHardnessPage() {
         <p style={pStyle}>
           There is no single “perfect” number for every person, but many homeowners consider{" "}
           <strong style={{ color: "#e2e8f0" }}>about 60–120 ppm (3.5–7 gpg)</strong> a comfortable middle ground: enough
-          mineral to taste familiar, not so much that scale and soap waste dominate. The U.S. Geological Survey and World Health
-          Organization use slightly different cut points for labeling bands; the calculator on this page uses the practical
-          buckets (soft through very hard) shown in your results. If your public water system lands in the moderate band, focus on hot-water
-          appliances first; if you are very hard, whole-home softening plus a drinking-water path (often reverse osmosis) is a
-          common professional recommendation.
+          mineral to taste familiar, not so much that scale and soap waste dominate. The{" "}
+          <a href={USGS_HARDNESS_URL} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
+            U.S. Geological Survey Water Science School
+          </a>{" "}
+          classifies 0–60 mg/L as soft, 61–120 as moderately hard, 121–180 as hard, and more than 180 as very hard (as
+          calcium carbonate). The calculator on this page uses those same bands. USGS also publishes a 1975 national
+          stream-hardness map and says it is for national and regional interpretation — not local or household decisions.
+          We do not turn that map into state averages. If your public water system lands in the moderate band, focus on
+          hot-water appliances first; if you are very hard, whole-home softening plus a drinking-water path (often reverse
+          osmosis) is a common professional recommendation.
         </p>
 
         <h2 style={{ ...sectionTitle, marginTop: 36 }}>How to test your water hardness</h2>
@@ -272,8 +282,9 @@ export default function WaterHardnessPage() {
 
         <h2 style={{ ...sectionTitle, marginTop: 44 }}>Hardness by U.S. state (our city sample)</h2>
         <p style={{ ...pStyle, marginBottom: 16 }}>
-          Averages use WaterCheckup cities that have a hardness value in EPA UCMR5 monitoring (mg/L as CaCO₃). States with no
-          matching cities show “—”. Sorted hardest → softest.
+          Averages use WaterCheckup city guides that already store a Consumer Confidence Report hardness value (mg/L as
+          CaCO₃). That is not UCMR5 — UCMR5 does not include hardness. States with no matching city in this sample show
+          “No record found”. Sorted hardest → softest. Page updated Dec 2026.
         </p>
         <div style={{ overflowX: "auto", borderRadius: 12, border: "1px solid #1a3a5c" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
@@ -300,15 +311,63 @@ export default function WaterHardnessPage() {
               {stateRows.map((r) => (
                 <tr key={r.abbr} style={{ borderBottom: "1px solid #0f2336" }}>
                   <td style={{ padding: "11px 14px" }}>
-                    <Link prefetch href={`/water/state/${r.stateSlug}`} style={{ color: "#f1f5f9", fontWeight: 700, textDecoration: "none" }}>
-                      {r.stateName}
-                    </Link>
+                    {r.hasStateHub ? (
+                      <Link prefetch href={`/water/state/${r.stateSlug}`} style={{ color: "#f1f5f9", fontWeight: 700, textDecoration: "none" }}>
+                        {r.stateName}
+                      </Link>
+                    ) : (
+                      <span style={{ color: "#f1f5f9", fontWeight: 700 }}>{r.stateName}</span>
+                    )}
                   </td>
                   <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>
-                    {r.avgPpm != null ? r.avgPpm : "—"}
+                    {r.avgPpm != null ? r.avgPpm : "No record found"}
                   </td>
                   <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>{r.classification}</td>
                   <td style={{ padding: "11px 14px", color: "#a8b4c4" }}>{r.citiesTested}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 style={{ ...sectionTitle, marginTop: 44 }}>City CCR hardness values</h2>
+        <p style={{ ...pStyle, marginBottom: 16 }}>
+          Each row is a hardness number already stored on a city water-profile, with the CCR label from that profile. If
+          a city is missing, there is no record here — we do not fill a regional average.
+        </p>
+        <div style={{ overflowX: "auto", borderRadius: 12, border: "1px solid #1a3a5c" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
+            <thead>
+              <tr style={{ background: "#071828", textAlign: "left" }}>
+                {["City", "State", "Hardness (ppm)", "Class", "Source"].map((h) => (
+                  <th
+                    key={h}
+                    style={{
+                      padding: "12px 14px",
+                      color: "#cbd5e1",
+                      fontWeight: 800,
+                      fontSize: 13,
+                      letterSpacing: 1,
+                      borderBottom: "1px solid #1a3a5c",
+                    }}
+                  >
+                    {h.toUpperCase()}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {cityRows.map((r) => (
+                <tr key={r.slug} style={{ borderBottom: "1px solid #0f2336" }}>
+                  <td style={{ padding: "11px 14px" }}>
+                    <Link prefetch href={`/water/${r.slug}`} style={{ color: "#f1f5f9", fontWeight: 700, textDecoration: "none" }}>
+                      {r.name}
+                    </Link>
+                  </td>
+                  <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>{r.state}</td>
+                  <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>{r.ppm}</td>
+                  <td style={{ padding: "11px 14px", color: "#cbd5e1" }}>{r.classification}</td>
+                  <td style={{ padding: "11px 14px", color: "#a8b4c4" }}>{r.source}</td>
                 </tr>
               ))}
             </tbody>

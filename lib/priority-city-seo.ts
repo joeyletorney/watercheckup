@@ -12,14 +12,14 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'New York City tap water quality: PFOS in EPA monitoring, lead in pre-1986 buildings. Free 2026 NYC water report with grade and NSF filter picks.',
   },
   'san-antonio': {
-    title: 'Is San Antonio Tap Water Safe? 2026 PFAS Report',
+    title: 'San Antonio Water Quality: PFAS & Contamination 2026',
     description:
-      'SAWS tap water: PFAS in UCMR5, hard Edwards Aquifer water, and DBP context. Is San Antonio water safe? See the PFAS guide and NSF filter picks.',
+      'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
   gaithersburg: {
-    title: 'Gaithersburg Water Test (WSSC MD) 2026 Report',
+    title: 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead',
     description:
-      'Water test Gaithersburg MD: WSSC CCR, Maryland certified labs, home kit vs lab. Lead, PFAS, wells vs city water. NSF picks — not a treatment company.',
+      'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   raleigh: {
     title: 'Is Raleigh Tap Water Safe? 2026 EPA Water Quality Report',
@@ -102,29 +102,29 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Miami-Dade water has PFOS at 33 ppt (8× EPA limit), PFOA, PFHxS, and PFNA all above MCLs. See the full 2026 MDWASA water quality report and filter recommendations.',
   },
   'fort-worth': {
-    title: 'Fort Worth TX Water 2026 — PFAS Violations & Safety Report',
+    title: 'Fort Worth TX Water 2026 — PFAS Monitoring & Safety Report',
     description:
       'Fort Worth tap water has PFAS at 102 ppt with PFHxS and PFOS above EPA limits. See the full 2026 contamination report, Trinity River source data, and filter picks for Fort Worth residents.',
   },
   columbus: {
-    title: 'Columbus OH Water 2026 — PFAS Violations & Safety Report',
+    title: 'Columbus OH Water 2026 — PFAS Monitoring & Safety Report',
     description:
       'Columbus Public Water System has regulated PFAS above EPA limits in UCMR5 monitoring (18 ppt peak). Scioto River source water. See the full 2026 Columbus water quality report and filter recommendations.',
   },
   dallas: {
-    title: 'Dallas Tap Water 2026 — PFAS Violations & Quality Report',
+    title: 'Dallas Tap Water 2026 — PFAS Monitoring & Quality Report',
     description:
       'Dallas water has PFOA, PFOS, and PFHxS above EPA limits and elevated TTHMs from chloramine treatment. See the full 2026 Dallas Water Utilities report and filter picks.',
   },
   sacramento: {
-    title: 'Sacramento Water 2026 — Lead 70 ppb + PFAS 41 ppt Violations',
+    title: 'Sacramento Water 2026 — PFAS 41 ppt in UCMR5 Monitoring',
     description:
-      'Sacramento tap water has lead at 70 ppb — nearly 5× the EPA action level — and PFAS at 41 ppt with 3 MCL violations. See the full 2026 report and the filters that remove both.',
+      'Sacramento UCMR5 lists PFAS at 41 ppt (3 results above 2024 limits). 2025 CCR lead 90th percentile is ND. Free 2026 report.',
   },
   pensacola: {
     title: 'Pensacola FL Water 2026 — PFAS at 220 ppt (Eglin AFB Legacy)',
     description:
-      'Pensacola/ECUA water has 220 ppt PFAS across 4 compounds above EPA MCLs — linked to Eglin Air Force Base AFFF contamination. See the 2026 report and filter recommendations.',
+      'Pensacola/ECUA: 220 ppt 6:2 FTS peak and 4 compounds above 2024 comparison limits, linked to Eglin AFB AFFF. See the 2026 report.',
   },
   fresno: {
     title: 'Fresno Tap Water 2026 — PFAS at 47 ppt & Safety Grade',
@@ -152,9 +152,9 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Denver Water: mountain source water with hardness and UCMR5 PFAS monitoring. Free 2026 Denver tap water report from EPA data.',
   },
   atlanta: {
-    title: 'Atlanta Tap Water 2026 — PFAS & Chloramine Report',
+    title: 'Atlanta Water Contamination: 2026 Tap Report',
     description:
-      'Atlanta Watershed tap water: PFAS UCMR5, chloramine DBPs, and Chattahoochee source. Free 2026 Atlanta water quality report.',
+      'Atlanta water contamination context: Chattahoochee source, UCMR5 PFAS, chloramine DBPs. Free 2026 report — not a current alert or tap test.',
   },
   minneapolis: {
     title: 'Minneapolis Tap Water 2026 — Lead Risk & PFAS',
@@ -172,9 +172,9 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Las Vegas Valley Water: Colorado River source, very hard water, UCMR5 PFAS snapshot. Free 2026 Las Vegas tap water report.',
   },
   baltimore: {
-    title: 'Is Baltimore Tap Water Safe? 2026 Quality Report',
+    title: 'Baltimore Water Testing: Free & Certified Options (2026)',
     description:
-      'Baltimore City DPW: lead pipe risk and PFAS snapshot. A CCR is not a tap test — Ashburton Lab can arrange lead testing. NSF filter picks.',
+      'City water testing in Baltimore MD: certified lab or mail-in kit, Ashburton Lab, free ZIP snapshot. Not a lab; we do not sell tests.',
   },
   tampa: {
     title: 'Tampa Tap Water 2026 — PFAS & Chloramine',
@@ -215,11 +215,11 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
 
 /** H1 copy for priority city pages — matches the “is tap water safe?” SERP intent */
 export const PRIORITY_CITY_H1: Record<string, string> = {
-  gaithersburg: 'Is Gaithersburg Tap Water Safe?',
-  'san-antonio': 'Is San Antonio Tap Water Safe? PFAS in 2026',
+  gaithersburg: 'Gaithersburg Water Quality & Testing: City vs Well',
+  'san-antonio': 'San Antonio Water Quality: Contamination, PFAS & Hardness',
   raleigh: 'Is Raleigh Tap Water Safe?',
   houston: 'Is Houston Tap Water Safe?',
-  baltimore: 'Is Baltimore Tap Water Safe?',
+  baltimore: 'Baltimore Water Testing: Free & Certified Options',
   chicago: 'Is Chicago Tap Water Safe?',
   phoenix: 'Is Phoenix Tap Water Safe?',
   'new-york': 'Is New York City Tap Water Safe?',
@@ -237,8 +237,9 @@ export const PRIORITY_CITY_H1: Record<string, string> = {
   austin: 'Is Austin Tap Water Safe?',
   'fairfax-county': 'Is Fairfax County Tap Water Safe?',
   stamford: 'Is Stamford Tap Water Safe?',
-  'jersey-city': 'Is Jersey City Tap Water Safe?',
-  indianapolis: 'Is Indianapolis Tap Water Safe?',
+  'jersey-city': 'Is Jersey City Tap Water Safe to Drink?',
+  indianapolis: 'Is Indianapolis Tap Water Safe to Drink?',
+  atlanta: 'Atlanta Water Contamination: Is Tap Water Safe?',
   nashville: 'Is Nashville Tap Water Safe?',
   'kansas-city': 'Is Kansas City Tap Water Safe?',
   richmond: 'Is Richmond Tap Water Safe?',

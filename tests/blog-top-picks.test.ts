@@ -14,6 +14,7 @@ import { preferredAmazonPurchaseUrl } from '../lib/home-shopping';
 const PITCHER = 'best-water-filter-pitcher-2025';
 const RO = 'best-ro-system-for-pfas-removal';
 const UNDERSINK = 'best-under-sink-water-filter';
+const FRIDGE = 'refrigerator-water-filters-what-they-actually-remove';
 
 test('pitcher, RO, and under-sink guides use explicit Top 3 that match the articles', () => {
   assert.equal(hasExplicitTopPicks(PITCHER), true);
@@ -22,17 +23,18 @@ test('pitcher, RO, and under-sink guides use explicit Top 3 that match the artic
 
   const pitcher = resolveBlogTopPicks(PITCHER);
   assert.deepEqual(pitcher.map((p) => p.product), [
+    'ZeroWater 10-Cup Pitcher',
     'Brita Elite OB06 in a compatible pitcher',
     'Clearly Filtered 10-Cup Pitcher',
-    'ZeroWater 10-Cup Pitcher',
   ]);
+  assert.match(pitcher[0]!.badge ?? '', /BEST BUDGET PICK|BUDGET NSF 53/);
   // Brand collection lists PT-07B sold out; keep the PDP link elsewhere, not in this Top 3.
   assert.equal(pitcher.some((p) => /PT-07B/i.test(p.product)), false);
 
   const ro = resolveBlogTopPicks(RO);
   assert.deepEqual(ro.map((p) => p.product), [
-    'Waterdrop G3P600',
     'APEC ROES-50',
+    'Waterdrop G3P600',
     'AquaTru Classic Countertop RO',
   ]);
   assert.equal(ro.every((p) => /RO|osmosis/i.test(`${p.product} ${p.badge} ${p.reason}`)), true);
@@ -40,11 +42,21 @@ test('pitcher, RO, and under-sink guides use explicit Top 3 that match the artic
 
   const sink = resolveBlogTopPicks(UNDERSINK);
   assert.deepEqual(sink.map((p) => p.product), [
-    'Waterdrop G3P600',
     'Frizzlife SK99-NEW',
     'Epic Smart Shield',
+    'Waterdrop G3P600',
   ]);
   assert.equal(sink.some((p) => /MK99/i.test(p.product)), false);
+});
+
+test('fridge guide leads with a refrigerator cartridge, not a faucet filter', () => {
+  assert.equal(hasExplicitTopPicks(FRIDGE), true);
+  const fridge = resolveBlogTopPicks(FRIDGE);
+  assert.match(fridge[0]!.product, /WDP-F05|refrigerator filter/i);
+  assert.match(fridge[0]!.link, /waterdropfilter\.com/);
+  assert.equal(fridge[0]!.amazon, '');
+  assert.doesNotMatch(fridge[0]!.product, /Faucet/i);
+  assert.ok(fridge.some((p) => /Faucet/i.test(p.product)));
 });
 
 test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not Amazon or the collection', () => {
@@ -58,7 +70,7 @@ test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not A
   const picks = [...GUIDE_TOP3_OVERRIDES[PITCHER], ...resolveBlogTopPicks('is-new-york-city-tap-water-safe-2026')];
   for (const pick of picks.filter((p) => /PT-07B/i.test(p.product))) {
     assert.equal(pick.link, WATERDROP_PT07_URL);
-    assert.match(pick.amazon, /tag=watercheckup-20/);
+    assert.equal(pick.amazon, '');
   }
 
   const src = [
