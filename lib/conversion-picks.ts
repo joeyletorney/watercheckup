@@ -10,6 +10,7 @@ import {
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
 import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
+import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
 
 export type ConversionPick = {
   product: string;
@@ -20,6 +21,8 @@ export type ConversionPick = {
   badge?: string;
   qualitativeBadge?: string;
   certClaims?: CertClaim[];
+  /** Verified “What's certified” line for this exact product — never copied from a neighbor. */
+  whatsCertified?: string;
 };
 
 function withClarity(picks: ConversionPick[], flags?: FlaggedConcerns): ConversionPick[] {
@@ -27,6 +30,7 @@ function withClarity(picks: ConversionPick[], flags?: FlaggedConcerns): Conversi
     picks.map((pick) => ({
       ...pick,
       certClaims: certClaimsForProductName(pick.product, flags),
+      whatsCertified: pick.whatsCertified ?? whatsCertifiedForProduct(pick.product, pick.brand),
     })),
     { name: (pick) => pick.product, flags },
   );

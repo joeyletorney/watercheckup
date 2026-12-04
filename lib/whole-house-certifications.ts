@@ -92,12 +92,16 @@ export const WHOLE_HOUSE_CERT_LINES: WholeHouseCertLine[] = [
   },
 ];
 
-export function whatsCertifiedForProduct(product: string, brand = ''): string | undefined {
-  const haystack = `${brand} ${product}`;
-  return WHOLE_HOUSE_CERT_LINES.find((line) => haystack.includes(line.productMatch))?.summary;
-}
-
 export function certLineForProduct(product: string, brand = ''): WholeHouseCertLine | undefined {
   const haystack = `${brand} ${product}`;
-  return WHOLE_HOUSE_CERT_LINES.find((line) => haystack.includes(line.productMatch));
+  const matches = WHOLE_HOUSE_CERT_LINES.filter((line) => haystack.includes(line.productMatch));
+  if (!matches.length) return undefined;
+  // Longest SKU / name wins so a generic token cannot steal another product's line.
+  return matches.reduce((best, line) =>
+    line.productMatch.length > best.productMatch.length ? line : best,
+  );
+}
+
+export function whatsCertifiedForProduct(product: string, brand = ''): string | undefined {
+  return certLineForProduct(product, brand)?.summary;
 }

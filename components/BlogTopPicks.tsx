@@ -9,6 +9,7 @@ import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
 import { isKindWaterBrand } from '@/lib/kind-water-links';
+import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
 
 type Props = {
   picks: TopPickRow[];
@@ -82,6 +83,8 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                 ? 'Check price on Amazon →'
                 : 'Check manufacturer price →';
           const imgSrc = lookupFilterProductImage(pick);
+          const whatsCertified =
+            whatsCertifiedForProduct(pick.product, pick.brand) ?? pick.whatsCertified;
           return (
             <div
               key={`${pick.brand}-${pick.product}`}
@@ -112,10 +115,10 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                     {pick.brand} · Check current price
                   </div>
                   <div className="wc-blog-top-picks__reason">{!preserveOrder && pick === budget ? 'Lowest listed upfront cost among these options. ' : !preserveOrder && pick === renter ? 'No permanent plumbing changes; compare its tank or cartridge capacity. ' : !preserveOrder && pick === homeowner ? 'Under-sink option for a homeowner who can install a dedicated system. ' : ''}Compare the exact model and cartridge’s current contaminant-reduction listing, rated capacity, and annual replacement cost before buying.</div>
-                  {pick.whatsCertified ? (
+                  {whatsCertified ? (
                     <p className="wc-blog-top-picks__cert">
                       <strong>What&apos;s certified: </strong>
-                      {pick.whatsCertified}
+                      {whatsCertified}
                     </p>
                   ) : null}
                 </div>

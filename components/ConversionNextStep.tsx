@@ -55,6 +55,12 @@ export function ConversionNextStep({
               <strong>{pick.product}</strong>
               <span>{pick.brand}</span>
               <FilterPickCertLine certClaims={pick.certClaims} />
+              {pick.whatsCertified ? (
+                <p className="wc-pick-cert-line">
+                  <strong>What&apos;s certified: </strong>
+                  {pick.whatsCertified}
+                </p>
+              ) : null}
               <p>{pick.reason}</p>
             </div>
             <AffiliateLink

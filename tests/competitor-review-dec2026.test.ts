@@ -8,6 +8,7 @@ import { POSTS } from '../app/blog/posts';
 import { COMMERCIAL_GUIDES } from '../app/blog/commercial-guide-data';
 import { GUIDE_TOP3_OVERRIDES, TOP_HARD_WATER, TOP_WHOLE_HOUSE } from '../lib/blog-top-picks';
 import { conversionPicksFor } from '../lib/conversion-picks';
+import { ConversionNextStep } from '../components/ConversionNextStep';
 import { CTR_SERP_OVERRIDES, CTR_SERP_TITLE_MAX_EXCEPTIONS } from '../lib/ctr-serp-seo';
 import { FOOTER_COLUMNS, FOOTER_LEGAL_LINKS } from '../lib/footer-links';
 import { HOME_SHOPPING_CATEGORIES } from '../lib/home-shopping';
@@ -25,6 +26,7 @@ import {
   WHATS_CERTIFIED_KIND_E3000,
   WHATS_CERTIFIED_RHINO,
   WHATS_CERTIFIED_WATERDROP_WHF3T,
+  whatsCertifiedForProduct,
 } from '../lib/whole-house-certifications';
 import { TapScoreHomePipesCta } from '../components/TapScoreHomePipesCta';
 import { LeadGuideTopPick } from '../app/blog/lead-guide-content';
@@ -48,6 +50,50 @@ test('whole-house picks carry verified What’s certified lines', () => {
   assert.match(WHATS_CERTIFIED_WATERDROP_WHF3T, /lead-free materials only/);
   assert.match(WHATS_CERTIFIED_ISPRING_WGB32B, /Manufacturer-tested, not certified/);
   assert.doesNotMatch(byMatch(/WGB32B/)!.reason, /NSF 42/);
+});
+
+test('whole-house conversion cards keep What’s certified on the matching product', () => {
+  assert.equal(
+    whatsCertifiedForProduct('Waterdrop WHF3T-PG', 'Waterdrop'),
+    WHATS_CERTIFIED_WATERDROP_WHF3T,
+  );
+  assert.equal(
+    whatsCertifiedForProduct('Kind Water Systems E-3000', 'Kind Water Systems'),
+    WHATS_CERTIFIED_KIND_E3000,
+  );
+  assert.notEqual(WHATS_CERTIFIED_WATERDROP_WHF3T, WHATS_CERTIFIED_KIND_E3000);
+
+  const picks = conversionPicksFor('wholeHouse');
+  const whf3t = picks.find((p) => /WHF3T/.test(p.product));
+  const kind = picks.find((p) => /Kind Water/.test(p.product));
+  assert.equal(whf3t?.whatsCertified, WHATS_CERTIFIED_WATERDROP_WHF3T);
+  assert.equal(kind?.whatsCertified, WHATS_CERTIFIED_KIND_E3000);
+
+  const extraWhf3t = POSTS['best-whole-house-water-filter'].topPicks?.find((p) => /WHF3T/.test(p.product));
+  assert.equal(extraWhf3t?.whatsCertified, WHATS_CERTIFIED_WATERDROP_WHF3T);
+
+  const html = renderToStaticMarkup(
+    createElement(ConversionNextStep, {
+      page: '/blog/best-whole-house-water-filter',
+      headingId: 'test-whole-house-next',
+      picks: 'wholeHouse',
+    }),
+  );
+  const cards = html.split(/<article\b/).slice(1).map((part) => {
+    const end = part.indexOf('</article>');
+    return end === -1 ? part : part.slice(0, end);
+  });
+  const whf3tCard = cards.find((card) => /WHF3T/.test(card));
+  const kindCard = cards.find((card) => /Kind Water/.test(card));
+  assert.ok(whf3tCard, 'Waterdrop WHF3T-PG card is missing');
+  assert.ok(kindCard, 'Kind Water card is missing');
+  assert.match(whf3tCard, /W-13936/);
+  assert.match(whf3tCard, /lead-free materials only/);
+  assert.doesNotMatch(whf3tCard, /E-1000/);
+  assert.doesNotMatch(whf3tCard, /NSF-certified components/);
+  assert.match(kindCard, /E-1000/);
+  assert.match(kindCard, /NSF-certified components/);
+  assert.doesNotMatch(kindCard, /W-13936/);
 });
 
 test('whole-house guide article quotes What’s certified and Kind Water rules', () => {
