@@ -237,8 +237,8 @@ A whole-house system like the Aquasana Rhino or the Waterdrop WHF3T-PG is still 
   disclosure: DISCLOSURE,
 });
 
-/** Sat Dec 19, 2026 — shipping caution, no Christmas promise. */
-export const PRICE_DEC19 = letter({
+/** Fri Dec 18, 2026 — shipping caution, no Christmas promise. */
+export const PRICE_DEC18 = letter({
   subject: 'A shipping note before you order a filter late in December',
   headline: 'A shipping note before you order a filter late in December',
   preview: "I can't promise a Christmas arrival. Read the shipping estimate at checkout, then match the system to your zip code.",
@@ -250,7 +250,7 @@ Here's what the pages said when I last checked on Dec 3, which has to be recheck
 
 - Waterdrop's G3P800 and WHF3T-PG pages said "In Stock—Estimated delivery in 3-5 business days."
 - Waterdrop also said they need 24 to 48 hours to prepare an order, and that most packages ship within 24 hours, **excluding weekends and holidays.**
-- If this note arrives on a Saturday, that preparation window may not start until Monday. Three to five business days from there is a tight, uncertain window before Christmas, not a guarantee.
+- An order placed now may not start that preparation window until the next business day. Three to five business days from there is a tight, uncertain window before Christmas, not a guarantee.
 
 Check the live shipping estimate at checkout for your address before you pay. If the estimate doesn't work for you, wait. A filter that arrives in January is still a useful filter.
 
@@ -354,7 +354,7 @@ export const PRICE_SERIES: Record<string, Issue> = {
   '2026-12-09': PRICE_DEC9,
   '2026-12-11': PRICE_DEC11,
   '2026-12-16': PRICE_DEC16,
-  '2026-12-19': PRICE_DEC19,
+  '2026-12-18': PRICE_DEC18,
   '2026-12-22': PRICE_DEC22,
 };
 

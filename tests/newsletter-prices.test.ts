@@ -20,7 +20,7 @@ import {
   PRICE_DEC9,
   PRICE_DEC11,
   PRICE_DEC16,
-  PRICE_DEC19,
+  PRICE_DEC18,
   PRICE_DEC22,
   PRICE_SERIES,
 } from '../lib/newsletter-prices';
@@ -32,7 +32,7 @@ const SCHEDULE: [string, ReturnType<typeof getPriceIssueByDate>, string][] = [
   ['2026-12-09', PRICE_DEC9, 'Whole-house filter prices, including the Rhino deal I rechecked'],
   ['2026-12-11', PRICE_DEC11, "Water-filter gifts that don't need a plumber"],
   ['2026-12-16', PRICE_DEC16, 'If PFAS is your concern, start with your zip code'],
-  ['2026-12-19', PRICE_DEC19, 'A shipping note before you order a filter late in December'],
+  ['2026-12-18', PRICE_DEC18, 'A shipping note before you order a filter late in December'],
   ['2026-12-22', PRICE_DEC22, "A short recap of the water-filter prices I've been checking"],
 ];
 
@@ -44,6 +44,7 @@ const UNSCHEDULED = [
   '2026-12-08',
   '2026-12-10',
   '2026-12-14',
+  '2026-12-19',
   '2026-12-21',
   '2026-12-28',
   '2026-12-23',
@@ -153,6 +154,11 @@ test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.
   assert.ok(amazonTags > 0, 'series is missing Amazon tag=watercheckup-20');
   assert.match(PRICE_DEC16.intro, /zip code/);
   assert.match(PRICE_DEC16.intro, /monitoring results above one of EPA's 2024 PFAS limits/);
+
+  const shippingHtml = buildWeeklyHtml(PRICE_DEC18, 'reader@example.com');
+  assert.doesNotMatch(shippingHtml, /Saturday/);
+  assert.doesNotMatch(shippingHtml, /Dec 19/);
+  assert.doesNotMatch(shippingHtml, /2026-12-19/);
 });
 
 test('vercel.json keeps the Monday cron and adds the December price-series cron', () => {
@@ -161,7 +167,7 @@ test('vercel.json keeps the Monday cron and adds the December price-series cron'
   };
   assert.deepEqual(vercel.crons, [
     { path: '/api/newsletter/weekly', schedule: '0 14 * * 1' },
-    { path: '/api/newsletter/prices', schedule: '0 14 3,9,11,16,19,22 12 *' },
+    { path: '/api/newsletter/prices', schedule: '0 14 3,9,11,16,18,22 12 *' },
   ]);
 });
 
