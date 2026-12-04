@@ -21,6 +21,7 @@ import { getTopPicksSubtitle, hasExplicitTopPicks, resolveBlogTopPicks } from '@
 import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 import { withoutBrandSuffix } from '@/lib/serp-copy';
 import { PitcherCartridgeVideo } from '@/components/PitcherCartridgeVideo';
+import { TikTokEmbed } from '@/components/TikTokEmbed';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 
 // export async function generateStaticParams() {
@@ -174,7 +175,16 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
           <p className="wc-reading-excerpt">{post.excerpt}</p>
         </header>
 
-        {params.slug === 'best-water-filter-pitcher-2025' && <PitcherCartridgeVideo />}
+        {params.slug === 'best-water-filter-pitcher-2025' && (
+          <>
+            <TikTokEmbed
+              videoId="7710434939006668046"
+              url="https://www.tiktok.com/@joethewaterpro/video/7710434939006668046"
+              heading="Watch: my top 3 pitchers in 37 seconds"
+            />
+            <PitcherCartridgeVideo />
+          </>
+        )}
 
         <div className="wc-reading-prose" style={{ fontSize: 16 }}>
           {/k19|smartflow|waterdrop d6|aquatru under.sink/i.test(`${post.title} ${articleText(post.content)}`) && <aside style={{ padding: 16, marginBottom: 24, border: '1px solid #64748b', borderRadius: 8 }}>
