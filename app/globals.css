@@ -280,6 +280,60 @@ p { margin: 0; }
   box-shadow: 0 1px 0 rgba(34, 211, 238, 0.07);
 }
 
+/* Wordmark: two colored words that must not overlap when fallback fonts are wider than Helvetica Neue. */
+.wc-logo-wordmark-link {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: visible;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.wc-logo-wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  gap: 8px;
+  margin: 0;
+  min-width: max-content;
+  overflow: visible;
+  white-space: nowrap;
+}
+.wc-logo-wordmark__mark {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.wc-logo-wordmark__text {
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 1px;
+  flex: 0 0 auto;
+  flex-shrink: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  margin: 0;
+  overflow: visible;
+  white-space: nowrap;
+}
+.wc-logo-wordmark__water,
+.wc-logo-wordmark__checkup {
+  display: inline-block;
+  flex-shrink: 0;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.wc-logo-wordmark__water { color: #f1f5f9; }
+.wc-logo-wordmark__checkup { color: #22d3ee; }
+@media (max-width: 767px) {
+  .wc-logo-wordmark__text { font-size: 22px; }
+}
+
 /* Mobile: stack logo, nav, CTAs / badges so the bar is thumb-friendly */
 @media (max-width: 767px) {
   .wc-site-header--inner {

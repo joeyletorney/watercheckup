@@ -1,5 +1,6 @@
 import { Suspense, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
+import { LogoWordmark } from './LogoWordmark';
 import { SiteNav } from './SiteNav';
 
 const CTA_STYLE: CSSProperties = {
@@ -11,46 +12,6 @@ const CTA_STYLE: CSSProperties = {
   fontWeight: 700,
   textDecoration: 'none',
 };
-
-function LogoWordmark({ height = 44 }: { height?: number }) {
-  const w = Math.round((220 / 44) * height);
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 44" width={w} height={height} aria-hidden>
-      <defs>
-        <linearGradient id="wc-sh-dg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#0891b2" />
-          <stop offset="100%" stopColor="#06b6d4" />
-        </linearGradient>
-        <radialGradient id="wc-sh-dh" cx="38%" cy="28%" r="55%">
-          <stop offset="0%" stopColor="rgba(255,255,255,0.4)" />
-          <stop offset="100%" stopColor="rgba(255,255,255,0)" />
-        </radialGradient>
-      </defs>
-      <path
-        d="M20 2 C20 2 6 15 6 24 C6 31.7 12.3 38 20 38 C27.7 38 34 31.7 34 24 C34 15 20 2 20 2Z"
-        fill="url(#wc-sh-dg)"
-      />
-      <path
-        d="M20 2 C20 2 6 15 6 24 C6 31.7 12.3 38 20 38 C27.7 38 34 31.7 34 24 C34 15 20 2 20 2Z"
-        fill="url(#wc-sh-dh)"
-      />
-      <polyline
-        points="12,24 18,31 28,18"
-        fill="none"
-        stroke="white"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <text x="42" y="30" fontFamily="'Helvetica Neue',Arial,sans-serif" fontSize="24" fontWeight="800" fill="#f1f5f9">
-        Water
-      </text>
-      <text x="106" y="30" fontFamily="'Helvetica Neue',Arial,sans-serif" fontSize="24" fontWeight="800" fill="#22d3ee">
-        Checkup
-      </text>
-    </svg>
-  );
-}
 
 export type SiteHeaderProps = {
   /** `bar`: full wordmark + optional trailing slot (home badges). `inner`: compact logo + optional CTA. */
@@ -90,8 +51,9 @@ export function SiteHeader({ variant, trailing, navStyle, showCta, ctaLabel, cta
           <Link
             prefetch
             href="/"
+            className="wc-logo-wordmark-link"
             aria-label="WaterCheckup home"
-            style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
+            style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}
           >
             <LogoWordmark height={44} />
           </Link>
@@ -121,7 +83,7 @@ export function SiteHeader({ variant, trailing, navStyle, showCta, ctaLabel, cta
         flexWrap: 'wrap',
       }}
     >
-      <Link prefetch href="/" aria-label="WaterCheckup home" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', flexShrink: 0 }}>
+      <Link prefetch href="/" className="wc-logo-wordmark-link" aria-label="WaterCheckup home" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>
         <LogoWordmark />
       </Link>
       <SiteNav ariaLabel="Main" style={navStyle} />

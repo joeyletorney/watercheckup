@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 52" width="260" height="52">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 52" width="320" height="52" overflow="visible">
   <defs>
     <linearGradient id="dropGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0891b2"/>
@@ -25,13 +25,11 @@
               stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
-  <!-- Wordmark -->
+  <!-- Wordmark: one text run so “Checkup” follows the measured width of “Water” in any font. -->
   <text x="52" y="34"
         font-family="'Helvetica Neue', Arial, sans-serif"
         font-size="26" font-weight="800"
-        fill="#f1f5f9">Water</text>
-  <text x="122" y="34"
-        font-family="'Helvetica Neue', Arial, sans-serif"
-        font-size="26" font-weight="800"
-        fill="#22d3ee">Checkup</text>
+        letter-spacing="0">
+    <tspan fill="#f1f5f9">Water</tspan><tspan fill="#22d3ee">Checkup</tspan>
+  </text>
 </svg>

@@ -35,10 +35,13 @@ export default function StateOfTapWaterOgImage() {
               fontSize: 28,
               fontWeight: 800,
               display: 'flex',
+              flexShrink: 0,
+              whiteSpace: 'nowrap',
+              letterSpacing: 0,
             }}
           >
-            <span style={{ color: '#f1f5f9' }}>Water</span>
-            <span style={{ color: '#22d3ee' }}>Checkup</span>
+            <span style={{ color: '#f1f5f9', margin: 0, padding: 0 }}>Water</span>
+            <span style={{ color: '#22d3ee', margin: 0, padding: 0 }}>Checkup</span>
           </div>
           <div
             style={{
