@@ -16,6 +16,11 @@ import {
   isLookupableZip,
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
+import {
+  cachedBodyMatchesPrivateWellOverride,
+  getPrivateWellAreaPayload,
+  getPrivateWellZip,
+} from '@/lib/zip-private-well';
 import { looksLikeFacilityOrMailingLabel, resolveZipReportPlace } from '@/lib/zip-report-place';
 import { labelSdwisViolationSubject } from '@/lib/sdwis-violation-labels';
 import { getDataFreshness } from '@/lib/water-data-meta';
@@ -147,7 +152,17 @@ async function epaGetList(path: string): Promise<any[] | null> {
 }
 
 function systemsFromZipLookup(zip: string): any[] {
-  const local = getZipSupplier(zip);
+  const well = getPrivateWellZip(zip);
+  const local = well
+    ? {
+        p: well.nearest.pwsid,
+        n: well.nearest.name,
+        c: well.nearest.city,
+        s: well.state,
+        pop: well.nearest.pop,
+        src: well.nearest.src,
+      }
+    : getZipSupplier(zip);
   if (!local?.p) return [];
   const st = local.p.slice(0, 2);
   const packagedCity = String(local.c || '');
@@ -171,17 +186,23 @@ function withResolvedZipPlace<T extends {
   pwsid?: string;
   systemName?: string;
   stateCode?: string;
+  privateWellArea?: unknown;
 }>(body: T, zip: string): T {
-  return {
+  const well = getPrivateWellAreaPayload(zip);
+  const placed = {
     ...body,
-    city: resolveZipReportPlace({
-      zip,
-      pwsid: body.pwsid,
-      city: body.city,
-      state: body.stateCode,
-      systemName: body.systemName,
-    }),
+    city: well
+      ? `${well.town}, ${well.state}`
+      : resolveZipReportPlace({
+          zip,
+          pwsid: body.pwsid,
+          city: body.city,
+          state: body.stateCode,
+          systemName: body.systemName,
+        }),
   };
+  if (!well) return placed;
+  return { ...placed, privateWellArea: well };
 }
 
 function violationStatusCode(v: any): string {
@@ -677,7 +698,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=7200' };
 
   const cached = refresh ? null : await getCachedWaterResponse(zip);
-  if (cached) {
+  if (cached && cachedBodyMatchesPrivateWellOverride(zip, cached.body)) {
     logWaterLookup({ zip, outcome: 'cache_hit', ms: Date.now() - t0 });
     const body = cached.body && typeof cached.body === 'object' ? { ...cached.body } : cached.body;
     if (body && typeof body === 'object' && 'rawViolations' in body) {
@@ -1068,15 +1089,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       openViolations: openCount,
     });
 
-    const payload = {
+    const payload = withResolvedZipPlace({
       zip,
-      city:             resolveZipReportPlace({
-                          zip,
-                          pwsid,
-                          city: cityName,
-                          state: stateCode,
-                          systemName: pwsName,
-                        }),
+      city:             cityName,
       systemName:       pwsName,
       pwsid,
       stateCode,
@@ -1110,7 +1125,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       echo:             echoData,
       summary,
       pfasSummary,
-    };
+    }, zip);
     const { rawViolations: _rawViolations, ...publicPayload } = payload;
     if (violationCoverage === 'available') {
       await setCachedWaterResponse(zip, { status: 200, body: payload });
@@ -1125,7 +1140,11 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : String(err || 'Unknown error');
     const lastGood = await getLastGoodWaterResponse(zip);
-    if (lastGood?.body && typeof lastGood.body === 'object') {
+    if (
+      lastGood?.body &&
+      typeof lastGood.body === 'object' &&
+      cachedBodyMatchesPrivateWellOverride(zip, lastGood.body)
+    ) {
       const body = { ...lastGood.body } as Record<string, unknown>;
       delete body.rawViolations;
       const publicBody = withResolvedZipPlace(

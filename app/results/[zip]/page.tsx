@@ -33,6 +33,15 @@ const fetchWaterData = cache(async (zip: string) => {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params;
   const data = await fetchWaterData(params.zip);
+  if (data?.privateWellArea) {
+    const well = data.privateWellArea;
+    return {
+      title: `ZIP ${params.zip} — ${well.town}, ${well.state}`,
+      description: `${well.headline} ${well.sdwaNote}`,
+      alternates: { canonical: `https://watercheckup.com/results/${params.zip}` },
+      robots: { index: false, follow: true },
+    };
+  }
   if (!data || data.lookupError || data.violationCoverage === 'unavailable') {
     return {
       title: `ZIP ${params.zip} Water Quality — Check Tap Water`,

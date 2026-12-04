@@ -14,8 +14,10 @@ import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
+import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
+import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 
 function ZipBuyButtons({
   prod,
@@ -426,11 +428,12 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     pfasCount: data.pfasCount,
     openViolations: data.openViolations,
   });
+  const wellArea = data.privateWellArea as PrivateWellAreaPayload | undefined;
   const tabs = [
     { id: 'report', label: '📊 Report' },
     { id: 'pfas', label: '☣️ PFAS' },
     { id: 'violations', label: '⚠️ Violations' },
-    { id: 'filters', label: '💧 Filters' },
+    { id: 'filters', label: wellArea ? '🧪 Testing' : '💧 Filters' },
   ] as const;
 
   return (
@@ -447,18 +450,27 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         </nav>
 
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>
-          WATER QUALITY REPORT
+          {wellArea ? 'ZIP CODE REPORT' : 'WATER QUALITY REPORT'}
         </div>
 
         <h1 style={{ fontSize: 28, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 6px' }}>
-          {data.city?.split(',')[0]?.trim()
-            ? `${data.city.split(',')[0].trim()} Tap Water Quality — ZIP ${zip}`
-            : `ZIP ${zip} Tap Water Quality`}
+          {wellArea
+            ? `ZIP ${zip} — ${wellArea.town}, ${wellArea.state}`
+            : data.city?.split(',')[0]?.trim()
+              ? `${data.city.split(',')[0].trim()} Tap Water Quality — ZIP ${zip}`
+              : `ZIP ${zip} Tap Water Quality`}
         </h1>
-        <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
-          {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
-          {data.population ? ` · ${data.population} served` : ''}
-        </p>
+        {wellArea ? (
+          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+            This zip code has no municipal public water system in EPA records.
+          </p>
+        ) : (
+          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+            {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
+            {data.population ? ` · ${data.population} served` : ''}
+          </p>
+        )}
+        {wellArea ? <PrivateWellZipNotice zip={zip} well={wellArea} /> : (
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 20px' }}>
           Available EPA records and historical measurements for the listed supplier. Check source dates; these are not readings from your tap.
           {cityReportLink ? (
@@ -470,6 +482,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </>
           ) : null}
         </p>
+        )}
+
+        {wellArea ? (
+          <p style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.2, margin: '0 0 10px' }}>
+            NEIGHBORING SYSTEM — NOT THIS ZIP CODE
+          </p>
+        ) : null}
 
         {/* Score + summary row */}
         {blankScoreFromEpaGap ? (
@@ -494,10 +513,14 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           <ScoreDial score={cappedScore} grade={letterGrade} />
           <div style={{ flex: 1, minWidth: 200 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-              WATERCHECKUP SAFETY SCORE
+              {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SAFETY SCORE'}
             </div>
             <div style={{ fontSize: 20, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
-            <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>{data.summary}</p>
+            <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
+              {wellArea
+                ? `These EPA figures are for ${wellArea.nearestSystemDisplayName}, a neighboring system — not ${wellArea.town}. ${data.summary || ''}`
+                : data.summary}
+            </p>
             {data.pfasSummary && (
               <p style={{ fontSize: 13, color: '#f59e0b', lineHeight: 1.6, margin: '6px 0 0' }}>{data.pfasSummary}</p>
             )}
@@ -546,7 +569,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
         />
 
-        {scoreReady ? (
+        {scoreReady && !wellArea ? (
           <>
             <AffiliateDisclosure />
             <ZipMatchingPick
@@ -561,7 +584,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               quizHref={quizHref}
             />
           </>
-        ) : (
+        ) : wellArea ? null : (
           <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
             Find the right filter in 60 seconds →
           </Link>
@@ -571,6 +594,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
         {/* Quick share */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
+          {wellArea ? null : (
           <a
             href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water scored ${cappedScore}/88 (Grade: ${letterGrade}) on EPA data. Check yours free 💧 watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
@@ -578,6 +602,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           >
             ↗ Share score
           </a>
+          )}
           <Link prefetch href="/"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >
@@ -672,6 +697,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           {/* What this means */}
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>WHAT THIS MEANS FOR YOU</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}. They are not a test of a private well.
+              </p>
+            ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
@@ -714,7 +744,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           )}
           {data.contaminants?.length > 0 && (
             <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>CONTAMINANTS DETECTED</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
+                {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
+              </div>
               <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
                 {data.dataSources?.length
                   ? `Sources: ${data.dataSources.join(' · ')}`
@@ -726,6 +758,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </div>
           )}
 
+          {wellArea ? null : (
           <TestVsFilterCta
             contextLabel={`ZIP ${zip}${data.city ? ` (${data.city.split(',')[0]})` : ''}`}
             filterHref={quizHrefFromReport({ zip, ...data })}
@@ -741,6 +774,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             onOpenFilters={() => setTab('filters')}
             filterCtaLabel="View filter picks for this ZIP →"
           />
+          )}
 
           {/* Data sources */}
           <div style={{ padding: '14px 18px', background: '#040d14', border: '1px solid #0f2336', borderRadius: 10, marginBottom: 20 }}>
@@ -753,7 +787,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
 
           {/* Additional filter options — matching top pick is already shown above the tabs */}
-          {(() => {
+          {wellArea ? null : (() => {
             const picks = buildZipFilterPicks(data, cappedScore);
             return (
               <div style={{ marginBottom: 20 }}>
@@ -832,6 +866,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>PFAS MONITORING — EPA UCMR5 (2023–2025)</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                These PFAS records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
+              </p>
+            ) : null}
             {data.pfasCoverage !== 'available' || data.pfasCount === 0 ? (
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <div>
@@ -873,6 +912,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>EPA VIOLATION HISTORY</div>
+            {wellArea ? (
+              <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
+                These violation records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
+              </p>
+            ) : null}
             {data.violationCoverage === 'unavailable' ? (
               <p style={{ fontSize: 14, color: '#fbbf24', margin: 0 }}>Current EPA violation records could not be loaded. Historical measurements and the safety grade still use packaged UCMR5 and sample data.</p>
             ) : !data.violations?.length ? (
@@ -906,7 +950,10 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
       )}
 
       {/* ── FILTERS TAB ── */}
-      {tab === 'filters' && (
+      {tab === 'filters' && wellArea && (
+        <PrivateWellTestingPanel zip={zip} well={wellArea} />
+      )}
+      {tab === 'filters' && !wellArea && (
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <AffiliateDisclosure />
@@ -951,7 +998,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
         <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
         <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings, the matching filter pick, and a link back to the full report. You also join the weekly newsletter list.
+          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings{wellArea ? ' and well-testing next steps' : ', the matching filter pick'}, and a link back to the full report. You also join the weekly newsletter list.
         </p>
         {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
         {alertSent ? (

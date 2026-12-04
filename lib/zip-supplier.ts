@@ -8,6 +8,11 @@ const ZIP_LOOKUP = zipLookupRaw as Record<string, ZipRecord>;
  * Local community systems that the packaged ZIP map assigned to a nearby
  * megacity (largest-population wins). Prefer the city that actually matches
  * the ZIP.
+ *
+ * `lib/zip-lookup.json` itself is a generated nearest-system map (no in-repo
+ * builder). Towns with no municipal CWS — e.g. 02330 Carver — are flagged in
+ * `lib/zip-private-well.ts` rather than rewritten here, so the ZIP report can
+ * say the mapped system is a neighbor, not the user’s.
  */
 export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
   '90210': {
