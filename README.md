@@ -12,7 +12,7 @@ npm run build
 
 ## IndexNow (Bing / Yandex)
 
-After a production deploy, ping IndexNow with the sitemap URLs (up to 10,000 per request):
+After a production deploy, ping IndexNow with the sitemap URLs (up to 10,000 per request). The command first rebuilds gitignored `data/utilities-index/` so the ~1,500 large-system utility pages are included:
 
 ```bash
 npm run indexnow

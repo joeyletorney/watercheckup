@@ -108,7 +108,9 @@ test('IndexNow key file is public, 32-hex, and not blocked by robots or proxy', 
   assert.equal(readFileSync(join(root, 'public', `${key}.txt`), 'utf8').trim(), key);
 
   const pkg = JSON.parse(source('package.json')) as { scripts: Record<string, string> };
-  assert.equal(pkg.scripts.indexnow, 'tsx scripts/indexnow.ts');
+  assert.match(pkg.scripts.indexnow, /build-utility-indexes/);
+  assert.match(pkg.scripts.indexnow, /tsx scripts\/indexnow\.ts/);
+  assert.match(source('scripts/indexnow.ts'), /sitemap-top\.json/);
   assert.match(source('README.md'), /npm run indexnow/);
   assert.match(source('README.md'), new RegExp(`${key}\\.txt`));
   assert.equal(INDEXNOW_ENDPOINT, 'https://api.indexnow.org/indexnow');

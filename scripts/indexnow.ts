@@ -5,8 +5,11 @@
  *   npm run indexnow -- --dry-run
  *   npm run indexnow -- --sitemap-url https://watercheckup.com/sitemap.xml
  *
- * Ownership key lives at public/<32-hex>.txt and is public by design.
+ * `npm run indexnow` rebuilds gitignored utility sitemap indexes first so the
+ * ~1,500 large-system pages are included. Ownership key lives at public/<32-hex>.txt.
  */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import sitemap from '../app/sitemap';
 import { SITE_ORIGIN } from '../lib/site-url';
 import {
@@ -52,9 +55,24 @@ async function urlsFromRemoteSitemap(sitemapUrl: string): Promise<string[]> {
   return takeIndexNowUrls(pages);
 }
 
+const SITEMAP_TOP = join(process.cwd(), 'data/utilities-index/sitemap-top.json');
+
 function urlsFromAppSitemap(): string[] {
+  if (!existsSync(SITEMAP_TOP)) {
+    throw new Error(
+      'Missing data/utilities-index/sitemap-top.json. Run `npm run build-utility-indexes` first so IndexNow includes the ~1,500 utility pages.',
+    );
+  }
   const entries = sitemap();
-  return takeIndexNowUrls(entries.map((entry) => entry.url).filter(Boolean));
+  const urls = takeIndexNowUrls(entries.map((entry) => entry.url).filter(Boolean));
+  const utilityCount = urls.filter((url) => url.includes('/utilities/')).length;
+  if (utilityCount === 0) {
+    throw new Error(
+      'App sitemap has no /utilities/ URLs after indexes were present. Check data/utilities-index/sitemap-top.json.',
+    );
+  }
+  console.log(`Utility pages: ${utilityCount}`);
+  return urls;
 }
 
 async function main() {
