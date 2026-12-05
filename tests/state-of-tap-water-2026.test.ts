@@ -130,6 +130,9 @@ test('study JSON-LD is Article + Dataset and SERP copy stays within limits', () 
   assert.deepEqual(types, ['Article', 'Dataset']);
   const article = ld['@graph'][0];
   assert.equal(article && 'headline' in article ? article.headline : '', STATE_OF_TAP_WATER_2026_TITLE);
+  const publisher = article && 'publisher' in article ? (article.publisher as Record<string, unknown>) : undefined;
+  assert.equal(publisher?.logo, 'https://watercheckup.com/logo.svg');
+  assert.notEqual(publisher?.logo, 'https://watercheckup.com/icon.png');
   assert.match(study.citation, /Letorney/);
   assert.match(study.citation, /https:\/\/watercheckup\.com\/state-of-tap-water-2026/);
   assert.ok(STATE_OF_TAP_WATER_2026_TITLE.length <= SERP_TITLE_MAX, STATE_OF_TAP_WATER_2026_TITLE);

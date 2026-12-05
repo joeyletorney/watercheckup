@@ -10,6 +10,7 @@ import { WebVitals } from './components/WebVitals'
 import { SiteFooter } from './components/SiteFooter'
 import { AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL, SITE_HOME_META_DESCRIPTION } from '@/lib/site-stats'
 import { HOME_SEO_TITLE } from '@/lib/serp-copy'
+import { SITE_LOGO_URL } from '@/lib/site-url'
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -100,7 +101,7 @@ const jsonLd = {
       '@id': 'https://watercheckup.com/#organization',
       name: 'WaterCheckup',
       url: 'https://watercheckup.com/',
-      logo: 'https://watercheckup.com/icon.png',
+      logo: SITE_LOGO_URL,
       description: SITE_HOME_META_DESCRIPTION,
       founder: {
         '@type': 'Person',
