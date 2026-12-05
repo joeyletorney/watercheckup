@@ -6,18 +6,25 @@ import { Ccr2027CountdownBanner } from '@/components/Ccr2027CountdownBanner';
 
 import ClaimUtilitiesForm from './ClaimUtilitiesForm';
 
+const CLAIM_TITLE = 'Publish Your CCR Free — Direct Link for the 2027 CCR Rule';
+const CLAIM_DESCRIPTION =
+  'Free CCR publishing for community water systems — permanent public URL for optional direct-link delivery under the 2027 CCR Rule. No credit card.';
+
 export const metadata: Metadata = {
-  title: 'Publish Your 2027-Compliant CCR Free',
-  description:
-    'Meet the EPA direct URL CCR delivery requirement before January 1, 2027. Free CCR publishing for community water systems — permanent URL, no credit card.',
+  title: CLAIM_TITLE,
+  description: CLAIM_DESCRIPTION,
   alternates: { canonical: 'https://watercheckup.com/utilities/claim' },
+  openGraph: {
+    title: `${CLAIM_TITLE} | WaterCheckup`,
+    description: CLAIM_DESCRIPTION,
+  },
 };
 
 const VALUE_CARDS = [
   {
     icon: '⏰',
-    title: '2027 Deadline Ready',
-    body: 'The revised EPA CCR Rule requires direct URL electronic delivery starting January 1, 2027. Publishing your CCR on WaterCheckup satisfies this requirement — your report gets a permanent direct URL that meets the new federal standard.',
+    title: 'Rule takes effect Jan 1, 2027',
+    body: 'Systems must follow the revised CCR Rule beginning January 1, 2027. First revised-rule annual reports are due July 1, 2027. Electronic delivery via a direct URL is allowed; paper delivery is still allowed.',
   },
   {
     icon: '✅',
@@ -26,8 +33,8 @@ const VALUE_CARDS = [
   },
   {
     icon: '✅',
-    title: 'Meets EPA Requirements',
-    body: 'Your CCR published here counts toward EPA annual reporting requirements.',
+    title: 'Built for Direct-URL Delivery',
+    body: 'A WaterCheckup URL can be the direct link you send if you use electronic delivery, provided it opens your complete current report with no search or login. Keep that report public for at least three years and still offer a paper copy on request. Publishing here does not by itself satisfy EPA delivery or certification duties.',
   },
   {
     icon: '✅',
@@ -42,11 +49,10 @@ const VALUE_CARDS = [
 ] as const;
 
 const CCR_2027_CHANGES = [
-  'Direct URL electronic delivery required',
-  'Twice yearly distribution for 10,000+ systems',
-  'New summary of report contents section',
-  'Stricter readability requirements',
-  'Language access requirements for large systems',
+  'Direct-URL electronic delivery allowed (with paper copy on request)',
+  'Twice-yearly delivery for 10,000+ systems (second report by Dec 31)',
+  'Clearer reports, starting with a required plain-language summary',
+  'Language-access plan for 100,000+ systems (smaller systems may have LEP duties if the primacy agency requires them)',
   'First compliant reports due July 1, 2027',
 ] as const;
 
@@ -74,12 +80,25 @@ export default function UtilityClaimPage() {
         </div>
 
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 22px' }}>
-          Publish Your 2027-Compliant CCR Free
+          Publish Your CCR Free — Direct Link for the 2027 CCR Rule
         </h1>
 
+        <p style={{ fontSize: 16, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
+          The revised CCR Rule, which systems must follow beginning January 1, 2027, allows electronic delivery if you
+          send customers a notice with a direct link to the complete current report, keep that report publicly available
+          for at least three years, and provide a paper copy on request. A WaterCheckup URL can be that direct link,
+          provided it opens your complete current report with no search or login.
+        </p>
+
+        <p style={{ fontSize: 16, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
+          Your report gets a permanent, public URL. You can put that link on a bill, a postcard, or an email if you use
+          electronic delivery. You still need to notify customers, offer a paper copy, make a good-faith effort to reach
+          people who do not get a water bill, and certify delivery to your state or primacy agency no later than 10 days
+          after the deadline. Publishing on WaterCheckup does not take the place of those steps.
+        </p>
+
         <p style={{ fontSize: 16, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 32px' }}>
-          Meet the new EPA direct URL delivery requirement before the January 1, 2027 deadline — free forever, no
-          credit card, no contracts.
+          Publishing is free forever — no credit card, no contracts.
         </p>
 
         <div className="wc-claim-value-cards">
@@ -109,8 +128,9 @@ export default function UtilityClaimPage() {
             ))}
           </ul>
           <p className="wc-ccr-2027-changes__footer">
-            WaterCheckup handles the direct URL requirement for you — free, permanent, and already trusted by
-            residents searching for their water quality data.
+            A WaterCheckup URL can be the direct link you use if you choose electronic delivery. Publishing here is
+            free and permanent. It does not replace customer notice, paper copies, good-faith outreach, or certification
+            to your primacy agency.
           </p>
         </section>
 
@@ -128,6 +148,11 @@ export default function UtilityClaimPage() {
           </div>
           <ClaimUtilitiesForm />
         </div>
+
+        <p className="wc-claim-disclaimer">
+          WaterCheckup is not affiliated with the U.S. EPA or any state drinking-water agency. Confirm acceptable
+          delivery methods with your primacy agency before you certify.
+        </p>
 
         <p style={{ fontSize: 13, color: '#a8b4c4', lineHeight: 1.65, margin: 0 }}>
           Claims are reviewed manually. We match your PWSID to our EPA directory before publishing your CCR.{' '}
