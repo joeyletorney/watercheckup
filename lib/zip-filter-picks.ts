@@ -48,6 +48,7 @@ type ContaminantLike = {
   level?: number | string | null;
   limit?: number | string | null;
   isPFAS?: boolean;
+  severity?: string | null;
 };
 
 export type ZipFilterSignals = {
@@ -70,6 +71,7 @@ export type ZipFilterFlags = {
   hasViolations: boolean;
   needsRO: boolean;
   hasNotable: boolean;
+  hasUnmatchedConcerns: boolean;
 };
 
 function contaminantName(c: ContaminantLike): string {
@@ -107,6 +109,19 @@ function pfasRowAboveLimit(c: ContaminantLike): boolean {
   return level > limit;
 }
 
+function isHighSeverity(c: ContaminantLike): boolean {
+  return String(c.severity || '').toLowerCase() === 'high';
+}
+
+/** Health/MCL-style exceedances already on the page. Hardness is aesthetic, not an MCL. */
+function rowExceedsListedLimit(c: ContaminantLike): boolean {
+  if (/hardness/i.test(contaminantName(c))) return false;
+  const level = numericLevel(c);
+  const limit = numericLimit(c);
+  if (level == null || limit == null) return false;
+  return level > limit;
+}
+
 export function reportFilterFlags(data: ZipFilterSignals): ZipFilterFlags {
   const rows = data.contaminants || [];
   const names = rows.map((c) => contaminantName(c).toLowerCase());
@@ -131,6 +146,11 @@ export function reportFilterFlags(data: ZipFilterSignals): ZipFilterFlags {
   const needsRO = hasPfasAboveLimit;
   const hasNotable =
     hasPfasAboveLimit || hasLead || hasCopper || hasHardness || hasDbp || hasChlorine;
+  const hasUnmatchedConcerns =
+    !hasNotable &&
+    (hasViolations ||
+      hasPfas ||
+      rows.some((c) => rowExceedsListedLimit(c) || isHighSeverity(c)));
   return {
     hasPfas,
     hasPfasAboveLimit,
@@ -143,6 +163,7 @@ export function reportFilterFlags(data: ZipFilterSignals): ZipFilterFlags {
     hasViolations,
     needsRO,
     hasNotable,
+    hasUnmatchedConcerns,
   };
 }
 
@@ -274,8 +295,18 @@ function chlorineReason(): string {
   return 'Carbon filtration for chlorine taste and disinfection byproducts. Confirm the exact model’s listed reduction claims.';
 }
 
-function goodToKnowFilterReason(): string {
+function goodToKnowFilterReason(unmatched: boolean): string {
+  if (unmatched) {
+    return 'A basic NSF/ANSI 42 and 53 pitcher for chlorine taste and documented lead reduction. This is not a claim that it addresses every finding on this page, and this report is not a test of your tap.';
+  }
   return 'A basic NSF/ANSI 42 and 53 pitcher for chlorine taste and documented lead reduction — a reasonable extra step when records look relatively clean. This is not a claim that your tap was tested.';
+}
+
+function goodToKnowIntro(unmatched: boolean): string {
+  if (unmatched) {
+    return 'These records include findings we do not map to a specific filter pick. Testing your own tap is the only way to know what’s at your faucet, and a basic certified filter is a reasonable extra step.';
+  }
+  return 'Nothing notable stood out in the records we have for this supply. Testing your own tap is still the only way to know what’s at your faucet, and a basic certified filter is a reasonable extra step.';
 }
 
 export function zipFilterSignalsFromUtility(opts: {
@@ -432,7 +463,7 @@ export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: num
       picks,
       withMeta(PRODUCTS.zeroWater, {
         badge: budgetPickBadgeForProductId(10),
-        reason: goodToKnowFilterReason(),
+        reason: goodToKnowFilterReason(flags.hasUnmatchedConcerns),
         highlight: false,
       }),
     );
@@ -456,7 +487,7 @@ export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: num
     heading: notable ? 'YOUR MATCHING FILTER PICKS' : 'GOOD TO KNOW',
     intro: notable
       ? 'Matched to what this page found in the records — not a test of your tap.'
-      : 'Nothing notable stood out in the records we have for this supply. Testing your own tap is still the only way to know what’s at your faucet, and a basic certified filter is a reasonable extra step.',
+      : goodToKnowIntro(flags.hasUnmatchedConcerns),
     picks: finished,
   };
 }

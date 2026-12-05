@@ -100,12 +100,35 @@ test('disinfection byproducts and chlorine map to carbon filtration', () => {
   assert.match(chlorine.find((p) => /Waterdrop PT-07B/.test(p.name))!.directLink || '', /ref=anbyjkqb/);
 });
 
+test('open violations and unmatched above-limit rows do not claim the records look clean', () => {
+  const violations = buildMatchedFilterPicks({ openViolations: 2, contaminants: [] }, 70);
+  assert.equal(violations.notable, false);
+  assert.equal(violations.heading, 'GOOD TO KNOW');
+  assert.doesNotMatch(violations.intro, /Nothing notable stood out|relatively clean/i);
+  assert.match(violations.intro, /findings we do not map to a specific filter pick/i);
+  assert.doesNotMatch(violations.picks.find((p) => p.key === 'zeroWater')!.reason, /relatively clean/i);
+  assert.ok(violations.picks.some((p) => p.key === 'tapScore'));
+
+  const arsenic = buildMatchedFilterPicks(
+    { contaminants: [{ name: 'Arsenic', level: 12, limit: 10, severity: 'high' }] },
+    70,
+  );
+  assert.equal(arsenic.notable, false);
+  assert.doesNotMatch(arsenic.intro, /Nothing notable stood out|relatively clean/i);
+  assert.match(arsenic.intro, /findings we do not map to a specific filter pick/i);
+
+  const pfasDetected = reportFilterFlags({ pfasCount: 2, pfasAboveMcl: 0, contaminants: [{ name: 'PFOA' }] });
+  assert.equal(pfasDetected.hasPfasAboveLimit, false);
+  assert.equal(pfasDetected.hasUnmatchedConcerns, true);
+});
+
 test('always includes Tap Score via existing SimpleLab Awin link and a good-to-know card when nothing notable is found', () => {
   const clean = buildMatchedFilterPicks({ pfasCount: 0, pfasAboveMcl: 0, contaminants: [] }, 80);
   assert.equal(clean.notable, false);
   assert.equal(clean.heading, 'GOOD TO KNOW');
   assert.match(clean.intro, /Nothing notable stood out/i);
   assert.doesNotMatch(clean.intro, /violation|danger|unsafe/i);
+  assert.match(clean.picks.find((p) => p.key === 'zeroWater')!.reason, /relatively clean/);
   assert.ok(clean.picks.some((p) => p.name === 'ZeroWater 10-Cup Pitcher'));
   const tap = clean.picks.find((p) => p.key === 'tapScore')!;
   assert.equal(tap.destination, 'simplelab');
