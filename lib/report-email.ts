@@ -305,7 +305,7 @@ export function matchedFilterPick(report: ReportEmailSnapshot): ReportEmailPick 
     },
     score,
   );
-  const top = picks[0];
+  const top = picks.find((p) => p.role !== 'test') ?? picks[0];
   if (!top) return null;
   const buy = resolveProductBuyLink({
     name: top.name,

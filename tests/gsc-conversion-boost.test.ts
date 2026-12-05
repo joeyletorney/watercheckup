@@ -83,12 +83,13 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   }
 
   const results = source('app/results/[zip]/ResultsClient.tsx');
-  assert.match(results, /YOUR MATCHING FILTER PICK/);
-  assert.match(results, /ZipMatchingPick/);
-  assert.ok(results.indexOf('ZipMatchingPick') < results.indexOf("tab === 'report'"));
+  assert.match(results, /MatchedFilterPicks/);
+  assert.ok(results.indexOf('CONTAMINANTS DETECTED') < results.lastIndexOf('<MatchedFilterPicks'));
   const zipPicks = source('lib/zip-filter-picks.ts');
+  assert.match(zipPicks, /YOUR MATCHING FILTER PICKS/);
   assert.match(zipPicks, /clearlyFilteredAmazonUrl/);
   assert.match(zipPicks, /WATERDROP_G3P600_URL/);
+  assert.match(source('components/MatchedFilterPicks.tsx'), /MatchedFilterPicks/);
   assert.match(source('lib/waterdrop-buy.ts'), /ref=anbyjkqb|WATERDROP_REF/);
   assert.match(source('lib/amazon-affiliate.ts'), /watercheckup-20/);
 });

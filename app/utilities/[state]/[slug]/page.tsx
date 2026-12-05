@@ -9,7 +9,7 @@ import { Ccr2027UrgencyBanner } from "@/components/Ccr2027UrgencyBanner";
 import { UtilityClaimTopBanner } from "@/components/UtilityClaimTopBanner";
 import { UtilityOperatorCcrCta } from "@/components/UtilityOperatorCcrCta";
 import EmailCapture from "@/app/water/[city]/EmailCapture";
-import TopPickBox from "@/app/water/[city]/TopPickBox";
+import { MatchedFilterPicks } from "@/components/MatchedFilterPicks";
 import { echoFacilityUrl, sdwisPublicReportUrl } from "@/lib/epa-data";
 import { stateLabel } from "@/lib/us-state-names";
 import { computeUtilityWaterScore } from "@/lib/city-water-score";
@@ -26,8 +26,7 @@ import { TapScoreHomePipesCta } from "@/components/TapScoreHomePipesCta";
 import { verifiedUtilityCcr } from "@/lib/official-reports";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
-import { amazonDpUrl } from "@/lib/amazon-affiliate";
-import { FRIZZLIFE_SK99_URL } from "@/lib/frizzlife-links";
+import { zipFilterSignalsFromUtility } from "@/lib/zip-filter-picks";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -56,72 +55,6 @@ const EPA_MCL: Record<string, number> = {
   "HFPO-DA": 10,
 };
 
-const RO_PICKS = [
-  {
-    product: "Waterdrop G3P600 RO",
-    brand: "Waterdrop",
-    price: "Check current price",
-    reason:
-      "Tankless 600 GPD, removes 99%+ PFAS & lead, 10-stage filtration. Smart faucet TDS display.",
-    link: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb",
-    amazon: '',
-    badge: "EDITORS PICK",
-  },
-  {
-    product: "Frizzlife SK99-NEW",
-    brand: "Frizzlife",
-    price: "Check current price",
-    reason:
-      "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
-    link: FRIZZLIFE_SK99_URL,
-    amazon: '',
-    badge: "DIRECT-CONNECT CARBON",
-  },
-  {
-    product: "Epic Smart Shield",
-    brand: "Epic Water Filters",
-    price: "Check current price",
-    reason:
-      "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.",
-    link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system",
-    amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20",
-    badge: "DIRECT-CONNECT CARBON",
-  },
-];
-
-const PITCHER_PICKS = [
-  {
-    product: "Clearly Filtered 10-Cup Pitcher",
-    brand: "Clearly Filtered",
-    price: "Check current price",
-    reason:
-      "NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.",
-    link: amazonDpUrl("B0DFC22BHT"),
-    amazon: amazonDpUrl("B0DFC22BHT"),
-    badge: "BEST BUDGET PICK",
-  },
-  {
-    product: "Waterdrop PT-07B Pitcher",
-    brand: "Waterdrop",
-    price: "Check current price",
-    reason:
-      "Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation.",
-    link: "https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb",
-    amazon: '',
-    badge: "BEST VALUE",
-  },
-  {
-    product: "ZeroWater 10-Cup Pitcher",
-    brand: "ZeroWater",
-    price: "Check current price",
-    reason:
-      "Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.",
-    link: "https://zerowater.com/collections/water-filter-pitchers-dispensers",
-    amazon: "https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20",
-    badge: "REMOVES TDS",
-  },
-];
-
 function getPfasData(pwsid: string) {
   return getCityPfasData(pwsid);
 }
@@ -144,29 +77,6 @@ function buildUtilityIssues(
     issues.push("No major violations flagged in the latest federal quarterly snapshot");
   }
   return issues;
-}
-
-function getUtilityWhy(
-  u: UtilityJsonRecord,
-  pfas: ReturnType<typeof getPfasData>,
-): string {
-  const vc = u.violationCount ?? 0;
-  if (pfas?.violations && pfas.maxPpt > 4) {
-    return `Chosen for ${u.name} because PFAS was detected at ${pfas.maxPpt} ppt in UCMR5 — above the 4 ppt limit for some regulated compounds — and this system shows ${vc} violation record(s) in the latest federal snapshot. RO removes 99%+ of PFAS at the tap.`;
-  }
-  if (vc >= 10) {
-    return `Chosen for ${u.name} because the latest federal SDWA snapshot lists substantial violation activity. Certified reverse osmosis provides the broadest residential barrier for households that want margin beyond legal compliance.`;
-  }
-  if (pfas?.compounds?.length) {
-    return `Chosen for ${u.name} because PFAS compounds appear in UCMR5 monitoring for this PWS. Reverse osmosis is the most effective certified residential technology for PFAS.`;
-  }
-  if (vc > 0) {
-    return `Chosen for ${u.name} because EPA’s SDWA snapshot shows active violation records. RO addresses a wide range of regulated contaminants, not just chlorine taste.`;
-  }
-  if ((u.primarySource ?? "").toLowerCase().includes("ground")) {
-    return `Chosen for ${u.name} because groundwater supplies can carry nitrates, arsenic, and localized contamination. RO is the strongest barrier for sensitive households.`;
-  }
-  return `Chosen for ${u.name} because public water systems meet legal limits — not necessarily health-based thresholds for every contaminant. RO removes PFAS, lead from home plumbing, and disinfection byproducts in one system.`;
 }
 
 export async function generateMetadata(
@@ -218,21 +128,6 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
   const stLabel = stateLabel(u.state);
   const pickSlug = `${params.state}-${params.slug}`;
   const vc = u.violationCount ?? 0;
-
-  const pickLabel =
-    vc > 0 || (pfas?.violations ?? 0) > 0
-      ? "EPA violations / contaminants in monitoring data"
-      : pfas && pfas.compounds.length > 0
-        ? "PFAS detected (UCMR5)"
-        : "Recommended protection for municipal tap water";
-
-  const budgetPitcher =
-    pfas && pfas.compounds.length > 0 ? PITCHER_PICKS[0]! : PITCHER_PICKS[2]!;
-  const picks =
-    pfas && pfas.compounds.length > 0 && vc < 5
-      ? PITCHER_PICKS
-      : [budgetPitcher, ...RO_PICKS.filter((p) => p.product !== budgetPitcher.product)];
-  const whyText = getUtilityWhy(u, pfas);
 
   const hasPfasTable = pfas && pfas.compounds.length > 0;
   const echoUrl = echoFacilityUrl(u.pwsid);
@@ -518,6 +413,19 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           )}
         </div>
 
+        <MatchedFilterPicks
+          data={zipFilterSignalsFromUtility({
+            pfasCount: pfas?.compounds.length ?? 0,
+            pfasAboveMcl: pfas?.violations ?? 0,
+            pfasCompounds: pfas?.compounds,
+            score: grade.score,
+          })}
+          cappedScore={grade.score}
+          city={u.name}
+          page={`utilities/${params.state.toLowerCase()}/${params.slug}`}
+          quizHref="/quiz"
+        />
+
         <UtilityCcrSection
           utilityName={u.name}
           isClaimed={u.isClaimed === true}
@@ -625,29 +533,6 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             }}
           />
         </div>
-
-        {/* Filters */}
-        <div style={{ marginBottom: 8 }}>
-          <div
-            style={{
-              fontSize: 13,
-              fontWeight: 700,
-              color: "#0891b2",
-              letterSpacing: 2,
-              marginBottom: 6,
-              paddingBottom: 10,
-              borderBottom: "1px solid #0f2336",
-            }}
-          >
-            WHAT TO DO ABOUT IT
-          </div>
-          <p style={{ fontSize: 14, color: "#cbd5e1", margin: "0 0 22px", lineHeight: 1.6 }}>
-            Based on {u.name}&apos;s monitoring and violation profile, here are vetted filtration options — same picks framework
-            as our city reports.
-          </p>
-        </div>
-
-        <TopPickBox picks={picks} label={pickLabel} cityName={u.name} citySlug={pickSlug} whyText={whyText} />
 
         {/* State link */}
         <div style={{ marginBottom: 64, textAlign: "center" }}>

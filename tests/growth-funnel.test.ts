@@ -24,12 +24,12 @@ function source(rel: string) {
 }
 
 test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep affiliate tags', () => {
-  const pfas = buildZipFilterPicks({ pfasCount: 2, openViolations: 0, score: 40, contaminants: [{ name: 'PFOA' }] }, 40);
-  assert.equal(pfas[0].name, 'Clearly Filtered Pitcher');
-  assert.match(pfas[0].badge, /Best budget/);
+  const pfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, openViolations: 0, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
+  assert.equal(pfas[0].name, 'Waterdrop G3P600 RO');
   assert.equal(pfas[0].guideHref, '/pfas');
-  assert.match(pfas[0].amazon, /tag=watercheckup-20/);
-  assert.ok(pfas.some((p) => p.name === 'Waterdrop G3P600 RO' && /ref=anbyjkqb/.test(p.directLink || '')));
+  assert.match(pfas[0].directLink || '', /ref=anbyjkqb/);
+  assert.match(pfas[0].reason, /EPA's 2024 PFAS limits/);
+  assert.ok(pfas.some((p) => p.key === 'tapScore' && /awinmid=92253/.test(p.directLink || '')));
 
   const lead = reportFilterFlags({ contaminants: [{ name: 'Lead' }], score: 70 });
   assert.equal(lead.hasLead, true);
@@ -37,6 +37,7 @@ test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep af
   assert.equal(leadPicks[0].name, 'ZeroWater 10-Cup Pitcher');
   assert.match(leadPicks[0].badge, /Best budget/);
   assert.equal(leadPicks[0].guideHref, '/blog/best-water-filter-for-lead-removal');
+  assert.match(leadPicks[0].amazon, /tag=watercheckup-20/);
 
   const hard = buildZipFilterPicks({
     pfasCount: 0,
@@ -44,10 +45,10 @@ test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep af
     score: 80,
     contaminants: [{ name: 'Hardness', level: 272 }],
   }, 80);
-  assert.equal(hard[0].name, 'ZeroWater 10-Cup Pitcher');
+  assert.equal(hard[0].name, 'Kind Water Systems E-3000');
   assert.equal(hard[0].guideHref, '/blog/best-water-filter-hard-water');
-  assert.match(hard[0].reason, /Hardness is a scale issue/i);
-  assert.match(hard[0].amazon, /tag=watercheckup-20/);
+  assert.match(hard[0].reason, /does NOT remove hardness/);
+  assert.match(hard[0].directLink || '', /awinmid=123784/);
 });
 
 test('report page puts matching pick and 60-second quiz CTA above the tabs, with honest report-email capture', async () => {
@@ -79,7 +80,8 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
   assert.ok(html.indexOf('Get my water report and weekly tips') < html.indexOf('YOUR MATCHING FILTER PICK'));
   assert.doesNotMatch(html, /Get updates for your water supplier/);
   assert.match(html, /Find the right filter in 60 seconds/);
-  assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('📊 Report'));
+  assert.ok(html.indexOf('WHAT THIS MEANS FOR YOU') < html.indexOf('YOUR MATCHING FILTER PICK'));
+  assert.ok(html.indexOf('CONTAMINANTS DETECTED') < html.indexOf('YOUR MATCHING FILTER PICK'));
   assert.ok(html.indexOf('Find the right filter in 60 seconds') < html.indexOf('📊 Report'));
   assert.match(html, /Email me my report/);
   assert.match(html, /email a summary of this ZIP/);
@@ -87,11 +89,12 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
   assert.doesNotMatch(html, /Get my report \+ filter tips by email/);
   assert.doesNotMatch(html, /source=city/);
   assert.match(html, /quiz\?from=results&amp;zip=78205/);
-  assert.match(html, /tag=watercheckup-20/);
+  assert.match(html, /awinmid=92253/);
   assert.match(html, /ref=anbyjkqb/);
+  assert.match(html, /rel="sponsored nofollow noopener"/);
 
   const resultsSource = source('app/results/[zip]/ResultsClient.tsx');
-  assert.ok(resultsSource.indexOf('ZipMatchingPick') < resultsSource.indexOf("tab === 'report'"));
+  assert.ok(resultsSource.indexOf('CONTAMINANTS DETECTED') < resultsSource.lastIndexOf('<MatchedFilterPicks'));
 });
 
 test('/press is a real media page, listed in the sitemap and footer, and is not redirected home', () => {

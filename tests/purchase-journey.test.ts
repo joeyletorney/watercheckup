@@ -81,7 +81,8 @@ test('historical report offers a neutral quiz handoff before measurements withou
   assert.match(html, /current compliance unverified/);
   assert.match(html, /do not establish that treatment is necessary/);
   assert.match(html, /Affiliate disclosure/);
-  assert.match(html, /Waterdrop G3P600 RO/);
+  assert.match(html, /GOOD TO KNOW/);
+  assert.doesNotMatch(html, /Waterdrop G3P600 RO/);
 });
 
 test('commercial comparisons expose active merchant links, scoped evidence and no discontinued-model purchase', async () => {

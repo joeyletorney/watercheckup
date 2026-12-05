@@ -126,8 +126,8 @@ test('city profile picks: RO/PFAS lead with G3P600; lead-only still leads with Z
 });
 
 test('ZIP matching pick is the cheapest suitable option, not an unmatched cheap pitcher', () => {
-  const pfas = buildZipFilterPicks({ pfasCount: 2, score: 40, contaminants: [{ name: 'PFOA' }] }, 40);
-  assert.equal(pfas[0]!.name, 'Clearly Filtered Pitcher');
+  const pfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
+  assert.equal(pfas[0]!.name, 'Waterdrop G3P600 RO');
   assert.equal(pfas.some((p) => p.key === 'zeroWater'), false);
 
   const lead = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
