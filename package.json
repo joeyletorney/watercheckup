@@ -14,7 +14,8 @@
     "start": "next start",
     "fetch-utilities": "tsx scripts/fetch-utilities.ts",
     "build-pwsid-ccr-contaminants": "tsx scripts/build-pwsid-ccr-contaminants.ts --limit 500",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
   },
   "dependencies": {
     "@vercel/functions": "3.11.1",

@@ -23,6 +23,7 @@ import { withoutBrandSuffix } from '@/lib/serp-copy';
 import { PitcherCartridgeVideo } from '@/components/PitcherCartridgeVideo';
 import { TikTokEmbed } from '@/components/TikTokEmbed';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
+import { SITE_LOGO_IMAGE_OBJECT } from '@/lib/site-url';
 
 // export async function generateStaticParams() {
 //   return Object.keys(POSTS).map(slug => ({ slug }));
@@ -114,7 +115,7 @@ export default async function BlogPost(props: { params: Promise<{ slug: string }
       '@type': 'Organization',
       name: 'WaterCheckup',
       url: 'https://watercheckup.com',
-      logo: { '@type': 'ImageObject', url: 'https://watercheckup.com/icon.png' },
+      logo: SITE_LOGO_IMAGE_OBJECT,
     },
     image: [new URL(getBlogFeaturedImageUrl(params.slug, post.badge), 'https://watercheckup.com').toString()],
     mainEntityOfPage: {
