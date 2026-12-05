@@ -28,11 +28,17 @@ export function Ccr2027CountdownBanner() {
   }, []);
 
   return (
-    <section className="wc-ccr-countdown" aria-label="2027 CCR Rule deadline countdown">
+    <section
+      className="wc-ccr-countdown"
+      aria-label="Days until the revised CCR Rule takes effect on January 1, 2027"
+    >
       <div className="wc-ccr-countdown__inner">
-        <h2 className="wc-ccr-countdown__headline">2027 CCR Rule Deadline</h2>
+        <h2 className="wc-ccr-countdown__headline">
+          Days until the revised rule takes effect (Jan 1, 2027)
+        </h2>
         <p className="wc-ccr-countdown__sub">
-          January 1, 2027 — New EPA requirements take effect. First compliant reports due July 1, 2027.
+          Systems must follow the revised CCR Rule beginning January 1, 2027. First revised-rule annual reports are due
+          July 1, 2027.
         </p>
 
         <div className="wc-ccr-countdown__grid" role="timer" aria-live="polite">
@@ -43,8 +49,9 @@ export function Ccr2027CountdownBanner() {
         </div>
 
         <p className="wc-ccr-countdown__footer">
-          The revised CCR Rule requires direct URL electronic delivery — WaterCheckup satisfies this requirement
-          for free. Claim your listing before the deadline.
+          Electronic delivery via a direct URL is allowed, not required. A WaterCheckup URL can be that direct link if
+          it opens your complete current report with no search or login. Claim your listing before the rule takes
+          effect.
         </p>
       </div>
     </section>

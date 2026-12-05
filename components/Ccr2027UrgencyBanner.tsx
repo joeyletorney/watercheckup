@@ -12,8 +12,8 @@ export function Ccr2027UrgencyBanner() {
         <span className="wc-ccr-2027-urgency__icon" aria-hidden>
           ⚠️
         </span>{' '}
-        <strong>2027 CCR Deadline:</strong> {days} {dayLabel} away —{' '}
-        <Link prefetch href="/utilities/claim">Publish your compliant CCR here for free →</Link>
+        <strong>Days until the revised CCR Rule takes effect (Jan 1, 2027):</strong> {days} {dayLabel} —{' '}
+        <Link prefetch href="/utilities/claim">Publish your CCR here for free →</Link>
       </p>
     </div>
   );
