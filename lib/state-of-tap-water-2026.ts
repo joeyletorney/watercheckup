@@ -23,7 +23,7 @@ import { stateAbbrToUrlSlug } from '@/lib/water-rankings';
 import { USPS_STATE_NAMES } from '@/lib/us-state-names';
 import { UCMR5_SNAPSHOT_LABEL_DEFAULT } from '@/lib/water-data-meta';
 import { UTILITIES_DATA_LASTMOD } from '@/lib/sitemap-dates';
-import { SITE_ORIGIN, siteUrl } from '@/lib/site-url';
+import { SITE_LOGO_URL, SITE_ORIGIN, siteUrl } from '@/lib/site-url';
 import { AUTHOR_PAGE_URL } from '@/lib/site-stats';
 import { getZipSupplier, ZIP_SUPPLIER_OVERRIDES } from '@/lib/zip-supplier';
 import { getLcrLead, lcrLeadPpb } from '@/lib/lcr-lead';
@@ -694,7 +694,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       '@type': 'Organization',
       name: 'WaterCheckup',
       url: SITE_ORIGIN,
-      logo: `${SITE_ORIGIN}/icon.png`,
+      logo: SITE_LOGO_URL,
     },
     about: ['Drinking water', 'PFAS', 'Lead', 'EPA UCMR5', 'EPA SDWIS'],
     citation: study.citation,

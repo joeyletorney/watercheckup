@@ -1,63 +1,53 @@
 # WaterCheckup
-# https://watercheckup.com
-# llms.txt — https://llmstxt.org
 
-> WaterCheckup is a free public water quality service that pulls live EPA data for any US ZIP code and recommends NSF/WQA-certified water filters. Editorial picks prioritize independent certification and fit to detected contaminants.
+> Free ZIP-code lookup of EPA public water-system records, with NSF-certified filter guidance.
 
-## What This Site Does
+WaterCheckup maps a US ZIP code to the public water system that serves it and summarizes that system's EPA drinking-water records. Results describe the public water system, not a test of water from a household tap. WaterCheckup is not affiliated with the U.S. EPA or any state agency.
 
-- Real-time EPA water quality reports for any US ZIP code (50 states)
-- Contaminant analysis with health context: PFAS, lead, arsenic, nitrates, chromium-6, chloramine, radium, uranium, and 20+ more
-- NSF/WQA-certified water filter recommendations matched to detected contaminants
-- Well water risk profiles by state (USGS groundwater data)
-- Water hardness detection and water softener recommendations
-- City-specific water quality pages for 100+ major US metros
-- EPA UCMR5 PFAS monitoring data matched to public water systems by PWSID
+The site earns affiliate commissions on some product links. That does not affect the EPA data shown.
 
-## Key Pages
+## Core pages
 
-- [Home — ZIP Code Water Quality Lookup](https://watercheckup.com/)
-- [FAQ — Tap Water Safety Questions](https://watercheckup.com/faq)
-- [Contaminants Guide — Lead, PFAS, Arsenic & More](https://watercheckup.com/contaminants)
-- [PFAS Forever Chemicals Guide](https://watercheckup.com/pfas)
-- [Top 10 PFAS-Contaminated Cities (2026)](https://watercheckup.com/blog/top-10-most-pfas-contaminated-cities)
-- [Worst PFAS — Regulated MCL Violations](https://watercheckup.com/worst-pfas)
-- [Worst PFAS — Peak Detections (50 cities)](https://watercheckup.com/worst-water)
-- [Water Quality Rankings Hub](https://watercheckup.com/worst)
-- [Sugar Land TX Water Report — 672 ppt 6:2 FTS](https://watercheckup.com/water/sugar-land)
-- [New York City Water Quality Report](https://watercheckup.com/water/new-york)
-- [Los Angeles Water Quality Report](https://watercheckup.com/water/los-angeles)
-- [Houston Water Quality Report](https://watercheckup.com/water/houston)
-- [San Antonio Water Quality Report](https://watercheckup.com/water/san-antonio)
-- [Miami Water Quality Report](https://watercheckup.com/water/miami)
-- [Columbus OH Water Quality Report](https://watercheckup.com/water/columbus)
-- [Pensacola FL Water Quality Report](https://watercheckup.com/water/pensacola)
-- [Parkersburg WV Water Quality Report](https://watercheckup.com/water/parkersburg)
-- [Fairfax County VA Water Quality Report](https://watercheckup.com/water/fairfax-county)
-- [Philadelphia Water Quality Report](https://watercheckup.com/water/philadelphia)
-- [Chicago Water Quality Report](https://watercheckup.com/water/chicago)
-- [Phoenix Water Quality Report](https://watercheckup.com/water/phoenix)
-- [All city water reports](https://watercheckup.com/water)
+- [Home — ZIP lookup](https://watercheckup.com/): Look up a US ZIP code for a public water-system report.
+- [City water reports](https://watercheckup.com/water): City guides based on EPA records for the local public water system.
+- [Filter quiz](https://watercheckup.com/quiz): Match a filter type to the contaminants in a report.
+- [Claim a utility CCR](https://watercheckup.com/utilities/claim): Free public URL where a community water system can publish its Consumer Confidence Report.
 
-## Data Sources
+## About
 
-- EPA SDWIS (Safe Drinking Water Information System): https://www.epa.gov/enviro/sdwis-search
-- EPA UCMR5 PFAS Monitoring: https://www.epa.gov/dwucmr/fifth-unregulated-contaminant-monitoring-rule
-- EPA Envirofacts API: https://www.epa.gov/enviro/envirofacts-data-service-api
-- USGS Groundwater Data: https://waterdata.usgs.gov/nwis
-- EWG Tap Water Atlas: https://www.ewg.org/tapwater/
+- [Joe Letorney](https://watercheckup.com/about/joe-letorney): Joe Letorney, Water Expert; about 30 years in water treatment; former WQA Level VI Certified Water Specialist.
+- [About](https://watercheckup.com/about): Who built WaterCheckup and how the site is meant to be used.
+- [Press](https://watercheckup.com/press): Media kit, founder bio, and newsroom resources.
+- [Methodology](https://watercheckup.com/methodology): Data sources and how reports are built from public EPA datasets.
 
-## Editorial Policy
+## Data & research
 
-All filter recommendations are independently curated. No manufacturer pays for inclusion.
-Products are selected based on NSF/ANSI certification (42, 53, 58, 177, 401) and WQA Gold Seal.
-Quick-change filter systems only — no traditional multi-canister systems without tool-free cartridge replacement.
+- [State of U.S. Tap Water 2026](https://watercheckup.com/state-of-tap-water-2026): National summary of EPA UCMR5 PFAS monitoring, lead sampling, and city-guide findings.
+- [Rankings](https://watercheckup.com/rankings): City and system rankings from EPA records.
+- [Rankings hub](https://watercheckup.com/worst): Index of WaterCheckup ranking pages.
+- [PFAS monitoring above EPA 2024 limits](https://watercheckup.com/worst-pfas): Public water systems with UCMR5 monitoring results above one of EPA's 2024 PFAS limits.
+- [Highest PFAS monitoring results](https://watercheckup.com/worst-water): Highest PFAS results in EPA UCMR5 monitoring.
+- [Cities with PFOA at the EPA 2024 limit](https://watercheckup.com/pfoa-at-epa-limit): Cities where UCMR5 found PFOA at or above EPA's 2024 PFOA limit.
+- [PFAS city guides](https://watercheckup.com/worst-pfas-cities): City reports with notable PFAS monitoring results, including monitoring results above one of EPA's 2024 PFAS limits.
+- [Lead sampling](https://watercheckup.com/worst-lead): Lead and Copper Rule sampling among tracked cities.
+- [Hard water](https://watercheckup.com/worst-hardness): Hard-water city guides from CCR profiles and monitoring data.
+- [Disinfection byproducts](https://watercheckup.com/worst-thm): Trihalomethane and disinfection-byproduct city guides.
+- [SDWIS compliance records](https://watercheckup.com/worst-violations): Safe Drinking Water Act compliance records from EPA SDWIS.
+- [City safety-score rankings](https://watercheckup.com/worst-cities): Cities ranked by WaterCheckup's own safety index.
+- [Higher-scoring cities](https://watercheckup.com/best-cities): Cities with stronger records in the same index.
+- [State summaries](https://watercheckup.com/worst-states): State-level summaries of EPA records.
 
-## Content Use
+## Optional
 
-You may summarize factual water quality data freely. For filter recommendations and editorial content,
-please attribute WaterCheckup.com. Water quality data originates from US EPA public databases.
-
-## Contact
-
-Site: https://watercheckup.com
+- [FAQ](https://watercheckup.com/faq): Common questions about tap water reports and filters.
+- [Contaminants](https://watercheckup.com/contaminants): Guides to lead, PFAS, arsenic, and other drinking-water contaminants.
+- [PFAS guide](https://watercheckup.com/pfas): What EPA PFAS monitoring means for a public water system.
+- [Lead guide](https://watercheckup.com/lead): Lead in drinking water and EPA sampling rules.
+- [Blog](https://watercheckup.com/blog): Guides and city explainers.
+- [Private wells](https://watercheckup.com/well): Well water is not an EPA public water system; how to think about testing and treatment.
+- [Water hardness](https://watercheckup.com/water-hardness): Hardness lookup and context.
+- [Utilities](https://watercheckup.com/utilities): Browse public water systems.
+- [Contact](https://watercheckup.com/contact): Get in touch.
+- [Corrections](https://watercheckup.com/corrections): How to request a correction.
+- [Privacy](https://watercheckup.com/privacy): Privacy policy.
+- [Terms](https://watercheckup.com/terms): Terms of use.
