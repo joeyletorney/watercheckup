@@ -5,115 +5,29 @@ import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsH
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
-import { resolveProductBuyLink } from '@/lib/product-buy-url';
-import { trackAffiliateClick } from '@/lib/affiliate-tracking';
 import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
-import { buildZipFilterPicks, type ZipFilterPick } from '@/lib/zip-filter-picks';
 import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
-import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
-import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { MatchedFilterPicks } from '@/components/MatchedFilterPicks';
+import type { ZipFilterSignals } from '@/lib/zip-filter-picks';
 import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
 import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 
-function ZipBuyButtons({
-  prod,
-  highlight,
-  zip,
-}: {
-  prod: Pick<ZipFilterPick, 'name' | 'brand' | 'amazon' | 'directLink'>;
-  highlight: boolean;
-  zip: string;
-}) {
-  const buy = resolveProductBuyLink({
-    name: prod.name,
-    brand: prod.brand,
-    amazon: prod.amazon,
-    directLink: prod.directLink,
-  });
-  const buttonStyle = (primary: boolean, destination: 'direct' | 'amazon') => ({
-    display: 'inline-flex' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    minHeight: 44,
-    padding: '10px 16px',
-    background: primary
-      ? destination === 'direct' && /clearly/i.test(prod.name)
-        ? 'linear-gradient(135deg,#059669,#10b981)'
-        : 'linear-gradient(135deg,#0891b2,#06b6d4)'
-      : '#0d2240',
-    border: primary ? 'none' : '1px solid #1a3a5c',
-    borderRadius: 8,
-    color: '#fff',
-    fontSize: 14,
-    fontWeight: 800,
-    textDecoration: 'none',
-  });
-  return (
-    <div className="wc-matching-pick-buys">
-      <a
-        data-wc-affiliate-tracked="true"
-        href={buy.href}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        onClick={() =>
-          trackAffiliateClick({
-            product: prod.name,
-            destination: buy.destination,
-            page: 'results',
-            brand: prod.brand,
-            zip,
-            href: buy.href,
-          })
-        }
-        style={buttonStyle(highlight, buy.destination)}
-      >
-        {buy.label}
-      </a>
-    </div>
-  );
-}
-
-function ZipMatchingPick({ pick, zip, quizHref }: { pick: ZipFilterPick; zip: string; quizHref: string }) {
-  return (
-    <aside className="wc-matching-pick" aria-labelledby="wc-matching-pick-heading">
-      <p className="wc-matching-pick-eyebrow">YOUR MATCHING FILTER PICK</p>
-      <h2 id="wc-matching-pick-heading" style={{ fontSize: 22, fontWeight: 900, color: '#f8fafc', lineHeight: 1.25, margin: '0 0 6px' }}>
-        {pick.name}
-      </h2>
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '0 0 8px' }}>
-        <FilterPickBadges badge={pick.badge} qualitativeBadge={pick.qualitativeBadge} highlight />
-      </div>
-      <FilterPickCertLine certClaims={pick.certClaims} />
-      {pick.matchedOn.length > 0 ? (
-        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 8px' }}>
-          Matched to {pick.matchedOn.join(', ')} in this ZIP’s records.{' '}
-          <Link href={pick.guideHref} style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
-            {pick.guideLabel} →
-          </Link>
-        </p>
-      ) : (
-        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 8px' }}>
-          EPA records look relatively clean.{' '}
-          <Link href={pick.guideHref} style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
-            {pick.guideLabel} →
-          </Link>
-        </p>
-      )}
-      <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 8px' }}>{pick.price}</p>
-      <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 16px' }}>{pick.reason}</p>
-      <ZipBuyButtons prod={pick} highlight zip={zip} />
-      <Link href={quizHref} className="wc-report-quiz-cta">
-        Find the right filter in 60 seconds →
-      </Link>
-      <p style={{ fontSize: 12, color: '#94a3b8', margin: '12px 0 0', lineHeight: 1.5 }}>
-        Confirm the live listing, model, and certification. We may earn a commission if you buy through links on this page, at no extra cost to you.
-      </p>
-    </aside>
-  );
+function zipFilterSignalsFromReport(data: {
+  pfasCount?: number;
+  pfasAboveMcl?: number;
+  openViolations?: number;
+  contaminants?: ZipFilterSignals['contaminants'];
+}): ZipFilterSignals {
+  return {
+    pfasCount: data.pfasCount,
+    pfasAboveMcl: data.pfasAboveMcl,
+    openViolations: data.openViolations,
+    contaminants: data.contaminants,
+  };
 }
 
 const SCORE_COLOR = (s: number) =>
@@ -569,22 +483,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
         />
 
-        {scoreReady && !wellArea ? (
-          <>
-            <AffiliateDisclosure />
-            <ZipMatchingPick
-              pick={buildZipFilterPicks({
-                pfasCount: data.pfasCount,
-                pfasAboveMcl: data.pfasAboveMcl,
-                openViolations: data.openViolations,
-                score: cappedScore,
-                contaminants: data.contaminants,
-              }, cappedScore)[0]!}
-              zip={zip}
-              quizHref={quizHref}
-            />
-          </>
-        ) : wellArea ? null : (
+        {wellArea ? null : (
           <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
             Find the right filter in 60 seconds →
           </Link>
@@ -759,6 +658,17 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           )}
 
           {wellArea ? null : (
+            <MatchedFilterPicks
+              data={zipFilterSignalsFromReport(data)}
+              cappedScore={cappedScore}
+              zip={zip}
+              city={typeof data.city === 'string' ? data.city : undefined}
+              page="results"
+              quizHref={quizHref}
+            />
+          )}
+
+          {wellArea ? null : (
           <TestVsFilterCta
             contextLabel={`ZIP ${zip}${data.city ? ` (${data.city.split(',')[0]})` : ''}`}
             filterHref={quizHrefFromReport({ zip, ...data })}
@@ -786,68 +696,26 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </div>
           </div>
 
-          {/* Additional filter options — matching top pick is already shown above the tabs */}
-          {wellArea ? null : (() => {
-            const picks = buildZipFilterPicks(data, cappedScore);
-            return (
-              <div style={{ marginBottom: 20 }}>
-                <FilterRecommendationsBanner />
-                <div style={{ padding: '20px 22px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '2px solid rgba(8,145,178,0.35)', borderRadius: 12 }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>MORE FILTER OPTIONS FOR YOUR WATER</div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                  {picks.map((prod) => (
-                    <div
-                      key={prod.key}
-                      style={{
-                        display: 'flex',
-                        gap: 14,
-                        alignItems: 'flex-start',
-                        padding: '14px 16px',
-                        background: prod.highlight ? 'rgba(8,145,178,0.08)' : '#071828',
-                        border: prod.highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
-                        borderRadius: 10,
-                      }}
-                    >
-                      <div style={{ fontSize: 26, flexShrink: 0 }}>💧</div>
-                      <div style={{ flex: 1, minWidth: 0 }}>
-                        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
-                          <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
-                          <FilterPickBadges
-                            badge={prod.badge}
-                            qualitativeBadge={prod.qualitativeBadge}
-                            highlight={prod.highlight}
-                          />
-                        </div>
-                        <FilterPickCertLine certClaims={prod.certClaims} />
-                        <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
-                        <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 18px' }}>{prod.reason}</p>
-                        <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setTab('filters')}
-                  style={{
-                    marginTop: 14,
-                    width: '100%',
-                    padding: '10px 14px',
-                    background: 'transparent',
-                    border: '1px solid #1a3a5c',
-                    borderRadius: 8,
-                    color: '#cbd5e1',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  Open Filters tab for full comparison →
-                </button>
-                </div>
-              </div>
-            );
-          })()}
+          {wellArea ? null : (
+            <button
+              type="button"
+              onClick={() => setTab('filters')}
+              style={{
+                marginBottom: 20,
+                width: '100%',
+                padding: '10px 14px',
+                background: 'transparent',
+                border: '1px solid #1a3a5c',
+                borderRadius: 8,
+                color: '#cbd5e1',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Open Filters tab for full comparison →
+            </button>
+          )}
 
           {/* Offer a city guide only when the server has verified a matching supplier. */}
           {cityReportLink ? (
@@ -956,34 +824,18 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
       {tab === 'filters' && !wellArea && (
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
-          <AffiliateDisclosure />
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
             Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}score {cappedScore}/88 — here are the right filters for your home.
           </p>
-          {buildZipFilterPicks(data, cappedScore).map((prod) => (
-            <div key={prod.key} style={{
-              display: 'flex', gap: 14, alignItems: 'flex-start', padding: '16px 18px',
-              background: prod.highlight ? 'rgba(8,145,178,0.08)' : '#071828',
-              border: prod.highlight ? '2px solid rgba(8,145,178,0.4)' : '1px solid #1a3a5c',
-              borderRadius: 12, marginBottom: 12,
-            }}>
-              <div style={{ fontSize: 28, flexShrink: 0 }}>💧</div>
-              <div style={{ flex: 1 }}>
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 4 }}>
-                  <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{prod.name}</span>
-                  <FilterPickBadges
-                    badge={prod.badge}
-                    qualitativeBadge={prod.qualitativeBadge}
-                    highlight={prod.highlight}
-                  />
-                </div>
-                <FilterPickCertLine certClaims={prod.certClaims} />
-                <div style={{ fontSize: 13, color: '#a8b4c4', marginBottom: 6 }}>{prod.price}</div>
-                <div style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.5, marginBottom: 10 }}>{prod.reason}</div>
-                <ZipBuyButtons prod={prod} highlight={prod.highlight} zip={zip} />
-              </div>
-            </div>
-          ))}
+          <MatchedFilterPicks
+            data={zipFilterSignalsFromReport(data)}
+            cappedScore={cappedScore}
+            zip={zip}
+            city={typeof data.city === 'string' ? data.city : undefined}
+            page="results"
+            quizHref={quizHref}
+            headingId="wc-filters-tab-picks-heading"
+          />
           <div style={{ marginTop: 16, padding: '14px 18px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 10 }}>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: 0 }}>
               Not sure which is right for you?{' '}

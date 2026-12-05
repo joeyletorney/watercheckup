@@ -160,8 +160,8 @@ test('municipal ZIP reports still show city-water filter recommendations', async
       contaminants: [],
     },
   }));
-  assert.match(html, /YOUR MATCHING FILTER PICK/);
-  assert.match(html, /MORE FILTER OPTIONS FOR YOUR WATER/);
+  assert.match(html, /GOOD TO KNOW/);
+  assert.match(html, /Test your own tap/);
 });
 
 test('stale Crane Brook cache is not reused as Middleborough for ZIP 02366', () => {

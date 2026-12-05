@@ -78,6 +78,7 @@ test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not A
     'app/blog/posts.tsx',
     'app/water/[city]/page.tsx',
     'app/utilities/[state]/[slug]/page.tsx',
+    'lib/zip-filter-picks.ts',
   ].map((file) => readFileSync(join(process.cwd(), file), 'utf8')).join('\n');
   assert.doesNotMatch(src, /collections\/pitcher-water-filter/);
   assert.match(src, /products\/water-pitcher-with-filter\?ref=anbyjkqb/);

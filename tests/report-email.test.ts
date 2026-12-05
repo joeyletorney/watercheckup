@@ -83,9 +83,9 @@ test('flagged findings include PFAS, lead, and hardness vs EPA limits in plain l
 
 test('matched pick follows the report-page ZIP filter logic and keeps affiliate URLs', () => {
   const pfas = matchedFilterPick(SAN_ANTONIO)!;
-  assert.equal(pfas.name, 'Clearly Filtered Pitcher');
-  assert.match(pfas.buyHref, /tag=watercheckup-20/);
-  assert.match(pfas.buyHref, /amazon\.com/);
+  assert.equal(pfas.name, 'Waterdrop G3P600 RO');
+  assert.match(pfas.buyHref, /ref=anbyjkqb/);
+  assert.doesNotMatch(pfas.buyHref, /amazon\.com/i);
   assert.doesNotMatch(pfas.buyHref, /clearlyfiltered\.com/i);
 
   const lead = matchedFilterPick(LEAD_ZIP)!;
@@ -99,7 +99,8 @@ test('matched pick follows the report-page ZIP filter logic and keeps affiliate 
     openViolations: 0,
     contaminants: [{ name: 'Hardness', level: 272 }],
   })!;
-  assert.equal(hardOnly.name, 'ZeroWater 10-Cup Pitcher');
+  assert.equal(hardOnly.name, 'Kind Water Systems E-3000');
+  assert.match(hardOnly.buyHref, /awinmid=123784/);
 });
 
 test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and newsletter footer', () => {
@@ -113,8 +114,8 @@ test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and n
   assert.match(html, /PFOA/);
   assert.match(html, /6\.2/);
   assert.match(html, /Hardness/);
-  assert.match(html, /Clearly Filtered Pitcher/);
-  assert.match(html, /tag=watercheckup-20/);
+  assert.match(html, /Waterdrop G3P600 RO/);
+  assert.match(html, /ref=anbyjkqb/);
   assert.match(html, /Joe Letorney/);
   assert.match(html, /Joe The Water Pro/);
   assert.match(html, /not a test of your tap/);
@@ -139,7 +140,7 @@ test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and n
 
   assert.match(text, /Your WaterCheckup report for San Antonio/);
   assert.match(text, /PFOA/);
-  assert.match(text, /Clearly Filtered Pitcher/);
+  assert.match(text, /Waterdrop G3P600 RO/);
   assert.match(text, /Joe The Water Pro/);
   assert.ok(text.includes(reportPageUrl('78205')));
   assert.ok(text.includes(quizPageUrl('78205')));
@@ -260,9 +261,9 @@ test('Waterdrop matched pick keeps ref=anbyjkqb and does not use Amazon', () => 
       contaminants: [{ name: 'PFOA', level: 8, limit: 4, unit: 'ppt', isPFAS: true, severity: 'high' }],
     },
   }).html;
-  // PFAS top pick is Clearly Filtered (Amazon). Waterdrop remains the RO alternative on the live report, not this email's CTA.
-  assert.match(html, /Clearly Filtered/);
-  assert.match(html, /tag=watercheckup-20/);
+  assert.match(html, /Waterdrop G3P600 RO/);
+  assert.match(html, /ref=anbyjkqb/);
+  assert.doesNotMatch(html, /amazon\.com/i);
 });
 
 describe('report email send / subscribe', { concurrency: false }, () => {
@@ -289,7 +290,7 @@ test('sendZipReportEmail posts HTML + text to Brevo SMTP and skips repeats withi
     assert.equal(smtpBodies.length, 1);
     const mail = smtpBodies[0];
     assert.equal(mail.subject, 'Your WaterCheckup report for San Antonio (78205)');
-    assert.match(String(mail.htmlContent), /Clearly Filtered Pitcher/);
+    assert.match(String(mail.htmlContent), /Waterdrop G3P600 RO/);
     assert.match(String(mail.textContent), /Joe The Water Pro/);
     assert.deepEqual(mail.tags, ['report-email']);
     assert.equal(REPORT_EMAIL_FROM_DEFAULT, 'joe@letorney.com');
@@ -422,7 +423,7 @@ test('zip-report subscribe sends the report email, not the generic welcome, and 
     assert.match(String(mail.subject), /WaterCheckup report for San Antonio/);
     assert.doesNotMatch(String(mail.subject), /Welcome to the WaterCheckup weekly newsletter/);
     assert.match(String(mail.htmlContent || mail.textContent), /78205/);
-    assert.match(String(mail.htmlContent), /Clearly Filtered Pitcher/);
+    assert.match(String(mail.htmlContent), /Waterdrop G3P600 RO/);
     assert.equal((mail.sender as { email: string; name: string }).email, 'joe@letorney.com');
     assert.equal((mail.sender as { email: string; name: string }).name, 'Joe The Water Pro');
     assert.equal((mail.replyTo as { email: string }).email, 'joe@letorney.com');

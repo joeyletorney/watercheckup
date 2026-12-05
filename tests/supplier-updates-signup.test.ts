@@ -83,7 +83,7 @@ test('ZIP results page places the signup card under the supplier summary and abo
   const heading = 'Get my water report and weekly tips';
   const summaryAt = html.indexOf('WATERCHECKUP SAFETY SCORE');
   const signupAt = html.indexOf(heading);
-  const picksAt = html.indexOf('YOUR MATCHING FILTER PICK');
+  const picksAt = html.indexOf('GOOD TO KNOW');
   assert.ok(summaryAt >= 0 && signupAt >= 0 && picksAt >= 0);
   assert.ok(summaryAt < signupAt, 'signup should sit below the supplier summary card');
   assert.ok(signupAt < picksAt, 'signup should sit above the filter picks');

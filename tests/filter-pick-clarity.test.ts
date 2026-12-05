@@ -69,9 +69,8 @@ test('qualitative badges are unique, catalog-backed, and skip Clearly Filtered f
   assert.equal(pfasPicks[1]!.qualitativeBadge, QUALITATIVE_BADGES.pfas);
   assert.equal(pfasPicks[2]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
 
-  const zipPfas = buildZipFilterPicks({ pfasCount: 2, score: 40, contaminants: [{ name: 'PFOA' }] }, 40);
-  assert.equal(zipPfas[0]!.name, 'Clearly Filtered Pitcher');
-  assert.deepEqual(visibleBudgetWinners(zipPfas), ['Clearly Filtered Pitcher']);
+  const zipPfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
+  assert.equal(zipPfas[0]!.name, 'Waterdrop G3P600 RO');
   assert.equal(zipPfas[0]!.certClaims.some((c) => /53|P473|certified for PFAS/i.test(c.label)), false);
   const g3Zip = zipPfas.find((p) => /G3P600/.test(p.name))!;
   assert.equal(g3Zip.qualitativeBadge, QUALITATIVE_BADGES.pfas);

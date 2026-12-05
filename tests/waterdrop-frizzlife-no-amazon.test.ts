@@ -101,9 +101,9 @@ test('Waterdrop and FrizzLife catalog, shop, quiz, ZIP, blog, city, email, and s
   }
 
   const zipSets = [
-    buildZipFilterPicks({ pfasCount: 3, openViolations: 0, score: 50, contaminants: [{ name: 'Lead', level: 12 }] }, 50),
+    buildZipFilterPicks({ pfasCount: 3, pfasAboveMcl: 1, openViolations: 0, score: 50, contaminants: [{ name: 'Lead', level: 12 }, { name: 'PFOA', level: 6, limit: 4 }] }, 50),
     buildZipFilterPicks({ pfasCount: 0, openViolations: 0, score: 80, contaminants: [] }, 80),
-    buildZipFilterPicks({ pfasCount: 0, openViolations: 0, score: 70, contaminants: [{ name: 'Hardness', level: 220 }] }, 70),
+    buildZipFilterPicks({ pfasCount: 0, openViolations: 0, score: 70, contaminants: [{ name: 'Hardness', level: 220 }, { name: 'Chlorine', level: 1 }] }, 70),
   ];
   for (const picks of zipSets) {
     for (const pick of picks) {
