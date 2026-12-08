@@ -9,9 +9,11 @@ import { WATERDROP_REF } from '../lib/waterdrop-buy';
 import { SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
 import {
+  EPA_DATASET_LICENSE,
   STATE_OF_TAP_WATER_2026_DESCRIPTION,
   STATE_OF_TAP_WATER_2026_PATH,
   STATE_OF_TAP_WATER_2026_TITLE,
+  WATERCHECKUP_DATASET_LICENSE,
   formatCount,
   getStateOfTapWater2026,
   stateOfTapWaterJsonLd,
@@ -143,34 +145,45 @@ test('study JSON-LD is Article + Dataset and SERP copy stays within limits', () 
   assert.ok(STATE_OF_TAP_WATER_2026_DESCRIPTION.length >= 140);
 });
 
-test('every Dataset JSON-LD node has Google-required description and recommended creator; nested sources omit license', () => {
+test('every Dataset JSON-LD node has name, description (>=50 chars), creator, and license', () => {
   const study = getStateOfTapWater2026();
   const ld = stateOfTapWaterJsonLd(study);
+  assert.doesNotThrow(() => JSON.parse(JSON.stringify(ld)));
   const datasets = collectByType(ld, 'Dataset');
   assert.equal(datasets.length, 6);
 
+  const names = new Set<string>();
   for (const dataset of datasets) {
     const name = dataset.name;
     const description = dataset.description;
     assert.equal(typeof name, 'string');
     assert.ok(String(name).length > 0, 'Dataset.name');
+    names.add(String(name));
     assert.equal(typeof description, 'string');
     const desc = String(description);
     assert.ok(desc.length >= 50, `${name} description too short: ${desc.length}`);
     assert.ok(desc.length <= 5000, `${name} description too long: ${desc.length}`);
+    assert.doesNotMatch(desc, /monitoring results above (an )?EPA (PFAS )?violation/i);
+    assert.doesNotMatch(desc, /\bPFAS violations\b/i);
 
     const creator = dataset.creator as Record<string, unknown> | undefined;
     assert.ok(creator && typeof creator === 'object', `${name} missing creator`);
     assert.ok(creator['@type'] === 'Organization' || creator['@type'] === 'Person', `${name} creator.@type`);
     assert.equal(typeof creator.name, 'string');
     assert.ok(String(creator.name).length > 0, `${name} creator.name`);
+
+    assert.equal(typeof dataset.license, 'string', `${name} missing license`);
+    assert.ok(String(dataset.license).startsWith('https://'), `${name} license must be a URL`);
   }
+  assert.equal(names.size, datasets.length, 'Dataset names should be unique');
 
   const main = datasets.find((row) => row['@id'] === `${study.url}#dataset`);
   assert.ok(main);
   assert.equal(main.url, study.url);
   assert.equal(main.temporalCoverage, '2023-01/2026-06');
   assert.equal(main.spatialCoverage, 'United States');
+  assert.equal(main.license, WATERCHECKUP_DATASET_LICENSE);
+  assert.equal(main.license, 'https://watercheckup.com/terms');
   assert.ok(Array.isArray(main.measurementTechnique) && (main.measurementTechnique as unknown[]).length > 0);
   assert.ok(Array.isArray(main.variableMeasured) && (main.variableMeasured as unknown[]).length > 0);
   assert.match(String(main.description), /10,313/);
@@ -180,6 +193,7 @@ test('every Dataset JSON-LD node has Google-required description and recommended
   assert.match(String(main.description), /June 2026/);
   assert.match(String(main.description), /106 of 263/);
   assert.match(String(main.description), /40\.3%/);
+  assert.match(String(main.description), /monitoring result strictly above one of EPA's 2024 PFAS limits/);
   assert.doesNotMatch(String(main.description), /6,151|27\.9%|71\.6%|April 2025/);
   const creator = main.creator as Record<string, unknown>;
   assert.equal(creator['@type'], 'Organization');
@@ -192,9 +206,12 @@ test('every Dataset JSON-LD node has Google-required description and recommended
   const nested = datasets.filter((row) => row['@id'] !== `${study.url}#dataset`);
   assert.equal(nested.length, 5);
   for (const source of nested) {
-    assert.equal('license' in source, false, `${source.name} must not add license`);
-    const creator = source.creator as Record<string, unknown>;
-    assert.equal(creator.name, 'U.S. Environmental Protection Agency');
+    assert.equal(source.license, EPA_DATASET_LICENSE, `${source.name} EPA license`);
+    assert.equal(source.license, 'https://www.usa.gov/government-works');
+    const nestedCreator = source.creator as Record<string, unknown>;
+    assert.equal(nestedCreator['@type'], 'Organization');
+    assert.equal(nestedCreator.name, 'U.S. Environmental Protection Agency');
+    assert.equal(nestedCreator.url, 'https://www.epa.gov');
   }
 });
 
