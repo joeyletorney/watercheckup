@@ -647,7 +647,18 @@ const EPA_DATASET_CREATOR = {
   url: 'https://www.epa.gov',
 };
 
-/** Nested source citations Google also validates as Dataset — description + creator, no license. */
+/** Compiled WaterCheckup study: site Terms of Use (no separate data license in the repo). */
+export const WATERCHECKUP_DATASET_LICENSE = `${SITE_ORIGIN}/terms`;
+
+/**
+ * Nested EPA source Datasets are U.S. government works, not WaterCheckup terms
+ * and not a CC license (the repo never claims CC BY for this data).
+ * https://www.usa.gov/government-works is the federal public-domain statement
+ * data.gov uses for EPA datasets.
+ */
+export const EPA_DATASET_LICENSE = 'https://www.usa.gov/government-works';
+
+/** Nested source citations Google also validates as Dataset — name, description, creator, license. */
 function epaSourceDataset(name: string, url: string, description: string) {
   return {
     '@type': 'Dataset' as const,
@@ -655,6 +666,7 @@ function epaSourceDataset(name: string, url: string, description: string) {
     url,
     description,
     creator: EPA_DATASET_CREATOR,
+    license: EPA_DATASET_LICENSE,
   };
 }
 
@@ -673,7 +685,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
     `${overLimit} of ${sampled} sampled systems (${overPct}) had at least one monitoring result strictly above one of EPA's 2024 PFAS limits. ` +
     `Massachusetts: ${maOver} of ${maSampled} sampled systems (${maPct}). ` +
     `Also includes EPA Lead and Copper Rule 90th-percentile lead and city-guide hardness. ` +
-    `Past monitoring results, not official violations or household-tap readings.`;
+    `Past monitoring results, not Safe Drinking Water Act compliance determinations or household-tap readings.`;
 
   const article = {
     '@type': 'Article',
@@ -702,12 +714,12 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       epaSourceDataset(
         'EPA UCMR5',
         EPA_REFERENCE_LINKS.ucmr,
-        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026).",
+        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026). Cited as a source for this WaterCheckup study.",
       ),
       epaSourceDataset(
         'EPA Lead and Copper Rule sampling',
         EPA_REFERENCE_LINKS.leadInfo,
-        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems.',
+        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems. Sampling is at a limited set of high-risk homes, not every household tap. Cited as a source for this WaterCheckup study.',
       ),
     ],
   };
@@ -736,22 +748,22 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       name: 'WaterCheckup',
       url: SITE_ORIGIN,
     },
-    license: `${SITE_ORIGIN}/terms`,
+    license: WATERCHECKUP_DATASET_LICENSE,
     isBasedOn: [
       epaSourceDataset(
         'EPA Unregulated Contaminant Monitoring Rule 5',
         EPA_REFERENCE_LINKS.ucmr,
-        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026).",
+        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026). This compiled study is based on that federal occurrence file.",
       ),
       epaSourceDataset(
         'EPA Lead and Copper Rule 90th-percentile results',
         EPA_REFERENCE_LINKS.leadInfo,
-        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems.',
+        'EPA Lead and Copper Rule 90th-percentile lead sampling results for U.S. public water systems. WaterCheckup packages a snapshot (mg/L stored at 0.01 mg/L resolution) and, for city-guide PWSIDs, verified utility CCR or EPA Envirofacts overlays where available.',
       ),
       epaSourceDataset(
         'EPA SDWIS / ECHO public water system catalog',
         EPA_REFERENCE_LINKS.sdwisAbout,
-        'EPA Safe Drinking Water Information System (SDWIS) / ECHO catalog of U.S. public water systems.',
+        `EPA Safe Drinking Water Information System (SDWIS) / ECHO catalog of U.S. public water systems. The packaged catalog date used on this study is ${study.sdwisCatalogDate}.`,
       ),
     ],
     variableMeasured: [
