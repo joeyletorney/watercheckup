@@ -11,6 +11,7 @@ import {
 } from '@/lib/city-filter-pages';
 import { clipMeta, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '@/lib/serp-copy';
 import { SITE_ORIGIN } from '@/lib/site-url';
+import { CertifiedVsClaimedTable } from '@/components/CertifiedVsClaimedTable';
 
 const TITLE = 'Best Water Filter by City (2026)';
 const DESCRIPTION = clipMeta(
@@ -74,6 +75,8 @@ export default function BestWaterFilterHubPage() {
           </Link>
           {' still answer “is the tap water safe.”'}
         </p>
+
+        <CertifiedVsClaimedTable />
 
         {groups.map((group) => (
           <section key={group.state} style={{ marginBottom: 40 }}>

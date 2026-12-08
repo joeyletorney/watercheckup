@@ -44,6 +44,7 @@ import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityLocalWaterStats } from '@/components/CityLocalWaterStats';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
+import { CityTapTestingSection } from '@/components/CityTapTestingSection';
 import { TapScoreHomePipesCta } from '@/components/TapScoreHomePipesCta';
 import { NearbyCities } from '@/components/NearbyCities';
 import { CityFAQ } from '@/components/CityFAQ';
@@ -1014,6 +1015,8 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               })}
               filterCtaLabel="Take the 3-question filter quiz →"
             />
+
+            <CityTapTestingSection slug={slug} />
 
             {slug === 'gaithersburg' && (
               <section style={{ margin: '0 0 72px', padding: '22px 24px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 14 }}>

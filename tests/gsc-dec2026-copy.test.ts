@@ -12,7 +12,7 @@ import { resolveCityPwsid } from '../lib/city-pwsid';
 import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE, HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, RANKINGS_SEO_DESCRIPTION, RANKINGS_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
-import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
+import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
 import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
 import { buildRankingsLeadStats, buildStateRankingRows } from '../lib/water-rankings';
 import { listCityFilterPageSlugs } from '../lib/city-filter-pages';
@@ -116,8 +116,10 @@ test('homepage keeps the H1 and shows the real EPA records freshness line', () =
 
   const home = source('app/HomeLanding.tsx');
   assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
+  assert.match(home, /getUtilityDataAsOfLine/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /getPageUpdatedLine/);
+  assert.equal(getUtilityDataAsOfLine(), 'Utility data as of May 16, 2026');
   assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
   assert.doesNotMatch(home, /Nov 2026/);
   assert.doesNotMatch(source('app/rankings/page.tsx'), /Nov 2026/);

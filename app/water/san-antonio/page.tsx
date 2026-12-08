@@ -21,6 +21,7 @@ import { AdSenseSlot } from '@/components/AdSenseLoader';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { CityDirectAnswer } from '@/components/CityDirectAnswer';
+import { CityTapTestingSection } from '@/components/CityTapTestingSection';
 import { FilterPickCertLine } from '@/components/FilterPickMeta';
 import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
 import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
@@ -196,6 +197,8 @@ export default function SanAntonioWaterPage() {
         <CityFilterGuideLinks slug="san-antonio" name="San Antonio" />
 
         <PriorityCityLiveDataBlock slug="san-antonio" />
+
+        <CityTapTestingSection slug="san-antonio" />
 
         <section style={{ padding: '22px 24px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 14, marginBottom: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 800, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>

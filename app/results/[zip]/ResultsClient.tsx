@@ -15,6 +15,7 @@ import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/Priv
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
+import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -384,6 +385,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {data.population ? ` · ${data.population} served` : ''}
           </p>
         )}
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 12px', lineHeight: 1.5 }}>
+          {getUtilityDataAsOfLine()}
+        </p>
         {wellArea ? <PrivateWellZipNotice zip={zip} well={wellArea} /> : (
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 20px' }}>
           Available EPA records and historical measurements for the listed supplier. Check source dates; these are not readings from your tap.

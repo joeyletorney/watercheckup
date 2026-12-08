@@ -37,6 +37,27 @@ export const MONTGOMERY_DPS_WELL_GUIDE_PDF_URL =
 export const EPA_PRIVATE_WELLS_URL = 'https://www.epa.gov/privatewells';
 export const EPA_DW_LAB_CERT_URL = 'https://www.epa.gov/dwlabcert';
 
+/** WSSC FAQ that describes sending lead-sample bottles to customers. */
+export const WSSC_WATER_QUALITY_FAQ_URL =
+  'https://www.wsscwater.com/what-we-do/water-quality/water-quality-faqs';
+
+/** Form WSSC’s FAQ names for requesting those sample bottles. */
+export const WSSC_REPORT_WATER_QUALITY_URL =
+  'https://www.wsscwater.com/customer-service/report-water-and-sewer-emergencies/report-water-quality-issue';
+
+export const SAWS_PROJECT_LEAD_URL = 'https://www.saws.org/lead/';
+
+export const RALEIGH_FREE_LEAD_KIT_URL =
+  'https://raleighnc.gov/water-and-sewer/services/request-free-lead-test-kit';
+
+export const WAKE_COUNTY_WELL_TESTING_URL =
+  'https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing';
+
+export const MLGW_LEAD_TEST_KIT_URL = 'https://public.mlgw.org/WaterLabForms/';
+
+/** Existing statewide Maryland testing hub on this site. */
+export const MARYLAND_TESTING_GUIDE_PATH = '/water/state/maryland';
+
 /** Utility detail pages that earn Search Console impressions and should stay indexable. */
 export const SEO_INDEX_UTILITY_SLUGS = [
   'annapolis',
@@ -101,6 +122,9 @@ export const GAITHERSBURG_TESTING_SOURCES = {
   },
   epaPrivateWells: { href: EPA_PRIVATE_WELLS_URL, label: 'EPA private drinking water wells', external: true },
   epaLabCert: { href: EPA_DW_LAB_CERT_URL, label: 'EPA drinking-water lab certification', external: true },
+  wsscFaq: { href: WSSC_WATER_QUALITY_FAQ_URL, label: 'WSSC water quality FAQs (lead sample bottles)', external: true },
+  wsscReport: { href: WSSC_REPORT_WATER_QUALITY_URL, label: 'WSSC Report a Water Quality Issue form', external: true },
+  marylandGuide: { href: MARYLAND_TESTING_GUIDE_PATH, label: 'Maryland testing guide' },
 } as const;
 
 export const MD_CERTIFIED_LAB_BODY =
