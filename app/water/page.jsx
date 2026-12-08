@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { PriorityDiscoveryLinks } from '@/components/PriorityDiscoveryLinks';
+import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
 export const metadata = {
   title: 'Water Quality Reports by City',
@@ -192,6 +193,7 @@ export default function WaterDirectoryPage() {
           detections, lead violations, contaminant history, and certified filter
           recommendations — all from live EPA data.
         </p>
+        <p className="text-sm text-gray-500 max-w-2xl mx-auto mb-6">{getUtilityDataAsOfLine()}</p>
         <div className="flex flex-wrap justify-center gap-4 text-sm text-gray-500 mb-8">
           <span>✅ EPA SDWIS violation records</span>
           <span>✅ PFAS UCMR5 monitoring data</span>

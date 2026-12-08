@@ -12,6 +12,7 @@ import {
 } from '@/lib/contaminant-pages';
 import { SITE_ORIGIN } from '@/lib/site-url';
 import { clipMeta, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '@/lib/serp-copy';
+import { UtilityDataAsOf } from '@/components/UtilityDataAsOf';
 
 export function generateStaticParams() {
   return CONTAMINANT_PAGE_SLUGS.map((slug) => ({ slug }));
@@ -59,7 +60,8 @@ export default async function ContaminantDataPage(props: { params: Promise<{ slu
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 12px' }}>
           {page.name} in U.S. tap water
         </h1>
-        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>Page updated Dec 2026</p>
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 8px' }}>Page updated Dec 2026</p>
+        <UtilityDataAsOf />
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 22px' }}>
           Highest recorded values in the packaged dataset this site already ships. {page.snapshotNote}
         </p>

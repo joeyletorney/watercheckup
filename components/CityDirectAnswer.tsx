@@ -1,7 +1,7 @@
 import type { WaterProfile } from '@/app/water/[city]/cities-data';
 import type { CityPfasSnapshot } from '@/lib/city-water-score';
 import { buildCityDirectAnswer } from '@/lib/city-short-answer';
-import { getDataUpdatedLine } from '@/lib/water-data-meta';
+import { getDataUpdatedLine, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
 type Props = {
   cityName: string;
@@ -33,6 +33,9 @@ export function CityDirectAnswer(props: Props) {
       </p>
       <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 12px' }}>
         {answer.caveat}
+      </p>
+      <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.6, margin: '0 0 6px' }}>
+        {getUtilityDataAsOfLine()}
       </p>
       <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.6, margin: '0 0 12px' }}>
         {getDataUpdatedLine()}

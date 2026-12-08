@@ -27,6 +27,7 @@ import { verifiedUtilityCcr } from "@/lib/official-reports";
 import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
 import { zipFilterSignalsFromUtility } from "@/lib/zip-filter-picks";
+import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -164,9 +165,10 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           <div style={{ fontSize: 13, fontWeight: 700, color: "#0891b2", letterSpacing: 2, marginBottom: 10 }}>
             PUBLIC WATER SYSTEM REPORT
           </div>
-          <h1 style={{ fontSize: 32, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2, margin: "0 0 22px" }}>
+          <h1 style={{ fontSize: 32, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2, margin: "0 0 12px" }}>
             {UTILITY_TESTING_H1[params.slug] ?? `Is ${u.name} Water Safe to Drink in 2026?`}
           </h1>
+          <UtilityDataAsOf />
           {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
 
           <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />

@@ -9,6 +9,7 @@ import { getStateUtilityCount, getUtilitiesInStatePage } from "@/lib/utilities-d
 import { shouldIndexUtilityDirectoryPage } from "@/lib/utility-indexability";
 
 import { UtilitiesStateList } from "./UtilitiesStateList";
+import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
 
 // export const dynamicParams = true;
 // // export const revalidate = 86400;
@@ -78,10 +79,11 @@ export default async function UtilitiesStatePage(
         <h1 style={{ fontSize: 28, fontWeight: 900, color: "#f1f5f9", margin: "0 0 12px" }}>
           Utilities in {stName}
         </h1>
-        <p style={{ fontSize: 15, color: "#cbd5e1", margin: "0 0 24px", lineHeight: 1.6 }}>
+        <p style={{ fontSize: 15, color: "#cbd5e1", margin: "0 0 8px", lineHeight: 1.6 }}>
           {totalInState.toLocaleString("en-US")} systems (SDWIS/Fed snapshot). Search or browse pages — open any row
           for PFAS monitoring, violation counts, and filter recommendations.
         </p>
+        <UtilityDataAsOf />
 
         <div
           style={{

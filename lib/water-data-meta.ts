@@ -32,6 +32,26 @@ export function isoToMonthYear(iso: string): string {
   return `${MONTH_NAMES[month - 1]} ${year}`;
 }
 
+/** Long date from an ISO calendar day (`2026-05-16` → `May 16, 2026`). */
+export function isoToLongDate(iso: string): string {
+  const [year, month, day] = iso.split('-').map((part) => Number(part));
+  if (!year || !month || month < 1 || month > 12 || !day || day < 1 || day > 31) return iso;
+  return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
+/**
+ * Visible “data as of” date for utility / ZIP / contaminant results.
+ * `UTILITIES_DATA_LASTMOD` is the packaged SDWIS catalog day and matches
+ * `generatedAt` on `data/utilities.json`. Update both when the snapshot is replaced.
+ */
+export function getUtilityDataAsOfDate(): string {
+  return isoToLongDate(UTILITIES_DATA_LASTMOD);
+}
+
+export function getUtilityDataAsOfLine(): string {
+  return `Utility data as of ${getUtilityDataAsOfDate()}`;
+}
+
 export function getUcmrSnapshotLabel(): string {
   return process.env.WATERCHECKUP_UCMR_SNAPSHOT_LABEL?.trim() || UCMR5_SNAPSHOT_LABEL_DEFAULT;
 }

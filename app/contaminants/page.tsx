@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
 import { CONTAMINANT_HUB_LINKS } from '@/lib/contaminant-hub-links';
+import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
 const HERO_IMAGE = '/watersplashingintoglass.jpg';
 const HERO_ALT = 'Water splashing into a glass — drinking water contaminants guide';
@@ -296,7 +297,8 @@ export default function ContaminantsPage() {
           </h2>
           <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
             These pages use packaged EPA files — UCMR5 (August 2026 EPA final dataset) and Lead and Copper
-            Rule 90th percentiles. We skip chemicals we cannot back with that data. Page updated Dec 2026.
+            Rule 90th percentiles. We skip chemicals we cannot back with that data. {getUtilityDataAsOfLine()}.
+            Page updated Dec 2026.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 10 }}>
             {CONTAMINANT_HUB_LINKS.map((link) => (
@@ -388,9 +390,9 @@ export default function ContaminantsPage() {
 
                   <div style={{ marginTop: 18, padding: '12px 16px', background: '#091825', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
                     <span style={{ fontSize: 13, color: '#cbd5e1' }}>Health goal (MCLG): <strong style={{ color: '#cbd5e1' }}>{c.healthGoal}</strong></span>
-                    <a href="/" style={{ padding: '8px 18px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 700 }}>
+                    <Link href="/" style={{ padding: '8px 18px', background: 'linear-gradient(135deg,#0891b2,#06b6d4)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 700 }}>
                       Check My Water for {c.name} →
-                    </a>
+                    </Link>
                   </div>
                 </div>
               )}
