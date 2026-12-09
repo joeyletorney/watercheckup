@@ -11,6 +11,9 @@ const ZIP_CTA: IssueLink = { label: 'Check your zip code', url: 'https://waterch
 const DISCLOSURE =
   "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 3, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.";
 
+const DISCLOSURE_DEC9 =
+  "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 8, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.";
+
 const DISCLOSURE_SHIPPING =
   "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 3, 2026 and can change. Always confirm the live price, the shipping estimate, and the exact model on the product page before you order.";
 
@@ -101,14 +104,14 @@ That is a different job than a drinking-water reverse-osmosis system. A whole-ho
 
 Before you buy anything, take two minutes at [watercheckup.com](https://watercheckup.com). Enter your zip code. Read the report. Then match the filter to what's in your water.
 
-I last walked these prices on Dec 3. I'll recheck them before this note goes out, and you should still confirm the live price on the product page. I did not find an end date for the Aquasana sale prices. Their whole-house page on Dec 3 still showed a "60% OFF WHOLE HOUSE SYSTEMS - LIMITED TIME" banner. I'm not going to invent when that ends.`,
+I rechecked these prices on Dec 8, and you should still confirm the live price on the product page. I did not find an end date for the Aquasana sale prices. Their whole-house page on Dec 8 showed a "50% OFF WHOLE HOUSE SYSTEMS + FREE LOW MAINTENANCE PRE-FILTER - LIMITED TIME!" banner. I'm not going to invent when that ends.`,
   sections: [
     {
       color: '#ea580c',
       title: "1. Aquasana Rhino: the whole-house system I'd point you to for chlorine, taste, and odor",
       body: "This is the whole-house system I'd start with if you want better water from the kitchen, the bathrooms, and the shower. It is not a drinking-water RO.",
       price:
-        "**Price I saw on Aquasana's site on Dec 3:** $799.20, marked down from $1,998. Confirm it on their page, because this figure has to be rechecked before send.",
+        "**Price I saw on Aquasana's site on Dec 8:** $999, marked down from $1,998. Confirm it on their page.",
       buttons: [
         { label: 'Our whole-house guide', url: WHOLE_HOUSE_GUIDE },
         { label: "Aquasana's whole-house page", url: AQUASANA_WHOLE_HOUSE },
@@ -119,17 +122,17 @@ I last walked these prices on Dec 3. I'll recheck them before this note goes out
       title: '2. Aquasana Rhino Max Flow: the same idea, higher flow',
       body: `If you've got a larger home and want more flow at the same time — two showers plus the dishwasher, for example — Max Flow is the higher-capacity Rhino. Same caution as above: it does not replace a drinking-water RO.
 
-On Dec 3, Aquasana's banner also mentioned free standard ground shipping on orders of $200 or more, excluding Alaska, Hawaii, and Canada. That language sat next to a "Cyber Week" banner, so I won't treat it as a permanent policy. Check shipping at checkout.`,
+On Dec 8, Aquasana's site also listed free standard ground shipping on orders of $200 or more, excluding Alaska, Hawaii, and Canada. I won't treat that as a permanent policy. Check shipping at checkout.`,
       price:
-        "**Price I saw on Aquasana's site on Dec 3:** $1,119.20, marked down from $2,798. Confirm it on their page.",
+        "**Price I saw on Aquasana's site on Dec 8:** $1,399, marked down from $2,798. Confirm it on their page.",
       buttons: [{ label: "Aquasana's whole-house page", url: AQUASANA_WHOLE_HOUSE }],
     },
     {
       color: '#059669',
       title: '3. Waterdrop WHF3T-PG: a more affordable whole-house option',
-      body: "A 3-stage sediment/carbon whole-house filter for chlorine, rust, and sediment at every tap. It's not a reverse-osmosis drinking-water system. Waterdrop's page on Dec 3 listed it in stock, with an estimated delivery of 3–5 business days, and said they need 24 to 48 hours to prepare an order, excluding weekends and holidays. That's an estimate, not a promise.",
+      body: "A 3-stage sediment/carbon whole-house filter for chlorine, rust, and sediment at every tap. It's not a reverse-osmosis drinking-water system. Waterdrop's page on Dec 8 listed it in stock, with an estimated delivery of 3–5 business days, and said they need 24 to 48 hours to prepare an order, excluding weekends and holidays. That's an estimate, not a promise.",
       price:
-        "**Price I saw on Dec 3:** $269.99, marked down from $369.99, on Waterdrop's site. The page listed code **WD3TPG** for $100 off. Confirm it at checkout.",
+        "**Price I saw on Dec 8:** $269.99, marked down from $369.99, on Waterdrop's site. The page listed code **WD3TPG** for $100 off. Confirm it at checkout.",
       buttons: [
         { label: 'Waterdrop, with our referral link', url: WHF3T_WATERDROP },
         { label: 'Our whole-house guide', url: WHOLE_HOUSE_GUIDE },
@@ -137,7 +140,7 @@ On Dec 3, Aquasana's banner also mentioned free standard ground shipping on orde
     },
   ],
   closing: `If you're unsure which of these fits the house, start at [watercheckup.com](https://watercheckup.com), enter your zip code, and read the report. Then reply to this email if you want a second set of eyes. I'm happy to help.`,
-  disclosure: DISCLOSURE,
+  disclosure: DISCLOSURE_DEC9,
 });
 
 /** Fri Dec 11, 2026 — gifts that don't need a plumber. */

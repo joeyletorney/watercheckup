@@ -128,6 +128,45 @@ test('price-series footers include the postal address and the weekly unsubscribe
   }
 });
 
+test('Dec 9 whole-house issue uses the Dec 8 Aquasana and Waterdrop recheck', () => {
+  assert.equal(PRICE_DEC9.subject, 'Whole-house filter prices, including the Rhino deal I rechecked');
+  assert.equal(PRICE_DEC9.headline, PRICE_DEC9.subject);
+  assert.match(PRICE_DEC9.intro, /I rechecked these prices on Dec 8/);
+  assert.match(
+    PRICE_DEC9.intro,
+    /50% OFF WHOLE HOUSE SYSTEMS \+ FREE LOW MAINTENANCE PRE-FILTER - LIMITED TIME!/,
+  );
+  assert.doesNotMatch(PRICE_DEC9.intro, /60% OFF/);
+  assert.doesNotMatch(PRICE_DEC9.intro, /Cyber Week/);
+  assert.equal(
+    PRICE_DEC9.sections[0].price,
+    "**Price I saw on Aquasana's site on Dec 8:** $999, marked down from $1,998. Confirm it on their page.",
+  );
+  assert.doesNotMatch(PRICE_DEC9.sections[0].price || '', /rechecked before send/);
+  assert.doesNotMatch(PRICE_DEC9.sections[0].price || '', /799\.20/);
+  assert.match(
+    PRICE_DEC9.sections[1].body,
+    /On Dec 8, Aquasana's site also listed free standard ground shipping on orders of \$200 or more, excluding Alaska, Hawaii, and Canada/,
+  );
+  assert.doesNotMatch(PRICE_DEC9.sections[1].body, /Cyber Week/);
+  assert.equal(
+    PRICE_DEC9.sections[1].price,
+    "**Price I saw on Aquasana's site on Dec 8:** $1,399, marked down from $2,798. Confirm it on their page.",
+  );
+  assert.doesNotMatch(PRICE_DEC9.sections[1].price || '', /1,119\.20/);
+  assert.match(PRICE_DEC9.sections[2].body, /Waterdrop's page on Dec 8 listed it in stock/);
+  assert.equal(
+    PRICE_DEC9.sections[2].price,
+    "**Price I saw on Dec 8:** $269.99, marked down from $369.99, on Waterdrop's site. The page listed code **WD3TPG** for $100 off. Confirm it at checkout.",
+  );
+  assert.match(PRICE_DEC9.disclosure || '', /Prices were checked on Dec 8, 2026/);
+  assert.doesNotMatch(PRICE_DEC9.disclosure || '', /Dec 3, 2026/);
+  for (const issue of [PRICE_DEC3, PRICE_DEC11, PRICE_DEC16, PRICE_DEC22]) {
+    assert.match(issue.disclosure || '', /Prices were checked on Dec 3, 2026/);
+  }
+  assert.match(PRICE_DEC18.disclosure || '', /Prices were checked on Dec 3, 2026/);
+});
+
 test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.com, and keeps affiliate params', () => {
   let waterdropRefs = 0;
   let amazonTags = 0;
