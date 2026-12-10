@@ -202,6 +202,8 @@ export type StateOfTapWater2026 = {
   topLeadCities: CityLeadRow[];
   topHardnessCities: CityHardnessRow[];
   topStatesByPfasShare: StatePfasRow[];
+  /** Qualifying states/territories (≥20 sampled UCMR5 systems), ranked by share above a 2024 PFAS limit. */
+  statePfasRows: StatePfasRow[];
   /** States/territories in USPS_STATE_NAMES with at least 20 sampled UCMR5 systems. */
   qualifyingStateCount: number;
 };
@@ -626,6 +628,7 @@ function buildStudy(): StateOfTapWater2026 {
     topLeadCities,
     topHardnessCities,
     topStatesByPfasShare,
+    statePfasRows: qualifyingStateRows,
     qualifyingStateCount: qualifyingStateRows.length,
   };
 }

@@ -44,6 +44,8 @@ export default function HomeLanding() {
           <h2 id="wc-home-popular-heading">Popular guides</h2>
           <div className="wc-home-guide-links">
             <Link href="/water/gaithersburg">Gaithersburg water testing (city vs well) →</Link>
+            <Link href="/utilities/md/annapolis">Annapolis water testing (city vs well) →</Link>
+            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
             <Link href="/water/san-antonio">San Antonio water quality, PFAS & hardness →</Link>
             <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
             <Link href="/worst-states">Worst drinking water by state →</Link>
@@ -57,6 +59,8 @@ export default function HomeLanding() {
         <section aria-labelledby="wc-home-guides-heading"><h2 id="wc-home-guides-heading">Need help deciding?</h2><div className="wc-home-guide-links">
           <Link href="/lead">Lead in tap water →</Link>
           <Link href="/pfas">PFAS in tap water →</Link>
+          <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
+          <Link href="/watercheckup-vs-ewg">WaterCheckup vs EWG →</Link>
           <Link href="/rankings">Worst drinking water by city — rankings →</Link>
           <Link href="/worst-cities">Worst drinking water cities (safety score) →</Link>
           <Link href="/blog/best-water-filter-for-lead-removal">Filters for lead concerns →</Link>

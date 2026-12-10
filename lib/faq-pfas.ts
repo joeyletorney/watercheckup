@@ -28,7 +28,7 @@ export const PFAS_PAGE_FAQS = [
   {
     question: 'Does reverse osmosis remove PFAS?',
     answer:
-      'NSF/ANSI 58–certified reverse osmosis systems are designed to reduce a wide range of contaminants, including PFAS, by forcing water through a semipermeable membrane. Performance depends on the exact model, claim, and cartridge/membrane replacement schedule.',
+      'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule. Full answer: https://watercheckup.com/does-reverse-osmosis-remove-pfas',
   },
   {
     question: 'Do refrigerator or faucet filters remove PFAS?',
@@ -59,5 +59,10 @@ export const PFAS_PAGE_FAQS = [
     question: 'Should I worry about PFAS if my public water system is in compliance?',
     answer:
       'Legal compliance means the system meets EPA enforceable limits on the schedule the rule requires — it does not mean zero PFAS. Your ZIP-level report shows what was measured in available monitoring, not just pass/fail language from a brochure.',
+  },
+  {
+    question: 'How should journalists cite this PFAS page?',
+    answer:
+      'Use the suggested citation on this page (How to cite). Counts are public water systems in EPA’s UCMR5 occurrence file. A monitoring result above one of EPA’s 2024 PFAS limits is not, by itself, a Safe Drinking Water Act compliance determination. For national sample sizes see https://watercheckup.com/state-of-tap-water-2026.',
   },
 ] as const;

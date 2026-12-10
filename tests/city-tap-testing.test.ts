@@ -12,6 +12,7 @@ import {
   getCityTapTesting,
 } from '../lib/city-tap-testing';
 import {
+  ANNAPOLIS_CCR_URL,
   MARYLAND_TESTING_GUIDE_PATH,
   MLGW_LEAD_TEST_KIT_URL,
   RALEIGH_FREE_LEAD_KIT_URL,
@@ -29,8 +30,11 @@ function source(rel: string) {
   return readFileSync(join(root, rel), 'utf8');
 }
 
-test('four city tap-testing sections stay 80–150 words and use verified local facts', () => {
-  assert.deepEqual([...TOP_CITY_TESTING_SLUGS], ['gaithersburg', 'san-antonio', 'raleigh', 'memphis']);
+test('city tap-testing sections stay 80–150 words and use verified local facts', () => {
+  assert.deepEqual(
+    [...TOP_CITY_TESTING_SLUGS],
+    ['gaithersburg', 'annapolis', 'san-antonio', 'raleigh', 'memphis'],
+  );
 
   for (const slug of TOP_CITY_TESTING_SLUGS) {
     const guide = getCityTapTesting(slug);
@@ -48,6 +52,13 @@ test('four city tap-testing sections stay 80–150 words and use verified local 
   assert.ok(gaithersburg.sources.some((s) => s.href === MARYLAND_TESTING_GUIDE_PATH));
   assert.ok(gaithersburg.sources.some((s) => s.href === WSSC_WATER_QUALITY_FAQ_URL));
   assert.ok(gaithersburg.sources.some((s) => s.href === WSSC_REPORT_WATER_QUALITY_URL));
+
+  const annapolis = CITY_TAP_TESTING.annapolis;
+  assert.match(annapolis.body, /eight wells/);
+  assert.match(annapolis.body, /410-260-3433/);
+  assert.match(annapolis.body, /Tap Score/);
+  assert.ok(annapolis.sources.some((s) => s.href === ANNAPOLIS_CCR_URL));
+  assert.ok(annapolis.sources.some((s) => s.href === MARYLAND_TESTING_GUIDE_PATH));
 
   const sanAntonio = CITY_TAP_TESTING['san-antonio'];
   assert.match(sanAntonio.body, /monitoring that does not list results above one of EPA’s 2024 PFAS limits/);
@@ -80,11 +91,19 @@ test('city tap-testing UI reuses the Tap Score Awin city-tests link', () => {
   assert.match(html, /Maryland testing guide/);
   assert.ok(html.includes(SIMPLELAB_CITY_TESTS_URL.replace(/&/g, '&amp;')) || html.includes(SIMPLELAB_CITY_TESTS_URL));
   assert.doesNotMatch(html, /\$\d/);
+  const annapolisHtml = renderToStaticMarkup(createElement(CityTapTestingSection, { slug: 'annapolis' }));
+  assert.match(annapolisHtml, /How to test your tap water in Annapolis/);
+  assert.match(annapolisHtml, /410-260-3433/);
+  assert.ok(
+    annapolisHtml.includes(SIMPLELAB_CITY_TESTS_URL.replace(/&/g, '&amp;')) ||
+      annapolisHtml.includes(SIMPLELAB_CITY_TESTS_URL),
+  );
   assert.equal(renderToStaticMarkup(createElement(CityTapTestingSection, { slug: 'houston' })), '');
 });
 
-test('only the four top city pages mount the short testing section', () => {
+test('pilot and top city pages mount the short testing section', () => {
   assert.match(source('app/water/[city]/page.tsx'), /CityTapTestingSection/);
   assert.match(source('app/water/san-antonio/page.tsx'), /CityTapTestingSection slug="san-antonio"/);
+  assert.match(source('app/utilities/[state]/[slug]/page.tsx'), /CityTapTestingSection slug="annapolis"/);
   assert.doesNotMatch(source('lib/newsletter-weekly.ts'), /CITY_TAP_TESTING/);
 });

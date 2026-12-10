@@ -22,6 +22,7 @@ import { cacheLife } from "next/cache";
 import { PLACE_TESTING_GUIDES } from "@/lib/place-water-testing";
 import { HowToTestYourWater } from "@/components/HowToTestYourWater";
 import { GetWaterTestedHere } from "@/components/GetWaterTestedHere";
+import { CityTapTestingSection } from "@/components/CityTapTestingSection";
 import { TapScoreHomePipesCta } from "@/components/TapScoreHomePipesCta";
 import { verifiedUtilityCcr } from "@/lib/official-reports";
 import { PageFaq } from "@/components/PageFaq";
@@ -174,7 +175,10 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />
 
           {params.slug === "annapolis" ? (
-            <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
+            <>
+              <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
+              <CityTapTestingSection slug="annapolis" />
+            </>
           ) : null}
           {params.slug === "maryland-city-anne-arundel-co" ? (
             <GetWaterTestedHere variant="city" page="utilities-md-maryland-city-anne-arundel-co" maryland />

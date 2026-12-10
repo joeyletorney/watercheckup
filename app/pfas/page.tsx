@@ -9,6 +9,8 @@ import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data'
 import { SITE_UCMR5_PFAS_SYSTEM_COUNT } from '@/lib/site-stats';
 import { PFAS_PAGE_FAQS } from '@/lib/faq-pfas';
 import { PFAS_SEO_DESCRIPTION, PFAS_SEO_TITLE } from '@/lib/serp-copy';
+import { PfasCiteBlock } from '@/components/PfasCiteBlock';
+import { RO_PFAS_ANSWER_PATH, RO_PFAS_DIRECT_ANSWER } from '@/lib/ro-pfas-answer';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
@@ -114,11 +116,6 @@ const FILTERS: FilterPick[] = [
   },
 ];
 
-const STATES_HIGH_RISK = [
-  'Michigan', 'New York', 'California', 'Colorado', 'Texas',
-  'North Carolina', 'New Jersey', 'Pennsylvania', 'Ohio', 'Illinois',
-  'Alabama', 'Georgia', 'Florida', 'Massachusetts', 'Virginia',
-];
 
 export default function PfasPage() {
   return (
@@ -227,17 +224,18 @@ export default function PfasPage() {
           <p style={{ ...p, margin: 0 }}>Water systems have until 2027 to comply. Many systems that currently exceed these limits are still legally operating. Enter your ZIP to see if your system has PFAS detected above the new MCLs.</p>
         </div>
 
-        {/* High risk states */}
-        <div style={{ marginBottom: 96 }}>
-          <span style={label}>HIGHEST RISK STATES</span>
-          <h2 style={h2}>Where PFAS contamination is most documented</h2>
-          <p style={p}>PFAS contamination has been found in all 50 states, but these states have the highest documented levels based on EPA monitoring data and state testing programs:</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {STATES_HIGH_RISK.map(state => (
-              <span key={state} style={{ padding: '6px 14px', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: 6, fontSize: 13, color: '#fca5a5', fontWeight: 600 }}>{state}</span>
-            ))}
-          </div>
-          <p style={{ ...p, marginTop: 14, marginBottom: 0, fontSize: 13 }}>Risk is especially elevated near military bases, airports, chemical plants, and industrial manufacturing sites regardless of state.</p>
+        <PfasCiteBlock />
+
+        <div style={{ marginBottom: 96, padding: '24px 26px', background: 'rgba(8,145,178,0.08)', border: '1px solid rgba(8,145,178,0.3)', borderRadius: 14 }}>
+          <span style={label}>DOES REVERSE OSMOSIS REMOVE PFAS?</span>
+          <h2 style={h2}>Yes — if the model has a listed PFOA/PFOS claim</h2>
+          <p style={p}>{RO_PFAS_DIRECT_ANSWER}</p>
+          <p style={{ ...p, margin: 0 }}>
+            Full answer, certification (NSF/ANSI 58 and 53), maintenance, and what to look for:{' '}
+            <Link prefetch href={RO_PFAS_ANSWER_PATH} style={{ color: '#67e8f9', fontWeight: 700 }}>
+              Does reverse osmosis remove PFAS?
+            </Link>
+          </p>
         </div>
 
         {/* Filters */}
@@ -305,11 +303,13 @@ export default function PfasPage() {
             {[
               { href: '/blog/top-10-most-pfas-contaminated-cities', label: 'Top 10 most PFAS-contaminated US cities (2026 EPA data)' },
               { href: '/water/sugar-land', label: 'Sugar Land TX water — 672 ppt 6:2 FTS in UCMR5' },
-              { href: '/worst-pfas', label: 'US water systems with the highest regulated PFAS violations' },
+              { href: '/worst-pfas', label: 'US water systems with the highest UCMR5 PFAS monitoring results' },
               { href: '/worst-water', label: 'Top 50 cities by peak PFAS detections (all compounds)' },
               { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — NSF certified options' },
               { href: '/water/san-antonio', label: 'PFAS in San Antonio water — free city report' },
-              { href: '/water/miami', label: 'Miami-Dade PFAS violations — free city report' },
+              { href: '/water/miami', label: 'Miami-Dade PFAS monitoring — free city report' },
+              { href: RO_PFAS_ANSWER_PATH, label: 'Does reverse osmosis remove PFAS?' },
+              { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG: legal limits vs health guidelines' },
               { href: '/water/parkersburg', label: 'Parkersburg WV — DuPont PFOA legacy report' },
               { href: '/water/state/maryland', label: 'Maryland water quality — PFAS, lead & city testing' },
               { href: '/water/gaithersburg', label: 'Gaithersburg water testing — WSSC and wells' },

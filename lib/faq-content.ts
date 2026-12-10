@@ -51,6 +51,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
     category: 'Choosing a Filter',
     items: [
       {
+        q: 'Does reverse osmosis remove PFAS?',
+        a: 'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule.',
+        links: [{ href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?' }],
+      },
+      {
         q: 'What is the difference between a carbon filter and a reverse osmosis (RO) system?',
         a: 'Carbon filters (activated carbon or carbon block) work by adsorption — contaminants stick to the surface of the carbon as water flows through. They are excellent at removing chlorine, chloramine, VOCs, taste, odor, and some heavy metals. However, they cannot remove nitrates, fluoride, most PFAS, TDS, or dissolved minerals. Reverse Osmosis (RO) forces water through a semi-permeable membrane with pores so small (0.0001 microns) that only water molecules pass through. RO removes 95–99%+ of virtually all dissolved contaminants including lead, arsenic, nitrates, fluoride, PFAS, TDS, bacteria, and more. RO systems are the gold standard for comprehensive drinking water purification.',
       },
@@ -116,6 +121,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
   {
     category: 'Our Data & Methodology',
     items: [
+      {
+        q: 'Why does EWG flag contaminants that WaterCheckup shows as within EPA limits?',
+        a: "EWG's Tap Water Database compares utility-reported averages to EWG's own health guidelines. WaterCheckup reports EPA legal limits and monitoring records. A result can exceed an EWG guideline while remaining at or below the EPA legal limit. Neither site is a test of your kitchen tap.",
+        links: [{ href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG explainer' }],
+      },
       {
         q: 'Where does WaterCheckup\'s data come from?',
         a: `WaterCheckup pulls from six authoritative data sources — five from the EPA and one from the Environmental Working Group (EWG). (1) EPA Violation Records — live violation history and system data for 150,000+ community water systems via the EPA Envirofacts API. (2) EPA PFAS Testing Data — federal PFAS monitoring results from 2023–2025 covering ${SITE_UCMR5_PFAS_SYSTEM_COUNT} water systems, the most comprehensive PFAS dataset ever collected. (3) EPA Enforcement History — inspection records, formal actions, and penalty data from the EPA enforcement database. (4) EPA Lead Tap Sampling — actual measured lead levels at the tap from EPA Lead & Copper Rule testing. (5) EPA Lead Pipe Inventory — federal lead service line inventory data, which all US public water systems were required to publish as of October 2024. (6) EWG Health Guidelines — the Environmental Working Group\'s independent health benchmarks, which are stricter than EPA legal limits and used to flag contaminants that are legal but still a concern. Your ZIP code is matched to your specific water system and all available data is combined into a single free report.`,

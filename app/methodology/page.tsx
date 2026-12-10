@@ -89,7 +89,7 @@ export default function MethodologyPage() {
             The EPA's legal limits (MCLs) are set with economic and technical feasibility in mind, not pure health science. The Environmental Working Group publishes independent health guidelines for many contaminants that are often much stricter than EPA limits — for example, the EWG health guideline for PFOA is 0.1 ppt, compared to EPA's legal limit of 4 ppt. We use EWG health guidelines as a secondary layer to show when your water may be technically "within limits" but still above a stricter independent health benchmark. This context is clearly labeled as a health guideline, not a legal limit.
           </p>
           <p style={{ fontSize: 13, color: '#94a3b8', margin: '8px 0 0' }}>
-            Source: <a href="https://www.ewg.org/tapwater/" target="_blank" rel="noreferrer">EWG Tap Water Database</a>
+            Source: <a href="https://www.ewg.org/tapwater/" target="_blank" rel="noreferrer">EWG Tap Water Database</a>. For a side-by-side of EPA legal limits versus EWG health guidelines, see <Link prefetch href="/watercheckup-vs-ewg">WaterCheckup vs EWG</Link>.
           </p>
         </div>
 
