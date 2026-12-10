@@ -1,3 +1,5 @@
+import { shouldSkipAnalytics } from '@/lib/skip-analytics';
+
 /** Shared GA4 event helper. Survives a missing `window.gtag` by queuing on `dataLayer`. */
 
 export type TrackEventParams = Record<string, unknown>;
@@ -33,6 +35,7 @@ function ensureGtagStub(): NonNullable<Window['gtag']> {
  */
 export function trackEvent(name: string, params: TrackEventParams = {}): void {
   if (typeof window === 'undefined') return;
+  if (shouldSkipAnalytics()) return;
   const payload = compactParams({
     page_path: currentPagePath() || undefined,
     ...params,
