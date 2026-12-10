@@ -101,6 +101,9 @@ export const SEARCH_DEMAND_CITIES = [
 export const SEARCH_DEMAND_EXTRA_LINKS = [
   { href: '/lead', label: 'Lead in tap water' },
   { href: '/pfas', label: 'PFAS guide' },
+  { href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?' },
+  { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG' },
+  { href: '/utilities/md/annapolis', label: 'Annapolis water testing' },
   { href: '/blog/best-water-filter-for-lead-removal', label: 'Best lead removal filters' },
   { href: '/blog/best-water-filter-hard-water', label: 'Hard water filter guide' },
   { href: '/water/honolulu', label: 'Honolulu water quality' },

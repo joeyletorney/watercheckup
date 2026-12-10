@@ -57,7 +57,9 @@ const STORY_ANGLES = [
   { href: '/rankings', label: 'Best tap water by city', detail: 'City-level safety scores from EPA-linked records.' },
   { href: '/worst-cities', label: 'Worst cities (safety score)', detail: 'Lowest-scoring cities in the current snapshot.' },
   { href: '/worst-lead', label: 'Lead pipe risk cities', detail: 'Lead-service-line and LCR risk lists.' },
-  { href: '/pfas', label: 'PFAS guide', detail: 'Forever-chemical context plus the UCMR5 monitoring round.' },
+  { href: '/pfas', label: 'PFAS guide', detail: 'Forever-chemical context, UCMR5 state tables, methodology note, and a suggested citation.' },
+  { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG', detail: 'Legal limits versus EWG health guidelines — why the same utility can look different on each site.' },
+  { href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?', detail: 'Direct answer on NSF/ANSI 58 and 53 PFOA/PFOS claims.' },
   { href: '/worst-pfas', label: 'Highest PFAS systems', detail: 'Systems with the highest packaged UCMR5 detections.' },
   { href: '/methodology', label: 'Data sources & scoring', detail: 'How SDWIS, UCMR5, and related EPA sets are used.' },
 ] as const;

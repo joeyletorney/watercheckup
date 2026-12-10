@@ -608,6 +608,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) reduce PFAS. Many basic pitchers aren’t certified for PFAS, so check the listing. This guide names which filter types actually work, and which ones don\'t.'
       ),
+      React.createElement('p', { style: pStyle },
+        'For certification, maintenance, and what to look for, see ',
+        React.createElement('a', { href: '/does-reverse-osmosis-remove-pfas', style: linkStyle }, 'Does reverse osmosis remove PFAS?'),
+        '.'
+      ),
 
       React.createElement('p', { style: pStyle },
         'San Antonio is a top search for PFAS & water quality — see our ',

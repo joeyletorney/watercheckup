@@ -9,6 +9,8 @@ export type HubLink = {
 export const PRIORITY_GUIDE_LINKS: HubLink[] = [
   { href: '/lead', label: 'Lead in tap water' },
   { href: '/pfas', label: 'PFAS in tap water' },
+  { href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?' },
+  { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG' },
   { href: '/best-water-filter', label: 'Best water filter by city' },
   { href: '/faq', label: 'Water quality FAQ' },
   { href: '/about/joe-letorney', label: 'Meet Joe Letorney' },
@@ -17,6 +19,7 @@ export const PRIORITY_GUIDE_LINKS: HubLink[] = [
 export const PRIORITY_PLACE_LINKS: HubLink[] = [
   { href: '/water/honolulu', label: 'Honolulu, HI' },
   { href: '/water/gaithersburg', label: 'Gaithersburg water testing' },
+  { href: '/utilities/md/annapolis', label: 'Annapolis water testing' },
   { href: '/water/parkersburg', label: 'Parkersburg, WV' },
   { href: '/water/state/maryland', label: 'Maryland tap water' },
   { href: '/water/state/west-virginia', label: 'West Virginia tap water' },

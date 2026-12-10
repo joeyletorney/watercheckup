@@ -193,6 +193,11 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'Does reverse osmosis remove PFAS? Yes — reverse osmosis systems certified for PFOA/PFOS reduction (for example under NSF/ANSI 58 or 53) reduce PFAS at the drinking tap. Many basic pitchers aren’t certified for PFAS, so check the listing. Here are RO systems to compare, at every budget.'
       ),
+      React.createElement('p', { style: pStyle },
+        'For the short answer on NSF/ANSI 58 vs 53 claims, maintenance, and what to look for on the listing, see ',
+        React.createElement('a', { href: '/does-reverse-osmosis-remove-pfas', style: { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' } }, 'Does reverse osmosis remove PFAS?'),
+        '.'
+      ),
 
       React.createElement('p', { style: pStyle },
         'At 22.4 ppt total PFAS, Houston exceeds the EPA MCL — see our ',
