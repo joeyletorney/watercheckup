@@ -25,6 +25,7 @@ test('GA4 only treats the apex production hostname as a live analytics host', ()
   const layout = readFileSync(join(root, 'app/layout.tsx'), 'utf8');
   assert.match(layout, /host !== 'watercheckup\.com'/);
   assert.match(layout, /googletagmanager\.com\/gtag\/js/);
+  assert.match(layout, /SKIP_AUTOMATED_ANALYTICS_INLINE/);
   assert.doesNotMatch(layout, /strategy="afterInteractive"/);
 });
 
