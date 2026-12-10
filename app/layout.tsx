@@ -11,6 +11,7 @@ import { SiteFooter } from './components/SiteFooter'
 import { AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL, SITE_HOME_META_DESCRIPTION } from '@/lib/site-stats'
 import { HOME_SEO_TITLE } from '@/lib/serp-copy'
 import { SITE_LOGO_URL } from '@/lib/site-url'
+import { SKIP_AUTOMATED_ANALYTICS_INLINE } from '@/lib/likely-automated-browser'
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -149,6 +150,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 var host = (location.hostname || '').replace(/:\\d+$/, '').toLowerCase();
                 if (host !== 'watercheckup.com') return;
                 if ((location.pathname || '').indexOf('/embed/') === 0) return;
+                ${SKIP_AUTOMATED_ANALYTICS_INLINE}
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 window.gtag = gtag;
