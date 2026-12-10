@@ -23,9 +23,13 @@ test('GA4 only treats the apex production hostname as a live analytics host', ()
   assert.equal(isProductionAnalyticsHost('watercheckup.vercel.app'), false);
 
   const layout = readFileSync(join(root, 'app/layout.tsx'), 'utf8');
-  assert.match(layout, /host !== 'watercheckup\.com'/);
-  assert.match(layout, /googletagmanager\.com\/gtag\/js/);
+  assert.match(layout, /analyticsInitScript\(GA_ID\)/);
+  assert.match(layout, /strategy="beforeInteractive"/);
   assert.doesNotMatch(layout, /strategy="afterInteractive"/);
+
+  const init = readFileSync(join(root, 'lib/skip-analytics.ts'), 'utf8');
+  assert.match(init, /host !== 'watercheckup\.com'/);
+  assert.match(init, /googletagmanager\.com\/gtag\/js/);
 });
 
 test('www to apex redirect keeps UTM query parameters', () => {
