@@ -281,7 +281,12 @@ export function buildEpaCatalogContaminants(
     const hits = allSamples.filter(s => spec.codes.includes(String(f(s, 'contaminant_code') || '')));
     if (!hits.length) continue;
 
-    let val = maxSampleLevel(hits, spec.unit);
+    const ninetieth = (spec.name === 'Lead' || spec.name === 'Copper')
+      ? hits.filter((s) => /^(PB90|CU90)$/i.test(String(f(s, 'contaminant_code') || '')))
+      : [];
+    const usedHits = ninetieth.length ? ninetieth : hits;
+
+    let val = maxSampleLevel(usedHits, spec.unit);
     if (spec.unit === 'presence') {
       val = val > 0 ? 1 : 0;
     }
@@ -298,7 +303,9 @@ export function buildEpaCatalogContaminants(
       limit: spec.limit,
       unit: spec.unit,
       severity: severityForLevel(val, spec.limit, spec.unit, spec.secondary),
-      note: `${hits.length} EPA sample(s) — limit ${spec.limit} ${spec.unit}`,
+      note: ninetieth.length
+        ? `Lead/copper 90th percentile — ${ninetieth.length} EPA sample(s); limit ${spec.limit} ${spec.unit}`
+        : `${hits.length} EPA sample(s) — limit ${spec.limit} ${spec.unit}`,
       source: 'EPA SDWIS',
       healthEffects: ctx?.effects,
       healthSources: ctx?.sources,

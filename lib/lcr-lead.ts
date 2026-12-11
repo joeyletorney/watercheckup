@@ -71,6 +71,29 @@ export function lcrLeadPpb(pwsid: string): number | null {
   return getLcrLead(pwsid)?.leadPpb ?? null;
 }
 
+/** Replace a max-of-households Lead row with the official 90th-percentile figure. */
+export function replaceLeadWithLcrNinetieth<T extends { name: string; level: number | null; note?: string; source?: string; severity?: string }>(
+  rows: T[],
+  pwsid: string,
+): T[] {
+  const lead = getLcrLead(pwsid);
+  if (!lead) return rows;
+  const patch = {
+    name: 'Lead' as const,
+    level: lead.leadPpb,
+    limit: 15,
+    unit: 'ppb',
+    severity: lead.leadPpb > 15 ? 'high' : lead.leadPpb > 5 ? 'moderate' : 'low',
+    note: `Lead 90th percentile — ${lead.source}`,
+    source: lead.kind === 'packaged' ? 'EPA SDWA LCR' : lead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
+  };
+  const out = rows.map((row) => ({ ...row }));
+  const idx = out.findIndex((c) => c.name === 'Lead');
+  if (idx >= 0) out[idx] = { ...out[idx], ...patch };
+  else out.push({ ...patch } as unknown as T);
+  return out;
+}
+
 export type LcrCopperResult = {
   copperPpb: number;
   source: string;

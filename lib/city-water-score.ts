@@ -3,8 +3,10 @@ import type { ContaminantRow } from './water-contaminants';
 import {
   applyPublicWaterGradeCeiling,
   capPublicWaterScore,
+  gradeIsBetterThan,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
+  PUBLIC_WATER_SCORE_CEILING,
   score88ToLetterGrade,
 } from './water-grade';
 import {
@@ -22,6 +24,7 @@ import {
   type ViolationRecord,
 } from './health-weighted-grade';
 import { getLslInventory } from './lsl-inventory';
+import { getPackagedViolationCount } from './utilities-data';
 
 /** UCMR5-shaped PFAS snapshot used for city score + SEO */
 export type CityPfasSnapshot = import('./pfas-monitoring').MonitoringSnapshot | null;
@@ -38,6 +41,8 @@ export type ScoreWaterProfile = {
 
 export type WaterScoreResult = {
   score: number;
+  /** Pre-ceiling numeric score used as a ranking tiebreaker. */
+  rankingScore: number;
   grade: string;
   gradeColor: string;
   label: string;
@@ -71,6 +76,7 @@ function letterSub(sub: SubScore): SubScore {
 function incompleteResult(label = 'Monitoring coverage incomplete'): WaterScoreResult {
   return {
     score: 0,
+    rankingScore: 0,
     grade: '—',
     gradeColor: '#94a3b8',
     label,
@@ -86,7 +92,8 @@ function incompleteResult(label = 'Monitoring coverage incomplete'): WaterScoreR
 }
 
 export function waterScoreResult(score: number, label?: string): WaterScoreResult {
-  const clamped = capPublicWaterScore(Math.max(0, Math.round(score)));
+  const raw = Math.max(0, Math.round(score));
+  const clamped = capPublicWaterScore(raw);
   const grade = score88ToLetterGrade(clamped);
   const colors = presentationFromGrade(grade);
   const text = label
@@ -94,6 +101,7 @@ export function waterScoreResult(score: number, label?: string): WaterScoreResul
     ?? (grade.startsWith('B') ? 'Fair' : grade.startsWith('C') ? 'Concerning' : grade.startsWith('D') ? 'Poor' : 'High Risk');
   return {
     score: clamped,
+    rankingScore: raw,
     grade,
     ...colors,
     label: text,
@@ -137,10 +145,15 @@ export function computeCityWaterScore(
   pfasData: CityPfasSnapshot,
   opts?: Omit<ComputeWaterScoreOptions, 'waterProfile'>
 ): WaterScoreResult {
+  const pwsid = opts?.pwsid ?? city.pwsid;
+  const packagedCount = opts?.sdwaViolationCount == null && pwsid
+    ? getPackagedViolationCount(pwsid)
+    : null;
   return computeWaterScore(city.urgency, city.issues, pfasData, {
     ...opts,
     waterProfile: city.waterProfile,
-    pwsid: opts?.pwsid ?? city.pwsid,
+    pwsid,
+    sdwaViolationCount: opts?.sdwaViolationCount ?? packagedCount ?? undefined,
   });
 }
 
@@ -170,8 +183,30 @@ function applyCeilingLabel(result: WaterScoreResult): WaterScoreResult {
   return {
     ...result,
     score: Math.round(score),
+    rankingScore: result.rankingScore ?? Math.round(result.score),
     grade,
     label,
+    ...presentationFromGrade(grade),
+  };
+}
+
+/** Overall letter/score may never outrank the Health sub-score. */
+function capOverallToHealth(result: WaterScoreResult): WaterScoreResult {
+  if (result.grade === '—' || result.health.status !== 'scored' || result.health.score == null) {
+    return result;
+  }
+  const healthScore = Math.max(0, Math.round(result.health.score));
+  const healthGrade = result.health.grade || score88ToLetterGrade(healthScore);
+  const scoreBetter = result.score > healthScore;
+  const letterBetter = gradeIsBetterThan(result.grade, healthGrade);
+  if (!scoreBetter && !letterBetter) return result;
+  const score = capPublicWaterScore(healthScore);
+  const grade = applyPublicWaterGradeCeiling(healthGrade);
+  return {
+    ...result,
+    score,
+    rankingScore: Math.min(result.rankingScore ?? score, healthScore),
+    grade,
     ...presentationFromGrade(grade),
   };
 }
@@ -246,6 +281,22 @@ export function computeWaterScore(
     contaminants: opts?.contaminants,
   });
   result = applyPfas2024Cap(result, findPfas2024Exceedances(detections));
+  result = capOverallToHealth(result);
+  const rawRanking = Math.round(combined.score);
+  const rankingScore = result.score < PUBLIC_WATER_SCORE_CEILING
+    ? result.score
+    : Math.max(rawRanking, result.rankingScore ?? result.score);
+  result = {
+    ...result,
+    rankingScore,
+    health,
+    compliance,
+    cosmetic,
+    sourceLine,
+    sampleYearRange,
+    lslSummary: lsl.summary,
+    lslHighShare: lsl.highShare,
+  };
   result = applyCeilingLabel(result);
   result = {
     ...result,

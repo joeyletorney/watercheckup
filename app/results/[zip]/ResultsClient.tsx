@@ -19,6 +19,7 @@ import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { GradeBreakdown } from '@/components/GradeBreakdown';
 import type { WaterScoreResult } from '@/lib/city-water-score';
+import { presentPublicWaterGrade, presentPublicWaterLabel } from '@/lib/water-grade';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -310,9 +311,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const blankScoreFromEpaGap = liveViolationsDown && !scoreReady;
   const cappedScore = CAP_SCORE(data.score);
   const sc = blankScoreFromEpaGap ? '#94a3b8' : (data.scoreColor || SCORE_COLOR(cappedScore));
-  const letterGrade = blankScoreFromEpaGap ? '—' : (data.grade || '—');
+  const letterGrade = blankScoreFromEpaGap ? '—' : presentPublicWaterGrade(data.grade);
   const pfasNotice = getPfasCoverageNotice(data.pfasCoverage);
-  const scoreLabel = data.scoreLabel || SCORE_LABEL(cappedScore);
+  const scoreLabel = blankScoreFromEpaGap
+    ? (data.scoreLabel || SCORE_LABEL(cappedScore))
+    : presentPublicWaterLabel(letterGrade, data.scoreLabel) || SCORE_LABEL(cappedScore);
   const quizHref = quizHrefFromReport({
     zip,
     pfasAboveMcl: data.pfasAboveMcl,
@@ -418,11 +421,12 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {data.pfasSummary && (
               <p style={{ fontSize: 13, color: '#f59e0b', lineHeight: 1.6, margin: '6px 0 0' }}>{data.pfasSummary}</p>
             )}
-            {data.health ? (
+            {(data.health || data.compliance || data.cosmetic) ? (
               <GradeBreakdown
                 compact
                 result={{
                   score: cappedScore,
+                  rankingScore: cappedScore,
                   grade: letterGrade,
                   gradeColor: sc,
                   label: scoreLabel,

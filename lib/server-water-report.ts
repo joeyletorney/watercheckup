@@ -10,7 +10,7 @@ import {
 } from '@/lib/water-lookup-cache';
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
-import { getLcrLead } from '@/lib/lcr-lead';
+import { getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
 import {
   cachedBodyMatchesSupplierOverride,
   getZipSupplier,
@@ -28,6 +28,7 @@ import { getDataFreshness } from '@/lib/water-data-meta';
 import {
   computeZipWaterScore,
   nationalPercentileFromSafetyScore,
+  refreshZipReportScore,
 } from '@/lib/zip-water-score';
 import { mergePwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import {
@@ -448,6 +449,34 @@ const CONTAM_NAMES: Record<string, string> = {
   '4100': 'Radium (combined)',
 };
 
+function upsertCanonicalLeadRow(contaminants: ContaminantRow[], lcrLead: LcrLeadResult): void {
+  const val = lcrLead.leadPpb;
+  const ctx = HEALTH_CONTEXT['Lead'];
+  const ewgG = EWG_GUIDELINES['Lead'];
+  const row: ContaminantRow = {
+    name: 'Lead',
+    level: val,
+    limit: 15,
+    unit: 'ppb',
+    severity: val > 15 ? 'high' : val > 5 ? 'moderate' : 'low',
+    note: `Lead 90th percentile — ${lcrLead.source}`,
+    source: lcrLead.kind === 'packaged' ? 'EPA SDWA LCR' : lcrLead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
+    healthEffects: ctx?.effects,
+    healthSources: ctx?.sources,
+    epaAction: ctx?.epa_action,
+    ewgGuideline: ewgG?.limit ?? null,
+    ewgGuidelineLabel: ewgG?.label ?? null,
+    ewgTimesOver: ewgG && val > 0 ? +(val / ewgG.limit).toFixed(1) : null,
+  };
+  const idx = contaminants.findIndex((c) => c.name === 'Lead');
+  if (idx >= 0) contaminants[idx] = { ...contaminants[idx], ...row };
+  else contaminants.push(row);
+}
+
+function withCurrentZipGrading(body: Record<string, unknown>, zip: string): Record<string, unknown> {
+  return refreshZipReportScore(body, zip);
+}
+
 // ─── Build UCMR5 contaminants from compact format ────────────────────────────
 function getPfasForPwsid(pwsid: string): any[] {
   const row = ucmr5[pwsid];
@@ -706,10 +735,12 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   ) {
     logWaterLookup({ zip, outcome: 'cache_hit', ms: Date.now() - t0 });
     const body = cached.body && typeof cached.body === 'object' ? { ...cached.body } : cached.body;
-    if (body && typeof body === 'object' && 'rawViolations' in body) {
-      delete (body as { rawViolations?: unknown }).rawViolations;
-    }
-    const publicBody = body && typeof body === 'object' ? withResolvedZipPlace(body as { city?: string; pwsid?: string; systemName?: string; stateCode?: string }, zip) : body;
+    const publicBody = body && typeof body === 'object'
+      ? withCurrentZipGrading(
+        withResolvedZipPlace(body as { city?: string; pwsid?: string; systemName?: string; stateCode?: string }, zip) as Record<string, unknown>,
+        zip,
+      )
+      : body;
     return NextResponse.json(publicBody, { status: cached.status, headers: okHeaders });
   }
 
@@ -883,30 +914,14 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       ),
     );
 
-    // Add lead/copper from static LCR dataset if not already found from live API
+    // Lead: always prefer the official 90th-percentile overlay/packaged LCR row
+    // over the max of individual household LCR samples (those can be 99.5 ppb
+    // while the system 90th percentile is 22.5 ppb).
     const lcrLead = getLcrLead(pwsid);
     const lcrStatic = LCR_DATA[pwsid];
     if (lcrLead || lcrStatic) {
-      if (lcrLead && !contaminants.find(c => c.name === 'Lead')) {
-        const val = lcrLead.leadPpb;
-        const displayVal = val;
-        const ctx = HEALTH_CONTEXT['Lead'];
-        const ewgG = EWG_GUIDELINES['Lead'];
-        contaminants.push({
-          name: 'Lead',
-          level: displayVal,
-          limit: 15,
-          unit: 'ppb',
-          severity: displayVal > 15 ? 'high' : displayVal > 5 ? 'moderate' : 'low',
-          note: `Lead 90th percentile — ${lcrLead.source}`,
-          source: lcrLead.kind === 'packaged' ? 'EPA SDWA LCR' : lcrLead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
-          healthEffects: ctx?.effects,
-          healthSources: ctx?.sources,
-          epaAction: ctx?.epa_action,
-          ewgGuideline: ewgG?.limit ?? null,
-          ewgGuidelineLabel: ewgG?.label ?? null,
-          ewgTimesOver: ewgG && val > 0 ? +(val / ewgG.limit).toFixed(1) : null,
-        });
+      if (lcrLead) {
+        upsertCanonicalLeadRow(contaminants, lcrLead);
       }
       const copperMg = lcrStatic?.copper;
       if (copperMg != null && Number.isFinite(copperMg) && copperMg > 0 && !contaminants.find(c => c.name === 'Copper')) {
@@ -1172,18 +1187,16 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       cachedBodyMatchesSupplierOverride(zip, lastGood.body)
     ) {
       const body = { ...lastGood.body } as Record<string, unknown>;
-      delete body.rawViolations;
-      const publicBody = withResolvedZipPlace(
-        {
-          ...body,
-          violationCoverage: 'cached',
-          scoreLabel:
-            typeof body.scoreLabel === 'string'
-              ? `${body.scoreLabel} (using last successful EPA records)`
-              : 'Using last successful EPA records',
-          summary:
-            'Showing the last successful EPA records. A live refresh was unavailable; confirm current compliance with your supplier.',
-        } as { city?: string; pwsid?: string; systemName?: string; stateCode?: string },
+      const publicBody = withCurrentZipGrading(
+        withResolvedZipPlace(
+          {
+            ...body,
+            violationCoverage: 'cached',
+            summary:
+              'Showing the last successful EPA records. A live refresh was unavailable; confirm current compliance with your supplier.',
+          } as { city?: string; pwsid?: string; systemName?: string; stateCode?: string },
+          zip,
+        ) as Record<string, unknown>,
         zip,
       );
       logWaterLookup({ zip, outcome: 'last_good', ms: Date.now() - t0, message });

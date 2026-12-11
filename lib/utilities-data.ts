@@ -98,6 +98,34 @@ export function loadUtilitiesPayload(): UtilitiesPayload {
   return legacyPayload;
 }
 
+function pwsidStatePrefix(pwsid: string): string {
+  const id = pwsid.trim().toUpperCase();
+  if (id.startsWith('UTAH')) return 'ut';
+  return id.slice(0, 2).toLowerCase();
+}
+
+const utilityByPwsidCache = new Map<string, UtilityJsonRecord | null>();
+
+/** Packaged ECHO SDWA catalog row for a PWSID, or undefined when that system is not in the snapshot. */
+export function getUtilityByPwsid(pwsid: string): UtilityJsonRecord | undefined {
+  const id = pwsid.trim().toUpperCase();
+  if (!id) return undefined;
+  if (utilityByPwsidCache.has(id)) {
+    return utilityByPwsidCache.get(id) ?? undefined;
+  }
+  const list = getUtilitiesInState(pwsidStatePrefix(id));
+  const hit = list.find((u) => u.pwsid.trim().toUpperCase() === id);
+  utilityByPwsidCache.set(id, hit ?? null);
+  return hit;
+}
+
+/** Quarter-snapshot violation row count from the packaged catalog. `null` means the PWSID is not in the file. */
+export function getPackagedViolationCount(pwsid: string): number | null {
+  const u = getUtilityByPwsid(pwsid);
+  if (!u) return null;
+  return Number.isFinite(u.violationCount) ? Number(u.violationCount) : 0;
+}
+
 export function getUtilityByStateSlug(state: string, slug: string): UtilityJsonRecord | undefined {
   if (hasIndexShards()) {
     const cache = loadStateCache(state);

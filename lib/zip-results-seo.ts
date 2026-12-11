@@ -1,5 +1,5 @@
 import { looksLikeFacilityOrMailingLabel } from './zip-report-place';
-import { capPublicWaterScore } from './water-grade';
+import { capPublicWaterScore, presentPublicWaterGrade } from './water-grade';
 
 /** SERP copy for `/results/[zip]` — grade and stats upfront for CTR */
 
@@ -22,7 +22,7 @@ function zipSeoPlace(input: ZipReportSeoInput): string {
 export function buildZipResultsTitle(input: ZipReportSeoInput): string {
   const city = zipSeoPlace(input);
   const score = capPublicWaterScore(Math.round(Number(input.score) || 0));
-  const grade = input.grade?.trim();
+  const grade = presentPublicWaterGrade(input.grade);
   if (grade && grade !== '—' && score > 0) {
     const base = `${city} Tap Water 2026 — Grade ${grade} (${score}/88)`;
     return base.length <= 62 ? base : `${city} Water Report — ${grade} · ${score}/88`;
@@ -33,7 +33,7 @@ export function buildZipResultsTitle(input: ZipReportSeoInput): string {
 export function buildZipResultsDescription(input: ZipReportSeoInput): string {
   const city = zipSeoPlace(input);
   const score = capPublicWaterScore(Math.round(Number(input.score) || 0));
-  const grade = input.grade?.trim() || '—';
+  const grade = presentPublicWaterGrade(input.grade);
   const open = Number(input.openViolations) || 0;
   const pfas = Number(input.pfasCount) || 0;
   const pfasOver = Number(input.pfasAboveMcl) || 0;

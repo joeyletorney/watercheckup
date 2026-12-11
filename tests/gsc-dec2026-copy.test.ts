@@ -80,11 +80,14 @@ test('best-cities page names the B+ ceiling tie instead of ten separate #1 label
   const summary = buildBestCitiesTieSummary(10);
   assert.ok(summary.topScore <= 79);
   assert.ok(summary.tiedCount >= 1);
-  assert.equal(summary.shown.length, Math.min(10, summary.tiedCount));
-  assert.equal(summary.shown.every((row) => row.score === summary.topScore && !row.grade.startsWith('A')), true);
+  assert.equal(summary.shown.length, 10);
+  assert.equal(summary.shown.every((row) => !row.grade.startsWith('A')), true);
+  assert.equal(summary.shown.every((row) => row.grade.startsWith('B')), true);
+  assert.ok(summary.shown[0]!.rankingScore >= summary.shown[summary.shown.length - 1]!.rankingScore);
 
   const page = source('app/best-cities/page.tsx');
-  assert.match(page, /Tied for #1/);
+  assert.match(page, /rankLabel: `#\$\{c\.rank\}`/);
+  assert.match(page, /underlying numeric score/);
   assert.match(page, /Notes:/);
   assert.match(page, /Which US city has the best tap water\?/);
   assert.match(page, /AuthorByline/);

@@ -664,6 +664,54 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             cd && <AuthorReviewBadge />
           )}
 
+          {cd && waterScorePreview && (() => {
+            const ws = waterScorePreview;
+            const circumference = 2 * Math.PI * 36;
+            const dashOffset = circumference - (ws.score / 88) * circumference;
+            return (
+              <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
+                <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
+                  <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
+                    <svg width="88" height="88" style={{ transform: 'rotate(-90deg)' }}>
+                      <circle cx="44" cy="44" r="36" fill="none" stroke="#1a3a5c" strokeWidth="8" />
+                      <circle
+                        cx="44" cy="44" r="36" fill="none"
+                        stroke={ws.scoreColor} strokeWidth="8"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={dashOffset}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                      <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade === '—' ? '—' : ws.score}</span>
+                      <span style={{ fontSize: 9, color: '#a8b4c4', letterSpacing: 1, marginTop: 2 }}>/ 88</span>
+                    </div>
+                  </div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
+                      WATERCHECKUP SAFETY SCORE
+                    </div>
+                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
+                    <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
+                    <GradeBreakdown result={ws} compact />
+                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
+                    <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
+                      Same score for your ZIP —{' '}
+                      <Link prefetch href="/" style={{ color: '#67e8f9', textDecoration: 'none' }}>look up your ZIP</Link> for the full contaminant report
+                    </div>
+                  </div>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 18px', background: urg.bg, border: `1px solid ${urg.border}`, borderRadius: 10, alignSelf: 'flex-start' }}>
+                  <span style={{ fontSize: 18 }}>{urg.icon}</span>
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 800, color: urg.color, letterSpacing: 1 }}>{urg.label}</div>
+                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on water safety score</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
           {slug === 'gaithersburg' && (
             <>
               <h2 style={{ fontSize: 20, fontWeight: 800, color: '#e2e8f0', margin: '0 0 18px', lineHeight: 1.3 }}>
@@ -801,57 +849,6 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             </div>
           )}
 
-          {/* Water Safety Score + Urgency badge */}
-          {cd && (() => {
-            const ws = computeCityWaterScore(cd, pfas);
-            const circumference = 2 * Math.PI * 36;
-            const dashOffset = circumference - (ws.score / 88) * circumference;
-            return (
-              <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-                {/* Score circle */}
-                <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
-                  <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
-                    <svg width="88" height="88" style={{ transform: 'rotate(-90deg)' }}>
-                      <circle cx="44" cy="44" r="36" fill="none" stroke="#1a3a5c" strokeWidth="8" />
-                      <circle
-                        cx="44" cy="44" r="36" fill="none"
-                        stroke={ws.scoreColor} strokeWidth="8"
-                        strokeDasharray={circumference}
-                        strokeDashoffset={dashOffset}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                      <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade === '—' ? '—' : ws.score}</span>
-                      <span style={{ fontSize: 9, color: '#a8b4c4', letterSpacing: 1, marginTop: 2 }}>/ 88</span>
-                    </div>
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-                      WATERCHECKUP SAFETY SCORE
-                    </div>
-                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
-                    <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
-                    <GradeBreakdown result={ws} compact />
-                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
-                    <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
-                      Same score for your ZIP —{' '}
-                      <Link prefetch href="/" style={{ color: '#67e8f9', textDecoration: 'none' }}>look up your ZIP</Link> for the full contaminant report
-                    </div>
-                  </div>
-                </div>
-
-                {/* Urgency badge */}
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 18px', background: urg.bg, border: `1px solid ${urg.border}`, borderRadius: 10, alignSelf: 'center' }}>
-                  <span style={{ fontSize: 18 }}>{urg.icon}</span>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: urg.color, letterSpacing: 1 }}>{urg.label}</div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on water safety score</div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
           <PageTapDisclaimer />
         </div>
 

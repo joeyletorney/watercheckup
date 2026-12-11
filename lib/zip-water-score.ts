@@ -9,6 +9,7 @@ import {
 import type { ViolationRecord } from '@/lib/health-weighted-grade';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import { replaceLeadWithLcrNinetieth } from '@/lib/lcr-lead';
 
 export function findCityByResolvedPwsid(pwsid: string): { slug: string; cd: (typeof CITIES)[string] } | null {
   const key = pwsid.trim().toUpperCase();
@@ -90,6 +91,113 @@ export function computeZipWaterScore(params: {
     contaminants,
     violationRecords,
   });
+}
+
+function cachedField(row: Record<string, unknown>, key: string): unknown {
+  return row[key] ?? row[key.toLowerCase()] ?? row[key.toUpperCase()];
+}
+
+function yearFromCachedValue(value: unknown): number | null {
+  const year = Number(String(value ?? '').slice(0, 4));
+  return Number.isFinite(year) && year >= 1990 ? year : null;
+}
+
+const FORMATTED_RULE_TO_CATEGORY: Record<string, string> = {
+  'Max Contaminant Level Exceeded': 'MCL',
+  'Max Residual Disinfectant Level': 'MRDL',
+  'Treatment Technique': 'TT',
+  'Monitoring & Reporting': 'MR',
+  'Reporting Requirement': 'RPT',
+  'Public Notification': 'PN',
+};
+
+/** Dated EPA records from a cached ZIP payload (raw Envirofacts rows, else the public violations list). */
+export function violationRecordsFromCachedReport(body: Record<string, unknown>): ViolationRecord[] | undefined {
+  const raw = body.rawViolations;
+  if (Array.isArray(raw) && raw.length) {
+    const fromRaw: ViolationRecord[] = [];
+    for (const item of raw) {
+      if (!item || typeof item !== 'object') continue;
+      const row = item as Record<string, unknown>;
+      const year = yearFromCachedValue(
+        cachedField(row, 'compliance_period_begin_date') ?? cachedField(row, 'compl_per_begin_date'),
+      );
+      if (year == null) continue;
+      fromRaw.push({
+        year,
+        category: String(cachedField(row, 'violation_category_code') || ''),
+        isOfficial: true,
+      });
+    }
+    if (fromRaw.length) return fromRaw;
+  }
+
+  const formatted = body.violations;
+  if (Array.isArray(formatted) && formatted.length) {
+    const fromFormatted: ViolationRecord[] = [];
+    for (const item of formatted) {
+      if (!item || typeof item !== 'object') continue;
+      const row = item as Record<string, unknown>;
+      const year = yearFromCachedValue(row.year);
+      if (year == null) continue;
+      const rule = String(row.rule || row.category || '').trim();
+      const category = FORMATTED_RULE_TO_CATEGORY[rule] || rule;
+      fromFormatted.push({ year, category, isOfficial: true });
+    }
+    if (fromFormatted.length) return fromFormatted;
+  }
+  return undefined;
+}
+
+/** Recompute grade/sub-scores with current scoring so stale cached A-range bodies cannot render. */
+export function refreshZipReportScore(
+  body: Record<string, unknown>,
+  zip: string,
+): Record<string, unknown> {
+  const pwsid = typeof body.pwsid === 'string' ? body.pwsid : '';
+  if (!pwsid) {
+    const next = { ...body };
+    delete next.rawViolations;
+    return next;
+  }
+  const contaminants = replaceLeadWithLcrNinetieth(
+    Array.isArray(body.contaminants) ? (body.contaminants as ContaminantRow[]) : [],
+    pwsid,
+  );
+  const coverage = body.violationCoverage;
+  const openViolations =
+    coverage === 'unavailable'
+      ? null
+      : typeof body.openViolations === 'number'
+        ? body.openViolations
+        : 0;
+  const violationRecords = coverage === 'unavailable' ? undefined : violationRecordsFromCachedReport(body);
+  const safety = computeZipWaterScore({
+    pwsid,
+    zip,
+    contaminants,
+    openViolations,
+    violationRecords,
+  });
+  const priorLabel = typeof body.scoreLabel === 'string' ? body.scoreLabel : '';
+  const cachedNote = coverage === 'cached' && !/\(using last successful EPA records\)/.test(priorLabel);
+  const next: Record<string, unknown> = {
+    ...body,
+    contaminants,
+    score: safety.score,
+    grade: safety.grade,
+    scoreColor: safety.scoreColor,
+    scoreLabel: cachedNote ? `${safety.label} (using last successful EPA records)` : safety.label,
+    health: safety.health,
+    compliance: safety.compliance,
+    cosmetic: safety.cosmetic,
+    sourceLine: safety.sourceLine,
+    sampleYearRange: safety.sampleYearRange,
+    lslSummary: safety.lslSummary,
+    lslHighShare: safety.lslHighShare,
+  };
+  delete next.rawViolations;
+  return next;
 }
 
 /** No empirical comparison population is available; do not invent a percentile. */

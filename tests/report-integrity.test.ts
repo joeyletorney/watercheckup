@@ -7,6 +7,7 @@ import { computeWaterScore } from '../lib/city-water-score';
 import { getUcmrHardnessMgL } from '../lib/water-hardness';
 import { nationalPercentileFromSafetyScore } from '../lib/zip-water-score';
 import { lookupWaterReport } from '../lib/server-water-report';
+import { getLcrLead } from '../lib/lcr-lead';
 import { CITIES } from '../app/water/[city]/cities-data';
 import { buildCitiesWithPfasMclViolations } from '../lib/city-rankings';
 import robots from '../app/robots';
@@ -142,7 +143,7 @@ test('a successful lookup normalizes sample units and does not invent PFAS cover
     assert.equal(data.pfasCoverage, 'available');
     assert.notEqual(data.grade, '—');
     assert.equal(data.nationalPercentile, null);
-    assert.equal(data.contaminants.find((row: { name: string }) => row.name === 'Lead')?.level, 5);
+    assert.equal(data.contaminants.find((row: { name: string }) => row.name === 'Lead')?.level, getLcrLead('NY7003493')?.leadPpb);
     assert.equal(data.contaminants.some((row: { name: string }) => row.name === 'PFAS (Total)'), false);
   } finally { globalThis.fetch = original; }
 });

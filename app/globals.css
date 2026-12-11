@@ -3079,7 +3079,8 @@ button.wc-nav-badge-nsf:focus-visible {
 .wc-home-sticky-cta { flex-wrap: wrap; padding: 8px 12px; }
 .wc-home-sticky-cta .wc-search-compact { max-width: 520px; }
 .wc-home-sticky-cta .wc-search-compact-hint { display: none; }
-.wc-city-score-card { min-width: 0; max-width: 100%; box-sizing: border-box; flex: 1 1 280px; overflow-wrap: anywhere; }
+.wc-city-score-row { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 100%; box-sizing: border-box; }
+.wc-city-score-card { min-width: 0; width: 100%; max-width: 100%; box-sizing: border-box; flex: 1 1 auto; overflow-wrap: anywhere; }
 .wc-grade-break { margin-top: 10px; min-width: 0; }
 .wc-grade-break--compact { margin-top: 8px; }
 .wc-grade-source {
