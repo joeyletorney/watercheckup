@@ -3,9 +3,10 @@
  * Live ZIP lookups pass extra violation rows, contaminants, and lead periods.
  */
 
-import { existsSync, readFileSync } from 'fs';
-import path from 'path';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import lcrHistoryRaw from '@/data/lcr-sample-history.json';
+import ucmrAvgRaw from '@/data/ucmr5-point-averages.json';
+import echoGradeRaw from '@/data/echo-grade-inputs.json';
 import {
   computeGradeFromInputs,
   type ContaminantForGrade,
@@ -53,21 +54,10 @@ type EchoFile = {
   }>;
 };
 
-function readJson<T>(rel: string): T | null {
-  const p = path.join(process.cwd(), rel);
-  if (!existsSync(p)) return null;
-  try {
-    return JSON.parse(readFileSync(p, 'utf8')) as T;
-  } catch {
-    return null;
-  }
-}
-
-const LCR_HISTORY = readJson<LcrHistoryFile>('data/lcr-sample-history.json');
-const UCMR_AVG = readJson<UcmrAvgFile>('data/ucmr5-point-averages.json');
-let ECHO_CACHE: EchoFile | null | undefined;
+const LCR_HISTORY = lcrHistoryRaw as LcrHistoryFile;
+const UCMR_AVG = ucmrAvgRaw as UcmrAvgFile;
+const ECHO_CACHE = echoGradeRaw as EchoFile;
 function echoFile(): EchoFile | null {
-  if (ECHO_CACHE === undefined) ECHO_CACHE = readJson<EchoFile>('data/echo-grade-inputs.json');
   return ECHO_CACHE;
 }
 

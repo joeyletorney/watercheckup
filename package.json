@@ -10,6 +10,7 @@
     "clean": "rm -rf .next",
     "dev:clean": "npm run clean && next dev -p 3000",
     "build-utility-indexes": "tsx scripts/build-utility-indexes.ts",
+    "build-city-community-systems": "tsx scripts/build-city-community-systems.ts",
     "build": "npm run build-utility-indexes && next build",
     "start": "next start",
     "fetch-utilities": "tsx scripts/fetch-utilities.ts",

@@ -294,40 +294,6 @@ export function getStateUtilityCount(stateLower: string): number {
   return getUtilitiesInState(stateLower).length;
 }
 
-export type ServingSystem = {
-  pwsid: string;
-  name: string;
-  populationServed: number | null;
-};
-
-/** Other community systems that list the same city — shown on multi-system zip code reports. */
-export function listCommunitySystemsServingCity(opts: {
-  state: string;
-  city: string;
-  excludePwsid?: string;
-  limit?: number;
-}): ServingSystem[] {
-  const city = opts.city.trim().toLowerCase();
-  if (!city || city.length < 3) return [];
-  const exclude = (opts.excludePwsid || '').trim().toUpperCase();
-  const limit = opts.limit ?? 8;
-  const out: ServingSystem[] = [];
-  for (const u of getUtilitiesInState(opts.state)) {
-    const id = u.pwsid.trim().toUpperCase();
-    if (id === exclude) continue;
-    if (u.pwsType && u.pwsType.toUpperCase() !== 'CWS') continue;
-    if (!shouldIndexUtility({ name: u.name, populationServed: u.populationServed ?? 0, pwsType: u.pwsType })) {
-      continue;
-    }
-    const served = (u.citiesServed || '').toLowerCase();
-    const name = u.name.toLowerCase();
-    if (!served.includes(city) && !name.includes(city)) continue;
-    out.push({ pwsid: id, name: u.name, populationServed: u.populationServed });
-    if (out.length >= limit) break;
-  }
-  return out;
-}
-
 export function getUtilitiesInState(stateLower: string): UtilityJsonRecord[] {
   if (hasIndexShards()) {
     return loadStateCache(stateLower)?.list ?? [];

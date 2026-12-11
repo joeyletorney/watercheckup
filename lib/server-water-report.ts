@@ -34,7 +34,7 @@ import {
   refreshZipReportScore,
 } from '@/lib/zip-water-score';
 import { mergePwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
-import { listCommunitySystemsServingCity } from '@/lib/utilities-data';
+import { listCommunitySystemsServingCity } from '@/lib/city-community-systems';
 import {
   buildDynamicSampleContaminants,
   buildEpaCatalogContaminants,

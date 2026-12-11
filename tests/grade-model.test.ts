@@ -21,6 +21,7 @@ import { PFAS_GRADE_CONFIG } from '../lib/pfas-grade-config';
 import { parseIsoDay } from '../lib/grade-model-version';
 import { getWaterNotices } from '../lib/water-notices';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
+import { listCommunitySystemsServingCity } from '../lib/city-community-systems';
 
 const root = process.cwd();
 const REF = parseIsoDay('2026-12-11');
@@ -292,6 +293,20 @@ test('10-city fixture: Boston, Jackson, Flint, Newark, Parkersburg, Houston, Hon
   assert.match(computeGrade('NJ0714001').grade, /^C/);
   assert.match(computeGrade('TX1010013').grade, /^C/);
   assert.match(computeGrade('NV0000090').grade, /^B/);
+});
+
+test('multi-system zip listing uses the compact index, not utilities.json', () => {
+  const report = readFileSync(join(root, 'lib/server-water-report.ts'), 'utf8');
+  assert.match(report, /from '@\/lib\/city-community-systems'/);
+  assert.doesNotMatch(report, /from '@\/lib\/utilities-data'/);
+  const dayton = listCommunitySystemsServingCity({
+    state: 'OH',
+    city: 'Dayton',
+    excludePwsid: 'OH5703512',
+  });
+  assert.ok(dayton.length > 0, 'Dayton zip reports should list other community systems');
+  assert.equal(dayton.some((s) => s.pwsid === 'OH5703512'), false);
+  assert.ok(dayton.some((s) => /dayton/i.test(s.name)));
 });
 
 test('computeGradeFromRows unit path does not treat missing cores as a blank report', () => {
