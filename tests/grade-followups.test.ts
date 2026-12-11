@@ -101,6 +101,38 @@ test('stale cached ZIP bodies are rescored and Boston lead is the fall 2025 90th
   assert.equal(lead?.level, 22.5);
 });
 
+test('cached ZIP rescore keeps dated EPA records in Compliance', () => {
+  const base = {
+    pwsid: 'MA3035000',
+    zip: '02108',
+    city: 'Boston',
+    score: 88,
+    grade: 'A+',
+    scoreLabel: 'Excellent',
+    contaminants: [row({ name: 'Lead', level: 99.5, limit: 15, unit: 'ppb', note: '12 EPA sample(s)', source: 'EPA SDWIS', severity: 'high' })],
+    openViolations: 0,
+    violationCoverage: 'available',
+  };
+  const clean = refreshZipReportScore(base, '02108');
+  const withRaw = refreshZipReportScore({
+    ...base,
+    rawViolations: [{
+      violation_category_code: 'MCL',
+      compliance_period_begin_date: '2024-03-01',
+    }],
+  }, '02108');
+  const withFormatted = refreshZipReportScore({
+    ...base,
+    violations: [{ rule: 'Max Contaminant Level Exceeded', year: '2024', status: 'Resolved' }],
+  }, '02108');
+
+  assert.equal((clean.compliance as { label: string }).label, 'No EPA violations in the scored window');
+  assert.equal((withRaw.compliance as { label: string }).label, 'EPA violation records on file');
+  assert.equal((withFormatted.compliance as { label: string }).label, 'EPA violation records on file');
+  assert.ok(((withRaw.compliance as { score: number }).score) < ((clean.compliance as { score: number }).score));
+  assert.equal('rawViolations' in withRaw, false);
+});
+
 test('city pages map packaged ECHO violation counts into Compliance instead of Not tested', () => {
   const bostonCount = getPackagedViolationCount('MA3035000');
   assert.equal(typeof bostonCount, 'number');

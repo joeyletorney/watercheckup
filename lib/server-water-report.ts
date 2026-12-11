@@ -735,9 +735,6 @@ export async function lookupWaterReport(zip: string, refresh = false) {
   ) {
     logWaterLookup({ zip, outcome: 'cache_hit', ms: Date.now() - t0 });
     const body = cached.body && typeof cached.body === 'object' ? { ...cached.body } : cached.body;
-    if (body && typeof body === 'object' && 'rawViolations' in body) {
-      delete (body as { rawViolations?: unknown }).rawViolations;
-    }
     const publicBody = body && typeof body === 'object'
       ? withCurrentZipGrading(
         withResolvedZipPlace(body as { city?: string; pwsid?: string; systemName?: string; stateCode?: string }, zip) as Record<string, unknown>,
@@ -1190,7 +1187,6 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       cachedBodyMatchesSupplierOverride(zip, lastGood.body)
     ) {
       const body = { ...lastGood.body } as Record<string, unknown>;
-      delete body.rawViolations;
       const publicBody = withCurrentZipGrading(
         withResolvedZipPlace(
           {
