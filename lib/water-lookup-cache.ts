@@ -1,4 +1,6 @@
 import { getCache } from '@vercel/functions';
+import { LAST_GOOD_TTL_SEC, LIVE_EPA_REVALIDATE_SEC } from './epa-cache-ttl';
+import { isSaneLastGoodPayload } from './live-water-payload';
 
 export type CachedWaterResponse = {
   status: number;
@@ -6,9 +8,7 @@ export type CachedWaterResponse = {
 };
 
 const NS = 'wc-water-v5-health-weighted';
-const TTL_SEC = 3600;
 const LAST_GOOD_NS = 'wc-water-last-good-v3';
-const LAST_GOOD_TTL_SEC = 7 * 24 * 3600;
 
 /** Shared across serverless instances on Vercel (regional Runtime Cache). */
 export async function getCachedWaterResponse(zip: string): Promise<CachedWaterResponse | null> {
@@ -37,7 +37,7 @@ export async function setCachedWaterResponse(zip: string, value: CachedWaterResp
   try {
     const cache = getCache({ namespace: NS });
     await cache.set(`zip:${zip}`, value, {
-      ttl: TTL_SEC,
+      ttl: LIVE_EPA_REVALIDATE_SEC,
       tags: [`water-zip:${zip}`, 'water-zip'],
       name: 'water-zip-lookup',
     });
@@ -69,7 +69,7 @@ export async function getLastGoodWaterResponse(zip: string): Promise<CachedWater
 /** Longer-lived copy of the last fully successful EPA-backed report for a ZIP. */
 export async function setLastGoodWaterResponse(zip: string, value: CachedWaterResponse): Promise<void> {
   if (value.status !== 200) return;
-  if (value.body.violationCoverage !== 'available') return;
+  if (!isSaneLastGoodPayload(value.body)) return;
   try {
     const cache = getCache({ namespace: LAST_GOOD_NS });
     await cache.set(`zip:${zip}`, value, {

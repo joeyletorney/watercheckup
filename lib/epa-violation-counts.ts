@@ -7,7 +7,8 @@
  *
  * Counts were retrieved from
  * https://data.epa.gov/efservice/VIOLATION/PWSID/{id}/count
- * on 2026-12-11. A missing PWSID is unknown, not zero.
+ * (see data/epa-data-as-of.json envirofactsViolationCounts.asOf).
+ * A missing PWSID is unknown, not zero.
  */
 
 import overlayRaw from '@/data/epa-violation-counts.json';

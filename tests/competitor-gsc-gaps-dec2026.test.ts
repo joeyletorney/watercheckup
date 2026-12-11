@@ -145,7 +145,7 @@ test('PFAS page citation block uses study numbers and state tables, never invent
   const citation = pfasPageCitation(study);
   assert.match(citation, /Joe Letorney/);
   assert.match(citation, /watercheckup\.com\/pfas/);
-  assert.match(citation, /August 2026/);
+  assert.match(citation, new RegExp(study.ucmr5SnapshotLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 
   const rows = pfasStateTableRows(study);
   assert.equal(rows.length, 51);

@@ -1,0 +1,48 @@
+{
+  "utilities": {
+    "id": "utilities",
+    "asOf": "2026-05-16",
+    "generatedAt": "2026-05-16T03:37:37.023Z",
+    "recordCount": 432803,
+    "source": "ECHO SDWA national download CSVs inside https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
+    "sourceUrl": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"
+  },
+  "ucmr5": {
+    "id": "ucmr5",
+    "asOf": "2026-08-01",
+    "snapshotLabel": "August 2026",
+    "collectionStart": "2023-01-01",
+    "collectionEnd": "2026-06-17",
+    "recordCount": 10313,
+    "source": "EPA UCMR5 occurrence data (final dataset)",
+    "sourceUrl": "https://www.epa.gov/system/files/other-files/2023-08/ucmr5-occurrence-data.zip"
+  },
+  "lcr": {
+    "id": "lcr",
+    "asOf": "2026-05-16",
+    "recordCount": 89625,
+    "source": "Packaged EPA LCR 90th-percentile snapshot in lib/lcr-data.json (mg/L at 0.01 mg/L resolution; sample year not stored per row)",
+    "sourceUrl": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"
+  },
+  "zipLookup": {
+    "id": "zipLookup",
+    "asOf": "2026-05-16",
+    "recordCount": 21399,
+    "source": "Nearest-system ZIP map in lib/zip-lookup.json (generated artifact; not auto-replaced)",
+    "note": "One-off ZIP remaps live in lib/zip-supplier.ts. Auto-refresh does not rewrite this file."
+  },
+  "envirofactsViolationCounts": {
+    "id": "envirofactsViolationCounts",
+    "asOf": "2026-12-11",
+    "recordCount": 143,
+    "source": "EPA Envirofacts VIOLATION REQUESTRECORDCOUNT overlay",
+    "sourceUrl": "https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/count"
+  },
+  "lcrLeadOverlays": {
+    "id": "lcrLeadOverlays",
+    "asOf": "2026-12-11",
+    "recordCount": 142,
+    "source": "City-guide LCR 90th-percentile overlays (CCR rows kept; Envirofacts PB90 rows refreshed)",
+    "sourceUrl": "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/{pwsid}/JSON"
+  }
+}

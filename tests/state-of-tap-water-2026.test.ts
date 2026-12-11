@@ -189,7 +189,7 @@ test('every Dataset JSON-LD node has name, description (>=50 chars), creator, an
   assert.match(String(main.description), /10,313/);
   assert.match(String(main.description), /1,734/);
   assert.match(String(main.description), /16\.8%/);
-  assert.match(String(main.description), /August 2026/);
+  assert.match(String(main.description), new RegExp(study.ucmr5SnapshotLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(String(main.description), /June 2026/);
   assert.match(String(main.description), /106 of 263/);
   assert.match(String(main.description), /40\.3%/);

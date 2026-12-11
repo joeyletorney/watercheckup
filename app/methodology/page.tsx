@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { liveEpaCacheDaysLabel } from '@/lib/epa-cache-ttl';
+import { getUcmrVintageLine } from '@/lib/water-data-meta';
 
 export const metadata: Metadata = {
   title: 'Data Sources & Methodology',
@@ -37,7 +39,7 @@ export default function MethodologyPage() {
           <span style={tag}>SOURCE 1</span>
           <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EPA SDWIS — Safe Drinking Water Information System</span>
           <p style={{ margin: '10px 0 0' }}>
-            SDWIS is the EPA's master registry of public drinking-water systems in the United States, including community and non-community systems. It tracks every reported violation — health-based, monitoring, and reporting — along with enforcement actions, penalties, and compliance status. We request SDWIS records and cache successful lookups for up to an hour. Failed violation requests return an availability error instead of a clean history. A "violation" means a public water system exceeded an EPA limit or failed to properly test and report. Most violations are monitoring failures (late or missing tests), but health-based violations for things like PFAS, nitrates, or disinfection byproducts are the ones that matter most.
+            SDWIS is the EPA's master registry of public drinking-water systems in the United States, including community and non-community systems. It tracks every reported violation — health-based, monitoring, and reporting — along with enforcement actions, penalties, and compliance status. We request SDWIS records and cache successful lookups for up to {liveEpaCacheDaysLabel()}. Failed violation requests return an availability error instead of a clean history. A "violation" means a public water system exceeded an EPA limit or failed to properly test and report. Most violations are monitoring failures (late or missing tests), but health-based violations for things like PFAS, nitrates, or disinfection byproducts are the ones that matter most.
           </p>
           <p style={{ fontSize: 13, color: '#64748b', margin: '8px 0 0' }}>
             Source: <a href="https://echo.epa.gov/" target="_blank" rel="noreferrer">EPA ECHO / SDWIS public API</a>
@@ -157,7 +159,7 @@ export default function MethodologyPage() {
 
         <h2 >Data freshness</h2>
         <p >
-          SDWIS requests use EPA Envirofacts, with successful responses cached for up to an hour. Federal records may lag real events. UCMR5 data is EPA&apos;s final occurrence dataset (released August 2026; sample collection dates through June 2026). The packaged file includes every public water system with any UCMR5 result, not only systems with a detected result. Lead pipe inventory data is pulled from federal reporting as of late 2024. Each report includes data freshness notes where we can surface them.
+          SDWIS requests use EPA Envirofacts, with successful responses cached for up to {liveEpaCacheDaysLabel()}. Federal records may lag real events. {getUcmrVintageLine()}. The packaged file includes every public water system with any UCMR5 result, not only systems with a detected result. Lead pipe inventory data is pulled from federal reporting as of late 2024. Each report includes data freshness notes where we can surface them.
         </p>
         <p >
           For the most current data, always cross-reference the official EPA links included in your report, and call your public water system directly if you have concerns about recent events.

@@ -207,6 +207,7 @@ test('vercel.json keeps the Monday cron and adds the December price-series cron'
   assert.deepEqual(vercel.crons, [
     { path: '/api/newsletter/weekly', schedule: '0 14 * * 1' },
     { path: '/api/newsletter/prices', schedule: '0 14 3,9,11,16,18,22 12 *' },
+    { path: '/api/cron/epa-cache-refresh', schedule: '0 16 * * 1' },
   ]);
 });
 
