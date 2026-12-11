@@ -18,28 +18,28 @@ const ROWS: Row[] = [
     nsf53: 'Not NSF/ANSI 53 for lead. IAPMO R&T NSF/ANSI 58 (WC-13976) lists lead; NSF/ANSI 53 (WC-14805) is PFOA/PFOS.',
     pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805)',
     price: 'Check current price',
-    yearly: 'Catalog ~$150/year',
+    yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'AquaTru Classic (countertop RO)',
     nsf53: 'Yes — IAPMO R&T to NSF/ANSI 53 (plus 42/58/372/401)',
     pfas: 'NSF/ANSI 58; NSF/ANSI 401 on the Classic PDS',
     price: 'Check current price',
-    yearly: '$129.83/year (official filter math)',
+    yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'Brita Elite OB06 (pitcher cartridge)',
     nsf53: 'Lead reduction listed on Brita’s Elite performance sheet — confirm the pitcher/cartridge pair in a certification directory',
     pfas: 'Not established on the sheet reviewed here',
     price: 'Pitcher extra; cartridge packs listed on Brita',
-    yearly: '$65.98/year at 1 gal/day (four Elite cartridges)',
+    yearly: 'See Brita’s current cartridge packs for replacement cost',
   },
   {
     product: 'ZeroWater 10-cup pitcher',
     nsf53: 'Yes — IAPMO R&T NSF/ANSI 53 for lead, hexavalent chromium, mercury, PFOA, and PFOS (W-14820). Arsenic is manufacturer-tested, not NSF 53.',
     pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (W-14820)',
     price: 'Check current price',
-    yearly: 'Check cartridge packs (catalog ~$100/year)',
+    yearly: 'Check current cartridge packs',
   },
   {
     product: 'PUR PLUS 11-cup pitcher',
@@ -53,14 +53,14 @@ const ROWS: Row[] = [
     nsf53: 'Yes — IAPMO to NSF/ANSI 42 and 53 on the current product page',
     pfas: 'Not NSF 58; not claimed as PFAS-certified here',
     price: 'Check current price',
-    yearly: 'Catalog ~$60/year',
+    yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'Frizzlife MK99 (under-sink carbon)',
     nsf53: 'Yes — NSF/ANSI 53 for lead (plus 42)',
     pfas: 'Not NSF 58',
     price: 'Check current price',
-    yearly: 'Catalog ~$45/year',
+    yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
@@ -97,7 +97,7 @@ export function LeadGuideTopPick() {
         NSF/ANSI 53 with an explicit lead-reduction claim is the listing that matters for lead. Best budget pick: ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFOA/PFOS reduction (IAPMO NSF/ANSI 53, listing WC-14805).
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
-        Check current prices. G3P600 catalog filter allowance is about $150/year.
+        Check current prices. See the live listing for G3P600 replacement-filter cost.
         Brita Elite OB06 in a compatible pitcher is the other budget NSF 53 route. A standard 372 “lead-free materials”
         mark is not lead removal. We did not laboratory-test these products; claims below are from NSF/IAPMO/WQA-style
         listings or the manufacturer’s current sheet as cited in this guide.
@@ -171,8 +171,7 @@ export function LeadGuideArticle() {
       <p>
         The lowest-cost pitcher in this comparison is ZeroWater’s 10-cup with NSF/ANSI 42 and 53
         listings for lead. Brita Elite OB06 is the other budget route: you pay for the Elite cartridge, not a generic
-        Original cartridge, and the yearly filter allowance on Brita’s published pack prices is $65.98 at one gallon per
-        day. Under-sink, Frizzlife MK99 is the catalog’s lower-priced NSF 53 carbon option; confirm the live price. Cheap
+        Original cartridge; see Brita’s current Elite packs for replacement cost. Under-sink, Frizzlife MK99 is the catalog’s NSF 53 carbon option; confirm the live price. Cheap
         fridge filters are not assumed to be NSF 53 for lead.
       </p>
 

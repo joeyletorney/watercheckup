@@ -42,12 +42,12 @@ export function SiteHeader({ variant, trailing, navStyle, showCta, ctaLabel, cta
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          flexWrap: 'wrap',
+          flexWrap: 'nowrap',
           gap: 14,
           ...innerBarStyle,
         }}
       >
-        <div className="wc-site-header-inner-row" style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 16, flex: '1 1 auto', minWidth: 0 }}>
+        <div className="wc-site-header-inner-row" style={{ display: 'flex', alignItems: 'center', flexWrap: 'nowrap', gap: 16, flex: '1 1 auto', minWidth: 0 }}>
           <Link
             prefetch
             href="/"
@@ -80,7 +80,7 @@ export function SiteHeader({ variant, trailing, navStyle, showCta, ctaLabel, cta
         display: 'flex',
         alignItems: 'center',
         gap: 12,
-        flexWrap: 'wrap',
+        flexWrap: 'nowrap',
       }}
     >
       <Link prefetch href="/" className="wc-logo-wordmark-link" aria-label="WaterCheckup home" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0, whiteSpace: 'nowrap' }}>

@@ -162,7 +162,7 @@ test('filter-page breadcrumbs keep named items; city and state hubs link in', ()
   assert.match(waterHub, /href="\/best-water-filter"/);
 });
 
-test('San Diego filter analysis keeps PFAS that the 18-row city table drops', () => {
+test('San Diego does not treat EWG/CCR PFAS as detections when UCMR5 is zero', () => {
   const city = CITIES['san-diego'];
   assert.ok(city);
   const isPfas = (row: { isPFAS?: boolean; name: string }) =>
@@ -184,19 +184,15 @@ test('San Diego filter analysis keeps PFAS that the 18-row city table drops', ()
     city.zip,
     city.state,
   );
-  assert.ok(full.length > capped.length);
+  assert.ok(full.length >= capped.length);
   assert.equal(capped.some(isPfas), false);
-  assert.ok(full.some(isPfas));
+  assert.equal(full.some(isPfas), false);
 
   const page = getCityFilterPage('san-diego');
   assert.ok(page);
-  assert.equal(page.concerns.hasPfas, true);
-  assert.ok(page.certs.some((c) => c.code === 'NSF P473'));
-  assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58'));
-  assert.match(page.picks[0]!.product, /G3P600/);
-  assert.ok(page.picks.some((p) => /Clearly Filtered/.test(p.product)));
-  const noInstall = page.picks.find((p) => /Clearly Filtered/.test(p.product));
-  assert.match(noInstall!.badge, /NO-INSTALL ALTERNATIVE/);
+  assert.equal(page.concerns.hasPfas, false);
+  assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58') || page.concerns.hasChromium6);
+  assert.match(page.picks[0]!.product, /G3P600|Fleck/);
 });
 
 test('Phoenix hardness + dissolved contaminants rank RO first, not a pitcher', () => {

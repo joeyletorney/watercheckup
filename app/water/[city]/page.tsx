@@ -33,6 +33,7 @@ import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { isDedicatedWaterCitySlug } from '@/lib/dedicated-water-city-routes';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
+import { formatPopulationServed, getUtilityByPwsid } from '@/lib/utilities-data';
 import { buildCityPageMetadata, buildCityWaterScoreJsonLd } from '@/lib/city-seo-metadata';
 import { computeCityWaterScore, concernLevelFromScore, getCityKeyFinding } from '@/lib/city-water-score';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
@@ -165,19 +166,19 @@ function getCityWhy(_slug: string, cd: typeof CITIES[string] | undefined, pfas?:
 
 const SERVICE_LINE_URLS: Record<string, { url: string; label: string; hasAddress: boolean }> = {
   'chicago': { url: 'https://sli.chicagowaterquality.org/', label: 'Chicago Address-Level Lookup', hasAddress: true },
-  'new-york': { url: 'https://www.nyc.gov/site/dep/environment/lead-service-lines.page', label: 'NYC Lead Service Line Info', hasAddress: false },
+  'new-york': { url: 'https://www.nyc.gov/site/dep/water/drinking-water.page', label: 'NYC Lead Service Line Info', hasAddress: false },
   'philadelphia': { url: 'https://arcg.is/1vPmCC', label: 'Philadelphia Service Line Map', hasAddress: true },
   'detroit': { url: 'https://detroitmi.gov/departments/water-and-sewerage-department/water/lead/lead-service-line-replacement', label: 'Detroit Lead Line Replacement', hasAddress: false },
-  'cleveland': { url: 'https://www.clevelandwater.com/your-water/lead', label: 'Cleveland Water Lead Info', hasAddress: false },
+  'cleveland': { url: '', label: 'Cleveland Water Lead Info', hasAddress: false },
   'milwaukee': { url: 'https://city.milwaukee.gov/water/lead', label: 'Milwaukee Water Lead Info', hasAddress: false },
-  'pittsburgh': { url: 'https://www.pwsa.us/lead', label: 'Pittsburgh Water Lead Info', hasAddress: false },
-  'denver': { url: 'https://www.denverwater.org/tap/lead', label: 'Denver Water Lead Info', hasAddress: false },
-  'boston': { url: 'https://www.mwra.com/04water/html/leadpipe.htm', label: 'MWRA Lead Service Line Info', hasAddress: false },
+  'pittsburgh': { url: '', label: 'Pittsburgh Water Lead Info', hasAddress: false },
+  'denver': { url: 'https://www.denverwater.org/your-water/water-quality/lead', label: 'Denver Water Lead Info', hasAddress: false },
+  'boston': { url: '', label: 'MWRA Lead Service Line Info', hasAddress: false },
   'washington-dc': { url: 'https://dcwater.com/lead', label: 'DC Water Lead Info', hasAddress: false },
-  'minneapolis': { url: 'https://www.minneapolismn.gov/resident-services/home-property/water/lead/', label: 'Minneapolis Lead Info', hasAddress: false },
-  'st-louis': { url: 'https://www.stlwater.com/lead-service-line-inventory/', label: 'St. Louis Lead Service Line Inventory', hasAddress: false },
-  'indianapolis': { url: 'https://www.citizensenergygroup.com/My-Home/Utilities/Water/Lead-Service-Lines', label: 'Indianapolis Lead Service Lines', hasAddress: false },
-  'baltimore': { url: 'https://www.bwsh2o.com/lead', label: 'Baltimore Water Lead Info', hasAddress: false },
+  'minneapolis': { url: '', label: 'Minneapolis Lead Info', hasAddress: false },
+  'st-louis': { url: '', label: 'St. Louis Lead Service Line Inventory', hasAddress: false },
+  'indianapolis': { url: '', label: 'Indianapolis Lead Service Lines', hasAddress: false },
+  'baltimore': { url: '', label: 'Baltimore Water Lead Info', hasAddress: false },
 };
 
 const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
@@ -533,6 +534,8 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const urg = urgencyConfig[concernLevel];
   const cityBlurbText = cityBlurbs[slug as keyof typeof cityBlurbs]?.blurb;
   const pwsid = pwsidResolved;
+  const populationServed =
+    formatPopulationServed(getUtilityByPwsid(pwsidResolved)?.populationServed) ?? cd?.population ?? '';
   const pfas = cd ? pfasForScore : null;
   const contaminantRows = cd
     ? buildCityContaminantDisplay(slug, cd.pwsid, cd.waterProfile, 18, cd.zip, cd.state)
@@ -604,7 +607,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
       
       <SiteHeader variant="inner" showCta ctaLabel="Find the right filter →" ctaHref="/quiz" />
       
-      <div style={{ maxWidth: 720, margin: '0 auto', padding: '40px 24px 80px' }}>
+      <div style={{ maxWidth: 920, margin: '0 auto', padding: '40px 24px 80px' }}>
 
         {/* ── HERO ── */}
         <div style={{ marginBottom: 64 }}>
@@ -639,6 +642,79 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             <GetWaterTestedHere variant="city" page="water-baltimore" maryland />
           )}
 
+          {cd && waterScorePreview && (() => {
+            const ws = waterScorePreview;
+            const circumference = 2 * Math.PI * 36;
+            const dashOffset = circumference - (ws.score / 88) * circumference;
+            return (
+              <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
+                <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
+                  <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
+                    <svg width="88" height="88" style={{ transform: 'rotate(-90deg)' }}>
+                      <circle cx="44" cy="44" r="36" fill="none" stroke="#1a3a5c" strokeWidth="8" />
+                      <circle
+                        cx="44" cy="44" r="36" fill="none"
+                        stroke={ws.scoreColor} strokeWidth="8"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={dashOffset}
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+                      <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade}</span>
+                    </div>
+                  </div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
+                      WATERCHECKUP SAFETY SCORE
+                    </div>
+                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
+                    <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
+                    {ws.grade !== '—' ? (
+                      <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
+                        Score {ws.score} on a 0–88 scale (public systems cap at B+ / 79)
+                      </div>
+                    ) : null}
+                    <GradeBreakdown result={ws} compact />
+                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
+                    <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
+                      Same score for your ZIP —{' '}
+                      <Link prefetch href="/" style={{ color: '#67e8f9', textDecoration: 'none' }}>look up your ZIP</Link> for the full contaminant report
+                    </div>
+                  </div>
+                </div>
+                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 18px', background: urg.bg, border: `1px solid ${urg.border}`, borderRadius: 10, alignSelf: 'flex-start' }}>
+                  <span style={{ fontSize: 18 }}>{urg.icon}</span>
+                  <div>
+                    <div style={{ fontSize: 13, fontWeight: 800, color: urg.color, letterSpacing: 1 }}>{urg.label}</div>
+                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on water safety score</div>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+
+          {cd && (
+            <div style={{ margin: '0 0 40px' }}>
+              <div className="wc-filter-rec-accent-wrap" style={{ marginBottom: 8, overflow: 'hidden' }}>
+                <FilterRecommendationsAccent />
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 6, paddingBottom: 10, borderBottom: '1px solid #0f2336' }}>
+                  WHAT TO DO ABOUT IT
+                </div>
+                <p style={{ fontSize: 14, color: '#cbd5e1', margin: '0 0 22px', lineHeight: 1.6 }}>
+                  Based on {cd.name}&apos;s water profile, here&apos;s the exact system we recommend — and why it&apos;s right for this water supply specifically.
+                </p>
+              </div>
+              <TopPickBox
+                picks={cityPicks.picks}
+                label={cityPicks.label}
+                cityName={cd.name}
+                citySlug={slug}
+                whyText={cityWhyText}
+              />
+            </div>
+          )}
+
           {cd && (
             <CityDirectAnswer
               cityName={cd.name}
@@ -663,54 +739,6 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           ) : (
             cd && <AuthorReviewBadge />
           )}
-
-          {cd && waterScorePreview && (() => {
-            const ws = waterScorePreview;
-            const circumference = 2 * Math.PI * 36;
-            const dashOffset = circumference - (ws.score / 88) * circumference;
-            return (
-              <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
-                <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
-                  <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
-                    <svg width="88" height="88" style={{ transform: 'rotate(-90deg)' }}>
-                      <circle cx="44" cy="44" r="36" fill="none" stroke="#1a3a5c" strokeWidth="8" />
-                      <circle
-                        cx="44" cy="44" r="36" fill="none"
-                        stroke={ws.scoreColor} strokeWidth="8"
-                        strokeDasharray={circumference}
-                        strokeDashoffset={dashOffset}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                      <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade === '—' ? '—' : ws.score}</span>
-                      <span style={{ fontSize: 9, color: '#a8b4c4', letterSpacing: 1, marginTop: 2 }}>/ 88</span>
-                    </div>
-                  </div>
-                  <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-                      WATERCHECKUP SAFETY SCORE
-                    </div>
-                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
-                    <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
-                    <GradeBreakdown result={ws} compact />
-                    <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
-                    <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
-                      Same score for your ZIP —{' '}
-                      <Link prefetch href="/" style={{ color: '#67e8f9', textDecoration: 'none' }}>look up your ZIP</Link> for the full contaminant report
-                    </div>
-                  </div>
-                </div>
-                <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '10px 18px', background: urg.bg, border: `1px solid ${urg.border}`, borderRadius: 10, alignSelf: 'flex-start' }}>
-                  <span style={{ fontSize: 18 }}>{urg.icon}</span>
-                  <div>
-                    <div style={{ fontSize: 13, fontWeight: 800, color: urg.color, letterSpacing: 1 }}>{urg.label}</div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on water safety score</div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
 
           {slug === 'gaithersburg' && (
             <>
@@ -756,7 +784,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
 
           {cd && !getPriorityCityIntroParagraphs(slug) && slug !== 'gaithersburg' && (
             <p style={{ fontSize: 15, color: '#cbd5e1', margin: '0 0 18px', lineHeight: 1.6 }}>
-              Serving {cd.population} residents via {cd.system}
+              Serving {populationServed} residents via {cd.system}
               {cityBlurbText ? ` · ${cityBlurbText}` : ''}
             </p>
           )}
@@ -764,7 +792,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           {cd && slug === 'gaithersburg' && (
             <>
               <p style={{ fontSize: 15, color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.6 }}>
-                Serving {cd.population} residents via {cd.system}
+                Serving {populationServed} residents via {cd.system}
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 18 }}>
                 {[
@@ -1030,24 +1058,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               cd && <WellVsCityTesting guide={buildWellVsCityTestingGuide(cd.name, cd.state)} />
             )}
 
-            {/* ── STEP 3: FILTER RECOMMENDATION ── */}
-            <div className="wc-filter-rec-accent-wrap" style={{ marginBottom: 8, overflow: 'hidden' }}>
-              <FilterRecommendationsAccent />
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 6, paddingBottom: 10, borderBottom: '1px solid #0f2336' }}>
-                WHAT TO DO ABOUT IT
-              </div>
-              <p style={{ fontSize: 14, color: '#cbd5e1', margin: '0 0 22px', lineHeight: 1.6 }}>
-                Based on {cd.name}&apos;s water profile above, here&apos;s the exact system we recommend — and why it&apos;s right for this water supply specifically.
-              </p>
-            </div>
-
-            <TopPickBox
-              picks={cityPicks.picks}
-              label={cityPicks.label}
-              cityName={cd.name}
-              citySlug={slug}
-              whyText={cityWhyText}
-            />
+            {/* Filter picks live just below the grade so they are not 3–6 screens down. */}
 
             {/* ── SYSTEM INFO ── */}
             <div style={{ marginBottom: 72, padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>
@@ -1056,7 +1067,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 {[
                   { l: 'System Name', v: cd.system },
                   { l: 'EPA PWSID', v: pwsid },
-                  { l: 'Population Served', v: cd.population },
+                  { l: 'Population Served', v: populationServed },
                   { l: 'State', v: cd.state },
                 ].map(({ l, v }) => (
                   <div key={l}>

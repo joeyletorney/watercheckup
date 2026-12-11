@@ -77,13 +77,15 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
   assert.match(html, /YOUR MATCHING FILTER PICK/);
   assert.match(html, /Get my water report and weekly tips/);
   assert.ok(html.indexOf('WATERCHECKUP SAFETY SCORE') < html.indexOf('CONTAMINANTS DETECTED'));
-  assert.ok(html.indexOf('CONTAMINANTS DETECTED') < html.indexOf('Get my water report and weekly tips'));
+  assert.ok(html.indexOf('WATERCHECKUP SAFETY SCORE') < html.indexOf('Get my water report and weekly tips'));
   assert.ok(html.indexOf('Get my water report and weekly tips') < html.indexOf('Find the right filter in 60 seconds'));
+  assert.ok(html.indexOf('Get my water report and weekly tips') < html.indexOf('YOUR MATCHING FILTER PICK'));
+  assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('CONTAMINANTS DETECTED'));
   assert.ok(html.indexOf('Find the right filter in 60 seconds') < html.indexOf('What to do next'));
   assert.doesNotMatch(html, /Get updates for your water supplier/);
   assert.match(html, /Find the right filter in 60 seconds/);
-  assert.ok(html.indexOf('WHAT THIS MEANS FOR YOU') < html.indexOf('YOUR MATCHING FILTER PICK'));
-  assert.ok(html.indexOf('CONTAMINANTS DETECTED') < html.indexOf('YOUR MATCHING FILTER PICK'));
+  assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('WHAT THIS MEANS FOR YOU'));
+  assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('CONTAMINANTS DETECTED'));
   assert.ok(html.indexOf('Find the right filter in 60 seconds') < html.indexOf('📊 Report'));
   assert.doesNotMatch(html, /Email me my report/);
   assert.equal((html.match(/Get my water report and weekly tips/g) || []).length, 1);

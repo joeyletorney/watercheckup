@@ -17,6 +17,7 @@ import {
   isLookupableZip,
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
+import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
 import {
   cachedBodyMatchesPrivateWellOverride,
   getPrivateWellAreaPayload,
@@ -724,6 +725,12 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       { status: 404, headers: H },
     );
   }
+  if (!getZipSupplier(zip) && !getPrivateWellZip(zip) && !VERIFIED_POSTAL_FALLBACKS[zip]) {
+    return NextResponse.json(
+      { error: `No public water system found for ZIP ${zip}. This ZIP is not a valid US community ZIP code.`, zip, hintWell: true },
+      { status: 404, headers: H },
+    );
+  }
   const t0 = Date.now();
   const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=7200' };
 
@@ -788,51 +795,8 @@ export async function lookupWaterReport(zip: string, refresh = false) {
         }
       }
 
-      if (!systems.length && !epaDown) {
-        const first = await epaGetList(
-          `WATER_SYSTEM/ZIP_CODE/${zip}/PWS_ACTIVITY_CODE/A/PWS_TYPE_CODE/CWS/rows/1:10/JSON`
-        );
-        if (first === null) {
-          epaDown = true;
-        } else {
-          systems = first;
-        }
-      }
-      if (!systems.length && !epaDown) {
-        const next = await epaGetList(
-          `WATER_SYSTEM/ZIP_CODE/${zip}/PWS_ACTIVITY_CODE/A/rows/1:10/JSON`
-        );
-        if (next === null) {
-          epaDown = true;
-        } else {
-          systems = next;
-        }
-      }
-      // Geographic cascade only when EPA is healthy and local map missed
-      if (!systems.length && !epaDown && !isEpaCircuitOpen()) {
-        const geoRows = await epaGetList(
-          `GEOGRAPHIC_AREA/ZIP_CODE_SERVED/${zip}/rows/1:10/JSON`
-        );
-        if (geoRows === null) {
-          epaDown = true;
-        } else if (geoRows.length) {
-          const pwsids = Array.from(new Set(geoRows.map((r: any) => f(r, 'pwsid')).filter(Boolean))).slice(0, 3);
-          for (const p of pwsids) {
-            if (isEpaCircuitOpen()) break;
-            const rows = await epaGetList(
-              `WATER_SYSTEM/PWSID/${p}/PWS_ACTIVITY_CODE/A/rows/1:1/JSON`
-            );
-            if (rows === null) {
-              epaDown = true;
-              break;
-            }
-            if (rows.length) {
-              systems = rows;
-              break;
-            }
-          }
-        }
-      }
+      // Unmapped ZIPs already 404 above. Do not invent a supplier via EPA
+      // ZIP_CODE or GEOGRAPHIC_AREA cascade for fake or unknown zip codes.
       if (!Array.isArray(systems) || !systems.length) {
         if (epaDown) {
           logWaterLookup({ zip, outcome: 'epa_unavailable', ms: Date.now() - t0 });
@@ -1096,14 +1060,15 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     if (lithiumVal)    dataSources.push('UCMR5 Lithium');
     if (echoData)      dataSources.push('EPA ECHO Enforcement');
 
+    const overlayViolations = getEnvirofactsViolationCount(pwsid);
     const summary = violationCoverage === 'unavailable'
       ? 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'
       : violationCoverage === 'cached'
       ? 'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.'
       : openCount > 0
       ? `${pwsName} has ${openCount} open violation(s) on record with EPA.`
-      : viols.length > 0
-      ? `${pwsName} has ${viols.length} resolved violation(s) — no currently open issues.`
+      : (overlayViolations ?? viols.length) > 0
+      ? `${pwsName} has ${overlayViolations ?? viols.length} EPA violation record(s) on file.`
       : `${pwsName} returned no violation records in this lookup. This is not a certification of current compliance.`;
 
     const pfasSummary = pfasCount > 0
@@ -1149,7 +1114,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       dataSources,
       dataFreshness:    getDataFreshness(),
       openViolations:   violationCoverage === 'unavailable' ? null : openCount,
-      totalViolations:  violationCoverage === 'unavailable' ? null : viols.length,
+      totalViolations:  violationCoverage === 'unavailable'
+        ? null
+        : (getEnvirofactsViolationCount(pwsid) ?? viols.length),
       rawViolations:    violationCoverage === 'available' ? viols : undefined,
       hasLCR:           allSamples.length > 0 || !!(LCR_DATA[pwsid]?.lead || LCR_DATA[pwsid]?.copper),
       hasEWG:           false,

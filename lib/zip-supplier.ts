@@ -97,6 +97,14 @@ export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
     pop: 210000,
     src: 'SW',
   },
+  '48502': {
+    p: 'MI0002310',
+    n: 'FLINT, CITY OF',
+    c: 'FLINT',
+    s: 'MI',
+    pop: 81252,
+    src: 'SW',
+  },
 };
 
 const INVALID_ZIPS = new Set(['00000', '99999']);

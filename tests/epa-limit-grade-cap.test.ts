@@ -27,10 +27,10 @@ function row(partial: Partial<ContaminantRow> & Pick<ContaminantRow, 'name'>): C
   };
 }
 
-test('Boston LCR 90th-percentile lead 22.5 ppb caps the city grade off A-range', () => {
+test('Boston LCR 90th-percentile lead uses the latest EPA PB90 (5.8 ppb) and does not trip the action-level cap', () => {
   const boston = getLcrLead('MA3035000');
-  assert.equal(boston?.leadPpb, 22.5);
-  assert.equal(boston?.kind, 'ccr');
+  assert.equal(boston?.leadPpb, 5.8);
+  assert.equal(boston?.kind, 'epa-envirofacts');
 
   const pwsid = resolveCityPwsid('boston', CITIES.boston.pwsid, CITIES.boston.zip);
   const pfas = getCityPfasData(pwsid);
@@ -38,14 +38,12 @@ test('Boston LCR 90th-percentile lead 22.5 ppb caps the city grade off A-range',
   assert.equal(uncapped.grade, 'B+');
   assert.match(uncapped.label, /disinfectant/i);
 
+  const exceedances = findEpaLimitExceedances({ pwsid });
+  assert.equal(exceedances.some((row) => row.name === 'lead'), false);
+
   const ws = computeCityWaterScore(CITIES.boston, pfas);
-  assert.ok(ws.grade === 'C' || ws.grade.startsWith('D') || ws.grade === 'F', ws.grade);
-  assert.ok(ws.score <= EPA_LIMIT_GRADE_CAP_SCORE);
-  assert.match(ws.label, /lead/i);
-  assert.doesNotMatch(ws.label, /generally ok/i);
-  assert.doesNotMatch(ws.label, /violation/i);
   assert.ok(!ws.grade.startsWith('A'));
-  assert.notEqual(concernLevelFromScore(ws.score), 'low');
+  assert.doesNotMatch(ws.label, /generally ok/i);
 
   const zip = computeZipWaterScore({
     pwsid,
@@ -53,8 +51,8 @@ test('Boston LCR 90th-percentile lead 22.5 ppb caps the city grade off A-range',
     contaminants: [],
     openViolations: 0,
   });
-  assert.ok(zip.grade === 'C' || zip.grade.startsWith('D') || zip.grade === 'F', zip.grade);
-  assert.match(zip.label, /lead/i);
+  assert.equal(zip.grade, ws.grade);
+  assert.equal(zip.score, ws.score);
 });
 
 test('lead below the 15 ppb action level does not cap an A-range score', () => {

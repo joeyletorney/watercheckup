@@ -150,7 +150,7 @@ const WELL_PRODUCTS = [
     removes: ['Sediment','Chlorine','Chloramine','VOCs','Iron'],
     bestFor: 'Sediment and carbon whole-house filtration (generic 3-stage — not a well-specific iron system)',
     pros: ['3-stage whole-house','DIY-friendly','Large flow rate'],
-    asin: 'B008GNRMYK',
+    asin: 'B0DK2GNB3R',
     tag: 'watercheckup-20',
   },
   {

@@ -119,6 +119,12 @@ export function getUtilityByPwsid(pwsid: string): UtilityJsonRecord | undefined 
   return hit;
 }
 
+/** Format SDWIS population served for display (no fabricated rounding). */
+export function formatPopulationServed(n: number | null | undefined): string | null {
+  if (n == null || !Number.isFinite(n) || n <= 0) return null;
+  return Math.round(n).toLocaleString('en-US');
+}
+
 /** Quarter-snapshot violation row count from the packaged catalog. `null` means the PWSID is not in the file. */
 export function getPackagedViolationCount(pwsid: string): number | null {
   const u = getUtilityByPwsid(pwsid);
