@@ -232,11 +232,10 @@ test('health driver labels name the main analyte', () => {
   assert.match(health.label, /Lead/);
 });
 
-test('Boston ZIP and city stay at the action-level C cap', () => {
+test('Boston ZIP and city share the same grade after the latest PB90 overlay', () => {
   const pwsid = resolveCityPwsid('boston', CITIES.boston.pwsid, CITIES.boston.zip);
   const ws = computeCityWaterScore(CITIES.boston, getCityPfasData(pwsid));
-  assert.ok(['C', 'C-', 'C+', 'D', 'D-', 'D+', 'F'].includes(ws.grade), ws.grade);
-  assert.match(ws.label, /lead/i);
+  assert.ok(!ws.grade.startsWith('A'), ws.grade);
   assert.doesNotMatch(ws.label, /violation/i);
   const zip = computeZipWaterScore({
     pwsid,
@@ -244,5 +243,6 @@ test('Boston ZIP and city stay at the action-level C cap', () => {
     contaminants: [],
     openViolations: 0,
   });
-  assert.ok(['C', 'C-', 'C+', 'D', 'D-', 'D+', 'F'].includes(zip.grade), zip.grade);
+  assert.equal(zip.grade, ws.grade);
+  assert.equal(zip.score, ws.score);
 });

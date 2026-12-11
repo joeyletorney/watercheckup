@@ -337,35 +337,39 @@ p { margin: 0; }
 /* Mobile: stack logo, nav, CTAs / badges so the bar is thumb-friendly */
 @media (max-width: 767px) {
   .wc-site-header--inner {
-    flex-direction: column;
-    align-items: stretch !important;
+    flex-direction: row;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
   }
   .wc-site-header-inner-row {
-    flex-direction: column;
-    align-items: stretch !important;
-    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 8px !important;
   }
   .wc-site-header-inner-row > a:first-of-type {
     align-self: center;
   }
   .wc-site-header-cta {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
+    display: none;
   }
   .wc-site-header--bar {
-    flex-direction: column;
-    align-items: stretch !important;
+    flex-direction: row;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    padding: 8px 12px !important;
+    gap: 8px !important;
   }
   .wc-site-header--bar > a:first-of-type {
     align-self: center;
   }
   .wc-site-header--bar .wc-nav-badges {
-    margin-left: 0 !important;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: none !important;
   }
   .wc-site-nav--narrow {
     margin-left: 0 !important;
@@ -2732,8 +2736,8 @@ button.wc-nav-badge-nsf:focus-visible {
 .wc-home-resources { margin-top:28px; color:#cbd5e1; font-size:14px; }
 .wc-home-resources summary { padding:16px 0; cursor:pointer; font-weight:700; }
 @media(max-width:767px) {
-  .wc-site-nav-wrap { margin-left:auto; }
-  .wc-nav-toggle { display:inline-flex; }
+  .wc-site-nav-wrap { margin-left:auto; flex-shrink:0; }
+  .wc-nav-toggle { display:inline-flex; min-height:44px; }
   .wc-simple-nav {
     display:none;
     position:absolute;

@@ -219,9 +219,10 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
         style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
         title={gradeStr === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when results are under legal limits.' : undefined}
       >
-        <span style={{ fontSize: 28, fontWeight: 900, color: sc, lineHeight: 1 }}>{gradeStr === '—' ? '—' : capped}</span>
-        <span style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 1 }}>/ 88</span>
-        <span style={{ fontSize: 14, fontWeight: 800, color: sc, marginTop: 2 }}>{gradeStr}</span>
+        <span style={{ fontSize: 28, fontWeight: 900, color: sc, lineHeight: 1 }}>{gradeStr}</span>
+        {gradeStr !== '—' ? (
+          <span style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>{capped}</span>
+        ) : null}
       </div>
     </div>
   );
@@ -331,7 +332,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   ] as const;
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 24px 80px' }}>
+    <div style={{ maxWidth: 920, margin: '0 auto', padding: '32px 24px 80px' }}>
 
       {/* ── HEADER ── */}
       <div style={{ marginBottom: 56 }}>
@@ -412,7 +413,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
               {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SAFETY SCORE'}
             </div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
+            <div style={{ fontSize: 28, fontWeight: 900, color: sc, marginBottom: 4 }}>Grade: {letterGrade}</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
+            {letterGrade !== '—' ? (
+              <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
+                Score {cappedScore} on a 0–88 scale (public systems cap at B+ / 79)
+              </p>
+            ) : null}
             <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
               {wellArea
                 ? `These EPA figures are for ${wellArea.nearestSystemDisplayName}, a neighboring system — not ${wellArea.town}. ${data.summary || ''}`
@@ -477,6 +484,31 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
         <PageTapDisclaimer />
 
+        <SupplierUpdatesSignup
+          zip={zip}
+          supplierName={typeof data.systemName === 'string' ? data.systemName : ''}
+          city={typeof data.city === 'string' ? data.city : undefined}
+          state={typeof data.stateCode === 'string' ? data.stateCode : undefined}
+          pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
+        />
+
+        {wellArea ? null : (
+          <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
+            Find the right filter in 60 seconds →
+          </Link>
+        )}
+
+        {wellArea ? null : (
+          <MatchedFilterPicks
+            data={zipFilterSignalsFromReport(data)}
+            cappedScore={cappedScore}
+            zip={zip}
+            city={typeof data.city === 'string' ? data.city : undefined}
+            page="results"
+            quizHref={quizHref}
+          />
+        )}
+
         {liveViolationsDown && (
           <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px' }}>Available measurements</h2>
         )}
@@ -496,27 +528,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
         )}
 
-        <SupplierUpdatesSignup
-          zip={zip}
-          supplierName={typeof data.systemName === 'string' ? data.systemName : ''}
-          city={typeof data.city === 'string' ? data.city : undefined}
-          state={typeof data.stateCode === 'string' ? data.stateCode : undefined}
-          pwsid={typeof data.pwsid === 'string' ? data.pwsid : undefined}
-        />
-
-        {wellArea ? null : (
-          <Link href={quizHref} className="wc-report-quiz-cta" style={{ marginBottom: 24 }}>
-            Find the right filter in 60 seconds →
-          </Link>
-        )}
-
         <ReportNextSteps zip={zip} historicalOnly={liveViolationsDown} supplierReportHref={data.dataFreshness?.links?.ccr} />
 
         {/* Quick share */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
           {wellArea ? null : (
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water scored ${cappedScore}/88 (Grade: ${letterGrade}) on EPA data. Check yours free 💧 watercheckup.com/results/${zip}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–88 scale) on EPA data. Check yours free watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >
@@ -657,17 +675,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               )}
             </div>
           </div>
-
-          {wellArea ? null : (
-            <MatchedFilterPicks
-              data={zipFilterSignalsFromReport(data)}
-              cappedScore={cappedScore}
-              zip={zip}
-              city={typeof data.city === 'string' ? data.city : undefined}
-              page="results"
-              quizHref={quizHref}
-            />
-          )}
 
           {wellArea ? null : (
           <TestVsFilterCta
@@ -826,7 +833,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
-            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}score {cappedScore}/88 — here are the right filters for your home.
+            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}grade {letterGrade} — here are the right filters for your home.
           </p>
           <MatchedFilterPicks
             data={zipFilterSignalsFromReport(data)}

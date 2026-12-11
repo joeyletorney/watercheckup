@@ -29,10 +29,10 @@ const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-
 const WATERDROP_TAG = 'anbyjkqb';
 
 const TOP_3_WHOLE_HOUSE = [
-  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: AQUASANA_RHINO_URL, amazon: `https://www.amazon.com/dp/B00XAJJVHQ?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK', whatsCertified: WHATS_CERTIFIED_RHINO },
+  { product: 'Aquasana Whole House WH-1000-B', brand: 'Aquasana', price: "Check current price", reason: "Whole-house chlorine-focused system. Confirm WH-1000-B package contents, installation and the current performance sheet. Do not assume PFAS or chloramine reduction.", link: AQUASANA_RHINO_URL, amazon: `https://www.amazon.com/dp/B0C4G2NNNK?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK', whatsCertified: WHATS_CERTIFIED_RHINO },
   { product: 'Waterdrop WHF3T-PG', brand: 'Waterdrop', price: 'Check current price', reason: 'NSF/ANSI 372 (lead-free materials); chlorine reduction is manufacturer / third-party lab data. Transparent housings + pressure gauge.', link: WATERDROP_WHF3T_URL, amazon: '', badge: 'WHOLE HOUSE', whatsCertified: WHATS_CERTIFIED_WATERDROP_WHF3T },
   { product: 'Express Water WH300SCKS 3-Stage', brand: 'Express Water', price: 'Check current price', reason: 'Three-stage cartridge system with pressure gauges. NSF/ANSI 372 is lead-free materials only; chlorine and chloramine figures are manufacturer-tested, not certified.', link: EXPRESS_WATER_WH300_URL, amazon: `https://www.amazon.com/dp/B01LFMTYBM?tag=${AMAZON_TAG}`, badge: 'HIGH FLOW', whatsCertified: WHATS_CERTIFIED_EXPRESS_WH300 },
-  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: 'Check current price', reason: 'Popular DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58), not this carbon chain.', link: 'https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20', amazon: `https://www.amazon.com/gp/product/B008GNRMYK?tag=${AMAZON_TAG}`, badge: 'BEST VALUE', whatsCertified: WHATS_CERTIFIED_ISPRING_WGB32B },
+  { product: 'iSpring WGB32B 3-Stage', brand: 'iSpring', price: 'Check current price', reason: 'Popular DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58), not this carbon chain.', link: 'https://www.amazon.com/dp/B0DK2GNB3R?tag=watercheckup-20', amazon: `https://www.amazon.com/dp/B0DK2GNB3R?tag=${AMAZON_TAG}`, badge: 'BEST VALUE', whatsCertified: WHATS_CERTIFIED_ISPRING_WGB32B },
   { product: 'Frizzlife JG40-100 Spin-Down Pre-Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'Reusable 40/100 micron sediment pre-filter with a pressure gauge. Captures sand, rust, and debris — not chlorine, PFAS, or dissolved contaminants. Budget alternative to carbon whole-house systems.', link: FRIZZLIFE_JG40_URL, amazon: '', badge: 'SEDIMENT PRE-FILTER', whatsCertified: WHATS_CERTIFIED_FRIZZLIFE_JG40 },
   { product: 'Kind Water Systems E-3000', brand: 'Kind Water Systems', price: 'Check current price', reason: `${KIND_WATER_E3000_BLURB} NSF-certified components — not an NSF certified system.`, link: KIND_WATER_E3000_URL, amazon: '', badge: 'CARBON + SCALE CONDITIONER', whatsCertified: WHATS_CERTIFIED_KIND_E3000 },
 ];
@@ -220,7 +220,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { q: 'Do I need reverse osmosis or will a carbon filter work?', a: 'It depends on your water. If you have PFAS, nitrates, arsenic, or high TDS, reverse osmosis is the only certified solution. If your main concerns are lead and chlorine, an IAPMO-certified carbon filter like the Frizzlife SK99-NEW (NSF/ANSI 42 and 53) works at much lower cost. Check your water at WaterCheckup first.' },
       { q: 'How hard is it to install an under-sink water filter?', a: 'Most under-sink filters require connecting to the cold water line under your sink and drilling a small hole for the dedicated faucet. Most homeowners can install in 30–60 minutes with basic tools. The Waterdrop G3P600 includes an installation kit and video guide. If you rent, ask your landlord — most allow it since it\'s reversible.' },
       { q: 'Do under-sink RO systems waste a lot of water?', a: 'Traditional RO systems waste 3–4 gallons for every 1 gallon purified. Newer tankless systems like the Waterdrop G3P600 use a 2:1 ratio — 2 gallons purified per 1 wasted, which is significantly more efficient. Look for tankless RO systems for better water efficiency.' },
-      { q: 'How much does an under-sink water filter cost per year?', a: 'Entry-level carbon filters (Frizzlife SK99-NEW): check current price plus about $60/year in filters. Premium RO (Waterdrop G3P600): check current price plus about $170/year. Aquasana SmartFlow listings were unavailable at our November 2026 check — do not treat a retired listing as a live price. Over 5 years, certified carbon or RO is still dramatically cheaper than bottled water.' },
+      { q: 'How much does an under-sink water filter cost per year?', a: 'See the live listing for current replacement-filter cost on entry-level carbon (Frizzlife SK99-NEW) and premium RO (Waterdrop G3P600). Aquasana SmartFlow listings were unavailable at our November 2026 check — do not treat a retired listing as a live price. Over 5 years, certified carbon or RO is still dramatically cheaper than bottled water.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
@@ -251,7 +251,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Frizzlife SK99-NEW — Best Budget Under-Sink Filter (No RO Needed)'),
       React.createElement('p', { style: pStyle },
-        'If your main concerns are lead and chlorine — not PFAS, nitrates, or arsenic — the Frizzlife SK99-NEW is the budget under-sink carbon option. Check current price. IAPMO certified to NSF/ANSI 42 and 53 — not NSF 401 or 58. Quick-change twist-off cartridges swap in seconds. About $60/year in filter replacement on the catalog snapshot.'
+        'If your main concerns are lead and chlorine — not PFAS, nitrates, or arsenic — the Frizzlife SK99-NEW is the budget under-sink carbon option. Check current price. IAPMO certified to NSF/ANSI 42 and 53 — not NSF 401 or 58. Quick-change twist-off cartridges swap in seconds. See the live listing for replacement-filter cost.'
       ),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#f59e0b' } }, 'Important: '),
@@ -278,7 +278,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
         React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
-          'Tap Score City Water Test — from $89 →'
+          'Tap Score City Water Test →'
         )
       ),
       React.createElement('p', { style: pStyle },
@@ -432,9 +432,9 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { product: 'AquaTru Classic Countertop RO', brand: 'AquaTru', price: 'Check current price', reason: 'Best certification coverage: NSF 42/53/58/401. Adds NSF 401 for emerging contaminants beyond standard RO scope. Quick-change filters. Worth it if you want the widest certified coverage.', link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier', amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON_TAG}`, badge: 'MOST CERTIFIED' },
     ],
     faq: [
-      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic. Check current price. AquaTru adds NSF 401 on the Classic PDS. Existing K19 owners can still buy K19RF replacements (about $68.99, checked Nov. 11, 2026).' },
+      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic. Check current price. AquaTru adds NSF 401 on the Classic PDS. Existing K19 owners can still buy K19RF replacements; see the live listing for current cost.' },
       { q: 'Which is better for renters?', a: 'AquaTru Classic is the current no-install countertop RO we list. Check current price. K19-S is discontinued. Both were plug-in designs; do not buy a used K19 expecting the same support as a current Classic listing.' },
-      { q: 'How do filter replacement costs compare?', a: 'The Waterdrop K19-S runs about $110/year in filters. The AquaTru Classic runs about $130/year. The AquaTru uses a 4-stage system with quick-change cartridges; the K19-S uses 4 stages as well. Annual running costs are similar.' },
+      { q: 'How do filter replacement costs compare?', a: 'See the live listings for current replacement-filter cost on the Waterdrop K19-S and AquaTru Classic. The AquaTru uses a 4-stage system with quick-change cartridges; the K19-S uses 4 stages as well.' },
       { q: 'Do both remove PFAS?', a: 'Yes. Both are reverse osmosis systems certified to NSF/ANSI 58, which covers PFAS removal. The AquaTru additionally holds NSF 401 for emerging contaminants. Check your city\'s PFAS levels for free at WaterCheckup.' },
     ],
     content: React.createElement(React.Fragment, null,
@@ -531,7 +531,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'For Homeowners: Waterdrop G3P600'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting — instant-pressure filtered water. NSF/ANSI 42, 58, 372 per the manufacturer. Smart LED faucet displays TDS in real time so you can verify it\'s working. Filter replacement runs about $170/year. Takes about an hour to install and Waterdrop includes a video guide.'
+        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting — instant-pressure filtered water. NSF/ANSI 42, 58, 372 per the manufacturer. Smart LED faucet displays TDS in real time so you can verify it\'s working. See the live listing for replacement-filter cost. Takes about an hour to install and Waterdrop includes a video guide.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'For Renters: AquaTru Classic'),
@@ -550,7 +550,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
           'Before investing in a filter, a certified mail-in test tells you exactly what you\'re dealing with. Tap Score panels test for PFAS, lead, nitrates, bacteria, and 100+ contaminants — results in about a week with personalized guidance.'
         ),
         React.createElement('a', { href: TAP_SCORE_CITY_URL, target: '_blank', rel: 'noopener noreferrer sponsored', 'data-product': 'Tap Score City Water Test', style: { display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' } },
-          'Tap Score City Water Test — from $89 →'
+          'Tap Score City Water Test →'
         )
       ),
       React.createElement('p', { style: pStyle },

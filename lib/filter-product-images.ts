@@ -33,7 +33,10 @@ const IMG_BY_ASIN: Record<string, string> = {
   B00006IV0P:
     'https://images.ctfassets.net/bugnyha6so6z/7J48JJcS8QKR5EDvlOXyvF/911c777794cec4fd4e823ab8c66f048a/PCP_-_Elite_Faucet_-_Silver_-_1_filter_1x.webp',
   B008GNRMYK: 'https://www.ispringwatersystems.com/wp-content/uploads/2023/06/WGB32B_main_jpg-103980-2400x2400-2.jpg',
+  B0DK2GNB3R: 'https://www.ispringwatersystems.com/wp-content/uploads/2023/06/WGB32B_main_jpg-103980-2400x2400-2.jpg',
   B00XAJJVHQ:
+    'https://www.aquasana.com/dw/image/v2/BDTV_PRD/on/demandware.static/-/Sites-aquasana-master-catalog/default/dwe94bfae0/images/large/WH-1000.png?sw=800&sh=800',
+  B0C4G2NNNK:
     'https://www.aquasana.com/dw/image/v2/BDTV_PRD/on/demandware.static/-/Sites-aquasana-master-catalog/default/dwe94bfae0/images/large/WH-1000.png?sw=800&sh=800',
   B01LFMTYBM: 'https://www.expresswater.com/cdn/shop/files/WH300SCKS-01_1292x.jpg?v=1771889437',
   B0FYCRPXLZ: 'https://www.waterdropfilter.com/cdn/shop/files/ui-WHF3T-PG.png?v=1762269824',

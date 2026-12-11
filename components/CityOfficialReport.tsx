@@ -82,7 +82,7 @@ export function CityOfficialReport({ citySlug, systemName, pwsid, serviceLine }:
         {pwsid ? ` (${pwsid})` : ''}.
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-        {serviceLine ? (
+        {serviceLine?.url ? (
           <a href={serviceLine.url} target="_blank" rel="noopener noreferrer" style={rowStyle('#fbbf24')}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#fbbf24' }}>{serviceLine.label} →</div>
             <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
@@ -91,6 +91,15 @@ export function CityOfficialReport({ citySlug, systemName, pwsid, serviceLine }:
                 : 'Lead pipe replacement info and local resources'}
             </div>
           </a>
+        ) : serviceLine ? (
+          <div style={rowStyle('#cbd5e1')}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#e2e8f0' }}>{serviceLine.label}</div>
+            <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
+              {serviceLine.hasAddress
+                ? 'Enter your address to check your exact service line material'
+                : 'Lead pipe replacement info and local resources'}
+            </div>
+          </div>
         ) : null}
         <a
           href={EPA_SERVICE_LINE_INVENTORY_URL}

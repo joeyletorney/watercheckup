@@ -188,7 +188,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
           'Check ',
           React.createElement(
             'a',
-            { href: 'https://www.nyc.gov/site/dep/environment/lead-service-lines.page', style: linkStyle },
+            { href: 'https://www.nyc.gov/site/dep/water/drinking-water.page', style: linkStyle },
             'NYCDEP lead guidance',
           ),
           ' and consider a home lead test if you have young children',
@@ -307,7 +307,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
     content: React.createElement('div', null,
       React.createElement('h2', null, 'What do we know about NYCDEP water?'),
       React.createElement('p', null, 'New York City System is PWSID NY7003493. Our packaged UCMR5 snapshot has no matching record for that supplier. We cannot infer either a detection or a nondetection from that gap, and we do not substitute another New York supplier’s measurements. UCMR5 ran 2023–2025; the April 2024 PFAS MCLs still have a 2029 compliance deadline, so a missing snapshot is not a 2026 treated-water result.'),
-      React.createElement('p', null, React.createElement('a', { href: 'https://www.nyc.gov/site/dep/water/drinking-water-quality-report.page' }, 'Read NYCDEP’s current drinking-water quality report'), ' for supplier monitoring and sampling dates. A historical individual peak is not an official compliance finding; regulatory determinations use the applicable monitoring and averaging rules.'),
+      React.createElement('p', null, React.createElement('a', { href: 'https://www.nyc.gov/site/dep/water/drinking-water.page' }, 'Read NYCDEP’s current drinking-water quality report'), ' for supplier monitoring and sampling dates. A historical individual peak is not an official compliance finding; regulatory determinations use the applicable monitoring and averaging rules.'),
       React.createElement('h2', null, 'What should you do at home?'),
       React.createElement('p', null, 'Confirm the supplier on your water bill. For lead questions, check your building’s service-line and plumbing information. A certified laboratory test is the appropriate next step when you need an address-level answer.'),
       React.createElement('h2', null, 'Do you need a filter?'),

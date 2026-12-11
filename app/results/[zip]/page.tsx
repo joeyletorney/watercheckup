@@ -73,6 +73,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description,
       images: [{ url: `https://watercheckup.com/api/og?city=${encodeURIComponent(data.city)}&score=${displayScore}&grade=${encodeURIComponent(presentPublicWaterGrade(data.grade))}&violations=${data.openViolations}`, width: 1200, height: 630 }],
     },
+    twitter: {
+      title,
+      description,
+      card: 'summary_large_image',
+    },
   };
 }
 

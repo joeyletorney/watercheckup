@@ -37,9 +37,10 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pw
       }}
     >
       <div style={{ textAlign: 'center', flexShrink: 0 }}>
-        <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade === '—' ? '—' : ws.score}</div>
-        <div style={{ fontSize: 13, color: '#a8b4c4' }}>/ 88</div>
-        <div style={{ fontSize: 16, fontWeight: 800, color: ws.gradeColor }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade}</div>
+        <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade}</div>
+        {ws.grade !== '—' ? (
+          <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>Score {ws.score} (0–88 scale)</div>
+        ) : null}
       </div>
       <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>

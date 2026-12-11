@@ -5,9 +5,9 @@ export type CachedWaterResponse = {
   body: Record<string, unknown>;
 };
 
-const NS = 'wc-water-v4-health-weighted';
+const NS = 'wc-water-v5-health-weighted';
 const TTL_SEC = 3600;
-const LAST_GOOD_NS = 'wc-water-last-good-v2';
+const LAST_GOOD_NS = 'wc-water-last-good-v3';
 const LAST_GOOD_TTL_SEC = 7 * 24 * 3600;
 
 /** Shared across serverless instances on Vercel (regional Runtime Cache). */

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02",
-  "note": "City-guide PWSID lead 90th-percentile overlays. CCR rows use the utility report cited in source. epa-envirofacts rows use the latest PB90 result EPA returned on Dec 2, 2026 and are not labeled as a later CCR. Systems without an overlay keep lib/lcr-data.json.",
+  "generatedAt": "2026-12-11",
+  "note": "City-guide PWSID lead 90th-percentile overlays. Prefer the most recent EPA Envirofacts PB90 (latest SAR id). CCR rows remain only when they are the latest available figure. Packaged lib/lcr-data.json 10 ppb steps are not used for action-level calls.",
   "byPwsid": {
     "CA3410020": {
       "leadPpb": 0,
@@ -8,9 +8,9 @@
       "kind": "ccr"
     },
     "MA3035000": {
-      "leadPpb": 22.5,
-      "source": "Boston Water and Sewer Commission fall 2025 LCR sampling (4 of 33 homes above 15 ppb)",
-      "kind": "ccr"
+      "leadPpb": 5.8,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 23068849 (0.0058 mg/L = 5.8 ppb, retrieved Dec 11, 2026)",
+      "kind": "epa-envirofacts"
     },
     "IL0316000": {
       "leadPpb": 6.4,
@@ -695,6 +695,21 @@
     "VA6059501": {
       "leadPpb": 1.2,
       "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id (retrieved Dec 2, 2026; sample year not in that response)",
+      "kind": "epa-envirofacts"
+    },
+    "CA1910156": {
+      "leadPpb": 0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 21592290 (nondetect, retrieved Dec 11, 2026)",
+      "kind": "epa-envirofacts"
+    },
+    "WV3305407": {
+      "leadPpb": 0.44,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 23206934 (0.00044 mg/L = 0.44 ppb, retrieved Dec 11, 2026)",
+      "kind": "epa-envirofacts"
+    },
+    "MI0002310": {
+      "leadPpb": 3,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 23249547 (0.003 mg/L = 3 ppb, retrieved Dec 11, 2026)",
       "kind": "epa-envirofacts"
     }
   }

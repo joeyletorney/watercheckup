@@ -47,7 +47,7 @@ const FILTER_PICKS = [
     badge: 'BEST FOR HARD WATER',
     price: 'Check current price',
     why: "Whole-home solution for SA's extreme hardness. Removes calcium and magnesium throughout the house — protects pipes, appliances, and water heater. Pair with an RO for drinking.",
-    directLink: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
+    directLink: 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20',
     best: false,
   },
   {

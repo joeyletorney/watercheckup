@@ -67,12 +67,9 @@ export function computeZipWaterScore(params: {
   const matched = findCityByResolvedPwsid(pwsid);
 
   if (matched) {
-    return computeCityWaterScore(matched.cd, pfas, {
-      sdwaViolationCount: openViolations ?? undefined,
-      pwsid,
-      contaminants,
-      violationRecords,
-    });
+    // Same PWSID as a city page must use the same inputs: overlay EPA
+    // violation count + city profile, not live ZIP sample extras.
+    return computeCityWaterScore(matched.cd, pfas, { pwsid });
   }
 
   const issues = issuesFromZipSignals(contaminants, { hardnessMgL, openViolations: openViolations ?? 0, pfas });

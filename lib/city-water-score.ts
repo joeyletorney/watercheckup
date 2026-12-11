@@ -24,7 +24,7 @@ import {
   type ViolationRecord,
 } from './health-weighted-grade';
 import { getLslInventory } from './lsl-inventory';
-import { getPackagedViolationCount } from './utilities-data';
+import { getEnvirofactsViolationCount } from './epa-violation-counts';
 
 /** UCMR5-shaped PFAS snapshot used for city score + SEO */
 export type CityPfasSnapshot = import('./pfas-monitoring').MonitoringSnapshot | null;
@@ -146,14 +146,14 @@ export function computeCityWaterScore(
   opts?: Omit<ComputeWaterScoreOptions, 'waterProfile'>
 ): WaterScoreResult {
   const pwsid = opts?.pwsid ?? city.pwsid;
-  const packagedCount = opts?.sdwaViolationCount == null && pwsid
-    ? getPackagedViolationCount(pwsid)
+  const overlayCount = opts?.sdwaViolationCount == null && pwsid
+    ? getEnvirofactsViolationCount(pwsid)
     : null;
   return computeWaterScore(city.urgency, city.issues, pfasData, {
     ...opts,
     waterProfile: city.waterProfile,
     pwsid,
-    sdwaViolationCount: opts?.sdwaViolationCount ?? packagedCount ?? undefined,
+    sdwaViolationCount: opts?.sdwaViolationCount ?? overlayCount ?? undefined,
   });
 }
 
