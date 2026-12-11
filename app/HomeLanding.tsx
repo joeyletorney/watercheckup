@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from './components/SiteHeader';
-import { CertifiedVsClaimedTable } from '@/components/CertifiedVsClaimedTable';
 import { HomeFilterShop } from '@/components/HomeFilterShop';
 import { buildHomeShoppingCategories } from '@/lib/home-shopping';
 import { HomeNewsletterSignup } from '@/components/HomeNewsletterSignup';
@@ -13,7 +12,9 @@ import { getEpaRecordsFreshnessLine, getPageUpdatedLine, getUtilityDataAsOfLine 
 
 /** Keep the homepage content on the server; only search, category selection and signup need browser code. */
 export default function HomeLanding() {
-  const latestPosts = latestBlogLinks(4);
+  const latestPosts = latestBlogLinks(4).filter(
+    (post) => post.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md',
+  );
   return <div className="wc-home-simple" style={{ minHeight: '100vh', position: 'relative', color: '#e2e8f0' }}>
     <SiteHeader variant="bar" navStyle={{ marginLeft: 'auto' }} />
     <HomeStickyCta />
@@ -30,9 +31,6 @@ export default function HomeLanding() {
       </Link>
     </section>
     <HomeFilterShop categories={buildHomeShoppingCategories()} />
-    <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px 8px' }}>
-      <CertifiedVsClaimedTable headingId="wc-home-certified-vs-claimed" />
-    </div>
       <section id="wc-zip-repeat" className="wc-home-zip-repeat" aria-labelledby="wc-zip-repeat-heading">
         <h2 id="wc-zip-repeat-heading">Free water quality report by ZIP code</h2>
         <p>Check water quality by ZIP code for free — no signup. Your city average is not your tap. Look up your public water supplier, then take the 60-second filter quiz.</p>
@@ -43,13 +41,10 @@ export default function HomeLanding() {
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>
           <div className="wc-home-guide-links">
-            <Link href="/water/gaithersburg">Gaithersburg water testing (city vs well) →</Link>
-            <Link href="/utilities/md/annapolis">Annapolis water testing (city vs well) →</Link>
-            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
-            <Link href="/water/san-antonio">San Antonio water quality, PFAS & hardness →</Link>
-            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
             <Link href="/worst-states">Worst drinking water by state →</Link>
             <Link href="/worst-cities">Worst drinking water by city →</Link>
+            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
+            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
           </div>
         </section>
         <section className="wc-home-expert" aria-labelledby="wc-home-expert-heading">
