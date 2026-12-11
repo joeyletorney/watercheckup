@@ -34,6 +34,11 @@ function sidecar<T>(name: string): T | null {
   }
 }
 
+/** Ignore a restored cache sidecar unless it describes the packaged file still on disk. */
+export function refreshSidecarApplies(sidecarRecordCount: number | undefined, packagedCount: number): boolean {
+  return sidecarRecordCount != null && sidecarRecordCount === packagedCount && packagedCount > 0;
+}
+
 export function buildEpaDataAsOf(prev: EpaDataAsOfFile): EpaDataAsOfFile {
   const utilities = readJson<{ generatedAt?: string; recordCount?: number; utilities?: unknown[]; source?: string }>(
     'data/utilities.json',
@@ -54,15 +59,17 @@ export function buildEpaDataAsOf(prev: EpaDataAsOfFile): EpaDataAsOfFile {
     recordCount?: number;
     asOf?: string;
   }>('ucmr5-refresh-meta.json');
-  const lcrDay = fs.existsSync(path.join(CACHE, 'lcr-latest-sample-day.txt'))
-    ? fs.readFileSync(path.join(CACHE, 'lcr-latest-sample-day.txt'), 'utf8').trim()
-    : null;
+  const lcrMeta = sidecar<{ latestSampleDay?: string; recordCount?: number }>('lcr-refresh-meta.json');
 
   const utilAsOf = isoDay(utilities.generatedAt) || prev.utilities.asOf;
   const ucmrCount = Object.keys(ucmr5).length;
   const lcrCount = Object.keys(lcr).length;
-  const ucmrAsOfCandidate = isoDay(ucmrMeta?.asOf);
+  const ucmrMetaOk = refreshSidecarApplies(ucmrMeta?.recordCount, ucmrCount);
+  const ucmrAsOfCandidate = ucmrMetaOk ? isoDay(ucmrMeta?.asOf) : null;
   const ucmrAsOfNewer = Boolean(ucmrAsOfCandidate && ucmrAsOfCandidate > prev.ucmr5.asOf);
+  const lcrDay = refreshSidecarApplies(lcrMeta?.recordCount, lcrCount)
+    ? lcrMeta?.latestSampleDay
+    : null;
 
   return {
     utilities: {
@@ -78,8 +85,12 @@ export function buildEpaDataAsOf(prev: EpaDataAsOfFile): EpaDataAsOfFile {
       snapshotLabel: ucmrAsOfNewer
         ? (ucmrMeta?.snapshotLabel || prev.ucmr5.snapshotLabel)
         : prev.ucmr5.snapshotLabel,
-      collectionStart: ucmrMeta?.collectionStart || prev.ucmr5.collectionStart,
-      collectionEnd: ucmrMeta?.collectionEnd || prev.ucmr5.collectionEnd,
+      collectionStart: ucmrMetaOk
+        ? (ucmrMeta?.collectionStart || prev.ucmr5.collectionStart)
+        : prev.ucmr5.collectionStart,
+      collectionEnd: ucmrMetaOk
+        ? (ucmrMeta?.collectionEnd || prev.ucmr5.collectionEnd)
+        : prev.ucmr5.collectionEnd,
       recordCount: ucmrCount,
     },
     lcr: {

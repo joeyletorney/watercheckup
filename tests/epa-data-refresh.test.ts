@@ -8,8 +8,9 @@ import {
   checkCount,
   EPA_REFRESH_FLOORS,
 } from '../lib/epa-refresh-sanity';
-import { isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '../lib/live-water-payload';
+import { isPlausiblePwsid, isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '../lib/live-water-payload';
 import { applyLcrSampleRow, lcrMapsToFile } from '../scripts/refresh-lcr';
+import { refreshSidecarApplies } from '../scripts/write-epa-as-of';
 import { getUcmrSnapshotLabel, getUtilityDataAsOfLine, isoToLongDate } from '../lib/water-data-meta';
 
 const root = process.cwd();
@@ -75,6 +76,13 @@ test('last-good rejects empty or garbage live EPA payloads', () => {
     rawViolations: [{ contaminant_code: '1040' }],
   };
   assert.equal(isSaneLastGoodPayload(good), true);
+  assert.equal(isSaneLastGoodPayload({ ...good, pwsid: '101600009' }), true);
+  assert.equal(isSaneLastGoodPayload({ ...good, pwsid: 'UTAH18026' }), true);
+  assert.equal(isPlausiblePwsid('101600009'), true);
+  assert.equal(isPlausiblePwsid('NY7003493'), true);
+  assert.equal(isPlausiblePwsid('UTAH18026'), true);
+  assert.equal(isPlausiblePwsid(''), false);
+  assert.equal(isPlausiblePwsid('ab'), false);
   assert.equal(isSaneLastGoodPayload({ ...good, violationCoverage: 'unavailable' }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, pwsid: '' }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, score: 101 }), false);
@@ -133,6 +141,13 @@ test('Vercel cron warms live ZIP caches and live fetch uses the shared TTL', () 
   assert.match(cache, /isSaneLastGoodPayload/);
   assert.match(cache, /wc-water-v5-health-weighted/);
   assert.match(cache, /wc-water-last-good-v3/);
+});
+
+test('as-of sidecars are ignored unless they match the packaged file still on disk', () => {
+  assert.equal(refreshSidecarApplies(10313, 10313), true);
+  assert.equal(refreshSidecarApplies(10400, 10313), false);
+  assert.equal(refreshSidecarApplies(undefined, 10313), false);
+  assert.equal(refreshSidecarApplies(0, 0), false);
 });
 
 test('README documents how to refresh EPA data by hand', () => {

@@ -16,6 +16,7 @@ import { CITIES } from '../app/water/[city]/cities-data';
 import { CITY_PAGE_LASTMOD, STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
 import { shouldIndexUtility, shouldIndexUtilityDirectoryPage } from '../lib/utility-indexability';
 import nextConfig from '../next.config';
+import { EPA_REFRESH_FLOORS } from '../lib/epa-refresh-sanity';
 import { loadUtilitiesPayload } from '../lib/utilities-data';
 
 const root = join(process.cwd());
@@ -35,9 +36,11 @@ test('catalog counts: most SDWIS rows are noindex; real community systems stay i
     if (shouldIndexUtility(u)) indexable += 1;
   }
   const noindex = utilities.length - indexable;
-  assert.equal(utilities.length, 432803);
-  assert.equal(indexable, 40412);
-  assert.equal(noindex, 392391);
+  assert.ok(utilities.length >= EPA_REFRESH_FLOORS.utilities.min);
+  assert.ok(utilities.length <= EPA_REFRESH_FLOORS.utilities.max);
+  assert.ok(indexable >= 20_000 && indexable <= 80_000, `indexable ${indexable} out of range`);
+  assert.ok(noindex > indexable, 'most SDWIS rows should stay noindex');
+  assert.ok(indexable / utilities.length < 0.25, 'indexable share should stay a minority');
 });
 
 test('legacy /water/ca and /water/county/... resolve to live city or state pages', () => {

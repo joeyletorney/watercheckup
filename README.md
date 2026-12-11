@@ -28,7 +28,7 @@ Live ZIP reports (violations, LCR samples, ECHO facility info) are fetched from 
 
 ### Automatic weekly PR
 
-A GitHub Action (`.github/workflows/refresh-epa-data.yml`) runs Mondays at 15:00 UTC, re-pulls the EPA sources, runs `npm test`, and **opens or updates a PR**. It does not push to `main`. Joe reviews the data diff and merges.
+A GitHub Action (`.github/workflows/refresh-epa-data.yml`) runs Mondays at 15:00 UTC, re-pulls the EPA sources, runs `npm test`, and **opens or updates a PR**. It does not push to `main`. Joe reviews the data diff and merges. Tests check sanity floors and that the UI matches the packaged files, not a frozen utility/UCMR row count, so a real catalog refresh can still open that PR.
 
 ### Run it by hand
 
@@ -36,7 +36,7 @@ A GitHub Action (`.github/workflows/refresh-epa-data.yml`) runs Mondays at 15:00
 npm run refresh-epa-data -- --refresh
 ```
 
-That downloads the ECHO SDWA ZIP and UCMR5 occurrence zip (cached under gitignored `data/.sdwa-cache/`), rebuilds the packaged files, paces Envirofacts overlay requests, and rewrites `data/epa-data-as-of.json`. Sanity checks (row counts, value ranges, 90% of the previous count) refuse to overwrite a good file with blanks.
+That downloads the ECHO SDWA ZIP and UCMR5 occurrence zip (cached under gitignored `data/.sdwa-cache/`), rebuilds the packaged files, paces Envirofacts overlay requests, and rewrites `data/epa-data-as-of.json`. Sanity checks (row counts, value ranges, 90% of the previous count) refuse to overwrite a good file with blanks. UCMR5/LCR “as of” dates only move forward when the packaged file was actually replaced this run (a restored cache sidecar with a different row count is ignored).
 
 Skip the paced Envirofacts pass:
 

@@ -48,6 +48,8 @@ jobs:
         run: npm run refresh-epa-data -- --refresh
 
       - name: Test
+        # Catalog/UCMR tests use floors and packaged-file counts, not frozen row totals,
+        # so a real EPA refresh can still open the data PR.
         run: npm test
 
       - name: Open or update data PR

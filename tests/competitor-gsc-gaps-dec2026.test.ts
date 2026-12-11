@@ -137,8 +137,6 @@ test('PFAS page citation block uses study numbers and state tables, never invent
   const note = pfasCiteMethodology(study);
   assert.equal(note.sampledSystems, study.ucmr5.systemCount);
   assert.equal(note.above2024Limit, study.ucmr5.anyRegulatedOverMcl);
-  assert.equal(note.sampledSystems, 10313);
-  assert.equal(note.above2024Limit, 1734);
   assert.match(note.measured, /monitoring result strictly above one of EPA’s 2024 PFAS limits/);
   assert.doesNotMatch(note.measured, /violation/i);
 
@@ -151,8 +149,8 @@ test('PFAS page citation block uses study numbers and state tables, never invent
   assert.equal(rows.length, 51);
   const html = renderToStaticMarkup(createElement(PfasCiteBlock));
   assert.match(html, /How to cite this page/i);
-  assert.match(html, new RegExp(formatCount(10313)));
-  assert.match(html, new RegExp(formatCount(1734)));
+  assert.match(html, new RegExp(formatCount(study.ucmr5.systemCount)));
+  assert.match(html, new RegExp(formatCount(study.ucmr5.anyRegulatedOverMcl)));
   assert.match(html, /monitoring result above one of EPA/);
   assert.match(html, /New Jersey/);
   assert.doesNotMatch(html, /violation/i);

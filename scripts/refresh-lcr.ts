@@ -155,10 +155,13 @@ async function main(): Promise<void> {
         (latestSampleDay ? ` (latest sample day ${latestSampleDay})\n` : '\n'),
     );
     if (latestSampleDay) {
+      const cacheDir = path.join(process.cwd(), 'data', '.sdwa-cache');
+      fs.mkdirSync(cacheDir, { recursive: true });
       fs.writeFileSync(
-        path.join(process.cwd(), 'data', '.sdwa-cache', 'lcr-latest-sample-day.txt'),
-        latestSampleDay,
+        path.join(cacheDir, 'lcr-refresh-meta.json'),
+        JSON.stringify({ latestSampleDay, recordCount: Object.keys(byPwsid).length }, null, 2),
       );
+      fs.rmSync(path.join(cacheDir, 'lcr-latest-sample-day.txt'), { force: true });
     }
   } catch (err) {
     restoreLastGood(OUT, backup);
