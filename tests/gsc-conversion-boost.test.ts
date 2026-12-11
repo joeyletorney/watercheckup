@@ -72,15 +72,21 @@ test('worst-states and worst-cities retitle around worst drinking water and incl
 test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   const home = source('app/HomeLanding.tsx');
   assert.match(home, /id="wc-home-popular-heading">Popular guides</);
+  const popular = home.slice(
+    home.indexOf('id="wc-home-popular-heading"'),
+    home.indexOf('id="wc-home-expert-heading"'),
+  );
   for (const href of [
-    '/water/gaithersburg',
-    '/water/san-antonio',
-    '/blog/best-water-filter-for-lead-removal',
     '/worst-states',
     '/worst-cities',
+    '/blog/best-water-filter-for-lead-removal',
+    '/does-reverse-osmosis-remove-pfas',
   ]) {
-    assert.match(home, new RegExp(`href="${href}"`));
+    assert.match(popular, new RegExp(`href="${href}"`));
   }
+  assert.doesNotMatch(popular, /\/water\/gaithersburg/);
+  assert.doesNotMatch(popular, /\/utilities\/md\/annapolis/);
+  assert.doesNotMatch(popular, /\/water\/san-antonio/);
 
   const results = source('app/results/[zip]/ResultsClient.tsx');
   assert.match(results, /MatchedFilterPicks/);

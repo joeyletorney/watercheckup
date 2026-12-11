@@ -157,6 +157,8 @@ test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and
   assert.match(home, /href="\/about\/joe-letorney"/);
   assert.match(home, /href="\/water\/honolulu"/);
   assert.match(home, /latestBlogLinks/);
+  assert.match(home, /post\.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md'/);
+  assert.doesNotMatch(home, /href="\/blog\/water-testing-annapolis/);
   assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
 
   const footerHrefs = FOOTER_COLUMNS.flatMap((col) => col.links.map((l) => l.href));
@@ -167,6 +169,7 @@ test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and
   assert.ok(footerHrefs.includes('/water/honolulu'));
   assert.ok(footerHrefs.includes('/water/state/maryland'));
   assert.ok(footerHrefs.includes('/blog/drinking-water-alerts-november-2026'));
+  assert.ok(footerHrefs.includes('/blog/best-water-filter-pitcher-2025'));
 
   const waterHub = readFileSync(join(root, 'app/water/page.jsx'), 'utf8');
   const rankings = readFileSync(join(root, 'app/rankings/page.tsx'), 'utf8');

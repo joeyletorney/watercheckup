@@ -62,6 +62,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?' },
       { href: '/lead', label: 'Filters for lead' },
       { href: '/well', label: 'Well water filters' },
+      { href: '/blog/best-water-filter-pitcher-2025', label: 'Best water filter pitchers' },
       { href: '/blog/best-countertop-water-filter', label: 'Best countertop filters' },
       { href: '/blog/best-whole-house-water-filter', label: 'Best whole-house filters' },
       { href: '/blog/best-shower-filter-2026', label: 'Best shower filters' },

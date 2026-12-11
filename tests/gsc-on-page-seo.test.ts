@@ -111,9 +111,9 @@ test('homepage ZIP-code SERP copy and FAQ schema match GSC queries', () => {
   assert.match(home, /href="\/worst-cities"/);
   assert.match(home, /Popular guides/);
   assert.match(home, /href="\/water\/gaithersburg"/);
-  assert.match(home, /href="\/water\/san-antonio"/);
   assert.match(home, /href="\/worst-states"/);
   assert.match(home, /href="\/blog\/best-water-filter-for-lead-removal"/);
+  assert.match(home, /href="\/does-reverse-osmosis-remove-pfas"/);
 });
 
 test('GSC opportunity titles stay within SERP limits', () => {
