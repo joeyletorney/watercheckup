@@ -169,8 +169,9 @@ test('tracked city pages, best-cities, and worst-cities never render an A-range 
   const best = buildBestCitiesTieSummary(10);
   assert.ok(best.topScore <= 79);
   assert.ok(best.topScore >= 70);
-  assert.equal(best.shown.every((row) => row.score === best.topScore && !isARangeGrade(row.grade)), true);
+  assert.equal(best.shown.every((row) => !isARangeGrade(row.grade)), true);
   assert.equal(best.shown.every((row) => row.grade.startsWith('B')), true);
+  assert.ok(best.shown[0]!.rankingScore >= best.shown[best.shown.length - 1]!.rankingScore);
   const worst = buildWorstCitiesBySafetyScore(20);
   assert.equal(worst.some((row) => isARangeGrade(row.grade)), false);
 });

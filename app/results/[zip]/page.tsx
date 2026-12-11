@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '../../components/SiteHeader';
 import ResultsClient from './ResultsClient';
 import { buildZipResultsDescription, buildZipResultsTitle } from '@/lib/zip-results-seo';
+import { presentPublicWaterGrade } from '@/lib/water-grade';
 import { cache } from 'react';
 import { lookupWaterReport } from '@/lib/server-water-report';
 import { notFound } from 'next/navigation';
@@ -70,7 +71,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [{ url: `https://watercheckup.com/api/og?city=${encodeURIComponent(data.city)}&score=${displayScore}&grade=${data.grade}&violations=${data.openViolations}`, width: 1200, height: 630 }],
+      images: [{ url: `https://watercheckup.com/api/og?city=${encodeURIComponent(data.city)}&score=${displayScore}&grade=${encodeURIComponent(presentPublicWaterGrade(data.grade))}&violations=${data.openViolations}`, width: 1200, height: 630 }],
     },
   };
 }

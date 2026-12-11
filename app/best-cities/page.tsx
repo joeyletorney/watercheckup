@@ -41,7 +41,7 @@ export default async function BestCitiesPage() {
   const faqs = [
     {
       question: 'Which US city has the best tap water?',
-      answer: `No single city ranks alone in this dataset. ${tiedCount} tracked cities tie at the top Water Safety Score of ${topScore}/88, including ${exampleList}. Ties are listed together. Check your ZIP for your utility.`,
+      answer: `No single city ranks alone in this dataset. ${tiedCount} tracked cities share the displayed top score of ${topScore}/88, including ${exampleList}. The underlying numeric score breaks that tie. Check your ZIP for your utility.`,
     },
     {
       question: 'How do you score cities?',
@@ -70,8 +70,8 @@ export default async function BestCitiesPage() {
           <AuthorByline />
           <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated}</p>
           <p style={{ fontSize: 16, color: '#e2e8f0', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Several cities tie at the top score of {topScore}/88. {tiedCount} tracked cities share that score, including{' '}
-            {exampleList}. This page lists {shown.length} of those ties.
+            Several cities share the displayed top score of {topScore}/88. {tiedCount} tracked cities share that score, including{' '}
+            {exampleList}. This page lists the top {shown.length} by the underlying numeric score.
           </p>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
             Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (B+ / 79 =
@@ -98,14 +98,14 @@ export default async function BestCitiesPage() {
               EPA CCR
             </a>
           </p>
-          <p>Equal scores share a rank. Cities with the same score appear alphabetically. Notes summarize a topic in the city guide and may reflect information outside the score.</p>
+          <p>Equal displayed scores are ordered by the underlying numeric score, so PFAS or lead flags rank below cleaner cities at the same letter. Notes summarize a topic in the city guide and may reflect information outside the score.</p>
           <ScoreGradeDisclaimer />
         </div>
 
         <CityRankingList
           items={shown.map((c) => ({
-            rank: 1,
-            rankLabel: 'Tied for #1',
+            rank: c.rank,
+            rankLabel: `#${c.rank}`,
             slug: c.slug,
             name: c.name,
             state: c.state,
@@ -115,7 +115,7 @@ export default async function BestCitiesPage() {
             rightLabel: `${c.score}/88`,
             rightColor: c.gradeColor,
           }))}
-          highlightTop={0}
+          highlightTop={3}
         />
 
         <PageFaq faqs={faqs} pageUrl="https://watercheckup.com/best-cities" />

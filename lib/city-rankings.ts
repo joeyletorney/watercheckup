@@ -11,14 +11,32 @@ export type CityScoreRow = {
   state: string;
   population: string;
   score: number;
+  rankingScore: number;
+  rank: number;
   grade: string;
   gradeColor: string;
   label: string;
   keyFinding: string;
 };
 
+function compareBestFirst(a: CityScoreRow, b: CityScoreRow): number {
+  return (b.rankingScore - a.rankingScore) || (b.score - a.score) || a.name.localeCompare(b.name);
+}
+
+function withRanks(rows: CityScoreRow[]): CityScoreRow[] {
+  let lastScore: number | null = null;
+  let lastRank = 0;
+  return rows.map((row, i) => {
+    if (lastScore == null || row.rankingScore !== lastScore) {
+      lastRank = i + 1;
+      lastScore = row.rankingScore;
+    }
+    return { ...row, rank: lastRank };
+  });
+}
+
 function buildAllCityScoreRows(): CityScoreRow[] {
-  return Object.entries(CITIES).map(([slug, cd]) => {
+  const rows = Object.entries(CITIES).map(([slug, cd]) => {
     const pfas = getCityPfasData(resolveCityPwsid(slug, cd.pwsid, cd.zip));
     const ws = computeCityWaterScore(cd, pfas);
     return {
@@ -27,26 +45,27 @@ function buildAllCityScoreRows(): CityScoreRow[] {
       state: cd.state,
       population: cd.population,
       score: ws.score,
+      rankingScore: ws.rankingScore ?? ws.score,
+      rank: 0,
       grade: ws.grade,
       gradeColor: ws.gradeColor,
       label: ws.label,
       keyFinding: getCityKeyFinding(cd.urgency, cd.issues, pfas),
     };
   }).filter(row => row.grade !== '—');
+  return withRanks([...rows].sort(compareBestFirst));
 }
 
 /** Lowest Water Safety Score first (worst exposure profile). */
 export function buildWorstCitiesBySafetyScore(limit = 20): CityScoreRow[] {
   return [...buildAllCityScoreRows()]
-    .sort((a, b) => a.score - b.score || a.name.localeCompare(b.name))
+    .sort((a, b) => a.rankingScore - b.rankingScore || a.score - b.score || a.name.localeCompare(b.name))
     .slice(0, limit);
 }
 
-/** Highest Water Safety Score first. */
+/** Highest Water Safety Score first; hidden numeric score breaks displayed-grade ties. */
 export function buildBestCitiesBySafetyScore(limit = 10): CityScoreRow[] {
-  return [...buildAllCityScoreRows()]
-    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, limit);
+  return withRanks([...buildAllCityScoreRows()].sort(compareBestFirst)).slice(0, limit);
 }
 
 export type BestCitiesTieSummary = {
@@ -56,18 +75,20 @@ export type BestCitiesTieSummary = {
   shown: CityScoreRow[];
 };
 
-/** How many tracked cities share the highest score — scoring method unchanged. */
+/**
+ * Top cities by hidden numeric score. Displayed scores may still tie at the
+ * B+ ceiling; rankingScore is the tiebreaker so PFAS/lead flags rank lower.
+ */
 export function buildBestCitiesTieSummary(limit = 10): BestCitiesTieSummary {
-  const all = buildAllCityScoreRows();
-  const topScore = Math.max(0, ...all.map((row) => row.score));
-  const tied = all
-    .filter((row) => row.score === topScore)
-    .sort((a, b) => a.name.localeCompare(b.name));
+  const ranked = withRanks([...buildAllCityScoreRows()].sort(compareBestFirst));
+  const shown = ranked.slice(0, limit);
+  const topScore = shown[0]?.score ?? 0;
+  const tiedCount = ranked.filter((row) => row.score === topScore).length;
   return {
     topScore,
-    tiedCount: tied.length,
-    examples: tied.slice(0, 3).map((row) => row.name),
-    shown: tied.slice(0, limit),
+    tiedCount,
+    examples: shown.slice(0, 3).map((row) => row.name),
+    shown,
   };
 }
 

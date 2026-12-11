@@ -70,3 +70,30 @@ export function score88ToLetterGrade(s: number): string {
 export function isARangeGrade(grade: string): boolean {
   return isARange(grade);
 }
+
+/** Higher is a better letter. Unknown / blank grades rank below F. */
+const GRADE_RANK = ['F', 'D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'] as const;
+
+export function publicWaterGradeRank(grade: string): number {
+  const i = GRADE_RANK.indexOf(grade as (typeof GRADE_RANK)[number]);
+  return i < 0 ? -1 : i;
+}
+
+/** True when `overall` is a better letter than `health`. */
+export function gradeIsBetterThan(overall: string, health: string): boolean {
+  return publicWaterGradeRank(overall) > publicWaterGradeRank(health);
+}
+
+export function presentPublicWaterGrade(grade: string | undefined | null): string {
+  const g = (grade ?? '').trim();
+  if (!g || g === '—') return g || '—';
+  return applyPublicWaterGradeCeiling(g);
+}
+
+export function presentPublicWaterLabel(grade: string | undefined | null, label?: string | null): string {
+  const g = presentPublicWaterGrade(grade);
+  if (g === PUBLIC_WATER_GRADE_CEILING && (!label || /excellent|^good$/i.test(label.trim()))) {
+    return PUBLIC_WATER_GRADE_CEILING_LABEL;
+  }
+  return (label ?? '').trim();
+}

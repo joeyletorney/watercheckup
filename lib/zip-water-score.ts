@@ -9,6 +9,7 @@ import {
 import type { ViolationRecord } from '@/lib/health-weighted-grade';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import { replaceLeadWithLcrNinetieth } from '@/lib/lcr-lead';
 
 export function findCityByResolvedPwsid(pwsid: string): { slug: string; cd: (typeof CITIES)[string] } | null {
   const key = pwsid.trim().toUpperCase();
@@ -90,6 +91,49 @@ export function computeZipWaterScore(params: {
     contaminants,
     violationRecords,
   });
+}
+
+/** Recompute grade/sub-scores with current scoring so stale cached A-range bodies cannot render. */
+export function refreshZipReportScore(
+  body: Record<string, unknown>,
+  zip: string,
+): Record<string, unknown> {
+  const pwsid = typeof body.pwsid === 'string' ? body.pwsid : '';
+  if (!pwsid) return body;
+  const contaminants = replaceLeadWithLcrNinetieth(
+    Array.isArray(body.contaminants) ? (body.contaminants as ContaminantRow[]) : [],
+    pwsid,
+  );
+  const coverage = body.violationCoverage;
+  const openViolations =
+    coverage === 'unavailable'
+      ? null
+      : typeof body.openViolations === 'number'
+        ? body.openViolations
+        : 0;
+  const safety = computeZipWaterScore({
+    pwsid,
+    zip,
+    contaminants,
+    openViolations,
+  });
+  const priorLabel = typeof body.scoreLabel === 'string' ? body.scoreLabel : '';
+  const cachedNote = coverage === 'cached' && !/\(using last successful EPA records\)/.test(priorLabel);
+  return {
+    ...body,
+    contaminants,
+    score: safety.score,
+    grade: safety.grade,
+    scoreColor: safety.scoreColor,
+    scoreLabel: cachedNote ? `${safety.label} (using last successful EPA records)` : safety.label,
+    health: safety.health,
+    compliance: safety.compliance,
+    cosmetic: safety.cosmetic,
+    sourceLine: safety.sourceLine,
+    sampleYearRange: safety.sampleYearRange,
+    lslSummary: safety.lslSummary,
+    lslHighShare: safety.lslHighShare,
+  };
 }
 
 /** No empirical comparison population is available; do not invent a percentile. */

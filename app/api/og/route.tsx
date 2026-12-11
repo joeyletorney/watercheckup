@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 import { checkRateLimitShared, getClientIp, RATE } from '@/lib/rate-limit';
+import { capPublicWaterScore, presentPublicWaterGrade } from '@/lib/water-grade';
 
 // export const runtime = 'edge';
 
@@ -29,8 +30,10 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const city       = getTextParam(searchParams, 'city', 'Your City', 80);
-    const score      = getTextParam(searchParams, 'score', '--', 4);
-    const grade      = getTextParam(searchParams, 'grade', '--', 3);
+    const rawScore   = getTextParam(searchParams, 'score', '--', 4);
+    const parsedScore = parseInt(rawScore, 10);
+    const score      = Number.isFinite(parsedScore) ? String(capPublicWaterScore(parsedScore)) : rawScore;
+    const grade      = presentPublicWaterGrade(getTextParam(searchParams, 'grade', '--', 3));
     const violations = getTextParam(searchParams, 'violations', '0', 4);
     const pwsid      = getTextParam(searchParams, 'pwsid', '', 16);
 
