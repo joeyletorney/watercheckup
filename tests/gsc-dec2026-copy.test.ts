@@ -203,10 +203,10 @@ test('city template and filter-page count stay intact', () => {
   assert.match(cityPage, /CityDirectAnswer/);
   assert.match(cityPage, /Historical peak \(UCMR\)/);
   assert.match(cityPage, /sdwisPublicReportUrl/);
-  assert.equal(listCityFilterPageSlugs().length, 144);
+  assert.equal(listCityFilterPageSlugs().length, 145);
 
   const map = sitemap();
   const filterUrls = map.filter((row) => row.url.includes('/best-water-filter/'));
-  assert.equal(filterUrls.length, 144);
+  assert.equal(filterUrls.length, 145);
   assert.ok(map.some((row) => row.url.endsWith('/water/jersey-city')));
 });

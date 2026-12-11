@@ -96,6 +96,7 @@ export default function PhoenixWaterPage() {
           urgency={CITIES.phoenix.urgency}
           issues={CITIES.phoenix.issues}
           waterProfile={CITIES.phoenix.waterProfile}
+          pwsid={resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip)}
           pfas={getCityPfasData(resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip))}
           summary="This report combines historical monitoring for the listed Phoenix supplier with separately sourced water-profile information. These records do not establish current compliance or the condition of water at your tap. Check your supplier’s current report."
           stats={[
@@ -199,9 +200,8 @@ export default function PhoenixWaterPage() {
             </div>
           ))}
         </div>
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-mid" picks="pfas" />
         <CityFAQ slug="phoenix" faqs={phoenixFAQs} />
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" />
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" showPicks={false} />
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>

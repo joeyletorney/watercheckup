@@ -5,7 +5,7 @@ import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsH
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
-import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
+import { trackEvent } from '@/lib/track-event';
 import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { MatchedFilterPicks } from '@/components/MatchedFilterPicks';
@@ -16,6 +16,7 @@ import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -102,13 +103,8 @@ function ContaminantBar({ c }: { c: any }) {
         onClick={() => hasExpand && setOpen((o) => !o)}
         aria-expanded={hasExpand ? open : undefined}
         aria-disabled={!hasExpand}
+        className="wc-contam-row-head"
         style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexWrap: 'wrap',
           padding: '12px 0',
           background: 'none',
           border: 'none',
@@ -117,43 +113,45 @@ function ContaminantBar({ c }: { c: any }) {
           opacity: hasExpand ? 1 : 0.95,
         }}
       >
-        <span style={{ fontSize: 14, fontWeight: 600, color: '#e2e8f0', flex: 1, minWidth: 0 }}>{name}</span>
-        <span style={{ fontSize: 13, color: '#cbd5e1', whiteSpace: 'nowrap', textAlign: 'right' }}>
-          {levelPart ? (
-            <>
-              {levelPart}
-              {limitPart ? (
-                <span style={{ color: '#a8b4c4' }}>
-                  {' '}
-                  / limit {limitPart}
-                </span>
-              ) : null}
-            </>
+        <span className="wc-contam-row-name">{name}</span>
+        <span className="wc-contam-row-meta">
+          <span className="wc-contam-row-value">
+            {levelPart ? (
+              <>
+                {levelPart}
+                {limitPart ? (
+                  <span style={{ color: '#a8b4c4' }}>
+                    {' '}
+                    / limit {limitPart}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <span style={{ color: '#a8b4c4' }}>—</span>
+            )}
+          </span>
+          <span
+            style={{
+              fontSize: 13,
+              fontWeight: 700,
+              padding: '3px 8px',
+              borderRadius: 6,
+              background: `${accent}20`,
+              color: accent,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            {statusLabel}
+          </span>
+          {hasExpand ? (
+            <span style={{ color: '#a8b4c4', fontSize: 13, flexShrink: 0, width: 18 }} aria-hidden>
+              {open ? '▾' : '▸'}
+            </span>
           ) : (
-            <span style={{ color: '#a8b4c4' }}>—</span>
+            <span style={{ width: 18, flexShrink: 0 }} />
           )}
         </span>
-        <span
-          style={{
-            fontSize: 13,
-            fontWeight: 700,
-            padding: '3px 8px',
-            borderRadius: 6,
-            background: `${accent}20`,
-            color: accent,
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-          }}
-        >
-          {statusLabel}
-        </span>
-        {hasExpand ? (
-          <span style={{ color: '#a8b4c4', fontSize: 13, flexShrink: 0, width: 18 }} aria-hidden>
-            {open ? '▾' : '▸'}
-          </span>
-        ) : (
-          <span style={{ width: 18, flexShrink: 0 }} />
-        )}
       </button>
       {c.note && (!levelPart || c.violationBased) ? (
         <p style={{ fontSize: 13, color: '#a8b4c4', margin: '-4px 0 8px', lineHeight: 1.5, paddingRight: 8 }}>{c.note}</p>
@@ -229,10 +227,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const [retrying, setRetrying] = useState(false);
   const [retryMessage, setRetryMessage] = useState('');
   const [tab, setTab] = useState<'report' | 'pfas' | 'violations' | 'filters'>('report');
-  const [alertEmail, setAlertEmail] = useState('');
-  const [alertSent, setAlertSent] = useState(false);
-  const [alertSending, setAlertSending] = useState(false);
-  const [alertError, setAlertError] = useState('');
 
   useEffect(() => {
     let pending: { zip?: string; startedAt?: number } | null = null;
@@ -280,29 +274,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
       clearTimeout(timeout);
       setRetrying(false);
     }
-  };
-
-  const sendAlert = async () => {
-    if (!alertEmail.includes('@') || alertSending) return;
-    setAlertSending(true);
-    setAlertError('');
-    try {
-      const response = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: alertEmail,
-          zip,
-          city: typeof data?.city === 'string' ? data.city : undefined,
-          source: 'zip-report',
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'Subscription failed. Please try again.');
-      setAlertSent(true);
-      trackReportEmailSignup('zip-report');
-    } catch (error) { setAlertError(error instanceof Error ? error.message : 'Could not subscribe. Please try again.'); }
-    finally { setAlertSending(false); }
   };
 
   const epaTemporarilyDown =
@@ -390,7 +361,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         </p>
         {wellArea ? <PrivateWellZipNotice zip={zip} well={wellArea} /> : (
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 20px' }}>
-          Available EPA records and historical measurements for the listed supplier. Check source dates; these are not readings from your tap.
+          Available EPA records and historical measurements for the listed supplier. Check source dates.
           {cityReportLink ? (
             <>
               {' '}
@@ -471,12 +442,33 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </h2>
             <p style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6 }}>
               {data.violationCoverage === 'cached'
-                ? 'A live EPA refresh was unavailable, so this grade uses the last successful violation pull plus packaged UCMR5 and sample data. Confirm current compliance with your supplier. This is not a tap test.'
-                : 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance. This report describes the listed supplier, not a test of your tap.'}
+                ? 'A live EPA refresh was unavailable, so this grade uses the last successful violation pull plus packaged UCMR5 and sample data. Confirm current compliance with your supplier.'
+                : 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'}
             </p>
             <button type="button" disabled={retrying} onClick={retryCurrentRecords} style={{ marginTop: 16, cursor: retrying ? 'wait' : 'pointer', opacity: retrying ? 0.7 : 1, padding: '10px 16px', background: '#155e75', color: '#fff', borderRadius: 8, border: 0 }}>{retrying ? 'Checking EPA records…' : 'Retry current records'}</button>
             {retryMessage && <p role="status" style={{ marginTop: 12, color: '#fbbf24' }}>{retryMessage}</p>}
           </section>
+        )}
+
+        <PageTapDisclaimer />
+
+        {liveViolationsDown && (
+          <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px' }}>Available measurements</h2>
+        )}
+        {data.contaminants?.length > 0 && (
+          <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
+              {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
+            </div>
+            <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
+              {data.dataSources?.length
+                ? `Sources: ${data.dataSources.join(' · ')}`
+                : 'Sources: EPA SDWIS, UCMR5 PFAS, public water system CCR where available'}
+            </p>
+            {data.contaminants.map((c: any, i: number) => (
+              <ContaminantBar key={`${c.name || c.contaminant || 'c'}-${i}`} c={c} />
+            ))}
+          </div>
         )}
 
         <SupplierUpdatesSignup
@@ -602,7 +594,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>WHAT THIS MEANS FOR YOU</div>
             {wellArea ? (
               <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
-                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}. They are not a test of a private well.
+                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
               </p>
             ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -640,26 +632,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               )}
             </div>
           </div>
-
-          {/* Contaminants */}
-          {liveViolationsDown && (
-            <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px' }}>Available measurements</h2>
-          )}
-          {data.contaminants?.length > 0 && (
-            <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
-                {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
-              </div>
-              <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
-                {data.dataSources?.length
-                  ? `Sources: ${data.dataSources.join(' · ')}`
-                  : 'Sources: EPA SDWIS, UCMR5 PFAS, public water system CCR where available'}
-              </p>
-              {data.contaminants.map((c: any, i: number) => (
-                <ContaminantBar key={`${c.name || c.contaminant || 'c'}-${i}`} c={c} />
-              ))}
-            </div>
-          )}
 
           {wellArea ? null : (
             <MatchedFilterPicks
@@ -848,50 +820,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
         </div>
       )}
-
-      {/* ── EMAIL MY REPORT ── */}
-      <div style={{ marginTop: 72, padding: '24px 24px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 14 }}>
-        <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
-        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
-        <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings{wellArea ? ' and well-testing next steps' : ', the matching filter pick'}, and a link back to the full report. You also join the weekly newsletter list.
-        </p>
-        {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
-        {alertSent ? (
-          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>Check your inbox — we emailed your report summary for ZIP {zip}.</div>
-        ) : (
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <input
-              aria-label="Email address to save this ZIP report"
-              value={alertEmail}
-              onChange={e => setAlertEmail(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && sendAlert()}
-              placeholder="your@email.com"
-              type="email"
-              style={{
-                flex: '1 1 220px', minHeight: 46, padding: '11px 14px',
-                background: 'rgba(4,22,48,0.95)', border: '1px solid rgba(251,191,36,0.35)',
-                borderRadius: 10, color: '#f1f5f9', fontSize: 15, outline: 'none',
-              }}
-            />
-            <button
-              onClick={sendAlert}
-              disabled={alertSending || !alertEmail.includes('@')}
-              style={{
-                padding: '12px 22px', minHeight: 46, borderRadius: 10, border: 'none',
-                fontSize: 14, fontWeight: 800, color: '#0f172a',
-                background: 'linear-gradient(135deg,#fbbf24,#f59e0b)',
-                boxShadow: '0 6px 20px rgba(245,158,11,0.35)',
-                cursor: alertSending || !alertEmail.includes('@') ? 'not-allowed' : 'pointer',
-                opacity: alertSending || !alertEmail.includes('@') ? 0.55 : 1,
-              }}
-            >
-              {alertSending ? '…' : 'Email me my report'}
-            </button>
-          </div>
-        )}
-        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '10px 0 0' }}>No spam. Unsubscribe anytime. Same list as the weekly newsletter.</p>
-      </div>
 
       {/* ── CHECK ANOTHER ZIP ── */}
       <div style={{ marginTop: 32, textAlign: 'center' }}>

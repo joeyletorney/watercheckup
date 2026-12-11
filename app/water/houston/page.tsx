@@ -106,6 +106,7 @@ export default function HoustonWaterPage() {
           urgency={CITIES.houston.urgency}
           issues={CITIES.houston.issues}
           waterProfile={CITIES.houston.waterProfile}
+          pwsid={resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip)}
           pfas={getCityPfasData(resolveCityPwsid('houston', CITIES.houston.pwsid, CITIES.houston.zip))}
           summary="Houston has multiple public water systems. Confirm the supplier on your bill before using this historical monitoring report. The measurements shown here do not establish current compliance or conditions at an individual tap."
           stats={[
@@ -238,8 +239,6 @@ export default function HoustonWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-mid" picks="pfas" />
-
         <CityFAQ slug="houston" faqs={houstonFAQs} />
 
         <div
@@ -279,7 +278,7 @@ export default function HoustonWaterPage() {
           </a>
         </div>
 
-        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-end" picks="pfas" />
+        <ConversionNextStep page="/water/houston" headingId="wc-houston-next-end" picks="pfas" showPicks={false} />
 
         <FounderCityAttribution />
 

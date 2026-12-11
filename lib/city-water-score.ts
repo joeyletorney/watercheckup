@@ -1,3 +1,5 @@
+import { applyEpaLimitGradeCap } from './epa-limit-grade-cap';
+import type { ContaminantRow } from './water-contaminants';
 import { score88ToLetterGrade } from './water-grade';
 
 /** EPA MCL (ppt) for regulated PFAS — penalties use regulated peaks, not unregulated peaks like PFBA */
@@ -78,10 +80,10 @@ export function waterScoreResult(score: number): WaterScoreResult {
   return { score: clamped, grade, ...presentationFromGrade(grade) };
 }
 
-/** Concern badge aligned to numeric score (not editorial urgency field). */
+/** Concern badge aligned to numeric score (not editorial urgency field). A-range only is “generally OK”. */
 export function concernLevelFromScore(score: number): 'high' | 'medium' | 'low' {
   if (score < 45) return 'high';
-  if (score < 62) return 'medium';
+  if (score < 80) return 'medium';
   return 'low';
 }
 
@@ -89,12 +91,16 @@ export type ComputeWaterScoreOptions = {
   /** Official open SDWIS records; historical PFAS peaks are a separate signal. */
   sdwaViolationCount?: number;
   waterProfile?: ScoreWaterProfile;
+  /** Used to look up LCR 90th-percentile lead/copper for the EPA-limit grade cap. */
+  pwsid?: string;
+  contaminants?: ContaminantRow[];
 };
 
 export type CityScoreInput = {
   urgency: 'high' | 'medium' | 'low';
   issues: string[];
   waterProfile?: ScoreWaterProfile;
+  pwsid?: string;
 };
 
 /** Convenience wrapper when full city record is available */
@@ -106,6 +112,7 @@ export function computeCityWaterScore(
   return computeWaterScore(city.urgency, city.issues, pfasData, {
     ...opts,
     waterProfile: city.waterProfile,
+    pwsid: opts?.pwsid ?? city.pwsid,
   });
 }
 
@@ -163,7 +170,10 @@ export function computeWaterScore(
   if (sdwa > 0) score -= Math.min(6 * sdwa, 18);
   score -= ccrHealthPenalty(profile);
 
-  return waterScoreResult(score);
+  return applyEpaLimitGradeCap(waterScoreResult(score), {
+    pwsid: opts?.pwsid,
+    contaminants: opts?.contaminants,
+  });
 }
 
 /** Public water system pages: city score + live SDWIS violation count */
@@ -171,9 +181,10 @@ export function computeUtilityWaterScore(
   sdwaViolationCount: number,
   issues: string[],
   pfasData: CityPfasSnapshot,
-  waterProfile?: ScoreWaterProfile
+  waterProfile?: ScoreWaterProfile,
+  pwsid?: string,
 ): WaterScoreResult {
-  return computeWaterScore('low', issues, pfasData, { sdwaViolationCount, waterProfile });
+  return computeWaterScore('low', issues, pfasData, { sdwaViolationCount, waterProfile, pwsid });
 }
 
 /** Short SERP hook — teases the key finding without duplicating the full title */
