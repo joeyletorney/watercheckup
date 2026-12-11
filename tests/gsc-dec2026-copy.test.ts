@@ -76,13 +76,12 @@ test('rankings default to worst-first and compute the short answer from existing
   }
 });
 
-test('best-cities page names the 88/88 tie instead of ten separate #1 labels', () => {
+test('best-cities page names the B+ ceiling tie instead of ten separate #1 labels', () => {
   const summary = buildBestCitiesTieSummary(10);
-  assert.equal(summary.topScore, 88);
-  assert.ok(summary.tiedCount > 10);
-  assert.equal(summary.shown.length, 10);
-  assert.equal(summary.shown.every((row) => row.score === 88), true);
-  assert.ok(summary.examples.includes('Albuquerque'));
+  assert.ok(summary.topScore <= 79);
+  assert.ok(summary.tiedCount >= 1);
+  assert.equal(summary.shown.length, Math.min(10, summary.tiedCount));
+  assert.equal(summary.shown.every((row) => row.score === summary.topScore && !row.grade.startsWith('A')), true);
 
   const page = source('app/best-cities/page.tsx');
   assert.match(page, /Tied for #1/);

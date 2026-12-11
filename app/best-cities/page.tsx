@@ -46,7 +46,7 @@ export default async function BestCitiesPage() {
     {
       question: 'How do you score cities?',
       answer:
-        'We use a 0–88 Water Safety Score from EPA UCMR5 PFAS monitoring and the contaminant profile on each city page. 88 is the best score in this index. It is not an EPA grade and not a test of your tap.',
+        'We use a health-weighted 0–88 Water Safety Score from EPA UCMR5 PFAS monitoring and the contaminant profile on each city page. Public systems cap at B+ (79/88) because treated water always carries residual disinfectant. It is not an EPA grade and not a test of your tap.',
     },
     {
       question: "Is my city's water safe?",
@@ -74,8 +74,8 @@ export default async function BestCitiesPage() {
             {exampleList}. This page lists {shown.length} of those ties.
           </p>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (88 =
-            best possible — no municipal supply is perfect). &quot;Best&quot; here means fewer UCMR5 MCL flags and lighter
+            Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (B+ / 79 =
+            best possible — treated public water always carries residual disinfectant). &quot;Best&quot; here means fewer UCMR5 MCL flags and lighter
             contaminant profiles in our database — not a guarantee for every home. Older plumbing can still add lead at
             the tap.             Compare with the{' '}
             <Link prefetch href="/worst-cities" style={{ color: '#22d3ee' }}>

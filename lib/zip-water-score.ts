@@ -6,6 +6,7 @@ import {
   type CityPfasSnapshot,
   type WaterScoreResult,
 } from '@/lib/city-water-score';
+import type { ViolationRecord } from '@/lib/health-weighted-grade';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import type { ContaminantRow } from '@/lib/water-contaminants';
 
@@ -56,22 +57,24 @@ export function computeZipWaterScore(params: {
   pwsid: string;
   zip: string;
   contaminants: ContaminantRow[];
-  openViolations: number;
+  openViolations?: number | null;
   hardnessMgL?: number;
+  violationRecords?: ViolationRecord[];
 }): WaterScoreResult {
-  const { pwsid, zip, contaminants, openViolations, hardnessMgL } = params;
+  const { pwsid, zip, contaminants, openViolations, hardnessMgL, violationRecords } = params;
   const pfas = ucmrSnapshot(pwsid);
   const matched = findCityByResolvedPwsid(pwsid);
 
   if (matched) {
     return computeCityWaterScore(matched.cd, pfas, {
-      sdwaViolationCount: openViolations,
+      sdwaViolationCount: openViolations ?? undefined,
       pwsid,
       contaminants,
+      violationRecords,
     });
   }
 
-  const issues = issuesFromZipSignals(contaminants, { hardnessMgL, openViolations, pfas });
+  const issues = issuesFromZipSignals(contaminants, { hardnessMgL, openViolations: openViolations ?? 0, pfas });
   const arsenic = contaminants.find((c) => c.name === 'Arsenic')?.level;
   const radium = contaminants.find((c) => /radium/i.test(c.name))?.level;
   const profile = {
@@ -81,10 +84,11 @@ export function computeZipWaterScore(params: {
   };
 
   return computeWaterScore('medium', issues, pfas, {
-    sdwaViolationCount: openViolations,
+    sdwaViolationCount: openViolations ?? undefined,
     waterProfile: profile,
     pwsid,
     contaminants,
+    violationRecords,
   });
 }
 

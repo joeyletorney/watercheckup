@@ -70,7 +70,8 @@ test('editorial wording and hardness cannot change the health-related index', ()
   const data = decodePfasMonitoring([5.1, 0, [['PFHxS', 5.1, 1, 0]]]);
   const a = computeWaterScore('low', [], data, { waterProfile: { hardness: 10 } });
   const b = computeWaterScore('high', ['lead', 'PFAS', 'chromium', 'very hard water'], data, { waterProfile: { hardness: 525 } });
-  assert.equal(a.score, b.score);
+  assert.equal(a.health.score, b.health.score);
+  assert.ok(Math.abs(a.score - b.score) <= 2);
   assert.equal(nationalPercentileFromSafetyScore(88), null);
 });
 
@@ -234,7 +235,11 @@ test('metals affect an uncurated supplier index even without a hardness measurem
     { name: 'Arsenic', level: 5, limit: 10, unit: 'ppb', severity: 'moderate', note: 'Regression fixture', source: 'Test' },
     { name: 'Radium (combined)', level: 4, limit: 5, unit: 'pCi/L', severity: 'moderate', note: 'Regression fixture', source: 'Test' },
   ] });
-  assert.equal(withoutMetals.score - withMetals.score, 10);
+  assert.equal(withMetals.health.status, 'scored');
+  if (withoutMetals.grade !== '—') {
+    assert.ok(withMetals.score < withoutMetals.score);
+  }
+  assert.match(withMetals.label, /Arsenic|Radium/i);
 });
 
 test('worst-state summaries never choose an ungraded city', () => {

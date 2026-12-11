@@ -122,7 +122,7 @@ export function formatLevelVal(level: number | string | null | undefined): strin
 export function capScore(score: unknown): number {
   const n = typeof score === 'number' ? score : Number(score);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 88);
+  return Math.min(Math.max(0, n), 79);
 }
 
 export function displayCityName(city: string | null | undefined): string {

@@ -96,18 +96,32 @@ export default function MethodologyPage() {
         {/* ── SCORE ── */}
         <h2 >How the Water Quality Score is calculated</h2>
         <p >
-          The 0–88 WaterCheckup index summarizes available historical monitoring; it is not an EPA grade, a medical assessment, or a household tap test. We separate taste and scale information from health-related measurements. A missing PFAS record is a coverage gap, not evidence that PFAS is absent. Historical UCMR5 peaks above comparison benchmarks do not determine legal compliance.
+          The 0–88 WaterCheckup index summarizes available historical monitoring; it is not an EPA grade, a medical assessment, or a household tap test. We publish one overall letter grade plus three sub-scores: Health (80%), Compliance (18%), and Cosmetic (2%). Untested layers are dropped and the remaining weights are renormalized. Aesthetic minerals (hardness, iron, manganese at secondary levels, TDS, and similar) never lower the Health grade. A missing PFAS record is shown as Not tested — not evidence that PFAS is absent, and not a failure. Historical UCMR5 peaks above comparison benchmarks do not determine legal compliance.
         </p>
-        <h3 >Starting point</h3>
-        <p >The index starts at 88 by convention. The maximum is not a scientific threshold and does not certify water as safe.</p>
-        <h3 >Deductions</h3>
-        <p >The index deducts up to 24 points for the count of historical compound peaks above April 2024 benchmarks (8 per compound), plus a magnitude adjustment of 5–12 points for higher historical peaks. With detections but no peak above those benchmarks, the deduction is 3–10 points plus 4 for more than three compounds. Separately supplied open SDWIS records deduct up to 18 points (6 per record). Sourced arsenic and radium profiles may deduct up to 10 points against clearly labeled independent guidelines. The result is rounded and bounded to 0–88. Hardness and editorial wording never change it. We no longer publish a national percentile without an empirical comparison population. No score is a determination of compliance; missing monitoring is labeled explicitly.</p>
-        <h3 >Grade bands (0–88 scale)</h3>
+        <h3 >Starting point and B+ ceiling</h3>
+        <p >Each scored layer starts at 88. No public water system may receive an A-range grade (A+, A, or A−). The best overall grade, and the best Health or Cosmetic letter, is B+ (displayed score 79). Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when every legal limit is met. That ceiling is applied after all other scoring.</p>
+        <h3 >Health deductions</h3>
+        <p >
+          Health analytes (primary standards and health-based contaminants: lead, copper, nitrate, PFAS, arsenic, TTHM/HAA5, radionuclides, VOCs/SOCs with MCLs, coliform, and similar) lower the Health score when they are detected above a reporting/detection level. The penalty scales with value ÷ health benchmark (EPA MCL, or the action level for lead/copper; for PFAS, EPA’s 2024 limits of 4 ppt PFOA/PFOS, 10 ppt PFHxS/PFNA/GenX, and Hazard Index 1). Analytes with an MCLG of zero (lead, arsenic, PFOA, PFOS, radium, uranium, TTHM components) cost more, as do results at 50% or more of the benchmark. Detections stack. UCMR5 PFAS uses the historical peak per compound; Lead and Copper Rule figures are 90th-percentile tap samples; other packaged rows use the reported value (EWG atlas averages or SDWIS sample maxima). Fluoride is scored as health only above 2 mg/L. A trace nitrate detection alone does not drop a system below B before the B+ ceiling.
+        </p>
+        <h3 >Cosmetic deductions</h3>
+        <p >
+          Cosmetic is 2% of the overall grade when that layer is scored. It uses aesthetic and taste-related results that actually exist: hardness, iron, manganese, TDS, taste/odor, and disinfectant residual (chlorine or chloramine) when a utility reports a residual or names chloramine/chlorine treatment. We do not invent a chlorine milligrams-per-liter value. Missing cosmetic data is Not tested, not a clean bill of taste.
+        </p>
+        <h3 >Compliance, recency, and repeats</h3>
+        <p >
+          Compliance uses EPA-marked violation records from the last five years only. We never call a result a “violation” unless EPA data marks it as one. Sample years are decayed (2026 = 1.00, 2025 = 0.92, 2024 = 0.85, 2023 = 0.78, 2022 = 0.72, 2021 = 0.66, 2020 = 0.50; older than five years is excluded). The same analyte in two independent sources (for example a UCMR5 peak and a CCR average) is a repeat and multiplies that analyte’s health penalty by 1.25.
+        </p>
+        <h3 >Caps</h3>
+        <p >
+          If a valid EPA MCL or Lead/Copper Rule action level is exceeded, the overall grade is no better than C. Separately, any UCMR5 PFAS monitoring result above one of EPA’s 2024 PFAS limits (including Hazard Index 1) caps the grade at C with the label “PFAS above one of EPA’s 2024 limits.” Those caps are not SDWA compliance determinations.
+        </p>
+        <h3 >Grade bands (0–88 scale, B+ ceiling)</h3>
         <div style={{ marginBottom: 20 }}>
-          {[['A', '80–88', 'Few concern signals in available records; verify coverage.', '#22d3ee'],
-            ['B', '70–79', 'Historical detections or other measured concern signals.', '#86efac'],
-            ['C', '60–69', 'Multiple historical or measured concern signals.', '#f59e0b'],
-            ['D', '50–59', 'Higher historical results or supplied violation records.', '#f87171'],
+          {[['B+', '77–79', 'Ceiling for public systems — residual disinfectant is always present.', '#86efac'],
+            ['B', '70–76', 'Health detections well below legal benchmarks, or limited stacked signals.', '#86efac'],
+            ['C', '60–69', 'Multiple health signals, or an EPA-limit / PFAS-2024 cap.', '#f59e0b'],
+            ['D', '50–59', 'Higher health results or supplied EPA violation records.', '#f87171'],
             ['F', '0–49', 'Larger deductions in the available monitoring; verify sources.', '#ef4444'],
           ].map(([grade, range, desc, color]) => (
             <div key={grade as string} style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 8 }}>

@@ -1003,11 +1003,24 @@ export async function lookupWaterReport(zip: string, refresh = false) {
 
     const sortedContaminants = sortContaminants(contaminants);
 
+    const violationRecords = viols
+      .map((v) => {
+        const yearRaw = (violationBeginDate(v) || '').slice(0, 4);
+        const year = Number(yearRaw);
+        return {
+          year: Number.isFinite(year) && year >= 1990 ? year : null,
+          category: String(f(v, 'violation_category_code') || ''),
+          isOfficial: true as const,
+        };
+      })
+      .filter((r) => r.year != null);
+
     const safety = computeZipWaterScore({
       pwsid,
       zip,
       contaminants: sortedContaminants,
-      openViolations: openV.length,
+      openViolations: violationCoverage === 'unavailable' ? null : openV.length,
+      violationRecords: violationCoverage === 'unavailable' ? undefined : violationRecords,
     });
     const score = safety.score;
     const grade = safety.grade;
@@ -1104,6 +1117,13 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       grade,
       scoreLabel,
       scoreColor,
+      health: safety.health,
+      compliance: safety.compliance,
+      cosmetic: safety.cosmetic,
+      sourceLine: safety.sourceLine,
+      sampleYearRange: safety.sampleYearRange,
+      lslSummary: safety.lslSummary,
+      lslHighShare: safety.lslHighShare,
       nationalPercentile,
       population:       popCount ? parseInt(popCount).toLocaleString() : null,
       sourceType:       srcCode === 'SW' ? 'Surface Water'

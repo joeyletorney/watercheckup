@@ -284,8 +284,8 @@ export default function RankingsPage() {
           }}
         >
           <strong style={{ color: '#cbd5e1' }}>Methodology:</strong> State letter grades are not EPA grades — they reflect the
-          percent of WaterCheckup city pages in that state with UCMR5 exceedance flags (A = 0–10% of those cities, B = 11–25%,
-          C = 26–50%, D = 51–74%, F = 75% or more of those cities at risk). &quot;Worst contaminant&quot; is the analyte with
+          percent of WaterCheckup city pages in that state with UCMR5 exceedance flags (B+ = 0–10% of those cities, B = 11–25%,
+          C = 26–50%, D = 51–74%, F = 75% or more of those cities at risk). Public systems never receive an A-range grade. &quot;Worst contaminant&quot; is the analyte with
           the highest reported detection (ppt) among tracked cities in that state.
         </div>
 

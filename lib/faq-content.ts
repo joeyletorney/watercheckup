@@ -132,12 +132,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: 'How is the Water Safety Score calculated?',
-        a: 'The Water Safety Score (0–88) blends EPA violation history, PFAS UCMR5 detections, hardness, and contaminants above health guidelines — not legal compliance alone. City and ZIP lookups use the same formula, so you see one grade everywhere. Scores in the A range (~80+) reflect relatively clean profiles; the B–C range flags hardness, PFAS, or metals worth filtering; D and below indicate stacked risks or MCL violations. A higher score still does not mean you should skip filtration — it means fewer documented concerns in the federal data we show, not contaminant-free water at your tap.',
+        a: 'The Water Safety Score (0–88) is health-weighted: Health 80%, Compliance 18%, Cosmetic 2%. Health analytes (PFAS, lead, nitrate, arsenic, and other primary-standard contaminants) lower the grade; hardness and other aesthetic minerals do not. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range — the ceiling is B+ because treated water always carries residual disinfectant. City and ZIP lookups use the same formula. D and below indicate stacked health signals or EPA-marked violation records. A higher score still does not mean you should skip filtration or a home lead test.',
         links: [{ href: '/methodology', label: 'Full data sources & scoring methodology' }],
       },
       {
         q: 'Why is the highest score 88, not 100?',
-        a: 'We cap the scale at 88 because no public water system is "perfect" in real-world use. Even excellent utilities add chlorine or chloramine, form disinfection byproducts, and may show trace detections in federal monitoring. The score also reflects your public water system — not what happens inside your home. Water can pick up lead, copper, or sediment from service lines and building plumbing on the way to your faucet, which annual utility reports cannot fully predict. Reserving the top of the scale avoids implying that an 88/88 report means you never need a filter or home testing.',
+        a: 'We still use a 0–88 working scale, but no public water system may receive an A-range grade. The best displayed grade is B+ (79/88). Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts. The score also reflects your public water system — not pipes in your home or a private well. Consider a home lead test. Reserving A-range grades avoids implying that a top score means contaminant-free water at your tap.',
       },
       {
         q: 'What is the UCMR, and why does it show up in my report?',

@@ -180,6 +180,7 @@ export function capGradeForEpaLimits(
   const label = formatEpaLimitCapLabel(exceedances);
   if (gradeIsAOrB(result.grade) || result.score > EPA_LIMIT_GRADE_CAP_SCORE) {
     return {
+      ...result,
       score: EPA_LIMIT_GRADE_CAP_SCORE,
       grade: 'C',
       gradeColor: '#f59e0b',

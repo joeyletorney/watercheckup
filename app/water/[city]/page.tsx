@@ -33,12 +33,13 @@ import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { isDedicatedWaterCitySlug } from '@/lib/dedicated-water-city-routes';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
-import { buildCityPageMetadata } from '@/lib/city-seo-metadata';
+import { buildCityPageMetadata, buildCityWaterScoreJsonLd } from '@/lib/city-seo-metadata';
 import { computeCityWaterScore, concernLevelFromScore, getCityKeyFinding } from '@/lib/city-water-score';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { buildCityContaminantDisplay } from '@/lib/city-contaminant-display';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { GradeBreakdown } from '@/components/GradeBreakdown';
 import { CityContaminantTable } from '@/components/CityContaminantTable';
 import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
@@ -561,6 +562,9 @@ export default async function CityPage(props: { params: Promise<{ city: string }
       name: 'WaterCheckup',
       url: 'https://watercheckup.com',
     },
+    ...(waterScorePreview
+      ? { additionalProperty: buildCityWaterScoreJsonLd(waterScorePreview) }
+      : {}),
   };
 
   const cityCrumbName = `${cd?.name || cityName} Water Quality`.trim();
@@ -826,8 +830,9 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
                       WATERCHECKUP SAFETY SCORE
                     </div>
-                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }}>Grade: {ws.grade}</div>
+                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
+                    <GradeBreakdown result={ws} compact />
                     <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
                     <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
                       Same score for your ZIP —{' '}

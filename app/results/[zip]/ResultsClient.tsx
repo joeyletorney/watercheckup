@@ -17,6 +17,8 @@ import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
+import { GradeBreakdown } from '@/components/GradeBreakdown';
+import type { WaterScoreResult } from '@/lib/city-water-score';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -33,15 +35,15 @@ function zipFilterSignalsFromReport(data: {
 }
 
 const SCORE_COLOR = (s: number) =>
-  s >= 80 ? '#22d3ee' : s >= 62 ? '#86efac' : s >= 50 ? '#f59e0b' : s >= 35 ? '#f97316' : '#ef4444';
+  s >= 77 ? '#86efac' : s >= 70 ? '#86efac' : s >= 60 ? '#f59e0b' : s >= 50 ? '#f97316' : '#ef4444';
 
 const SCORE_LABEL = (s: number) =>
-  s >= 80 ? 'Excellent' : s >= 62 ? 'Fair' : s >= 50 ? 'Concerning' : s >= 35 ? 'Poor' : 'High Risk';
+  s >= 77 ? 'B+ ceiling' : s >= 62 ? 'Fair' : s >= 50 ? 'Concerning' : s >= 35 ? 'Poor' : 'High Risk';
 
 const CAP_SCORE = (s: unknown) => {
   const n = typeof s === 'number' ? s : Number(s);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 88);
+  return Math.min(Math.max(0, n), 79);
 };
 
 function hasRenderableScore(data: { score?: unknown; grade?: unknown } | null | undefined): boolean {
@@ -212,7 +214,10 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
         <circle cx="60" cy="60" r={r} fill="none" stroke={sc} strokeWidth="10"
           strokeDasharray={circ} strokeDashoffset={offset} strokeLinecap="round" />
       </svg>
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+      <div
+        style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
+        title={gradeStr === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when results are under legal limits.' : undefined}
+      >
         <span style={{ fontSize: 28, fontWeight: 900, color: sc, lineHeight: 1 }}>{gradeStr === '—' ? '—' : capped}</span>
         <span style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 1 }}>/ 88</span>
         <span style={{ fontSize: 14, fontWeight: 800, color: sc, marginTop: 2 }}>{gradeStr}</span>
@@ -413,10 +418,26 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {data.pfasSummary && (
               <p style={{ fontSize: 13, color: '#f59e0b', lineHeight: 1.6, margin: '6px 0 0' }}>{data.pfasSummary}</p>
             )}
+            {data.health ? (
+              <GradeBreakdown
+                compact
+                result={{
+                  score: cappedScore,
+                  grade: letterGrade,
+                  gradeColor: sc,
+                  label: scoreLabel,
+                  scoreColor: sc,
+                  health: data.health,
+                  compliance: data.compliance,
+                  cosmetic: data.cosmetic,
+                  sourceLine: data.sourceLine || '',
+                  sampleYearRange: data.sampleYearRange || '',
+                  lslSummary: data.lslSummary || 'Not reported',
+                  lslHighShare: !!data.lslHighShare,
+                } as WaterScoreResult}
+              />
+            ) : null}
             <ScoreGradeDisclaimer style={{ marginTop: 10 }} />
-            <p style={{ fontSize: 12, color: '#64748b', margin: '8px 0 0', lineHeight: 1.5 }}>
-              Scores cap at 88/88 — even clean supplies have chlorine and disinfection byproducts federal records do not fully capture.
-            </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
             {[

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 export const SCORE_GRADE_DISCLAIMER_TEXT =
-  'WaterCheckup Safety Score — an independent index from EPA public data and our formula. Historical peaks do not determine compliance. Hardness and editorial wording do not affect this index. Missing coverage is not a clean test result.';
+  'Independent health-weighted index from EPA public data. Aesthetic minerals do not lower the health grade. Missing coverage is Not tested, not clean. Public systems cap at B+ because treated water always carries residual disinfectant.';
 
 type Props = {
   className?: string;
