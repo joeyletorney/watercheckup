@@ -1,12 +1,13 @@
-/** B+ on the 0–88 scale (77–79). Public water never receives an A-range grade. */
-export const PUBLIC_WATER_SCORE_CEILING = 79;
+/** B+ is the best public-water letter. Numeric scores still run 0–100. */
+export const PUBLIC_WATER_SCORE_CEILING = 89;
 export const PUBLIC_WATER_GRADE_CEILING = 'B+';
 export const PUBLIC_WATER_GRADE_CEILING_LABEL =
   'Treated public water always carries residual disinfectant';
 
-function bandGrade(score: number, base: number): string {
-  if (score >= base + 7) return '+';
-  if (score >= base + 4) return '';
+function bandSuffix(score: number, base: number): string {
+  const off = score - base;
+  if (off >= 7) return '+';
+  if (off >= 3) return '';
   return '-';
 }
 
@@ -17,7 +18,7 @@ function isARange(grade: string): boolean {
 /**
  * Public water systems never receive an A-range grade. Treated water always
  * carries residual disinfectant (chlorine or chloramine) and disinfection
- * byproducts. The ceiling is B+ (score 77–79 on the 0–88 scale).
+ * byproducts. The ceiling is B+.
  */
 export function applyPublicWaterGradeCeiling(grade: string): string {
   return isARange(grade) ? PUBLIC_WATER_GRADE_CEILING : grade;
@@ -25,46 +26,34 @@ export function applyPublicWaterGradeCeiling(grade: string): string {
 
 export function capPublicWaterScore(score: number): number {
   if (!Number.isFinite(score)) return 0;
-  return Math.min(PUBLIC_WATER_SCORE_CEILING, Math.max(0, score));
+  return Math.min(100, Math.max(0, Math.round(score)));
 }
 
+export type LetterGradeOptions = {
+  applyCeiling?: boolean;
+};
+
 /**
- * 0–100 grading with +/- bands. A-range is remapped to B+ for public water.
- * 77–79 B+, 70–73 B-, 74–76 B
- * 60–63 C-, 64–66 C, 67–69 C+
- * 50–53 D-, 54–56 D, 57–59 D+
- * <50 F
+ * 0–100 grading with +/- bands.
+ * A 90–100 (90–92 A-, 93–96 A, 97–100 A+)
+ * B 80–89 (80–82 B-, 83–86 B, 87–89 B+)
+ * C 70–79 · D 60–69 · F under 60
+ * Within a band, 7–9 is plus and 0–2 is minus.
  */
-export function scoreToLetterGrade(s: number): string {
+export function scoreToLetterGrade(s: number, opts?: LetterGradeOptions): string {
   const score = Math.max(0, Math.min(100, Math.floor(s)));
   let grade: string;
-  if (score >= 87) grade = 'A+';
-  else if (score >= 80) grade = `A${bandGrade(score, 80)}`;
-  else if (score >= 70) grade = `B${bandGrade(score, 70)}`;
-  else if (score >= 60) grade = `C${bandGrade(score, 60)}`;
-  else if (score >= 50) grade = `D${bandGrade(score, 50)}`;
+  if (score >= 90) grade = `A${bandSuffix(score, 90)}`;
+  else if (score >= 80) grade = `B${bandSuffix(score, 80)}`;
+  else if (score >= 70) grade = `C${bandSuffix(score, 70)}`;
+  else if (score >= 60) grade = `D${bandSuffix(score, 60)}`;
   else grade = 'F';
-  return applyPublicWaterGradeCeiling(grade);
+  return opts?.applyCeiling === false ? grade : applyPublicWaterGradeCeiling(grade);
 }
 
-/**
- * 0–88 grading with +/- bands. A-range is remapped to B+ for public water.
- * 77–79 B+ (ceiling)
- * 70–73 B-, 74–76 B
- * 60–63 C-, 64–66 C, 67–69 C+
- * 50–53 D-, 54–56 D, 57–59 D+
- * <50 F
- */
-export function score88ToLetterGrade(s: number): string {
-  const score = Math.max(0, Math.min(88, Math.floor(s)));
-  let grade: string;
-  if (score >= 87) grade = 'A+';
-  else if (score >= 80) grade = `A${bandGrade(score, 80)}`;
-  else if (score >= 70) grade = `B${bandGrade(score, 70)}`;
-  else if (score >= 60) grade = `C${bandGrade(score, 60)}`;
-  else if (score >= 50) grade = `D${bandGrade(score, 50)}`;
-  else grade = 'F';
-  return applyPublicWaterGradeCeiling(grade);
+/** @deprecated Use scoreToLetterGrade. Kept so older tests/import sites compile. */
+export function score88ToLetterGrade(s: number, opts?: LetterGradeOptions): string {
+  return scoreToLetterGrade(s, opts);
 }
 
 export function isARangeGrade(grade: string): boolean {

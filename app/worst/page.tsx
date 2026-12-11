@@ -26,7 +26,7 @@ const SECTIONS: HubSection[] = [
       {
         href: '/worst-cities',
         title: '20 worst cities (Water Safety Score)',
-        tag: '0–88 composite · UCMR5 + profiles',
+        tag: '0–100 composite · EPA public records',
         desc: 'Lowest exposure-profile scores among tracked metros — regulatory PFAS and contaminant flags.',
       },
       {

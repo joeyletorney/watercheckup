@@ -36,15 +36,15 @@ function zipFilterSignalsFromReport(data: {
 }
 
 const SCORE_COLOR = (s: number) =>
-  s >= 77 ? '#86efac' : s >= 70 ? '#86efac' : s >= 60 ? '#f59e0b' : s >= 50 ? '#f97316' : '#ef4444';
+  s >= 80 ? '#86efac' : s >= 70 ? '#f59e0b' : s >= 60 ? '#f97316' : '#ef4444';
 
 const SCORE_LABEL = (s: number) =>
-  s >= 77 ? 'B+ ceiling' : s >= 62 ? 'Fair' : s >= 50 ? 'Concerning' : s >= 35 ? 'Poor' : 'High Risk';
+  s >= 87 ? 'B+ ceiling' : s >= 80 ? 'Fair' : s >= 70 ? 'Concerning' : s >= 60 ? 'Poor' : 'High Risk';
 
 const CAP_SCORE = (s: unknown) => {
   const n = typeof s === 'number' ? s : Number(s);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 79);
+  return Math.min(Math.max(0, n), 100);
 };
 
 function hasRenderableScore(data: { score?: unknown; grade?: unknown } | null | undefined): boolean {
@@ -206,7 +206,7 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
   const gradeStr = grade || '—';
   const r = 52;
   const circ = 2 * Math.PI * r;
-  const offset = circ - (capped / 88) * circ;
+  const offset = circ - (capped / 100) * circ;
   const sc = gradeStr === '—' ? '#94a3b8' : SCORE_COLOR(capped);
   return (
     <div style={{ position: 'relative', width: 120, height: 120, flexShrink: 0 }}>
@@ -360,10 +360,24 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             This zip code has no municipal public water system in EPA records.
           </p>
         ) : (
-          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
-            {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
-            {data.population ? ` · ${data.population} served` : ''}
-          </p>
+          <>
+            <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+              {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
+              {data.population ? ` · ${data.population} served` : ''}
+            </p>
+            {Array.isArray(data.otherSystems) && data.otherSystems.length > 0 ? (
+              <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 10px', lineHeight: 1.55 }}>
+                This zip code may also be served by:{' '}
+                {data.otherSystems.map((sys: { pwsid: string; name: string }, i: number) => (
+                  <span key={sys.pwsid}>
+                    {i > 0 ? '; ' : ''}
+                    {sys.name} ({sys.pwsid})
+                  </span>
+                ))}
+                . Each system has its own grade.
+              </p>
+            ) : null}
+          </>
         )}
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 12px', lineHeight: 1.5 }}>
           {getUtilityDataAsOfLine()}
@@ -417,7 +431,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             <div style={{ fontSize: 16, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
             {letterGrade !== '—' ? (
               <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
-                Score {cappedScore} on a 0–88 scale (public systems cap at B+ / 79)
+                Score {cappedScore} on a 0–100 scale (public systems cap at B+)
               </p>
             ) : null}
             <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
@@ -445,6 +459,10 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   sampleYearRange: data.sampleYearRange || '',
                   lslSummary: data.lslSummary || 'Not reported',
                   lslHighShare: !!data.lslHighShare,
+                  confidence: data.confidence,
+                  alerts: data.alerts,
+                  notes: data.notes,
+                  modelVersion: data.modelVersion,
                 } as WaterScoreResult}
               />
             ) : null}
@@ -534,7 +552,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
           {wellArea ? null : (
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–88 scale) on EPA data. Check yours free watercheckup.com/results/${zip}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–100 scale) on EPA data. Check yours free watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >

@@ -105,6 +105,14 @@ export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
     pop: 81252,
     src: 'SW',
   },
+  '45401': {
+    p: 'OH5703512',
+    n: 'CITY OF DAYTON',
+    c: 'DAYTON',
+    s: 'OH',
+    pop: 141527,
+    src: 'GW',
+  },
 };
 
 const INVALID_ZIPS = new Set(['00000', '99999']);

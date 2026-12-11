@@ -262,7 +262,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               </div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0", marginTop: 4 }} title={grade.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{grade.label}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 4 }}>
-                Model score {grade.score}/88 — health-weighted, with a B+ ceiling because treated public water always
+                Model score {grade.score}/100 — 70/30 water vs track record, with a B+ ceiling because treated public water always
                 carries residual disinfectant. Not a laboratory test of your faucet.
               </div>
               <GradeBreakdown result={grade} compact />

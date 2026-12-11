@@ -4,6 +4,7 @@
  */
 
 import { EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
+import { capPublicWaterScore } from '@/lib/water-grade';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { quizHrefFromReport } from '@/lib/results-quiz-link';
 import { tapScoreUrl } from '@/lib/simplelab-links';
@@ -122,7 +123,7 @@ export function formatLevelVal(level: number | string | null | undefined): strin
 export function capScore(score: unknown): number {
   const n = typeof score === 'number' ? score : Number(score);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 79);
+  return capPublicWaterScore(n);
 }
 
 export function displayCityName(city: string | null | undefined): string {
@@ -406,7 +407,7 @@ function scoreHeadline(
 ): string {
   if (score == null) return 'Open the full report for the current safety score.';
   const gradeBit = grade ? ` · Grade ${html ? escapeHtml(grade) : grade}` : '';
-  const base = `Safety score ${score}/88${gradeBit}`;
+  const base = `Safety score ${score}/100${gradeBit}`;
   if (!availability) return base;
   if (availability.kind === 'cached') return `${base} (using last successful EPA records; not a live compliance check)`;
   return `${base} (historical monitoring; current EPA violation records could not be verified)`;

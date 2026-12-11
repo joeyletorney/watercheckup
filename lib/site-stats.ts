@@ -46,7 +46,7 @@ export const SITE_HERO_POSITIONING = [
 ].join(' · ');
 
 export const SITE_HERO_TAGLINE =
-  'Free tap water report in seconds — Water Safety Score (0–88), PFAS, lead, hardness, and NSF filter picks for your ZIP.';
+  'Free tap water report in seconds — Water Safety Score (0–100), PFAS, lead, hardness, and NSF filter picks for your ZIP.';
 
 export const SITE_HOME_META_DESCRIPTION =
   "Free water quality report by ZIP code. See your utility's EPA records for lead, PFAS, and violations. No signup. From a 30-year water treatment expert.";
@@ -59,7 +59,7 @@ export const SITE_FOOTER_DISCLAIMER =
   'For informational purposes only — not legal, medical, or utility compliance advice. Violation and monitoring figures come from EPA public databases (SDWIS, UCMR5, etc.) and may lag real events by months.';
 
 export const SITE_FOOTER_SCORE_DISCLAIMER =
-  'Letter grades and the 0–88 WaterCheckup Safety Score are our independent index (historical PFAS, measured health-guideline comparisons, and available compliance records) — not your water system’s official rating or an EPA grade for your town.';
+  'Letter grades and the 0–100 WaterCheckup Safety Score are our independent index (EPA limits, health goals, lead, PFAS, and recorded violations) — not your water system’s official rating or an EPA grade for your town.';
 
 export const SITE_FOOTER_AFFILIATE =
   'Amazon Associates participant — some filter links are affiliate (no extra cost). Recommendations follow NSF certifications, not paid placements.';
@@ -75,7 +75,7 @@ export const WHY_WATERCHECKUP_CARDS = [
   {
     icon: '📍',
     title: 'Free tap water reports by ZIP',
-    body: `All 50 states. Look up your ZIP for a Water Safety Score (0–88), PFAS and violation signals, and NSF-certified filter options matched to your report — no signup. We map ${SITE_ZIP_LOOKUP_COUNT} ZIP codes to EPA records (${SITE_PUBLIC_WATER_SYSTEM_COUNT} community water systems nationally; ${SITE_UCMR5_PFAS_SYSTEM_COUNT} in UCMR5 PFAS monitoring).`,
+    body: `All 50 states. Look up your ZIP for a Water Safety Score (0–100), PFAS and violation signals, and NSF-certified filter options matched to your report — no signup. We map ${SITE_ZIP_LOOKUP_COUNT} ZIP codes to EPA records (${SITE_PUBLIC_WATER_SYSTEM_COUNT} community water systems nationally; ${SITE_UCMR5_PFAS_SYSTEM_COUNT} in UCMR5 PFAS monitoring).`,
   },
   {
     icon: '👨‍🔬',

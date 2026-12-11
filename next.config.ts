@@ -41,6 +41,21 @@ const nextConfig: NextConfig = {
   // cacheComponents: true,
   poweredByHeader: false,
   enablePrerenderSourceMaps: true,
+  // ZIP + live-water functions must not trace the 80MB SDWIS catalog.
+  outputFileTracingExcludes: {
+    '/results/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+    '/api/water/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+    '/api/cron/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+  },
   turbopack: {},
   experimental: {
     cssChunking: true,

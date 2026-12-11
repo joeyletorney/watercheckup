@@ -134,7 +134,7 @@ export default function PressPage() {
         <h2 style={h2}>What WaterCheckup is</h2>
         <p style={p}>
           WaterCheckup is a free lookup of public drinking-water records by US ZIP code. A report shows a WaterCheckup
-          Safety Score (0–88), PFAS signals from EPA UCMR5, violation history from EPA SDWIS where available, and
+          Safety Score (0–100), PFAS signals from EPA UCMR5, violation history from EPA SDWIS where available, and
           NSF-oriented filter comparisons. It is not a laboratory and it does not sample a household tap.
         </p>
         <p style={p}>
@@ -180,7 +180,7 @@ export default function PressPage() {
           You may cite WaterCheckup for the Safety Score, ZIP lookup UX, and our plain-language summaries. For
           contaminant concentrations, violation counts, and PFAS results, cite the underlying EPA dataset (SDWIS, UCMR5,
           or the supplier Consumer Confidence Report) as the primary source and WaterCheckup as the presentation. Scores
-          are an independent 0–88 index — not an EPA grade. See{' '}
+          are an independent 0–100 index — not an EPA grade. See{' '}
           <Link href="/methodology" style={{ color: '#67e8f9' }}>
             methodology
           </Link>{' '}

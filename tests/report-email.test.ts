@@ -184,7 +184,7 @@ test('historical and cached EPA fallbacks disclose in HTML and text and do not p
   assert.match(html, /Current EPA violation records could not be loaded/);
   assert.match(
     html,
-    /Safety score 55\/88 · Grade C \(historical monitoring; current EPA violation records could not be verified\)/,
+    /Safety score 55\/100 · Grade C \(historical monitoring; current EPA violation records could not be verified\)/,
   );
   assert.match(text, /current EPA violation records could not be verified/);
   assert.match(text, /Current EPA violation records could not be loaded/);
@@ -209,7 +209,7 @@ test('historical and cached EPA fallbacks disclose in HTML and text and do not p
   });
   assert.doesNotMatch(live.html, /current compliance unverified/);
   assert.doesNotMatch(live.html, /last successful EPA/);
-  assert.match(live.html, /Safety score 55\/88 · Grade C/);
+  assert.match(live.html, /Safety score 55\/100 · Grade C/);
   assert.equal(reportEmailAvailabilityWarning({ violationCoverage: 'available' }), null);
 });
 

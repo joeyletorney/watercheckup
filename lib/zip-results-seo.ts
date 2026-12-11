@@ -24,8 +24,8 @@ export function buildZipResultsTitle(input: ZipReportSeoInput): string {
   const score = capPublicWaterScore(Math.round(Number(input.score) || 0));
   const grade = presentPublicWaterGrade(input.grade);
   if (grade && grade !== '—' && score > 0) {
-    const base = `${city} Tap Water 2026 — Grade ${grade} (${score}/88)`;
-    return base.length <= 62 ? base : `${city} Water Report — ${grade} · ${score}/88`;
+    const base = `${city} Tap Water 2026 — Grade ${grade} (${score}/100)`;
+    return base.length <= 62 ? base : `${city} Water Report — ${grade} · ${score}/100`;
   }
   return `${city} Water Report — Monitoring Coverage & Sources`;
 }
@@ -39,7 +39,7 @@ export function buildZipResultsDescription(input: ZipReportSeoInput): string {
   const pfasOver = Number(input.pfasAboveMcl) || 0;
 
   const parts: string[] = [];
-  if (score > 0) parts.push(`${grade} · ${score}/88`);
+  if (score > 0) parts.push(`${grade} · ${score}/100`);
   if (open > 0) parts.push(`${open} open EPA violation${open === 1 ? '' : 's'}`);
   else parts.push('no open violations on record');
   if (pfasOver > 0) parts.push('PFAS above EPA limits');

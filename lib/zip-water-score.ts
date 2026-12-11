@@ -53,7 +53,7 @@ export function issuesFromZipSignals(
   return issues.length ? issues : ['EPA report available'];
 }
 
-/** Single Water Safety Score (0–88) for ZIP and city pages */
+/** Single Water Safety Score (0–100) for ZIP and city pages */
 export function computeZipWaterScore(params: {
   pwsid: string;
   zip: string;
@@ -61,8 +61,9 @@ export function computeZipWaterScore(params: {
   openViolations?: number | null;
   hardnessMgL?: number;
   violationRecords?: ViolationRecord[];
+  liveViolations?: Array<Record<string, unknown>>;
 }): WaterScoreResult {
-  const { pwsid, zip, contaminants, openViolations, hardnessMgL, violationRecords } = params;
+  const { pwsid, zip, contaminants, openViolations, hardnessMgL, violationRecords, liveViolations } = params;
   const pfas = ucmrSnapshot(pwsid);
   const matched = findCityByResolvedPwsid(pwsid);
 
@@ -87,6 +88,7 @@ export function computeZipWaterScore(params: {
     pwsid,
     contaminants,
     violationRecords,
+    liveViolations,
   });
 }
 
@@ -124,6 +126,16 @@ export function violationRecordsFromCachedReport(body: Record<string, unknown>):
         year,
         category: String(cachedField(row, 'violation_category_code') || ''),
         isOfficial: true,
+        id: String(cachedField(row, 'violation_id') || ''),
+        status: String(cachedField(row, 'violation_status') || ''),
+        beginIso: String(
+          cachedField(row, 'compliance_period_begin_date') ?? cachedField(row, 'compl_per_begin_date') ?? '',
+        ).slice(0, 10) || undefined,
+        publicNotificationTier: (() => {
+          const t = cachedField(row, 'public_notification_tier');
+          const n = t == null || t === '' ? null : Number(t);
+          return Number.isFinite(n) ? n : null;
+        })(),
       });
     }
     if (fromRaw.length) return fromRaw;
@@ -139,7 +151,19 @@ export function violationRecordsFromCachedReport(body: Record<string, unknown>):
       if (year == null) continue;
       const rule = String(row.rule || row.category || '').trim();
       const category = FORMATTED_RULE_TO_CATEGORY[rule] || rule;
-      fromFormatted.push({ year, category, isOfficial: true });
+      const tierRaw = row.publicNotificationTier ?? row.public_notification_tier;
+      const tier = tierRaw == null || tierRaw === '' ? null : Number(tierRaw);
+      fromFormatted.push({
+        year,
+        category,
+        isOfficial: true,
+        id: String(row.id || row.violation_id || '').trim() || undefined,
+        status: String(row.status || ''),
+        beginIso: typeof row.beginIso === 'string' && row.beginIso.length >= 8
+          ? row.beginIso.slice(0, 10)
+          : `${year}-01-01`,
+        publicNotificationTier: Number.isFinite(tier) ? tier : null,
+      });
     }
     if (fromFormatted.length) return fromFormatted;
   }
@@ -192,6 +216,10 @@ export function refreshZipReportScore(
     sampleYearRange: safety.sampleYearRange,
     lslSummary: safety.lslSummary,
     lslHighShare: safety.lslHighShare,
+    confidence: safety.confidence,
+    alerts: safety.alerts,
+    notes: safety.notes,
+    modelVersion: safety.modelVersion,
   };
   delete next.rawViolations;
   return next;

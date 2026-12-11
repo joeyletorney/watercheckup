@@ -98,33 +98,33 @@ export default function MethodologyPage() {
         {/* ── SCORE ── */}
         <h2 >How the Water Quality Score is calculated</h2>
         <p >
-          The 0–88 WaterCheckup index summarizes available historical monitoring; it is not an EPA grade, a medical assessment, or a household tap test. We publish one overall letter grade plus three sub-scores: Health (80%), Compliance (18%), and Cosmetic (2%). Untested layers are dropped and the remaining weights are renormalized. Aesthetic minerals (hardness, iron, manganese at secondary levels, TDS, and similar) never lower the Health grade. A missing PFAS record is shown as Not tested — not evidence that PFAS is absent, and not a failure. Historical UCMR5 peaks above comparison benchmarks do not determine legal compliance.
+          The 0–100 WaterCheckup index summarizes available historical monitoring; it is not an EPA grade, a medical assessment, or a household tap test. We publish one overall letter grade. <strong>70%</strong> is what&apos;s in the water (regulated contaminants vs EPA legal limits, EPA health goals, lead, and PFAS). <strong>30%</strong> is the utility&apos;s EPA-recorded track record over five years. Taste and hardness are rated separately and never pull down a safety grade. Untested factors are dropped and the remaining points are scaled. A missing PFAS record is shown as Not tested — not evidence that PFAS is absent. See <Link prefetch href="/how-we-grade">How we grade</Link> for the plain-English rules.
         </p>
         <h3 >Starting point and B+ ceiling</h3>
-        <p >Each scored layer starts at 88. No public water system may receive an A-range grade (A+, A, or A−). The best overall grade, and the best Health or Cosmetic letter, is B+ (displayed score 79). Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when every legal limit is met. That ceiling is applied after all other scoring.</p>
+        <p >We start at 100 and subtract. No public water system may receive an A-range grade (A+, A, or A−). The best overall grade is B+. Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when every legal limit is met. That ceiling is applied after all other scoring.</p>
         <h3 >Health deductions</h3>
         <p >
           Health analytes (primary standards and health-based contaminants: lead, copper, nitrate, PFAS, arsenic, TTHM/HAA5, radionuclides, VOCs/SOCs with MCLs, coliform, and similar) lower the Health score when they are detected above a reporting/detection level. The penalty scales with value ÷ health benchmark (EPA MCL, or the action level for lead/copper; for PFAS, EPA’s 2024 limits of 4 ppt PFOA/PFOS, 10 ppt PFHxS/PFNA/GenX, and Hazard Index 1). Analytes with an MCLG of zero (lead, arsenic, PFOA, PFOS, radium, uranium, TTHM components) cost more, as do results at 50% or more of the benchmark. Detections stack. UCMR5 PFAS uses the historical peak per compound; Lead and Copper Rule figures are 90th-percentile tap samples; other packaged rows use the reported value (EWG atlas averages or SDWIS sample maxima). Fluoride is scored as health only above 2 mg/L. A trace nitrate detection alone does not drop a system below B before the B+ ceiling.
         </p>
-        <h3 >Cosmetic deductions</h3>
+        <h3 >Taste and hardness</h3>
         <p >
-          Cosmetic is 2% of the overall grade when that layer is scored. It uses aesthetic and taste-related results that actually exist: hardness, iron, manganese, TDS, taste/odor, and disinfectant residual (chlorine or chloramine) when a utility reports a residual or names chloramine/chlorine treatment. We do not invent a chlorine milligrams-per-liter value. Missing cosmetic data is Not tested, not a clean bill of taste.
+          Hardness, iron, manganese, and TDS are rated separately (USGS hardness breaks 60 / 120 / 180 mg/L). They never move the safety grade.
         </p>
-        <h3 >Compliance, recency, and repeats</h3>
+        <h3 >Compliance and recency</h3>
         <p >
-          Compliance uses EPA-marked violation records from the last five years only. We never call a result a “violation” unless EPA data marks it as one. Sample years are decayed (2026 = 1.00, 2025 = 0.92, 2024 = 0.85, 2023 = 0.78, 2022 = 0.72, 2021 = 0.66, 2020 = 0.50; older than five years is excluded). The same analyte in two independent sources (for example a UCMR5 peak and a CCR average) is a repeat and multiplies that analyte’s health penalty by 1.25.
+          Track-record scoring uses EPA-marked violation records from the last five years only, counted once per violation ID — never enforcement rows. We never call a result a “violation” unless EPA data marks it as one. Recent and open health-based records count more than older resolved paperwork.
         </p>
         <h3 >Caps</h3>
         <p >
           If a valid EPA MCL or Lead/Copper Rule action level is exceeded, the overall grade is no better than C. Separately, any UCMR5 PFAS monitoring result above one of EPA’s 2024 PFAS limits (including Hazard Index 1) caps the grade at C with the label “PFAS above one of EPA’s 2024 limits.” Those caps are not SDWA compliance determinations.
         </p>
-        <h3 >Grade bands (0–88 scale, B+ ceiling)</h3>
+        <h3 >Grade bands (0–100 scale, B+ ceiling)</h3>
         <div style={{ marginBottom: 20 }}>
-          {[['B+', '77–79', 'Ceiling for public systems — residual disinfectant is always present.', '#86efac'],
-            ['B', '70–76', 'Health detections well below legal benchmarks, or limited stacked signals.', '#86efac'],
-            ['C', '60–69', 'Multiple health signals, or an EPA-limit / PFAS-2024 cap.', '#f59e0b'],
-            ['D', '50–59', 'Higher health results or supplied EPA violation records.', '#f87171'],
-            ['F', '0–49', 'Larger deductions in the available monitoring; verify sources.', '#ef4444'],
+          {[['B+', '87–100 shown as B+', 'Ceiling for public systems — residual disinfectant is always present.', '#86efac'],
+            ['B', '80–89', 'Health detections well below legal benchmarks, or limited stacked signals.', '#86efac'],
+            ['C', '70–79', 'Multiple health signals, or an EPA-limit / PFAS-2024 cap.', '#f59e0b'],
+            ['D', '60–69', 'Higher health results or supplied EPA violation records.', '#f87171'],
+            ['F', '0–59', 'Larger deductions in the available monitoring; verify sources.', '#ef4444'],
           ].map(([grade, range, desc, color]) => (
             <div key={grade as string} style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 8 }}>
               <div style={{ width: 32, height: 32, borderRadius: 8, background: `${color as string}18`, border: `1px solid ${color as string}44`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, fontSize: 16, color: color as string, flexShrink: 0 }}>{grade}</div>
@@ -173,7 +173,7 @@ export default function MethodologyPage() {
         <h2>Legal notice</h2>
         <div className="wc-method-warn">
           <p style={{ margin: '0 0 12px' }}>
-            WaterCheckup reports are provided for general information only. They are not legal advice, medical advice, engineering sign-off, or a statement of compliance by your public water system. EPA violation and monitoring data are reproduced from federal public records; the 0–88 score and A–F letter grades are calculated by WaterCheckup using our published methodology and may differ from how a utility describes its own compliance status.
+            WaterCheckup reports are provided for general information only. They are not legal advice, medical advice, engineering sign-off, or a statement of compliance by your public water system. EPA violation and monitoring data are reproduced from federal public records; the 0–100 score and A–F letter grades are calculated by WaterCheckup using our published methodology and may differ from how a utility describes its own compliance status.
           </p>
           <p style={{ margin: 0 }}>
             A low grade does not mean every tap in a city is unsafe, and a high grade does not mean water is contaminant-free at your home. Plumbing, service lines, and neighborhood-level variation are not fully captured. Utilities and residents should rely on official Consumer Confidence Reports, EPA sources linked in each report, and certified laboratory testing for decisions that affect health or property.

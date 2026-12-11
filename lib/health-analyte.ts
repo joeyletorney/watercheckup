@@ -7,6 +7,8 @@
  * with EPA catalog names.
  */
 
+import { npdwrMclgZero } from '@/lib/epa-npdwr';
+
 export type AnalyteClass = 'health' | 'aesthetic' | 'unknown';
 
 export type HealthBenchmark = {
@@ -92,6 +94,8 @@ const HEALTH_CANONICAL: Record<string, string> = {
   'trichloroethylene': 'trichloroethylene',
   'tetrachloroethylene': 'tetrachloroethylene',
   'vinyl chloride': 'vinyl chloride',
+  'cis 1 2 dichloroethylene': 'cis 1 2 dichloroethylene',
+  'cis 1 2 dichloroethene': 'cis 1 2 dichloroethylene',
   '1 4 dioxane': '1,4-dioxane',
   '1 2 3 trichloropropane': '1,2,3-trichloropropane',
 };
@@ -131,7 +135,9 @@ const AESTHETIC_CANONICAL: Record<string, string> = {
   taste: 'taste',
 };
 
-/** EPA Maximum Contaminant Level Goal of zero — any detection is a health signal. */
+/** EPA Maximum Contaminant Level Goal of zero — any detection is a health signal.
+ *  TTHM/HAA5 groups have no MCLG. Chloroform MCLG is 0.07 mg/L, dibromochloromethane
+ *  0.06 mg/L, trichloroacetic acid 0.02 mg/L — not zero. */
 const MCLG_ZERO = new Set([
   'lead',
   'arsenic',
@@ -140,14 +146,10 @@ const MCLG_ZERO = new Set([
   'radium',
   'uranium',
   'gross alpha',
-  'tthm',
-  'chloroform',
   'bromodichloromethane',
-  'dibromochloromethane',
   'bromoform',
-  'haa5',
   'dichloroacetic acid',
-  'trichloroacetic acid',
+  'dibromoacetic acid',
   'benzene',
   'carbon tetrachloride',
   'trichloroethylene',
@@ -204,18 +206,11 @@ const BENCHMARKS: Record<string, HealthBenchmark> = {
   radium: { value: 5, unit: 'pCi/L', kind: 'mcl' },
   'gross alpha': { value: 15, unit: 'pCi/L', kind: 'mcl' },
   tthm: { value: 80, unit: 'ppb', kind: 'mcl' },
-  chloroform: { value: 80, unit: 'ppb', kind: 'mcl' },
-  bromodichloromethane: { value: 80, unit: 'ppb', kind: 'mcl' },
-  dibromochloromethane: { value: 80, unit: 'ppb', kind: 'mcl' },
-  bromoform: { value: 80, unit: 'ppb', kind: 'mcl' },
   haa5: { value: 60, unit: 'ppb', kind: 'mcl' },
-  'dichloroacetic acid': { value: 60, unit: 'ppb', kind: 'mcl' },
-  'trichloroacetic acid': { value: 60, unit: 'ppb', kind: 'mcl' },
   bromate: { value: 10, unit: 'ppb', kind: 'mcl' },
   chlorite: { value: 1, unit: 'ppm', kind: 'mcl' },
   fluoride: { value: 4, unit: 'ppm', kind: 'mcl' },
   chromium: { value: 100, unit: 'ppb', kind: 'mcl' },
-  'chromium-6': { value: 100, unit: 'ppb', kind: 'mcl' },
   antimony: { value: 6, unit: 'ppb', kind: 'mcl' },
   barium: { value: 2000, unit: 'ppb', kind: 'mcl' },
   cadmium: { value: 5, unit: 'ppb', kind: 'mcl' },
@@ -244,6 +239,9 @@ const BENCHMARKS: Record<string, HealthBenchmark> = {
 const DISINFECTANT_RESIDUAL = new Set(['chlorine', 'chloramine', 'chlorine dioxide']);
 
 export function normalizeAnalyteName(name: string): string {
+  // Keep HAA9 distinct from HAA5. Stripping "(HAA9)" would leave
+  // "haloacetic acids", which otherwise canonicalizes to the HAA5 MCL.
+  if (/\bhaa[\s-]*9\b/i.test(name)) return 'haa9';
   const stripped = name
     .toLowerCase()
     .replace(/\*/g, ' ')
@@ -293,7 +291,8 @@ export function isAestheticAnalyte(name: string): boolean {
 }
 
 export function isMclgZero(name: string): boolean {
-  return MCLG_ZERO.has(normalizeAnalyteName(name));
+  const key = normalizeAnalyteName(name);
+  return MCLG_ZERO.has(key) || npdwrMclgZero(key);
 }
 
 export function isTthmComponent(name: string): boolean {

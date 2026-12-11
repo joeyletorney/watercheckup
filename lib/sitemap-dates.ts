@@ -4,7 +4,7 @@
  */
 
 /** City report Article schema + last editorial pass on city pages. */
-export const CITY_PAGE_LASTMOD = '2026-12-04';
+export const CITY_PAGE_LASTMOD = '2026-12-11';
 
 /** Editorial pass on testing-first-screen pages (well, mail-in, selected city reports). */
 export const TESTING_PAGE_LASTMOD = '2026-12-01';
@@ -35,7 +35,8 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/privacy': '2026-06-01',
   '/terms': '2026-06-01',
   '/water': '2026-11-28',
-  '/methodology': '2026-12-10',
+  '/how-we-grade': '2026-12-11',
+  '/methodology': '2026-12-11',
   '/corrections': '2026-12-04',
   '/faq': '2026-12-10',
   '/contaminants': '2026-12-02',

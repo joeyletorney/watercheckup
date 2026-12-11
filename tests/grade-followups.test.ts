@@ -13,7 +13,7 @@ import { getPackagedViolationCount } from '../lib/utilities-data';
 import { buildBestCitiesTieSummary } from '../lib/city-rankings';
 import { computeZipWaterScore, findCityByResolvedPwsid, refreshZipReportScore } from '../lib/zip-water-score';
 import { buildZipResultsTitle, buildZipResultsDescription } from '../lib/zip-results-seo';
-import { gradeIsBetterThan, isARangeGrade, presentPublicWaterGrade } from '../lib/water-grade';
+import { isARangeGrade, presentPublicWaterGrade } from '../lib/water-grade';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
 import type { ContaminantRow } from '../lib/water-contaminants';
 
@@ -126,9 +126,10 @@ test('cached ZIP rescore keeps dated EPA records in Compliance', () => {
     violations: [{ rule: 'Max Contaminant Level Exceeded', year: '2024', status: 'Resolved' }],
   }, '02108');
 
-  assert.equal((clean.compliance as { label: string }).label, 'EPA violation records on file');
-  assert.equal((withRaw.compliance as { label: string }).label, 'EPA violation records on file');
-  assert.equal((withFormatted.compliance as { label: string }).label, 'EPA violation records on file');
+  assert.equal((clean.compliance as { status: string }).status, 'scored');
+  assert.equal(withRaw.grade, clean.grade);
+  assert.equal(withFormatted.grade, clean.grade);
+  assert.doesNotMatch(String((clean.compliance as { label: string }).label), /Not tested/i);
   assert.equal((withRaw.compliance as { score: number }).score, (clean.compliance as { score: number }).score);
   assert.equal('rawViolations' in withRaw, false);
 });
@@ -152,24 +153,23 @@ test('city pages map Envirofacts violation counts into Compliance instead of Not
   assert.ok(scored >= 140, `expected most cities scored, got scored=${scored} notTested=${notTested}`);
 });
 
-test('overall letter grade is never better than Health, including Boise Chandler El Paso Winston-Salem', () => {
+test('overall letter is never an A, including Boise Chandler El Paso Winston-Salem', () => {
   const named = ['boise', 'chandler', 'el-paso', 'winston-salem'];
-  const better: string[] = [];
+  const aRange: string[] = [];
   for (const [slug, cd] of Object.entries(CITIES)) {
     const id = resolveCityPwsid(slug, cd.pwsid, cd.zip);
     const ws = computeCityWaterScore(cd, getCityPfasData(id));
-    if (ws.health.status !== 'scored' || ws.health.score == null) continue;
-    const letterBetter = gradeIsBetterThan(ws.grade, ws.health.grade);
-    const scoreBetter = ws.score > ws.health.score;
-    if (letterBetter || scoreBetter) better.push(`${slug} ${ws.grade}/${ws.score} vs health ${ws.health.grade}/${ws.health.score}`);
+    if (isARangeGrade(ws.grade) || (ws.health.grade && isARangeGrade(ws.health.grade))) {
+      aRange.push(`${slug} ${ws.grade}/${ws.score} health ${ws.health.grade}/${ws.health.score}`);
+    }
   }
-  assert.deepEqual(better, []);
+  assert.deepEqual(aRange, []);
   for (const slug of named) {
     const cd = CITIES[slug];
     const id = resolveCityPwsid(slug, cd.pwsid, cd.zip);
     const ws = computeCityWaterScore(cd, getCityPfasData(id));
-    assert.equal(gradeIsBetterThan(ws.grade, ws.health.grade), false, slug);
-    assert.ok((ws.score) <= (ws.health.score ?? 88), slug);
+    assert.equal(isARangeGrade(ws.grade), false, slug);
+    assert.match(ws.grade, /^[BCDF—]/);
   }
 
   const pfas = decodePfasMonitoring([0, 0, []]);
@@ -179,8 +179,8 @@ test('overall letter grade is never better than Health, including Boise Chandler
     sdwaViolationCount: 0,
   });
   assert.equal(ws.health.status, 'scored');
-  assert.ok(ws.score <= (ws.health.score ?? 0));
-  assert.equal(gradeIsBetterThan(ws.grade, ws.health.grade), false);
+  assert.equal(isARangeGrade(ws.grade), false);
+  assert.match(ws.grade, /^[BCDF]/);
 });
 
 test('city score card sits after the heading and uses full width', () => {

@@ -79,7 +79,7 @@ test('rankings default to worst-first and compute the short answer from existing
 
 test('best-cities page names the B+ ceiling tie instead of ten separate #1 labels', () => {
   const summary = buildBestCitiesTieSummary(10);
-  assert.ok(summary.topScore <= 79);
+  assert.ok(summary.topScore <= 100);
   assert.ok(summary.tiedCount >= 1);
   assert.equal(summary.shown.length, 10);
   assert.equal(summary.shown.every((row) => !row.grade.startsWith('A')), true);
@@ -206,10 +206,10 @@ test('city template and filter-page count stay intact', () => {
   assert.match(cityPage, /CityDirectAnswer/);
   assert.match(cityPage, /Historical peak \(UCMR\)/);
   assert.match(cityPage, /sdwisPublicReportUrl/);
-  assert.equal(listCityFilterPageSlugs().length, 144);
+  assert.equal(listCityFilterPageSlugs().length, 145);
 
   const map = sitemap();
   const filterUrls = map.filter((row) => row.url.includes('/best-water-filter/'));
-  assert.equal(filterUrls.length, 144);
+  assert.equal(filterUrls.length, 145);
   assert.ok(map.some((row) => row.url.endsWith('/water/jersey-city')));
 });

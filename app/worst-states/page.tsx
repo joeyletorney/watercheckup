@@ -184,7 +184,7 @@ export default function WorstStatesPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(180px,1fr))', gap: 10 }}>
           {[
             { href: '/rankings',         label: 'Full state table',         desc: 'Sortable 50-state comparison' },
-            { href: '/worst-cities',     label: 'Worst cities (safety score)', desc: 'Lowest 0–88 composite scores' },
+            { href: '/worst-cities',     label: 'Worst cities (safety score)', desc: 'Lowest 0–100 composite scores' },
             { href: '/worst-pfas-cities', label: 'Worst PFAS cities',       desc: 'MCL violations + peak readings' },
             { href: '/worst-lead',       label: 'Lead pipe risk cities',    desc: 'Lead / LSL flags by safety score' },
             { href: '/worst-hardness',   label: 'Hardest water',            desc: 'States and cities by hardness' },

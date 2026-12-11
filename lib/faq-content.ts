@@ -132,12 +132,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: 'How is the Water Safety Score calculated?',
-        a: 'The Water Safety Score (0–88) is health-weighted: Health 80%, Compliance 18%, Cosmetic 2%. Health analytes (PFAS, lead, nitrate, arsenic, and other primary-standard contaminants) lower the grade; hardness and other aesthetic minerals do not. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range — the ceiling is B+ because treated water always carries residual disinfectant. City and ZIP lookups use the same formula. D and below indicate stacked health signals or EPA-marked violation records. A higher score still does not mean you should skip filtration or a home lead test.',
-        links: [{ href: '/methodology', label: 'Full data sources & scoring methodology' }],
+        a: 'The Water Safety Score (0–100) starts at 100 and subtracts. 70% is what’s in the water (EPA legal limits, health goals, lead, and PFAS). 30% is EPA-recorded violations over five years. Taste and hardness are rated separately and never pull down a safety grade. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range — the ceiling is B+. City and zip code lookups use the same formula. A higher score still does not mean you should skip filtration or a home lead test.',
+        links: [{ href: '/how-we-grade', label: 'How we grade' }, { href: '/methodology', label: 'Full data sources' }],
       },
       {
-        q: 'Why is the highest score 88, not 100?',
-        a: 'We still use a 0–88 working scale, but no public water system may receive an A-range grade. The best displayed grade is B+ (79/88). Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts. The score also reflects your public water system — not pipes in your home or a private well. Consider a home lead test. Reserving A-range grades avoids implying that a top score means contaminant-free water at your tap.',
+        q: 'Why is B+ the highest grade?',
+        a: 'No public water system gets an A from us. Even water that meets every EPA limit still contains trace contaminants, disinfectant and its byproducts, and it travels through miles of pipes — and your home’s plumbing — before it reaches your glass. EPA also only regulates about 90 contaminants. A B+ means your utility is among the cleanest in the country, not that your tap water is pure.',
       },
       {
         q: 'What is the UCMR, and why does it show up in my report?',
