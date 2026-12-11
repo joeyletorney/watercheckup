@@ -1677,6 +1677,13 @@ button.wc-nav-badge-nsf:focus-visible {
   border: 1px solid #1a3a5c;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }
+/* Hide the bordered frame when the image is missing or failed to paint. */
+.wc-blog-featured:not(:has(img)) {
+  display: none;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
 .wc-blog-featured img {
   aspect-ratio: 2 / 1;
   object-fit: cover;
