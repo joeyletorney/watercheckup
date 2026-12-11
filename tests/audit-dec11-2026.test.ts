@@ -13,6 +13,10 @@ import { getCityPfasData } from '../lib/ucmr5-city-pfas';
 import { formatPopulationServed, getUtilityByPwsid } from '../lib/utilities-data';
 import { computeZipWaterScore } from '../lib/zip-water-score';
 import { getZipSupplier } from '../lib/zip-supplier';
+import { buildCityContaminantDisplay } from '../lib/city-contaminant-display';
+import { isPfasName } from '../lib/health-analyte';
+import { mergePwsidCcrContaminants } from '../lib/pwsid-ccr-contaminants';
+import type { ContaminantRow } from '../lib/water-contaminants';
 
 const root = join(process.cwd());
 
@@ -99,6 +103,27 @@ test('Boston overlay count is 1 and city Compliance matches that record', () => 
   assert.equal(ws.compliance.label, 'EPA violation records on file');
   const pfas = getCityPfasData(pwsid);
   assert.equal(pfas?.compounds.length ?? 0, 0);
+});
+
+test('Boston ZIP summary uses the Envirofacts overlay, not an empty live pull', () => {
+  const src = source('lib/server-water-report.ts');
+  assert.match(src, /overlayViolations = getEnvirofactsViolationCount/);
+  assert.match(src, /has \$\{overlayViolations \?\? viols\.length\} EPA violation record/);
+});
+
+test('Boston does not list EWG/CCR PFAS when UCMR5 reports zero detections', () => {
+  const cd = CITIES.boston;
+  const pwsid = resolveCityPwsid('boston', cd.pwsid, cd.zip);
+  assert.equal(getCityPfasData(pwsid)?.compounds.length ?? 0, 0);
+
+  const filled: ContaminantRow[] = [
+    { name: 'Lead', level: 5.8, limit: 15, unit: 'ppb', severity: 'moderate', note: 'LCR', source: 'EPA' },
+  ];
+  mergePwsidCcrContaminants(filled, pwsid, { minMeasuredBeforeFill: 8 });
+  assert.equal(filled.some((row) => isPfasName(row.name)), false);
+
+  const cityRows = buildCityContaminantDisplay('boston', cd.pwsid, cd.waterProfile, Number.POSITIVE_INFINITY, cd.zip, cd.state);
+  assert.equal(cityRows.some((row) => isPfasName(row.name)), false);
 });
 
 test('city pages use SDWIS population served for the mapped PWSID', () => {

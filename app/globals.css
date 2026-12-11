@@ -3206,7 +3206,11 @@ button.wc-nav-badge-nsf:focus-visible {
   .wc-home-sticky-cta .wc-search-compact-label { display: none; margin: 0; }
   .wc-home-sticky-cta .wc-search-compact-row { flex-direction: row; }
   .wc-home-sticky-cta .wc-search-compact-submit { width: auto; min-width: 104px; }
-  .wc-city-score-card { flex-wrap: wrap; }
+  .wc-city-score-card {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+  }
 }
 
 /* Reusable next-step conversion block */

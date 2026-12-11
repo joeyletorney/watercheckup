@@ -1060,14 +1060,15 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     if (lithiumVal)    dataSources.push('UCMR5 Lithium');
     if (echoData)      dataSources.push('EPA ECHO Enforcement');
 
+    const overlayViolations = getEnvirofactsViolationCount(pwsid);
     const summary = violationCoverage === 'unavailable'
       ? 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'
       : violationCoverage === 'cached'
       ? 'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.'
       : openCount > 0
       ? `${pwsName} has ${openCount} open violation(s) on record with EPA.`
-      : viols.length > 0
-      ? `${pwsName} has ${viols.length} resolved violation(s) — no currently open issues.`
+      : (overlayViolations ?? viols.length) > 0
+      ? `${pwsName} has ${overlayViolations ?? viols.length} EPA violation record(s) on file.`
       : `${pwsName} returned no violation records in this lookup. This is not a certification of current compliance.`;
 
     const pfasSummary = pfasCount > 0

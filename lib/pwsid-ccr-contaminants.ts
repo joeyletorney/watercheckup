@@ -8,7 +8,9 @@
 import fs from 'fs';
 import path from 'path';
 
+import { isPfasName } from '@/lib/health-analyte';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 
 const DATA_PATH = path.join(process.cwd(), 'data', 'pwsid-ccr-contaminants.json');
 
@@ -90,8 +92,11 @@ export function mergePwsidCcrContaminants(
   if (measured >= min) return;
 
   const names = new Set(target.map(c => c.name));
+  const ucmr5OnFile = getCityPfasData(pwsid) != null;
   for (const row of template) {
     if (names.has(row.name)) continue;
+    // UCMR5 is the PFAS source. Do not list EWG/CCR PFAS next to "0 PFAS Detected".
+    if (ucmr5OnFile && isPfasName(row.name)) continue;
     target.push({ ...row });
     names.add(row.name);
   }

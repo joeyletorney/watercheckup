@@ -2,6 +2,7 @@ import type { WaterProfile } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import type { CityPfasSnapshot } from '@/lib/city-water-score';
 import { EPA_COPPER_ACTION_LEVEL_UGL, EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
+import { isPfasName } from '@/lib/health-analyte';
 import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
@@ -121,11 +122,15 @@ export function buildCityContaminantDisplay(
 ): ContaminantRow[] {
   const pwsid = resolveCityPwsid(slug, fallbackPwsid, zip);
   const pfas = getCityPfasData(pwsid);
+  const ccr = getPwsidCcrContaminants(pwsid);
+  const ccrWithoutUcmr5Pfas = pfas
+    ? ccr.filter((row) => !isPfasName(row.name))
+    : ccr;
   const rows = mergeByName([
     ...pfasRows(pfas),
     ...(lcrLeadRow(pwsid) ? [lcrLeadRow(pwsid)!] : []),
     ...(lcrCopperRow(pwsid) ? [lcrCopperRow(pwsid)!] : []),
-    ...getPwsidCcrContaminants(pwsid),
+    ...ccrWithoutUcmr5Pfas,
     ...(hardnessRow(waterProfile) ? [hardnessRow(waterProfile)!] : []),
   ]);
   const enriched = enrichContaminantRows(rows, stateCode ?? '');
