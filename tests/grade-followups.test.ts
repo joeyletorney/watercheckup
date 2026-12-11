@@ -220,6 +220,16 @@ test('homepage expert line is not duplicated', () => {
   const home = source('app/HomeLanding.tsx');
   const matches = home.match(/Recommendations from a real Water Expert/g) ?? [];
   assert.equal(matches.length, 1);
+  assert.match(home, /id="wc-home-expert-heading">Meet Joe</);
+  assert.doesNotMatch(home, /id="wc-home-expert-heading">Meet Joe Letorney</);
+  assert.match(
+    home,
+    /<p>A real water expert with hands-on experience in water treatment, giving honest recommendations\.<\/p>/,
+  );
+  assert.doesNotMatch(
+    home,
+    /Former WQA Certified Water Treatment Specialist, Level VI\. Compare published model evidence/,
+  );
 });
 
 test('02108 still resolves to Boston MWRA', () => {
