@@ -69,6 +69,8 @@ function BenchmarkCompareBars({
   );
 }
 
+const CITY_CONTAMINANT_PREVIEW = 5;
+
 type Props = {
   cityName: string;
   stateCode?: string;
@@ -76,8 +78,121 @@ type Props = {
   sourceNote?: string;
 };
 
+function ContaminantDetailRow({
+  c,
+  stateCode,
+  last,
+}: {
+  c: ContaminantRow;
+  stateCode?: string;
+  last: boolean;
+}) {
+  const color = SEVERITY_COLOR[c.severity] ?? '#a8b4c4';
+  const levelStr =
+    c.level != null
+      ? `${c.level} ${c.unit}${c.limit != null ? ` (EPA limit ${c.limit} ${c.unit})` : ''}`
+      : '—';
+  const tech =
+    c.filterCarbon != null
+      ? { carbon: c.filterCarbon, ro: c.filterRo!, ionExchange: c.filterIonExchange! }
+      : null;
+
+  return (
+    <div
+      style={{
+        padding: '14px 0',
+        borderBottom: last ? 'none' : '1px solid #0f2336',
+      }}
+    >
+      <div className="wc-contam-row-head" style={{ marginBottom: 6 }}>
+        <span className="wc-contam-row-name">
+          {c.name}
+          {c.source ? (
+            <span style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#94a3b8', marginTop: 3 }}>
+              {c.source}
+            </span>
+          ) : null}
+        </span>
+        <div className="wc-contam-row-meta">
+          <span className="wc-contam-row-value">{levelStr}</span>
+          {(c.ewgTimesOver ?? 0) >= 1 && c.ewgGuidelineLabel ? (
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: '3px 8px',
+                borderRadius: 6,
+                background: '#7c1d1d44',
+                color: '#fca5a5',
+              }}
+            >
+              {c.ewgTimesOver}× health guideline
+            </span>
+          ) : null}
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              padding: '3px 8px',
+              borderRadius: 6,
+              background: `${color}20`,
+              color,
+            }}
+          >
+            {STATUS_LABEL[c.severity] ?? c.severity}
+          </span>
+        </div>
+      </div>
+
+      {c.level != null && (c.nationalAvg != null || c.stateAvg != null) ? (
+        <BenchmarkCompareBars
+          level={c.level}
+          nationalAvg={c.nationalAvg}
+          stateAvg={c.stateAvg}
+          accentColor={color}
+        />
+      ) : (c.nationalAvg != null || c.stateAvg != null) ? (
+        <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px', lineHeight: 1.5 }}>
+          {c.nationalAvg != null ? (
+            <span>U.S. utility avg: {formatAvg(c.nationalAvg, c.unit)}</span>
+          ) : null}
+          {c.nationalAvg != null && c.stateAvg != null ? ' · ' : null}
+          {c.stateAvg != null && stateCode ? (
+            <span>{stateCode} utility avg: {formatAvg(c.stateAvg, c.unit)}</span>
+          ) : null}
+        </p>
+      ) : null}
+
+      {c.ewgGuidelineLabel ? (
+        <p style={{ fontSize: 12, color: '#fbbf24', margin: '0 0 6px', lineHeight: 1.5 }}>
+          {c.ewgGuidelineLabel}
+        </p>
+      ) : null}
+
+      {c.note ? (
+        <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px', lineHeight: 1.5 }}>
+          {c.note}
+        </p>
+      ) : null}
+      {c.healthEffects ? (
+        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 6px', lineHeight: 1.6 }}>
+          {c.healthEffects}
+        </p>
+      ) : null}
+
+      {tech ? (
+        <p style={{ fontSize: 12, color: '#67e8f9', margin: 0, fontWeight: 600 }}>
+          Removes with: {filterTechSummary(tech)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export function CityContaminantTable({ cityName, stateCode, rows, sourceNote }: Props) {
   if (!rows.length) return null;
+  const preview = rows.slice(0, CITY_CONTAMINANT_PREVIEW);
+  const rest = rows.slice(CITY_CONTAMINANT_PREVIEW);
 
   return (
     <div
@@ -96,122 +211,30 @@ export function CityContaminantTable({ cityName, stateCode, rows, sourceNote }: 
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 14px', lineHeight: 1.55 }}>{sourceNote}</p>
       ) : null}
 
-      {rows.map((c, i) => {
-        const color = SEVERITY_COLOR[c.severity] ?? '#a8b4c4';
-        const levelStr =
-          c.level != null
-            ? `${c.level} ${c.unit}${c.limit != null ? ` (EPA limit ${c.limit} ${c.unit})` : ''}`
-            : '—';
-        const tech =
-          c.filterCarbon != null
-            ? { carbon: c.filterCarbon, ro: c.filterRo!, ionExchange: c.filterIonExchange! }
-            : null;
-
-        return (
-          <div
-            key={`${c.name}-${i}`}
-            style={{
-              padding: '14px 0',
-              borderBottom: i < rows.length - 1 ? '1px solid #0f2336' : 'none',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 8,
-                marginBottom: 6,
-              }}
-            >
-              <span style={{ fontSize: 14, fontWeight: 700, color: '#e2e8f0' }}>
-                {c.name}
-                {c.source ? (
-                  <span style={{ display: 'block', fontSize: 11, fontWeight: 600, color: '#94a3b8', marginTop: 3 }}>
-                    {c.source}
-                  </span>
-                ) : null}
-              </span>
-              <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 13, color: '#cbd5e1' }}>{levelStr}</span>
-                {(c.ewgTimesOver ?? 0) >= 1 && c.ewgGuidelineLabel ? (
-                  <span
-                    style={{
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: '3px 8px',
-                      borderRadius: 6,
-                      background: '#7c1d1d44',
-                      color: '#fca5a5',
-                    }}
-                  >
-                    {c.ewgTimesOver}× health guideline
-                  </span>
-                ) : null}
-                <span
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    padding: '3px 8px',
-                    borderRadius: 6,
-                    background: `${color}20`,
-                    color,
-                  }}
-                >
-                  {STATUS_LABEL[c.severity] ?? c.severity}
-                </span>
-              </div>
-            </div>
-
-            {c.level != null && (c.nationalAvg != null || c.stateAvg != null) ? (
-              <BenchmarkCompareBars
-                level={c.level}
-                nationalAvg={c.nationalAvg}
-                stateAvg={c.stateAvg}
-                accentColor={color}
-              />
-            ) : (c.nationalAvg != null || c.stateAvg != null) ? (
-              <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px', lineHeight: 1.5 }}>
-                {c.nationalAvg != null ? (
-                  <span>U.S. utility avg: {formatAvg(c.nationalAvg, c.unit)}</span>
-                ) : null}
-                {c.nationalAvg != null && c.stateAvg != null ? ' · ' : null}
-                {c.stateAvg != null && stateCode ? (
-                  <span>{stateCode} utility avg: {formatAvg(c.stateAvg, c.unit)}</span>
-                ) : null}
-              </p>
-            ) : null}
-
-            {c.ewgGuidelineLabel ? (
-              <p style={{ fontSize: 12, color: '#fbbf24', margin: '0 0 6px', lineHeight: 1.5 }}>
-                {c.ewgGuidelineLabel}
-              </p>
-            ) : null}
-
-            {c.note ? (
-              <p style={{ fontSize: 12, color: '#94a3b8', margin: '0 0 6px', lineHeight: 1.5 }}>
-                {c.note}
-              </p>
-            ) : null}
-            {c.healthEffects ? (
-              <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 6px', lineHeight: 1.6 }}>
-                {c.healthEffects}
-              </p>
-            ) : null}
-
-            {tech ? (
-              <p style={{ fontSize: 12, color: '#67e8f9', margin: 0, fontWeight: 600 }}>
-                Removes with: {filterTechSummary(tech)}
-              </p>
-            ) : null}
-          </div>
-        );
-      })}
+      {preview.map((c, i) => (
+        <ContaminantDetailRow
+          key={`${c.name}-${i}`}
+          c={c}
+          stateCode={stateCode}
+          last={rest.length === 0 && i === preview.length - 1}
+        />
+      ))}
+      {rest.length > 0 ? (
+        <details className="wc-contam-more">
+          <summary>Show all {rows.length} contaminants</summary>
+          {rest.map((c, i) => (
+            <ContaminantDetailRow
+              key={`${c.name}-more-${i}`}
+              c={c}
+              stateCode={stateCode}
+              last={i === rest.length - 1}
+            />
+          ))}
+        </details>
+      ) : null}
 
       <p style={{ fontSize: 12, color: '#64748b', margin: '14px 0 0', lineHeight: 1.5 }}>
-        U.S. and state averages from EWG Tap Water Atlas utilities in our database. For your exact tap, use a ZIP
-        report — home plumbing can differ from utility averages.
+        U.S. and state averages from EWG Tap Water Atlas utilities in our database.
       </p>
     </div>
   );

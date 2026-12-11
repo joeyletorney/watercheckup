@@ -29,7 +29,7 @@ import { OFFICIAL_LINKS } from '@/lib/water-data-meta';
 import { ArticleSchema } from '@/components/ArticleSchema';
 import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
-import { NewsletterSignup } from '@/components/NewsletterSignup';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { isDedicatedWaterCitySlug } from '@/lib/dedicated-water-city-routes';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
@@ -43,7 +43,6 @@ import { CityContaminantTable } from '@/components/CityContaminantTable';
 import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityLocalWaterStats } from '@/components/CityLocalWaterStats';
-import { TestVsFilterCta } from '@/components/TestVsFilterCta';
 import { CityTapTestingSection } from '@/components/CityTapTestingSection';
 import { TapScoreHomePipesCta } from '@/components/TapScoreHomePipesCta';
 import { NearbyCities } from '@/components/NearbyCities';
@@ -63,7 +62,7 @@ import { stamfordFAQs } from '@/lib/faq-stamford';
 import { kansasCityFAQs } from '@/lib/faq-kansas-city';
 import { richmondFAQs } from '@/lib/faq-richmond';
 import { parkersburgFAQs } from '@/lib/faq-parkersburg';
-import { quizHrefFromCityPage, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
+import { getCityTapTesting } from '@/lib/city-tap-testing';
 import { Fragment } from 'react/jsx-runtime';
 import { Suspense } from 'react';
 import {
@@ -574,7 +573,6 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     { name: cityCrumbName, path: `/water/${slug}` },
   ]);
 
-  const waterScore = cd ? computeCityWaterScore(cd, pfas) : null;
   const keyFinding = cd ? getCityKeyFinding(cd.urgency, cd.issues, pfas) : '';
 
   const tapWaterSafeAnswer = buildTapWaterSafeFaqAnswer({
@@ -690,9 +688,10 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                 page="/water/gaithersburg"
                 headingId="wc-gaithersburg-next-top"
                 heading="Get your Gaithersburg ZIP report or matching filter"
-                intro="City (WSSC) vs well is the first split. Enter your ZIP for a free report, then pick a matching filter — or use a Maryland-certified lab for a tap test. A ZIP report is not a test of your own tap."
+                intro="City (WSSC) vs well is the first split. Enter your ZIP for a free report, then pick a matching filter — or use a Maryland-certified lab for a tap test."
                 zipSearch={<WaterSearch variant="compact" idPrefix="wc-gaithersburg" />}
                 picks={conversionKind}
+                showPicks={false}
               />
             </>
           )}
@@ -848,6 +847,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               </div>
             );
           })()}
+          <PageTapDisclaimer />
         </div>
 
         {cd ? (
@@ -988,35 +988,13 @@ export default async function CityPage(props: { params: Promise<{ city: string }
               );
             })()}
 
-            {/* ── INLINE EMAIL CAPTURE — right after PFAS data while alarm is highest ── */}
-            <div style={{ marginBottom: 24, padding: '14px 18px', background: 'rgba(8,145,178,0.07)', border: '1px solid rgba(8,145,178,0.25)', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-              <span style={{ fontSize: 13, color: '#cbd5e1', flexShrink: 0 }}>🔔 Get the general weekly water treatment newsletter:</span>
-              <EmailCapture cityName={cd.name} slug={slug} inline />
-            </div>
-
             <CityFilterTechMatrix rows={contaminantRows} cityName={cd.name} />
 
-            <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-mid" picks={conversionKind} />
-
-            <TapScoreHomePipesCta page={`/water/${slug}`} />
-
-            <TestVsFilterCta
-              contextLabel={cd.name}
-              filterHref={quizHrefFromCityPage({
-                zip: cd.zip,
-                hasPfas: (pfas?.compounds?.length ?? 0) > 0,
-                urgency: cd.urgency,
-              })}
-              emphasizeTest={shouldEmphasizeLabTest({
-                pfasCount: pfas?.compounds?.length,
-                pfasAboveMcl: pfas?.violations,
-                score: waterScore?.score,
-                hasLeadSignal: cd.issues.some(i => /lead/i.test(i)),
-              })}
-              filterCtaLabel="Take the 3-question filter quiz →"
-            />
-
-            <CityTapTestingSection slug={slug} />
+            {getCityTapTesting(slug) ? (
+              <CityTapTestingSection slug={slug} />
+            ) : (
+              <TapScoreHomePipesCta page={`/water/${slug}`} />
+            )}
 
             {slug === 'gaithersburg' && (
               <section style={{ margin: '0 0 72px', padding: '22px 24px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 14 }}>
@@ -1131,20 +1109,10 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           serviceLine={SERVICE_LINE_URLS[params.city]}
         />
 
-        {slug === 'gaithersburg' && cd && (
-          <NewsletterSignup
-            source="water-gaithersburg"
-            zip={cd.zip}
-            title="Weekly water treatment newsletter"
-            description="General water testing, filtration, and maintenance guidance — one email per week. This does not monitor WSSC changes or local emergencies."
-            compact
-          />
-        )}
-
         {/* ── STEP 4: EMAIL CAPTURE ── */}
         <EmailCapture cityName={cd?.name ?? cityName} slug={params.city} />
 
-        <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-end" heading="Check your specific address" picks={conversionKind} />
+        <ConversionNextStep page={`/water/${slug}`} headingId="wc-city-next-end" heading="Check your specific address" picks={conversionKind} showPicks={false} />
 
         {/* ── RELATED BLOG POSTS ── */}
         <div style={{ marginBottom: 72 }}>

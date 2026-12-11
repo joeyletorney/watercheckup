@@ -75,7 +75,7 @@ test('historical report offers a neutral quiz handoff before measurements withou
     score: 70, grade: 'B', pfasCount: 2, pfasCoverage: 'available',
     contaminants: [], dataFreshness: { ucmr5SnapshotLabel: 'April 2025', links: { ccr: 'https://www.epa.gov/ccr', sdwis: 'https://www.epa.gov/sdwis' } },
   } }));
-  assert.ok(html.indexOf('What to do next') < html.indexOf('Available measurements'));
+  assert.ok(html.indexOf('Available measurements') < html.indexOf('What to do next'));
   assert.match(html, /quiz\?from=historical-report&amp;zip=78205/);
   assert.doesNotMatch(html, /concern=|situation=|source=city/);
   assert.match(html, /current compliance unverified/);

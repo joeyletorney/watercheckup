@@ -227,8 +227,8 @@ test('state aliases do not shadow NYC, and excluded ZIP pages are absent from th
 });
 
 test('metals affect an uncurated supplier index even without a hardness measurement', () => {
-  assert.equal(findCityByResolvedPwsid('MA1223000'), null);
-  const base = { pwsid: 'MA1223000', zip: '00000', openViolations: 0 };
+  assert.equal(findCityByResolvedPwsid('101600009'), null);
+  const base = { pwsid: '101600009', zip: '00000', openViolations: 0 };
   const withoutMetals = computeZipWaterScore({ ...base, contaminants: [] });
   const withMetals = computeZipWaterScore({ ...base, contaminants: [
     { name: 'Arsenic', level: 5, limit: 10, unit: 'ppb', severity: 'moderate', note: 'Regression fixture', source: 'Test' },

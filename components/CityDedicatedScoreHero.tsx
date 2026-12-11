@@ -1,5 +1,6 @@
 import { cityEvidenceStats } from '@/lib/city-report-evidence';
 import { computeCityWaterScore, type CityPfasSnapshot, type ScoreWaterProfile } from '@/lib/city-water-score';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 
 type Stat = { label: string; value: string; color: string };
@@ -9,16 +10,18 @@ type Props = {
   issues: string[];
   pfas: CityPfasSnapshot;
   waterProfile?: ScoreWaterProfile;
+  pwsid?: string;
   summary: string;
   stats?: Stat[];
 };
 
 /** Score + grade block for dedicated `/water/{city}` routes */
-export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, summary, stats }: Props) {
+export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pwsid, summary, stats }: Props) {
   const evidenceStats = cityEvidenceStats(pfas, stats);
-  const ws = computeCityWaterScore({ urgency, issues, waterProfile }, pfas);
+  const ws = computeCityWaterScore({ urgency, issues, waterProfile, pwsid }, pfas);
 
   return (
+    <>
     <div
       style={{
         display: 'flex',
@@ -28,7 +31,7 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, su
         background: '#071828',
         border: `2px solid ${ws.scoreColor}30`,
         borderRadius: 16,
-        marginBottom: 24,
+        marginBottom: 12,
         flexWrap: 'wrap',
       }}
     >
@@ -57,5 +60,7 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, su
         </div>
       )}
     </div>
+    <PageTapDisclaimer />
+    </>
   );
 }

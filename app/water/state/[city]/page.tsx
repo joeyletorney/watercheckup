@@ -23,6 +23,7 @@ import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 import { PageFaq } from '@/components/PageFaq';
 import { UtilityDataAsOf } from '@/components/UtilityDataAsOf';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import {
   MARYLAND_CITY_LINKS,
   MARYLAND_FAQS,
@@ -236,6 +237,7 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
             {isMaryland ? MARYLAND_H1 : `${stateName} Water Quality: PFAS, Lead & City Testing`}
           </h1>
           <UtilityDataAsOf />
+          <PageTapDisclaimer />
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 24px' }}>
             EPA UCMR5 PFAS monitoring, comparison-limit flags, and WaterCheckup grades for {totalCities} cities in {stateName}.
             &quot;At Risk&quot; means at least one UCMR5 monitoring result above an EPA comparison limit.

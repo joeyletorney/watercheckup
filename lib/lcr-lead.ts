@@ -70,3 +70,22 @@ export function getLcrLead(pwsid: string): LcrLeadResult | null {
 export function lcrLeadPpb(pwsid: string): number | null {
   return getLcrLead(pwsid)?.leadPpb ?? null;
 }
+
+export type LcrCopperResult = {
+  copperPpb: number;
+  source: string;
+  kind: 'packaged';
+};
+
+/** Packaged LCR file stores copper in mg/L — the 90th-percentile CU90 figure. */
+export function getLcrCopper(pwsid: string): LcrCopperResult | null {
+  const id = pwsid.trim().toUpperCase();
+  const copperMg = LCR[id]?.copper;
+  if (copperMg == null || !Number.isFinite(copperMg) || copperMg < 0) return null;
+  const copperPpb = Math.round(copperMg * 1000 * 100) / 100;
+  return {
+    copperPpb,
+    source: PACKAGED_LCR_SOURCE,
+    kind: 'packaged',
+  };
+}

@@ -122,6 +122,7 @@ export default function SugarLandWaterPage() {
           urgency={CITIES['sugar-land'].urgency}
           issues={CITIES['sugar-land'].issues}
           waterProfile={CITIES['sugar-land'].waterProfile}
+          pwsid={resolveCityPwsid('sugar-land', CITIES['sugar-land'].pwsid, CITIES['sugar-land'].zip)}
           pfas={getCityPfasData(resolveCityPwsid('sugar-land', CITIES['sugar-land'].pwsid, CITIES['sugar-land'].zip))}
           summary="The city’s official monitoring shows a historical 672 ppt 6:2 FTS peak and a PFOA peak of 4.1 ppt. These are different compounds and an individual peak is not a compliance finding. Review the current supplier report before choosing treatment."
           stats={[
@@ -212,8 +213,6 @@ export default function SugarLandWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-mid" picks="pfas" />
-
         <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 16 }}>FREQUENTLY ASKED QUESTIONS</div>
           {FAQS.map((faq, i) => (
@@ -224,7 +223,7 @@ export default function SugarLandWaterPage() {
           ))}
         </div>
 
-        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" picks="pfas" />
+        <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" picks="pfas" showPicks={false} />
         <FounderCityAttribution />
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
           Data sourced from EPA UCMR5 (TX0790005), EPA SDWIS, and public water system CCRs. Not affiliated with the City of Sugar Land. Some filter links are affiliate links.

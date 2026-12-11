@@ -508,7 +508,10 @@ test('zip-report subscribe still succeeds when the ZIP lookup hangs past the tim
 test('report page copy is honest and subscribe no longer has the report-email TODO', () => {
   const results = readFileSync(join(root, 'app/results/[zip]/ResultsClient.tsx'), 'utf8');
   const subscribeSrc = readFileSync(join(root, 'app/api/newsletter/subscribe/route.ts'), 'utf8');
-  assert.match(results, /Email me my report/);
+  assert.match(results, /SupplierUpdatesSignup/);
+  assert.doesNotMatch(results, /Email me my report/);
+  const signupUi = readFileSync(join(root, 'components/SupplierUpdatesSignup.tsx'), 'utf8');
+  assert.match(signupUi, /Get my water report and weekly tips/);
   assert.doesNotMatch(results, /Get my report \+ filter tips by email/);
   assert.doesNotMatch(results, /do not email a copy of the full report yet/);
   assert.doesNotMatch(results, /TODO\(report-email\)/);

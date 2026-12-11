@@ -100,12 +100,13 @@ test('homepage ZIP-code SERP copy and FAQ schema match GSC queries', () => {
   assert.match(css, /\.wc-home-simple-intro h1[^}]*text-transform:\s*uppercase/);
 
   assert.ok(HOME_FAQS.some((faq) => faq.question === 'Is my tap water safe?'));
-  assert.ok(HOME_FAQS.some((faq) => faq.question === 'Is my tap water safe by ZIP code?'));
-  assert.ok(HOME_FAQS.some((faq) => faq.question === 'How do I check water quality by ZIP code?'));
-  assert.ok(HOME_FAQS.some((faq) => faq.question === 'Can I get a water report by ZIP code?'));
+  assert.ok(HOME_FAQS.some((faq) => faq.question === 'What does my water report show?'));
+  assert.ok(HOME_FAQS.some((faq) => faq.question === 'Where should I start if I use a private well?'));
+  assert.equal(HOME_FAQS.length, 3);
+  assert.ok(!HOME_FAQS.some((faq) => /by ZIP code/i.test(faq.question)));
   assert.equal(SITE_FAQ_SCHEMA['@type'], 'FAQPage');
   assert.equal(SITE_FAQ_SCHEMA.mainEntity.length, HOME_FAQS.length);
-  assert.match(home, /Free water quality report by ZIP code/);
+  assert.match(home, /free water quality report, no signup/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /href="\/rankings"/);
   assert.match(home, /href="\/worst-cities"/);

@@ -1,6 +1,8 @@
 import type { WaterProfile } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import type { CityPfasSnapshot } from '@/lib/city-water-score';
+import { EPA_COPPER_ACTION_LEVEL_UGL, EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
+import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { enrichContaminantRows } from '@/lib/contaminant-benchmarks';
@@ -37,6 +39,36 @@ function pfasRows(pfas: CityPfasSnapshot): ContaminantRow[] {
     });
 }
 
+function lcrLeadRow(pwsid: string): ContaminantRow | null {
+  const lead = getLcrLead(pwsid);
+  if (!lead) return null;
+  const val = lead.leadPpb;
+  return {
+    name: 'Lead',
+    level: val,
+    limit: EPA_LEAD_ACTION_LEVEL_UGL,
+    unit: 'ppb',
+    severity: val > EPA_LEAD_ACTION_LEVEL_UGL ? 'high' : val > 5 ? 'moderate' : 'low',
+    note: `Lead 90th percentile — ${lead.source}`,
+    source: lead.kind === 'packaged' ? 'EPA SDWA LCR' : lead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
+  };
+}
+
+function lcrCopperRow(pwsid: string): ContaminantRow | null {
+  const copper = getLcrCopper(pwsid);
+  if (!copper) return null;
+  const val = copper.copperPpb;
+  return {
+    name: 'Copper',
+    level: val,
+    limit: EPA_COPPER_ACTION_LEVEL_UGL,
+    unit: 'ppb',
+    severity: val > EPA_COPPER_ACTION_LEVEL_UGL ? 'high' : val > EPA_COPPER_ACTION_LEVEL_UGL / 2 ? 'moderate' : 'low',
+    note: `EPA LCR 90th percentile — ${copper.source}`,
+    source: 'EPA SDWA LCR',
+  };
+}
+
 function hardnessRow(profile?: WaterProfile): ContaminantRow | null {
   const h = profile?.hardness;
   if (h == null || !Number.isFinite(h)) return null;
@@ -52,11 +84,25 @@ function hardnessRow(profile?: WaterProfile): ContaminantRow | null {
   };
 }
 
+function isLcrNinetieth(row: ContaminantRow): boolean {
+  return /90th percentile/i.test(row.note);
+}
+
 function mergeByName(rows: ContaminantRow[]): ContaminantRow[] {
   const byName = new Map<string, ContaminantRow>();
   for (const row of rows) {
     const prev = byName.get(row.name);
-    if (!prev || (row.level ?? 0) > (prev.level ?? 0)) byName.set(row.name, row);
+    if (!prev) {
+      byName.set(row.name, row);
+      continue;
+    }
+    // Keep a 90th-percentile LCR row over an average of the same analyte.
+    if (isLcrNinetieth(row) && !isLcrNinetieth(prev)) {
+      byName.set(row.name, row);
+      continue;
+    }
+    if (isLcrNinetieth(prev) && !isLcrNinetieth(row)) continue;
+    if ((row.level ?? 0) > (prev.level ?? 0)) byName.set(row.name, row);
   }
   return sortContaminants(Array.from(byName.values()));
 }
@@ -77,6 +123,8 @@ export function buildCityContaminantDisplay(
   const pfas = getCityPfasData(pwsid);
   const rows = mergeByName([
     ...pfasRows(pfas),
+    ...(lcrLeadRow(pwsid) ? [lcrLeadRow(pwsid)!] : []),
+    ...(lcrCopperRow(pwsid) ? [lcrCopperRow(pwsid)!] : []),
     ...getPwsidCcrContaminants(pwsid),
     ...(hardnessRow(waterProfile) ? [hardnessRow(waterProfile)!] : []),
   ]);

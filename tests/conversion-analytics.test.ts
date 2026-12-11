@@ -67,13 +67,15 @@ test('homepage ZIP search is numeric, fires form_start, and autofocuses only on 
   assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
   assert.doesNotMatch(home, /by ZIP code\?/);
   assert.match(home, /<WaterSearch autoFocusDesktop \/>/);
-  assert.match(home, /id="wc-zip-repeat"/);
-  assert.match(home, /<WaterSearch variant="compact" idPrefix="wc-repeat" \/>/);
+  assert.doesNotMatch(home, /id="wc-zip-repeat"/);
+  assert.doesNotMatch(home, /idPrefix="wc-repeat"/);
   assert.ok(home.indexOf('<WaterSearch autoFocusDesktop') < home.indexOf('wc-founder-intro'));
+  assert.ok(home.indexOf('<HomeFilterShop') > home.indexOf('Need help deciding?'));
+  assert.ok(home.indexOf('<HomeFilterShop') < home.indexOf('wc-home-faq-heading'));
 
   const sticky = readFileSync(join(root, 'components/HomeStickyCta.tsx'), 'utf8');
   assert.match(sticky, /wc-hero-anchor/);
-  assert.match(sticky, /wc-zip-repeat/);
+  assert.doesNotMatch(sticky, /wc-zip-repeat/);
 });
 
 test('next-step CTA offers ZIP, quiz, and tracked affiliate product links', () => {

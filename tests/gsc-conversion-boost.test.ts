@@ -45,7 +45,8 @@ test('Gaithersburg and San Antonio city pages put a ZIP box and next step near t
   const city = source('app/water/[city]/page.tsx');
   assert.match(city, /idPrefix="wc-gaithersburg"/);
   assert.match(city, /Get your Gaithersburg ZIP report or matching filter/);
-  assert.ok(city.indexOf('idPrefix="wc-gaithersburg"') < city.indexOf('headingId="wc-city-next-mid"'));
+  assert.ok(city.indexOf('idPrefix="wc-gaithersburg"') < city.indexOf('headingId="wc-city-next-end"'));
+  assert.doesNotMatch(city, /headingId="wc-city-next-mid"/);
 
   const sa = source('app/water/san-antonio/page.tsx');
   assert.match(sa, /idPrefix="wc-san-antonio"/);
@@ -54,7 +55,9 @@ test('Gaithersburg and San Antonio city pages put a ZIP box and next step near t
   assert.match(sa, /hardness\/PFAS filter/);
   assert.match(sa, /272 mg\/L/);
   assert.match(sa, /3 PFAS compounds/);
-  assert.ok(sa.indexOf('idPrefix="wc-san-antonio"') < sa.indexOf('headingId="wc-san-antonio-next-mid"'));
+  assert.match(sa, /headingId="wc-san-antonio-next-top"/);
+  assert.doesNotMatch(sa, /headingId="wc-san-antonio-next-mid"/);
+  assert.doesNotMatch(sa, /headingId="wc-san-antonio-next-end"/);
 });
 
 test('worst-states and worst-cities retitle around worst drinking water and include a ZIP box', () => {
@@ -67,6 +70,17 @@ test('worst-states and worst-cities retitle around worst drinking water and incl
   assert.match(cities, /Worst Drinking Water by City \(2026\)/);
   assert.match(cities, /If your city is on this list, check your ZIP code and see the filter that matches/);
   assert.match(cities, /idPrefix="wc-worst-cities"/);
+});
+
+test('city contaminant table keeps all rows in HTML and collapses past the top 5', () => {
+  const table = source('components/CityContaminantTable.tsx');
+  assert.match(table, /CITY_CONTAMINANT_PREVIEW = 5/);
+  assert.match(table, /Show all \{rows\.length\} contaminants/);
+  assert.match(table, /<details className="wc-contam-more">/);
+  assert.match(table, /wc-contam-row-head/);
+  const css = source('app/globals.css');
+  assert.match(css, /@media \(max-width: 480px\) \{/);
+  assert.match(css, /\.wc-contam-row-head \{[\s\S]*flex-direction: column/);
 });
 
 test('homepage popular guides and ZIP-report matching pick stay wired', () => {

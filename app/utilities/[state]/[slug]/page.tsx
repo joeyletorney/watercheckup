@@ -29,6 +29,7 @@ import { PageFaq } from "@/components/PageFaq";
 import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
 import { zipFilterSignalsFromUtility } from "@/lib/zip-filter-picks";
 import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
+import { PageTapDisclaimer } from "@/components/PageTapDisclaimer";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -126,7 +127,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
 
   const pfas = getPfasData(u.pwsid);
   const issues = buildUtilityIssues(u, pfas);
-  const grade = computeUtilityWaterScore(u.violationCount ?? 0, issues, pfas);
+  const grade = computeUtilityWaterScore(u.violationCount ?? 0, issues, pfas, undefined, u.pwsid);
   const stLabel = stateLabel(u.state);
   const pickSlug = `${params.state}-${params.slug}`;
   const vc = u.violationCount ?? 0;
@@ -171,15 +172,16 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           </h1>
           <UtilityDataAsOf />
           {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
-
-          <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />
+          <PageTapDisclaimer />
 
           {params.slug === "annapolis" ? (
             <>
               <GetWaterTestedHere variant="city" page="utilities-md-annapolis" maryland />
               <CityTapTestingSection slug="annapolis" />
             </>
-          ) : null}
+          ) : (
+            <TapScoreHomePipesCta page={`/utilities/${params.state.toLowerCase()}/${params.slug}`} />
+          )}
           {params.slug === "maryland-city-anne-arundel-co" ? (
             <GetWaterTestedHere variant="city" page="utilities-md-maryland-city-anne-arundel-co" maryland />
           ) : null}
@@ -508,36 +510,6 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               </a>
             </div>
           </div>
-        </div>
-
-        {/* Inline email */}
-        <div
-          style={{
-            marginBottom: 24,
-            padding: "14px 18px",
-            background: "rgba(8,145,178,0.07)",
-            border: "1px solid rgba(8,145,178,0.25)",
-            borderRadius: 10,
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            flexWrap: "wrap",
-          }}
-        >
-          <span style={{ fontSize: 13, color: "#cbd5e1", flexShrink: 0 }}>
-            Get the general weekly water treatment newsletter:
-          </span>
-          <EmailCapture
-            cityName={u.name}
-            slug={pickSlug}
-            inline
-            utilityScope={{
-              utilityName: u.name,
-              stateParam: params.state.toLowerCase(),
-              utilitySlug: params.slug,
-              pwsid: u.pwsid,
-            }}
-          />
         </div>
 
         {/* State link */}

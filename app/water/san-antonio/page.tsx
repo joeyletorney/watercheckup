@@ -134,6 +134,7 @@ export default function SanAntonioWaterPage() {
           urgency={CITIES['san-antonio'].urgency}
           issues={CITIES['san-antonio'].issues}
           waterProfile={CITIES['san-antonio'].waterProfile}
+          pwsid={resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip)}
           pfas={getCityPfasData(resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip))}
           summary="San Antonio’s Edwards Aquifer supply is mineral-rich. This report shows historical monitoring and separately sourced hardness information. Check SAWS’s current report and notices for current compliance and household-specific guidance."
           stats={[
@@ -187,16 +188,17 @@ export default function SanAntonioWaterPage() {
           page="/water/san-antonio"
           headingId="wc-san-antonio-next-top"
           heading="Check your ZIP, then a hardness/PFAS filter"
-          intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter. A ZIP report is not a tap test."
+          intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter."
           zipSearch={<WaterSearch variant="compact" idPrefix="wc-san-antonio" />}
           picks="pfas"
+          showPicks={false}
         />
 
         <PriorityCityEditorial slug="san-antonio" />
 
         <CityFilterGuideLinks slug="san-antonio" name="San Antonio" />
 
-        <PriorityCityLiveDataBlock slug="san-antonio" />
+        <PriorityCityLiveDataBlock slug="san-antonio" showTapScore={false} />
 
         <CityTapTestingSection slug="san-antonio" />
 
@@ -451,8 +453,6 @@ export default function SanAntonioWaterPage() {
           </div>
         </div>
 
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-mid" picks="pfas" />
-
         <div id="faq">
           <CityFAQ slug="san-antonio" faqs={sanAntonioFAQs} />
         </div>
@@ -547,8 +547,6 @@ export default function SanAntonioWaterPage() {
             ))}
           </div>
         </div>
-
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-end" picks="pfas" />
 
         <FounderCityAttribution />
 
