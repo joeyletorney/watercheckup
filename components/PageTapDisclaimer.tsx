@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 
 /** One short page-level line. The footer already carries the full legal text. */
 export const PAGE_TAP_DISCLAIMER_TEXT =
-  'Public-supplier snapshot — not a test of your tap.';
+  'Grade covers this public water system, not pipes in your home or a private well. Consider a home lead test.';
 
 type Props = {
   className?: string;

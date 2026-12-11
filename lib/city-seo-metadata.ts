@@ -3,8 +3,13 @@ import {
   computeCityWaterScore,
   type CityPfasSnapshot,
   type ScoreWaterProfile,
+  type WaterScoreResult,
 } from './city-water-score';
 import { getCtrSerpOverride } from './ctr-serp-seo';
+import {
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_GRADE_CEILING_LABEL,
+} from './water-grade';
 import {
   buildCitySeoDescription,
   buildCitySeoTitle,
@@ -39,6 +44,46 @@ export function buildDefaultCitySeoDescription(cityName: string): string {
     issues: [],
     pfas: null,
   });
+}
+
+/** WebPage additionalProperty nodes for the city grade (never A-range). */
+export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
+  '@type': 'PropertyValue';
+  name: string;
+  value: string | number;
+  description?: string;
+}> {
+  const ceilingNote = result.grade === PUBLIC_WATER_GRADE_CEILING
+    ? PUBLIC_WATER_GRADE_CEILING_LABEL
+    : undefined;
+  return [
+    {
+      '@type': 'PropertyValue',
+      name: 'Water Safety Grade',
+      value: result.grade,
+      ...(ceilingNote ? { description: ceilingNote } : {}),
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Water Safety Score',
+      value: result.score,
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Health grade',
+      value: result.health.grade,
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Compliance grade',
+      value: result.compliance.grade,
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Cosmetic grade',
+      value: result.cosmetic.grade,
+    },
+  ];
 }
 
 export function buildCityPageMetadata(

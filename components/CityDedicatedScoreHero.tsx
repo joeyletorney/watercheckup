@@ -2,6 +2,7 @@ import { cityEvidenceStats } from '@/lib/city-report-evidence';
 import { computeCityWaterScore, type CityPfasSnapshot, type ScoreWaterProfile } from '@/lib/city-water-score';
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { GradeBreakdown } from '@/components/GradeBreakdown';
 
 type Stat = { label: string; value: string; color: string };
 
@@ -36,17 +37,17 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pw
       }}
     >
       <div style={{ textAlign: 'center', flexShrink: 0 }}>
-        <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade === '—' ? '—' : ws.score}</div>
+        <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade === '—' ? '—' : ws.score}</div>
         <div style={{ fontSize: 13, color: '#a8b4c4' }}>/ 88</div>
-        <div style={{ fontSize: 16, fontWeight: 800, color: ws.gradeColor }}>{ws.grade}</div>
+        <div style={{ fontSize: 16, fontWeight: 800, color: ws.gradeColor }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade}</div>
       </div>
       <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
           WATERCHECKUP SAFETY SCORE
         </div>
-        <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }}>{ws.label}</div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.label}</div>
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 6px' }}>{summary}</p>
-        <p style={{ color: '#cbd5e1', fontSize: 13 }}>Based on historical measurements; current compliance is not verified on this page.</p>
+        <GradeBreakdown result={ws} compact />
         <ScoreGradeDisclaimer style={{ marginTop: 8 }} />
       </div>
       {evidenceStats.length > 0 && (

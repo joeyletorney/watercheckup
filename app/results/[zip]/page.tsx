@@ -50,7 +50,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       robots: { index: false, follow: true },
     };
   }
-  const displayScore = Math.min(typeof data.score === 'number' ? data.score : 0, 88);
+  const displayScore = Math.min(typeof data.score === 'number' ? data.score : 0, 79);
   const seoIn = {
     zip: params.zip,
     city: data.city,

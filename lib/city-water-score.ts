@@ -1,32 +1,39 @@
 import { applyEpaLimitGradeCap } from './epa-limit-grade-cap';
 import type { ContaminantRow } from './water-contaminants';
-import { score88ToLetterGrade } from './water-grade';
-
-/** EPA MCL (ppt) for regulated PFAS — penalties use regulated peaks, not unregulated peaks like PFBA */
-const REGULATED_PFAS_MCL: Record<string, number> = {
-  PFOA: 4,
-  PFOS: 4,
-  PFNA: 10,
-  PFHxS: 10,
-  'HFPO-DA': 10,
-};
-
-function maxRegulatedPpt(compounds: [string, number, number, number][]): number {
-  let max = 0;
-  for (const [name, level] of compounds) {
-    if (REGULATED_PFAS_MCL[name] !== undefined) max = Math.max(max, level);
-  }
-  return max;
-}
+import {
+  applyPublicWaterGradeCeiling,
+  capPublicWaterScore,
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_GRADE_CEILING_LABEL,
+  score88ToLetterGrade,
+} from './water-grade';
+import {
+  collectDetections,
+  combineSubScores,
+  computeComplianceSubScore,
+  computeCosmeticSubScore,
+  computeHealthSubScore,
+  findPfas2024Exceedances,
+  formatSourceLine,
+  PFAS_2024_CAP_LABEL,
+  PFAS_2024_CAP_SCORE,
+  sourcesFromDetections,
+  type SubScore,
+  type ViolationRecord,
+} from './health-weighted-grade';
+import { getLslInventory } from './lsl-inventory';
 
 /** UCMR5-shaped PFAS snapshot used for city score + SEO */
 export type CityPfasSnapshot = import('./pfas-monitoring').MonitoringSnapshot | null;
 
-/** Optional CCR fields — when set, apply health-guideline penalties even under EPA MCLs */
+/** Optional CCR fields — scored when present; missing fields are Not tested, not clean. */
 export type ScoreWaterProfile = {
   hardness?: number;
   arsenicPpb?: number;
   radiumPciL?: number;
+  nitrate?: number;
+  fluoride?: number;
+  treatment?: string;
 };
 
 export type WaterScoreResult = {
@@ -35,63 +42,84 @@ export type WaterScoreResult = {
   gradeColor: string;
   label: string;
   scoreColor: string;
+  health: SubScore;
+  compliance: SubScore;
+  cosmetic: SubScore;
+  sourceLine: string;
+  sampleYearRange: string;
+  lslSummary: string;
+  lslHighShare: boolean;
 };
 
-/** EWG-style health guideline layer for metals in CCR data (independent of EPA MCL compliance) */
-function ccrHealthPenalty(profile?: ScoreWaterProfile): number {
-  if (!profile) return 0;
-  let penalty = 0;
-  const as = profile.arsenicPpb;
-  if (as != null && as > 0.004) {
-    if (as >= 5) penalty += 7;
-    else if (as >= 1) penalty += 5;
-    else penalty += 4;
-  }
-  const ra = profile.radiumPciL;
-  if (ra != null && ra > 1) {
-    if (ra >= 4) penalty += 5;
-    else penalty += 3;
-  }
-  return Math.min(penalty, 10);
+const EMPTY_SUB: SubScore = { score: null, grade: '—', label: 'Not tested', status: 'not-tested' };
+
+function presentationFromGrade(grade: string): Pick<WaterScoreResult, 'gradeColor' | 'scoreColor'> {
+  if (grade === '—' ) return { gradeColor: '#94a3b8', scoreColor: '#94a3b8' };
+  if (grade.startsWith('B')) return { gradeColor: '#86efac', scoreColor: '#86efac' };
+  if (grade.startsWith('C')) return { gradeColor: '#f59e0b', scoreColor: '#f59e0b' };
+  if (grade.startsWith('D')) return { gradeColor: '#f97316', scoreColor: '#f97316' };
+  return { gradeColor: '#ef4444', scoreColor: '#ef4444' };
 }
 
-function presentationFromGrade(grade: string): Pick<WaterScoreResult, 'gradeColor' | 'label' | 'scoreColor'> {
-  if (grade === 'A+') {
-    return { gradeColor: '#22d3ee', label: 'Excellent', scoreColor: '#22d3ee' };
-  }
-  if (grade.startsWith('A')) {
-    return { gradeColor: '#22d3ee', label: 'Good', scoreColor: '#22d3ee' };
-  }
-  if (grade.startsWith('B')) {
-    return { gradeColor: '#86efac', label: 'Fair', scoreColor: '#86efac' };
-  }
-  if (grade.startsWith('C')) {
-    return { gradeColor: '#f59e0b', label: 'Concerning', scoreColor: '#f59e0b' };
-  }
-  if (grade.startsWith('D')) {
-    return { gradeColor: '#f97316', label: 'Poor', scoreColor: '#f97316' };
-  }
-  return { gradeColor: '#ef4444', label: 'High Risk', scoreColor: '#ef4444' };
+function letterSub(sub: SubScore): SubScore {
+  if (sub.status !== 'scored' || sub.score == null) return sub;
+  const score = Math.max(0, Math.min(88, Math.round(sub.score)));
+  const grade = applyPublicWaterGradeCeiling(score88ToLetterGrade(score));
+  return { ...sub, score, grade };
 }
 
-export function waterScoreResult(score: number): WaterScoreResult {
-  const clamped = Math.max(0, Math.min(88, Math.round(score)));
+function incompleteResult(label = 'Monitoring coverage incomplete'): WaterScoreResult {
+  return {
+    score: 0,
+    grade: '—',
+    gradeColor: '#94a3b8',
+    label,
+    scoreColor: '#94a3b8',
+    health: EMPTY_SUB,
+    compliance: EMPTY_SUB,
+    cosmetic: EMPTY_SUB,
+    sourceLine: '',
+    sampleYearRange: '',
+    lslSummary: 'Not reported',
+    lslHighShare: false,
+  };
+}
+
+export function waterScoreResult(score: number, label?: string): WaterScoreResult {
+  const clamped = capPublicWaterScore(Math.max(0, Math.round(score)));
   const grade = score88ToLetterGrade(clamped);
-  return { score: clamped, grade, ...presentationFromGrade(grade) };
+  const colors = presentationFromGrade(grade);
+  const text = label
+    ?? (grade === PUBLIC_WATER_GRADE_CEILING ? PUBLIC_WATER_GRADE_CEILING_LABEL : undefined)
+    ?? (grade.startsWith('B') ? 'Fair' : grade.startsWith('C') ? 'Concerning' : grade.startsWith('D') ? 'Poor' : 'High Risk');
+  return {
+    score: clamped,
+    grade,
+    ...colors,
+    label: text,
+    health: EMPTY_SUB,
+    compliance: EMPTY_SUB,
+    cosmetic: EMPTY_SUB,
+    sourceLine: '',
+    sampleYearRange: '',
+    lslSummary: 'Not reported',
+    lslHighShare: false,
+  };
 }
 
-/** Concern badge aligned to numeric score (not editorial urgency field). A-range only is “generally OK”. */
+/** Concern badge aligned to numeric score (not editorial urgency field). */
 export function concernLevelFromScore(score: number): 'high' | 'medium' | 'low' {
   if (score < 45) return 'high';
-  if (score < 80) return 'medium';
+  if (score < 77) return 'medium';
   return 'low';
 }
 
 export type ComputeWaterScoreOptions = {
   /** Official open SDWIS records; historical PFAS peaks are a separate signal. */
   sdwaViolationCount?: number;
+  violationRecords?: ViolationRecord[];
   waterProfile?: ScoreWaterProfile;
-  /** Used to look up LCR 90th-percentile lead/copper for the EPA-limit grade cap. */
+  /** Used to look up LCR 90th-percentile lead/copper and packaged CCR rows. */
   pwsid?: string;
   contaminants?: ContaminantRow[];
 };
@@ -116,16 +144,44 @@ export function computeCityWaterScore(
   });
 }
 
+function applyPfas2024Cap(result: WaterScoreResult, names: string[]): WaterScoreResult {
+  if (!names.length || result.grade === '—') return result;
+  if (result.grade.startsWith('B') || result.score > PFAS_2024_CAP_SCORE) {
+    return {
+      ...result,
+      score: PFAS_2024_CAP_SCORE,
+      grade: 'C',
+      gradeColor: '#f59e0b',
+      label: PFAS_2024_CAP_LABEL,
+      scoreColor: '#f59e0b',
+    };
+  }
+  return { ...result, label: PFAS_2024_CAP_LABEL };
+}
+
+function applyCeilingLabel(result: WaterScoreResult): WaterScoreResult {
+  if (result.grade === '—') return result;
+  const score = capPublicWaterScore(result.score);
+  const grade = applyPublicWaterGradeCeiling(score88ToLetterGrade(score));
+  const atCeiling = grade === PUBLIC_WATER_GRADE_CEILING;
+  const label = atCeiling && (!result.label || /excellent|good|fair|no health/i.test(result.label))
+    ? PUBLIC_WATER_GRADE_CEILING_LABEL
+    : result.label;
+  return {
+    ...result,
+    score: Math.round(score),
+    grade,
+    label,
+    ...presentationFromGrade(grade),
+  };
+}
+
 /**
- * Water Safety Score: 0 (worst) → 88 (best — no municipal supply is perfect).
+ * Water Safety Score: 0 (worst) → 79 (best displayed — B+ ceiling).
  *
- * Philosophy (closer to EWG + real-world use than EPA-compliance-only):
- * - A range (~80–88): few detections and no supplied official violation records
- * - B range: PFAS detections or measured health-related concerns
- * - C range: multiple measured concerns
- * - D/F: higher historical PFAS results or supplied official violation records
- *
- * EWG does not publish letter grades — it lists contaminants above its health guidelines.
+ * Weights: Health 80%, Compliance 18%, Cosmetic 2%. Untested layers are
+ * excluded and remaining weights are renormalized. Aesthetic analytes never
+ * lower the health layer. Missing PFAS/UCMR5 is "Not tested", not clean.
  */
 export function computeWaterScore(
   _urgency: 'high' | 'medium' | 'low',
@@ -133,47 +189,75 @@ export function computeWaterScore(
   pfasData: CityPfasSnapshot,
   opts?: ComputeWaterScoreOptions
 ): WaterScoreResult {
-  if (!pfasData) return { score: 0, grade: '—', gradeColor: '#94a3b8', label: 'Monitoring coverage incomplete', scoreColor: '#94a3b8' };
-  let score = 88;
-  const profile = opts?.waterProfile;
+  const pwsid = opts?.pwsid?.trim();
+  const pfasTested = pfasData != null;
+  const detections = collectDetections({
+    pwsid,
+    contaminants: opts?.contaminants,
+    pfas: pfasData ?? undefined,
+    waterProfile: opts?.waterProfile,
+  });
+  const healthDetections = detections.filter((d) => d.cls === 'health');
+  const otherHealthTested = healthDetections.some((d) => d.source !== 'ucmr5-peak')
+    || (opts?.contaminants?.some((c) => c.level != null && c.level > 0) ?? false);
 
-  {
-    const violations = pfasData.violations ?? 0;
-    if (violations > 0) {
-      score -= Math.min(8 * violations, 24);
-    }
+  const healthRaw = computeHealthSubScore(detections, {
+    pfasTested,
+    otherHealthTested,
+  });
+  const complianceRaw = computeComplianceSubScore(
+    opts?.violationRecords,
+    opts?.sdwaViolationCount,
+  );
+  const cosmeticRaw = computeCosmeticSubScore(detections);
+  const health = letterSub(healthRaw);
+  const compliance = letterSub(complianceRaw);
+  const cosmetic = letterSub(cosmeticRaw);
 
-    const regMax = maxRegulatedPpt(pfasData.compounds);
-
-    if (violations === 0 && pfasData.compounds.length > 0) {
-      if (regMax > 50) score -= 10;
-      else if (regMax > 10) score -= 7;
-      else if (regMax > 0) score -= 5;
-      else if (pfasData.maxPpt > 100) score -= 10;
-      else if (pfasData.maxPpt > 40) score -= 8;
-      else if (pfasData.maxPpt > 20) score -= 6;
-      else if (pfasData.maxPpt >= 10) score -= 5;
-      else if (pfasData.maxPpt >= 4) score -= 4;
-      else score -= 3;
-
-      if (pfasData.compounds.length > 3) score -= 4;
-
-    } else if (violations > 0) {
-
-      if (pfasData.maxPpt > 200) score -= 12;
-      else if (pfasData.maxPpt > 100) score -= 8;
-      else if (pfasData.maxPpt > 40) score -= 5;
-    }
+  const anyScored = [healthRaw, complianceRaw, cosmeticRaw].some((s) => s.status === 'scored');
+  if (!pfasTested && !anyScored) {
+    return incompleteResult();
   }
 
-  const sdwa = opts?.sdwaViolationCount ?? 0;
-  if (sdwa > 0) score -= Math.min(6 * sdwa, 18);
-  score -= ccrHealthPenalty(profile);
+  const combined = combineSubScores(healthRaw, complianceRaw, cosmeticRaw);
+  const { sources, years } = sourcesFromDetections(detections, {
+    pfasTested,
+    hadCcr: detections.some((d) => d.source === 'ccr-average' || d.source === 'profile'),
+    hadLcr: detections.some((d) => d.source === 'lcr-90th'),
+    hadSdwis: detections.some((d) => d.source === 'sdwis-sample') || (opts?.sdwaViolationCount != null),
+  });
+  const { sourceLine, sampleYearRange } = formatSourceLine({ sources, years });
+  const lsl = getLslInventory(pwsid);
+  const driver = health.status === 'scored' ? health.label : null;
 
-  return applyEpaLimitGradeCap(waterScoreResult(score), {
-    pwsid: opts?.pwsid,
+  let result: WaterScoreResult = {
+    ...waterScoreResult(combined.score, driver ?? undefined),
+    health,
+    compliance,
+    cosmetic,
+    sourceLine,
+    sampleYearRange,
+    lslSummary: lsl.summary,
+    lslHighShare: lsl.highShare,
+  };
+
+  result = applyEpaLimitGradeCap(result, {
+    pwsid,
     contaminants: opts?.contaminants,
   });
+  result = applyPfas2024Cap(result, findPfas2024Exceedances(detections));
+  result = applyCeilingLabel(result);
+  result = {
+    ...result,
+    health,
+    compliance,
+    cosmetic,
+    sourceLine,
+    sampleYearRange,
+    lslSummary: lsl.summary,
+    lslHighShare: lsl.highShare,
+  };
+  return result;
 }
 
 /** Public water system pages: city score + live SDWIS violation count */
@@ -195,7 +279,6 @@ export function getCityKeyFinding(
 ): string {
   if (pfasData?.violations && pfasData.violations > 0) return 'Historical PFAS Peak Above Benchmark';
   if (pfasData?.compounds?.length) {
-
     return 'PFAS Detected';
   }
 

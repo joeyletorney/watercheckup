@@ -3080,6 +3080,55 @@ button.wc-nav-badge-nsf:focus-visible {
 .wc-home-sticky-cta .wc-search-compact { max-width: 520px; }
 .wc-home-sticky-cta .wc-search-compact-hint { display: none; }
 .wc-city-score-card { min-width: 0; max-width: 100%; box-sizing: border-box; flex: 1 1 280px; overflow-wrap: anywhere; }
+.wc-grade-break { margin-top: 10px; min-width: 0; }
+.wc-grade-break--compact { margin-top: 8px; }
+.wc-grade-source {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+.wc-grade-subs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wc-grade-sub {
+  flex: 1 1 120px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: #0d2240;
+  border: 1px solid #1a3a5c;
+  border-radius: 8px;
+}
+.wc-grade-sub-k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+.wc-grade-sub-v {
+  font-size: 18px;
+  font-weight: 900;
+  color: #e2e8f0;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.wc-grade-sub-l {
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.35;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.wc-grade-lsl, .wc-grade-ceiling {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+.wc-grade-lsl a { color: #67e8f9; text-decoration: none; font-weight: 600; }
 .wc-contam-row-head {
   width: 100%;
   display: flex;
@@ -3128,6 +3177,8 @@ button.wc-nav-badge-nsf:focus-visible {
 }
 .wc-contam-more > summary::-webkit-details-marker { display: none; }
 @media (max-width: 480px) {
+  .wc-grade-subs { flex-direction: column; }
+  .wc-grade-sub { flex: 1 1 auto; width: 100%; }
   .wc-contam-row-head {
     flex-direction: column;
     align-items: stretch;

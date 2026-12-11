@@ -30,6 +30,7 @@ import { AuthorReviewBadge } from "@/components/AuthorReviewBadge";
 import { zipFilterSignalsFromUtility } from "@/lib/zip-filter-picks";
 import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
 import { PageTapDisclaimer } from "@/components/PageTapDisclaimer";
+import { GradeBreakdown } from "@/components/GradeBreakdown";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -259,11 +260,12 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               <div style={{ fontSize: 13, fontWeight: 800, color: grade.gradeColor, letterSpacing: 1 }}>
                 TAP WATER GRADE
               </div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0", marginTop: 4 }}>{grade.label}</div>
+              <div style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0", marginTop: 4 }} title={grade.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{grade.label}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 4 }}>
-                Model score {grade.score}/88 from violations, PFAS profile, and monitoring signals — not a laboratory test
-                of your faucet.
+                Model score {grade.score}/88 — health-weighted, with a B+ ceiling because treated public water always
+                carries residual disinfectant. Not a laboratory test of your faucet.
               </div>
+              <GradeBreakdown result={grade} compact />
             </div>
           </div>
 

@@ -35,10 +35,10 @@ export async function GET(req: NextRequest) {
     const pwsid      = getTextParam(searchParams, 'pwsid', '', 16);
 
     const scoreNum   = parseInt(score, 10) || 0;
-    const scoreColor = scoreNum >= 80 ? '#22d3ee' : scoreNum >= 65 ? '#f59e0b' : '#ef4444';
+    const scoreColor = scoreNum >= 77 ? '#22d3ee' : scoreNum >= 65 ? '#f59e0b' : '#ef4444';
     const violNum    = parseInt(violations, 10) || 0;
     const scoreGlow =
-      scoreNum >= 80
+      scoreNum >= 77
         ? 'rgba(34,211,238,0.12)'
         : scoreNum >= 65
           ? 'rgba(245,158,11,0.12)'
