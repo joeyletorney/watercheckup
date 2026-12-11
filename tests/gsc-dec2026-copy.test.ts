@@ -12,7 +12,8 @@ import { resolveCityPwsid } from '../lib/city-pwsid';
 import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE, HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, RANKINGS_SEO_DESCRIPTION, RANKINGS_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
-import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
+import { EPA_DATA_AS_OF } from '../lib/epa-data-as-of';
+import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine, isoToLongDate, isoToMonthYear, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
 import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
 import { buildRankingsLeadStats, buildStateRankingRows } from '../lib/water-rankings';
 import { listCityFilterPageSlugs } from '../lib/city-filter-pages';
@@ -96,22 +97,22 @@ test('best-cities page names the B+ ceiling tie instead of ten separate #1 label
 });
 
 test('homepage keeps the H1 and shows the real EPA records freshness line', () => {
-  assert.equal(UTILITIES_DATA_LASTMOD, '2026-05-16');
-  assert.equal(getSdwisCatalogMonthYear(), 'May 2026');
-  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'August 2026');
-  assert.equal(getUcmrSnapshotLabel(), 'August 2026');
+  assert.equal(UTILITIES_DATA_LASTMOD, EPA_DATA_AS_OF.utilities.asOf);
+  assert.equal(getSdwisCatalogMonthYear(), isoToMonthYear(UTILITIES_DATA_LASTMOD));
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, EPA_DATA_AS_OF.ucmr5.snapshotLabel);
+  assert.equal(getUcmrSnapshotLabel(), EPA_DATA_AS_OF.ucmr5.snapshotLabel);
   assert.equal(
     getUcmrVintageLine(),
-    'EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
+    `EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, ${getUcmrSnapshotLabel()}; results through ${isoToMonthYear(EPA_DATA_AS_OF.ucmr5.collectionEnd!)})`,
   );
   assert.equal(getPageUpdatedLine(), 'Page updated Dec 2026');
   assert.equal(
     getEpaRecordsFreshnessLine(),
-    'EPA UCMR5 final dataset August 2026 · live SDWIS/ECHO records checked when you look up a ZIP',
+    `EPA UCMR5 final dataset ${getUcmrSnapshotLabel()} · live SDWIS/ECHO records checked when you look up a ZIP`,
   );
   assert.equal(
     getDataUpdatedLine(),
-    'Page updated Dec 2026 · EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
+    `${getPageUpdatedLine()} · ${getUcmrVintageLine()}`,
   );
   assert.doesNotMatch(getEpaRecordsFreshnessLine(), /Nov 2026|records through Nov/i);
   assert.doesNotMatch(getDataUpdatedLine(), /Nov 2026/);
@@ -121,7 +122,7 @@ test('homepage keeps the H1 and shows the real EPA records freshness line', () =
   assert.match(home, /getUtilityDataAsOfLine/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /getPageUpdatedLine/);
-  assert.equal(getUtilityDataAsOfLine(), 'Utility data as of May 16, 2026');
+  assert.equal(getUtilityDataAsOfLine(), `Utility data as of ${isoToLongDate(UTILITIES_DATA_LASTMOD)}`);
   assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
   assert.doesNotMatch(home, /Nov 2026/);
   assert.doesNotMatch(source('app/rankings/page.tsx'), /Nov 2026/);

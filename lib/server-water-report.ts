@@ -8,6 +8,8 @@ import {
   setCachedWaterResponse,
   setLastGoodWaterResponse,
 } from '@/lib/water-lookup-cache';
+import { LIVE_EPA_REVALIDATE_SEC, LIVE_EPA_S_MAXAGE_SEC, LIVE_EPA_SWR_SEC } from '@/lib/epa-cache-ttl';
+import { isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '@/lib/live-water-payload';
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
@@ -49,6 +51,7 @@ const ucmr5 = ucmr5Raw as Record<string, any[]>;
 const LCR_DATA = lcrDataRaw as Record<string, { lead?: number; copper?: number }>;
 
 const EPA = 'https://data.epa.gov/efservice';
+const EPA_USER_AGENT = 'WaterCheckup/1.0 (+https://watercheckup.com; hello@watercheckup.com)';
 /** EPA Envirofacts renamed SDWA_VIOLATIONS → VIOLATION; 4s was too short and 404s opened the circuit. */
 const EPA_TIMEOUT_MS = 10_000;
 const EPA_RETRY_ATTEMPTS = 2;
@@ -108,8 +111,8 @@ async function epaFetchOnce(path: string, refresh: boolean) {
   const timer = setTimeout(() => ctrl.abort(), EPA_TIMEOUT_MS);
   try {
     const res = await fetch(`${EPA}/${path}`, {
-      headers: { Accept: 'application/json' },
-      ...(refresh ? { cache: 'no-store' as const } : { next: { revalidate: 3600 } }),
+      headers: { Accept: 'application/json', 'User-Agent': EPA_USER_AGENT },
+      ...(refresh ? { cache: 'no-store' as const } : { next: { revalidate: LIVE_EPA_REVALIDATE_SEC } }),
       signal: ctrl.signal,
     });
     if (!res.ok) {
@@ -558,7 +561,11 @@ async function getEchoEnforcement(pwsid: string): Promise<any> {
     const timer = setTimeout(() => ctrl.abort(), EPA_TIMEOUT_MS);
     let res: Response;
     try {
-      res = await fetch(url, { next: { revalidate: 3600 }, signal: ctrl.signal });
+      res = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': EPA_USER_AGENT },
+        next: { revalidate: LIVE_EPA_REVALIDATE_SEC },
+        signal: ctrl.signal,
+      });
     } finally {
       clearTimeout(timer);
     }
@@ -732,7 +739,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     );
   }
   const t0 = Date.now();
-  const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : 'public, s-maxage=3600, stale-while-revalidate=7200' };
+  const okHeaders = { ...H, 'Cache-Control': refresh ? 'no-store' : `public, s-maxage=${LIVE_EPA_S_MAXAGE_SEC}, stale-while-revalidate=${LIVE_EPA_SWR_SEC}` };
 
   const cached = refresh ? null : await getCachedWaterResponse(zip);
   if (
@@ -833,15 +840,20 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       skipLiveEpa ? Promise.resolve(null) : getEchoEnforcement(pwsid),
       stateCode && !skipLiveEpa ? getUsgsHardnessTDS(stateCode) : Promise.resolve([]),
     ]);
+    const lastGoodForViolations = await getLastGoodWaterResponse(zip);
     let liveViolations = Array.isArray(violations) ? violations : null;
+    if (
+      liveViolationsLookEmptyOrGarbage(liveViolations, lastGoodForViolations?.body?.rawViolations)
+    ) {
+      liveViolations = null;
+    }
     let violationCoverage: 'available' | 'cached' | 'unavailable' = liveViolations ? 'available' : 'unavailable';
     if (!liveViolations) {
-      const lastGood = await getLastGoodWaterResponse(zip);
-      const rawCached = lastGood?.body?.rawViolations;
+      const rawCached = lastGoodForViolations?.body?.rawViolations;
       if (
-        lastGood?.body &&
-        lastGood.body.pwsid === pwsid &&
-        lastGood.body.violationCoverage === 'available' &&
+        lastGoodForViolations?.body &&
+        lastGoodForViolations.body.pwsid === pwsid &&
+        lastGoodForViolations.body.violationCoverage === 'available' &&
         Array.isArray(rawCached)
       ) {
         violationCoverage = 'cached';
@@ -1113,6 +1125,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       dataSource:       dataSources.join(' + '),
       dataSources,
       dataFreshness:    getDataFreshness(),
+      epaCheckedAt:     new Date().toISOString(),
       openViolations:   violationCoverage === 'unavailable' ? null : openCount,
       totalViolations:  violationCoverage === 'unavailable'
         ? null
@@ -1134,7 +1147,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       pfasSummary,
     }, zip);
     const { rawViolations: _rawViolations, ...publicPayload } = payload;
-    if (violationCoverage === 'available') {
+    if (violationCoverage === 'available' && isSaneLastGoodPayload(payload as Record<string, unknown>)) {
       await setCachedWaterResponse(zip, { status: 200, body: payload });
       await setLastGoodWaterResponse(zip, { status: 200, body: payload });
       return NextResponse.json(publicPayload, { headers: okHeaders });

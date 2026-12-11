@@ -19,7 +19,7 @@ export const STATE_PAGE_LASTMOD = '2026-11-28';
 export const MD_UTILITY_GUIDE_LASTMOD = '2026-11-21';
 
 /** EPA SDWIS snapshot baked into data/utilities.json (not used for city lastmod). */
-export const UTILITIES_DATA_LASTMOD = '2026-05-16';
+export { UTILITIES_DATA_LASTMOD } from './epa-data-as-of';
 
 /**
  * Static / money / hub pages keyed by pathname (`''` = homepage).

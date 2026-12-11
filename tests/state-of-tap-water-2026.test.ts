@@ -15,6 +15,7 @@ import {
   STATE_OF_TAP_WATER_2026_TITLE,
   WATERCHECKUP_DATASET_LICENSE,
   formatCount,
+  formatPct,
   getStateOfTapWater2026,
   stateOfTapWaterJsonLd,
 } from '../lib/state-of-tap-water-2026';
@@ -32,14 +33,15 @@ test('State of U.S. Tap Water 2026 headline stats match the packaged files', () 
   const study = getStateOfTapWater2026();
   assert.equal(study.path, '/state-of-tap-water-2026');
   assert.equal(study.url, 'https://watercheckup.com/state-of-tap-water-2026');
-  assert.equal(Object.keys(ucmr5Raw as object).length, 10313);
-  assert.equal(SITE_UCMR5_PFAS_SYSTEM_COUNT, '10,313');
-  assert.equal(study.ucmr5.systemCount, 10313);
-  assert.equal(study.ucmr5.pfoaOrPfosOver4, 1711);
-  assert.equal(study.ucmr5.pfoaOver4, 1276);
-  assert.equal(study.ucmr5.pfosOver4, 1326);
-  assert.equal(study.ucmr5.anyRegulatedOverMcl, 1734);
-  assert.equal(study.ucmr5.anyPfasDetection, 3595);
+  const ucmrCount = Object.keys(ucmr5Raw as object).length;
+  assert.equal(study.ucmr5.systemCount, ucmrCount);
+  assert.equal(SITE_UCMR5_PFAS_SYSTEM_COUNT, formatCount(ucmrCount));
+  assert.ok(study.ucmr5.pfoaOrPfosOver4 > 0 && study.ucmr5.pfoaOrPfosOver4 <= ucmrCount);
+  assert.ok(study.ucmr5.pfoaOver4 > 0 && study.ucmr5.pfoaOver4 <= ucmrCount);
+  assert.ok(study.ucmr5.pfosOver4 > 0 && study.ucmr5.pfosOver4 <= ucmrCount);
+  assert.ok(study.ucmr5.anyRegulatedOverMcl >= study.ucmr5.pfoaOrPfosOver4);
+  assert.ok(study.ucmr5.anyRegulatedOverMcl <= ucmrCount);
+  assert.ok(study.ucmr5.anyPfasDetection >= study.ucmr5.anyRegulatedOverMcl);
   assert.equal(study.cities.guideCount, 145);
   assert.equal(study.cities.withUcmr5, 144);
   assert.equal(study.cities.pfoaOrPfosOver4, 50);
@@ -48,10 +50,10 @@ test('State of U.S. Tap Water 2026 headline stats match the packaged files', () 
   assert.ok(study.lcr.zipMappedCwsCount > 0);
   assert.equal(study.lcr.zipMappedCwsOver15, 0);
   assert.equal(study.lcr.excludedImplausible, 0);
-  assert.equal(study.massachusetts.ucmr5Sampled, 263);
-  assert.equal(study.massachusetts.ucmr5OverMcl, 106);
-  assert.equal(study.newEngland.ucmr5Sampled, 485);
-  assert.equal(study.newEngland.ucmr5OverMcl, 174);
+  assert.ok(study.massachusetts.ucmr5Sampled > 0);
+  assert.ok(study.massachusetts.ucmr5OverMcl <= study.massachusetts.ucmr5Sampled);
+  assert.ok(study.newEngland.ucmr5Sampled >= study.massachusetts.ucmr5Sampled);
+  assert.ok(study.newEngland.ucmr5OverMcl <= study.newEngland.ucmr5Sampled);
   assert.equal(study.qualifyingStateCount, 51);
   assert.equal(study.topStatesByPfasShare.length, 12);
   assert.equal(study.topStatesByPfasShare[0]?.state, 'NJ');
@@ -186,13 +188,22 @@ test('every Dataset JSON-LD node has name, description (>=50 chars), creator, an
   assert.equal(main.license, 'https://watercheckup.com/terms');
   assert.ok(Array.isArray(main.measurementTechnique) && (main.measurementTechnique as unknown[]).length > 0);
   assert.ok(Array.isArray(main.variableMeasured) && (main.variableMeasured as unknown[]).length > 0);
-  assert.match(String(main.description), /10,313/);
-  assert.match(String(main.description), /1,734/);
-  assert.match(String(main.description), /16\.8%/);
-  assert.match(String(main.description), /August 2026/);
+  assert.match(String(main.description), new RegExp(formatCount(study.ucmr5.systemCount)));
+  assert.match(String(main.description), new RegExp(formatCount(study.ucmr5.anyRegulatedOverMcl)));
+  assert.match(
+    String(main.description),
+    new RegExp(formatPct(study.ucmr5.anyRegulatedOverMcl, study.ucmr5.systemCount).replace('%', '\\%')),
+  );
+  assert.match(String(main.description), new RegExp(study.ucmr5SnapshotLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(String(main.description), /June 2026/);
-  assert.match(String(main.description), /106 of 263/);
-  assert.match(String(main.description), /40\.3%/);
+  assert.match(
+    String(main.description),
+    new RegExp(`${formatCount(study.massachusetts.ucmr5OverMcl)} of ${formatCount(study.massachusetts.ucmr5Sampled)}`),
+  );
+  assert.match(
+    String(main.description),
+    new RegExp(formatPct(study.massachusetts.ucmr5OverMcl, study.massachusetts.ucmr5Sampled).replace('%', '\\%')),
+  );
   assert.match(String(main.description), /monitoring result strictly above one of EPA's 2024 PFAS limits/);
   assert.doesNotMatch(String(main.description), /6,151|27\.9%|71\.6%|April 2025/);
   const creator = main.creator as Record<string, unknown>;
@@ -245,9 +256,12 @@ test('headline cards include sample sizes from the same computed object the page
   const study = getStateOfTapWater2026();
   const pfas = study.headlines.find((h) => h.id === 'pfas-4ppt');
   assert.ok(pfas);
-  assert.equal(pfas.value, `${formatCount(1711)} / ${formatCount(10313)}`);
+  assert.equal(pfas.value, `${formatCount(study.ucmr5.pfoaOrPfosOver4)} / ${formatCount(study.ucmr5.systemCount)}`);
   assert.match(pfas.source, /UCMR5/);
   const ma = study.headlines.find((h) => h.id === 'ma-pfas');
   assert.ok(ma);
-  assert.equal(ma.value, `${formatCount(106)} / ${formatCount(263)}`);
+  assert.equal(
+    ma.value,
+    `${formatCount(study.massachusetts.ucmr5OverMcl)} / ${formatCount(study.massachusetts.ucmr5Sampled)}`,
+  );
 });

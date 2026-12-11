@@ -13,6 +13,11 @@
     "build": "npm run build-utility-indexes && next build",
     "start": "next start",
     "fetch-utilities": "tsx scripts/fetch-utilities.ts",
+    "refresh-epa-data": "tsx scripts/refresh-epa-data.ts",
+    "refresh-ucmr5": "tsx scripts/refresh-ucmr5.ts",
+    "refresh-lcr": "tsx scripts/refresh-lcr.ts",
+    "refresh-envirofacts-overlays": "tsx scripts/refresh-envirofacts-overlays.ts",
+    "write-epa-as-of": "tsx scripts/write-epa-as-of.ts",
     "build-pwsid-ccr-contaminants": "tsx scripts/build-pwsid-ccr-contaminants.ts --limit 500",
     "test": "tsx --test tests/*.test.ts",
     "indexnow": "npm run build-utility-indexes && tsx scripts/indexnow.ts"

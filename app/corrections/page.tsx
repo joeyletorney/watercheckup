@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { CORRECTIONS_CONTACT_EMAIL, CORRECTIONS_ENTRIES } from '@/lib/corrections-log';
+import { liveEpaCacheDaysLabel } from '@/lib/epa-cache-ttl';
 import { UTILITIES_DATA_LASTMOD } from '@/lib/sitemap-dates';
+import { getUcmrSnapshotLabel } from '@/lib/water-data-meta';
 
 export const metadata: Metadata = {
   title: {
@@ -69,11 +71,11 @@ export default function CorrectionsPage() {
         <p style={p}>
           Public-water-system records in <code>data/utilities.json</code> are rebuilt from EPA ECHO&apos;s
           national SDWA bulk ZIP (the same SDWIS-derived download documented on ECHO). The packaged
-          snapshot lastmod is {UTILITIES_DATA_LASTMOD}. Successful live SDWIS lookups are cached for about
-          an hour; failed requests return an availability error instead of a clean history.
+          snapshot lastmod is {UTILITIES_DATA_LASTMOD}. Successful live SDWIS lookups are cached for up to{' '}
+          {liveEpaCacheDaysLabel()}; failed requests return an availability error instead of a clean history.
         </p>
         <p style={p}>
-          PFAS figures come from EPA UCMR5 (the August 2026 occurrence dataset shipped in the app). Lead
+          PFAS figures come from EPA UCMR5 (the {getUcmrSnapshotLabel()} occurrence dataset shipped in the app). Lead
           and copper context uses the Lead &amp; Copper Rule sampling file plus overlays. Consumer
           Confidence Report contaminant rows are built from published CCRs where we have a PWSID match.
           Full scoring and source notes live on the{' '}

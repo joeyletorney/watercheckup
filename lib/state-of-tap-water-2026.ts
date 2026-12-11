@@ -21,7 +21,8 @@ import {
 } from '@/lib/city-rankings';
 import { stateAbbrToUrlSlug } from '@/lib/water-rankings';
 import { USPS_STATE_NAMES } from '@/lib/us-state-names';
-import { UCMR5_SNAPSHOT_LABEL_DEFAULT } from '@/lib/water-data-meta';
+import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
+import { isoToMonthYear, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '@/lib/water-data-meta';
 import { UTILITIES_DATA_LASTMOD } from '@/lib/sitemap-dates';
 import { SITE_LOGO_URL, SITE_ORIGIN, siteUrl } from '@/lib/site-url';
 import { AUTHOR_PAGE_URL } from '@/lib/site-stats';
@@ -43,6 +44,11 @@ export const STATE_OF_TAP_WATER_2026_CONTACT_EMAIL = 'joe@letorney.com';
 export const LCR_CWS_MIN_POPULATION = 3300;
 /** Drop LCR 90th-percentile rows above this — almost certainly a unit error in the snapshot. */
 export const LCR_PLAUSIBLE_MAX_PPB = 1000;
+
+function ucmrResultsThrough(): string {
+  const end = EPA_DATA_AS_OF.ucmr5.collectionEnd;
+  return end ? isoToMonthYear(end) : 'June 2026';
+}
 
 export const NEW_ENGLAND_STATES = ['MA', 'NH', 'ME', 'VT', 'CT', 'RI'] as const;
 
@@ -557,14 +563,14 @@ function buildStudy(): StateOfTapWater2026 {
       value: `${formatCount(ucmr5.pfoaOrPfosOver4)} / ${formatCount(ucmr5.systemCount)}`,
       label: 'UCMR5 systems with PFOA or PFOS above 4 ppt',
       detail: `${formatPct(ucmr5.pfoaOrPfosOver4, ucmr5.systemCount)} of sampled UCMR5 systems (any result in EPA's final dataset). PFOA > 4 ppt: ${formatCount(ucmr5.pfoaOver4)}; PFOS > 4 ppt: ${formatCount(ucmr5.pfosOver4)}. Values exactly at 4 ppt are not counted as above the MCL.`,
-      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026); comparison to April 2024 PFOA/PFOS MCL of ${PFOA_PFOS_MCL_PPT} ppt.`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through ${ucmrResultsThrough()}); comparison to April 2024 PFOA/PFOS MCL of ${PFOA_PFOS_MCL_PPT} ppt.`,
     },
     {
       id: 'pfas-any-mcl',
       value: `${formatCount(ucmr5.anyRegulatedOverMcl)} / ${formatCount(ucmr5.systemCount)}`,
       label: "Systems above at least one of EPA's 2024 PFAS limits",
       detail: `${formatPct(ucmr5.anyRegulatedOverMcl, ucmr5.systemCount)} had at least one of EPA's 2024 PFAS limits (PFOA, PFOS, PFNA, PFHxS, or HFPO-DA). PFOA and PFOS limits of ${PFOA_PFOS_MCL_PPT} ppt stand. EPA has proposed — not finalized as of 1 December 2026 — rescinding the 10 ppt limits for PFHxS, PFNA, and HFPO-DA. ${formatCount(ucmr5.anyPfasDetection)} systems (${formatPct(ucmr5.anyPfasDetection, ucmr5.systemCount)}) had any reportable PFAS detection.`,
-      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026); comparisons to EPA's 2024 PFAS limits. Three of those five limits are proposed for rescission.`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through ${ucmrResultsThrough()}); comparisons to EPA's 2024 PFAS limits. Three of those five limits are proposed for rescission.`,
     },
     {
       id: 'pfas-cities',
@@ -592,7 +598,7 @@ function buildStudy(): StateOfTapWater2026 {
       value: `${formatCount(ma?.systemsOverMcl ?? 0)} / ${formatCount(ma?.systemsSampled ?? 0)}`,
       label: "Massachusetts UCMR5 systems above at least one of EPA's 2024 PFAS limits",
       detail: `${formatPct(ma?.systemsOverMcl ?? 0, ma?.systemsSampled ?? 0)} of Massachusetts systems sampled in UCMR5. New England overall: ${formatCount(neOver)} / ${formatCount(neSampled)} (${formatPct(neOver, neSampled)}).`,
-      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through June 2026), PWSID prefix MA / New England.`,
+      source: `EPA UCMR5 final dataset (${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample results through ${ucmrResultsThrough()}), PWSID prefix MA / New England.`,
     },
   ];
 
@@ -684,7 +690,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
   // JSON-LD only — not the page/OG meta description.
   const datasetDescription =
     `EPA Unregulated Contaminant Monitoring Rule 5 (UCMR5) PFAS monitoring results summarized by public water system and state. ` +
-    `Sampled means every system with any result in EPA's final occurrence dataset (${sampled} nationally; released ${study.ucmr5SnapshotLabel}; sample collection through June 2026), not only systems with a detection. ` +
+    `Sampled means every system with any result in EPA's final occurrence dataset (${sampled} nationally; released ${study.ucmr5SnapshotLabel}; sample collection through ${ucmrResultsThrough()}), not only systems with a detection. ` +
     `${overLimit} of ${sampled} sampled systems (${overPct}) had at least one monitoring result strictly above one of EPA's 2024 PFAS limits. ` +
     `Massachusetts: ${maOver} of ${maSampled} sampled systems (${maPct}). ` +
     `Also includes EPA Lead and Copper Rule 90th-percentile lead and city-guide hardness. ` +
@@ -717,7 +723,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       epaSourceDataset(
         'EPA UCMR5',
         EPA_REFERENCE_LINKS.ucmr,
-        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026). Cited as a source for this WaterCheckup study.",
+        `EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released ${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample collection through ${ucmrResultsThrough()}). Cited as a source for this WaterCheckup study.`,
       ),
       epaSourceDataset(
         'EPA Lead and Copper Rule sampling',
@@ -756,7 +762,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       epaSourceDataset(
         'EPA Unregulated Contaminant Monitoring Rule 5',
         EPA_REFERENCE_LINKS.ucmr,
-        "EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released August 2026; sample collection through June 2026). This compiled study is based on that federal occurrence file.",
+        `EPA Unregulated Contaminant Monitoring Rule 5 occurrence data: PFAS monitoring results for U.S. public water systems (final dataset released ${UCMR5_SNAPSHOT_LABEL_DEFAULT}; sample collection through ${ucmrResultsThrough()}). This compiled study is based on that federal occurrence file.`,
       ),
       epaSourceDataset(
         'EPA Lead and Copper Rule 90th-percentile results',
@@ -779,7 +785,7 @@ export function stateOfTapWaterJsonLd(study = getStateOfTapWater2026()) {
       'Hardness as CaCO3 (mg/L)',
     ],
     measurementTechnique: [
-      `EPA UCMR5 final dataset (${study.ucmr5SnapshotLabel}; sample results through June 2026)`,
+      `EPA UCMR5 final dataset (${study.ucmr5SnapshotLabel}; sample results through ${ucmrResultsThrough()})`,
       'EPA LCR 90th-percentile snapshot (mg/L stored at 0.01 mg/L resolution), with city-guide CCR/Envirofacts overlays where verified',
       'Separately sourced utility CCR hardness on WaterCheckup city guides',
     ],

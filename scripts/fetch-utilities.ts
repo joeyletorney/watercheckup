@@ -20,9 +20,17 @@ import * as path from "path";
 import { Readable } from "stream";
 
 import { parse as parseSync } from "csv-parse/sync";
+import {
+  checkCount,
+  checkPopulation,
+  EPA_REFRESH_FLOORS,
+  formatSanityFailure,
+} from "../lib/epa-refresh-sanity";
+import { restoreLastGood, snapshotLastGood, writeFileAtomic } from "./epa-refresh/last-good-write";
 
 const ECHO = "https://echodata.epa.gov/echo";
 const SDWA_ZIP_URL = "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip";
+const EPA_USER_AGENT = "WaterCheckup/1.0 (+https://watercheckup.com; hello@watercheckup.com)";
 
 /** ECHO qcolumns: PWSName, PWSId, CitiesServed, StateCode, PrimarySourceDesc, PopulationServedCount, RulesVio */
 const ECHO_QCOLUMNS = "1,2,3,4,13,14,28";
@@ -102,7 +110,9 @@ async function downloadZipIfNeeded(zipPath: string, refresh: boolean): Promise<v
   }
   fs.mkdirSync(path.dirname(zipPath), { recursive: true });
   process.stderr.write(`Downloading ${SDWA_ZIP_URL}\n`);
-  const res = await fetch(SDWA_ZIP_URL);
+  const res = await fetch(SDWA_ZIP_URL, {
+    headers: { "User-Agent": EPA_USER_AGENT, Accept: "application/zip" },
+  });
   if (!res.ok) throw new Error(`SDWA ZIP HTTP ${res.status}`);
   const len = res.headers.get("content-length");
   const total = len ? parseInt(len, 10) : 0;
@@ -443,6 +453,38 @@ async function main(): Promise<void> {
   const merged = assignSlugs(base);
   merged.sort((a, b) => (a.state + a.slug).localeCompare(b.state + b.slug, "en"));
 
+  let previousCount: number | undefined;
+  if (fs.existsSync(outPath)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(outPath, "utf8")) as { recordCount?: number; utilities?: unknown[] };
+      previousCount = prev.recordCount ?? prev.utilities?.length;
+    } catch {
+      previousCount = undefined;
+    }
+  }
+  const issues = checkCount("utilities", merged.length, EPA_REFRESH_FLOORS.utilities, previousCount);
+  const states = new Set(merged.map((row) => row.state).filter((st) => /^[A-Z]{2}$/.test(st)));
+  if (states.size < 50) {
+    issues.push({ dataset: "utilities", message: `only ${states.size} state codes — treating as incomplete` });
+  }
+  let populationOk = 0;
+  let populationBad = 0;
+  for (const row of merged) {
+    const popIssues = checkPopulation("utilities", row.populationServed);
+    if (popIssues.length) populationBad += 1;
+    if (row.populationServed && row.populationServed > 0) populationOk += 1;
+  }
+  if (populationOk < 10_000) {
+    issues.push({ dataset: "utilities", message: `only ${populationOk} rows with population — treating as garbage` });
+  }
+  if (populationBad > merged.length * 0.01) {
+    issues.push({ dataset: "utilities", message: `${populationBad} rows have population outside 0–20,000,000` });
+  }
+  if (issues.length) {
+    process.stderr.write(`${formatSanityFailure(issues)}\nKeeping last-good ${outPath}\n`);
+    process.exit(0);
+  }
+
   const payload = {
     generatedAt: new Date().toISOString(),
     source:
@@ -454,7 +496,13 @@ async function main(): Promise<void> {
     utilities: merged,
   };
 
-  fs.writeFileSync(outPath, JSON.stringify(payload), "utf8");
+  const backup = snapshotLastGood(outPath);
+  try {
+    writeFileAtomic(outPath, JSON.stringify(payload));
+  } catch (err) {
+    restoreLastGood(outPath, backup);
+    throw err;
+  }
   process.stderr.write(`Wrote ${merged.length} records → ${outPath}\n`);
 }
 
