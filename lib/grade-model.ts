@@ -251,9 +251,22 @@ function scaleToAvailable(
   return { score: Math.max(0, Math.min(100, score)), deducted, available };
 }
 
+function scoringWindowRows(
+  contaminants: ContaminantForGrade[] | null,
+  referenceYear: number,
+): { recent: ContaminantForGrade[] } | { missing: true; label: string } {
+  if (!contaminants) return { missing: true, label: 'Not tested' };
+  const recent = contaminants.filter((c) => inScoringWindow(c.year, referenceYear));
+  if (!recent.length && contaminants.length) {
+    return { missing: true, label: 'No results in the last 5 years' };
+  }
+  return { recent };
+}
+
 function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], caps: GradeCap[]): FactorScore {
-  if (!inputs.contaminants) return { points: null, max: FACTOR_MAX.A, label: 'Not tested' };
-  const recent = inputs.contaminants.filter((c) => inScoringWindow(c.year, referenceYear));
+  const window = scoringWindowRows(inputs.contaminants, referenceYear);
+  if ('missing' in window) return { points: null, max: FACTOR_MAX.A, label: window.label };
+  const recent = window.recent;
   const byName = new Map<string, { points: number; name: string; ratio: number; overMcl: boolean; compliance: boolean }>();
   for (const c of recent) {
     const canonical = normalizeAnalyteName(c.name);
@@ -303,8 +316,9 @@ function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], ca
 }
 
 function factorB(inputs: GradeInputs, referenceYear: number, notes: string[]): FactorScore {
-  if (!inputs.contaminants) return { points: null, max: FACTOR_MAX.B, label: 'Not tested' };
-  const recent = inputs.contaminants.filter((c) => inScoringWindow(c.year, referenceYear));
+  const window = scoringWindowRows(inputs.contaminants, referenceYear);
+  if ('missing' in window) return { points: null, max: FACTOR_MAX.B, label: window.label };
+  const recent = window.recent;
   let points = 0;
   const zeroHits: string[] = [];
   const aboveGoal: string[] = [];
@@ -655,9 +669,6 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   if (E.points == null) missingCore.push('E');
 
   const applyCore = inputs.applyCoreCoverageCaps !== false;
-  if (applyCore && missingCore.length >= 2) {
-    return emptyGrade(inputs.pwsid, 'Not enough recent EPA data', missingCore, notes);
-  }
   if (applyCore && missingCore.length === 1) {
     caps.push({ grade: 'B', reason: `Core data missing: ${missingCore.join(',')}` });
   }
@@ -686,10 +697,11 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   const healthCombined = scaleToAvailable(healthFactors);
   const complianceCombined = scaleToAvailable(complianceFactors);
 
-  const rankingScore = combined.score;
-  const unclampedGrade = letterFromScore100(rankingScore, false);
+  let rankingScore = combined.score;
+  let unclampedGrade = letterFromScore100(rankingScore, false);
   let grade = letterFromScore100(rankingScore, true);
   grade = lowestCap(grade, caps);
+  const twoCoresMissing = applyCore && missingCore.length >= 2;
 
   const healthScore = healthCombined.available ? healthCombined.score : null;
   // Health is scaled over A–D only (70 pts → 100). A clean 30% track record
@@ -724,9 +736,16 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
     disputed: inputs.pwsDisputed === true,
   });
 
-  const label = grade === PUBLIC_WATER_GRADE_CEILING
+  let label = grade === PUBLIC_WATER_GRADE_CEILING
     ? PUBLIC_WATER_GRADE_CEILING_LABEL
     : (A.label || C.label || D.label || E.label || 'EPA public records');
+  if (twoCoresMissing) {
+    grade = '—';
+    unclampedGrade = '—';
+    rankingScore = 0;
+    label = 'Not enough recent EPA data';
+    caps.push({ grade: '—', reason: `Core data missing: ${missingCore.join(',')}` });
+  }
 
   const years = [
     ...contYears,
@@ -744,7 +763,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   return {
     modelVersion: GRADE_MODEL_VERSION,
     pwsid: inputs.pwsid,
-    score: rankingScore,
+    score: twoCoresMissing ? 0 : rankingScore,
     rankingScore,
     grade,
     unclampedGrade,
@@ -790,39 +809,6 @@ function sourceLineFor(inputs: GradeInputs, sampleYearRange: string): string {
   if (inputs.leadPeriods) sources.push('EPA LCR');
   if (!sources.length) sources.push('EPA public records');
   return sampleYearRange ? `${sources.join(', ')}; samples ${sampleYearRange}` : sources.join(', ');
-}
-
-function emptyGrade(pwsid: string, label: string, missingCore: string[], notes: string[]): GradeResult {
-  const colors = presentationFromGrade('—');
-  return {
-    modelVersion: GRADE_MODEL_VERSION,
-    pwsid,
-    score: 0,
-    rankingScore: 0,
-    grade: '—',
-    unclampedGrade: '—',
-    label,
-    ...colors,
-    factors: {
-      A: { points: null, max: FACTOR_MAX.A, label: 'Not tested' },
-      B: { points: null, max: FACTOR_MAX.B, label: 'Not tested' },
-      C: { points: null, max: FACTOR_MAX.C, label: 'Not tested' },
-      D: { points: null, max: FACTOR_MAX.D, label: 'Not tested' },
-      E: { points: null, max: FACTOR_MAX.E, label: 'Not tested' },
-      F: { points: null, max: FACTOR_MAX.F, label: 'Not tested' },
-    },
-    health: { score: null, grade: '—', label: 'Not tested', status: 'not-tested' },
-    compliance: { score: null, grade: '—', label: 'Not tested', status: 'not-tested' },
-    cosmetic: { score: null, grade: '—', label: 'Rated separately', status: 'not-tested' },
-    alerts: [],
-    notes,
-    caps: [{ grade: '—', reason: `Core data missing: ${missingCore.join(',')}` }],
-    confidence: 'Low',
-    missingCore,
-    sourceLine: '',
-    sampleYearRange: '',
-    asOf: {},
-  };
 }
 
 export function gradeResultToLetterSub(sub: GradeResult['health']): GradeResult['health'] {

@@ -138,14 +138,19 @@ function packagedViolations(pwsid: string): { records: GradeViolation[] | null; 
 
 export function violationRecordsToGrade(records: ViolationRecord[] | undefined): GradeViolation[] | undefined {
   if (!records?.length) return undefined;
-  return records.map((r, i) => ({
-    id: `cached:${r.category}:${r.year}:${i}`,
-    category: r.category,
-    beginIso: r.year != null ? `${r.year}-01-01` : null,
-    status: 'Resolved',
-    publicNotificationTier: null,
-    healthBased: /^(MCL|MRDL|TT)$/i.test(r.category),
-  }));
+  return records.map((r, i) => {
+    const beginIso = r.beginIso
+      || (r.year != null ? `${r.year}-01-01` : null);
+    const id = (r.id || '').trim() || `cached:${r.category}:${r.year}:${i}`;
+    return {
+      id,
+      category: r.category,
+      beginIso,
+      status: (r.status || '').trim(),
+      publicNotificationTier: r.publicNotificationTier ?? null,
+      healthBased: /^(MCL|MRDL|TT)$/i.test(r.category),
+    };
+  });
 }
 
 export function liveRowsToGradeViolations(rows: Array<Record<string, unknown>>): GradeViolation[] {

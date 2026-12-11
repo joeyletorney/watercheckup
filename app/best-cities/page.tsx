@@ -74,8 +74,8 @@ export default async function BestCitiesPage() {
             {exampleList}. This page lists the top {shown.length} by the underlying numeric score.
           </p>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (B+ / 79 =
-            best possible — treated public water always carries residual disinfectant). &quot;Best&quot; here means fewer UCMR5 MCL flags and lighter
+            Among WaterCheckup&apos;s tracked city guides, these metros score highest on our exposure profile (B+ is
+            the best letter we give — treated public water always carries residual disinfectant). &quot;Best&quot; here means fewer UCMR5 MCL flags and lighter
             contaminant profiles in our database — not a guarantee for every home. Older plumbing can still add lead at
             the tap.             Compare with the{' '}
             <Link prefetch href="/worst-cities" style={{ color: '#22d3ee' }}>

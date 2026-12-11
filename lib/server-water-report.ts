@@ -1050,12 +1050,17 @@ export async function lookupWaterReport(zip: string, refresh = false) {
           ruleCode: f(v, 'rule_code'),
           category: cat,
         }, CONTAM_NAMES);
+        const tierRaw = f(v, 'public_notification_tier');
+        const tier = tierRaw === '' ? null : Number(tierRaw);
         return {
+          id:          f(v, 'violation_id') || undefined,
           rule:        VIOL_LABELS[cat] || cat || 'Violation',
           contaminant: subject?.name || '',
           year:        (begin || '').slice(0, 4) || '—',
+          beginIso:    (begin || '').slice(0, 10) || undefined,
           status:      STATUS_META[sc]?.label || sc || '—',
           statusColor: STATUS_META[sc]?.color || '#94a3b8',
+          publicNotificationTier: Number.isFinite(tier) ? tier : null,
         };
       });
 

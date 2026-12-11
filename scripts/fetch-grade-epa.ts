@@ -53,10 +53,13 @@ async function getJson(url: string): Promise<unknown> {
         'User-Agent': 'WaterCheckup/1.0 (+https://watercheckup.com)',
       },
     });
-    if (!res.ok) return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
     return await res.json();
-  } catch {
-    return null;
+  } catch (err) {
+    if (err instanceof Error && err.name === 'AbortError') {
+      throw new Error(`timeout ${url}`);
+    }
+    throw err;
   } finally {
     clearTimeout(t);
   }
@@ -97,10 +100,9 @@ type Packed = {
   violations: ViolRow[];
 };
 
-function parseDfr(data: unknown, pwsid: string): Packed {
+function parseDfr(data: unknown, _pwsid: string): Packed | null {
   const results = (data as { Results?: Record<string, unknown> })?.Results;
-  const empty: Packed = { seriousViolator: false, enforcementPriority: false, snc: '', violations: [] };
-  if (!results) return empty;
+  if (!results) return null;
 
   const sdwis = results.SDWISCompliance as { Sources?: Array<{ Status?: Record<string, unknown> }> } | undefined;
   const statusRow = sdwis?.Sources?.[0]?.Status;
@@ -156,10 +158,15 @@ async function tiersFor(pwsid: string): Promise<Map<string, number>> {
 async function one(pwsid: string): Promise<Packed> {
   const dfr = await getJson(`${DFR}?output=JSON&p_id=${encodeURIComponent(pwsid)}`);
   const packed = parseDfr(dfr, pwsid);
-  const tiers = await tiersFor(pwsid);
-  for (const v of packed.violations) {
-    const t = tiers.get(v.id);
-    if (t != null) v.publicNotificationTier = t;
+  if (!packed) throw new Error(`ECHO DFR missing Results for ${pwsid}`);
+  try {
+    const tiers = await tiersFor(pwsid);
+    for (const v of packed.violations) {
+      const t = tiers.get(v.id);
+      if (t != null) v.publicNotificationTier = t;
+    }
+  } catch (err) {
+    process.stderr.write(`  tier lookup failed ${pwsid}: ${err}\n`);
   }
   return packed;
 }

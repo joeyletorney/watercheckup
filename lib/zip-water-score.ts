@@ -151,7 +151,19 @@ export function violationRecordsFromCachedReport(body: Record<string, unknown>):
       if (year == null) continue;
       const rule = String(row.rule || row.category || '').trim();
       const category = FORMATTED_RULE_TO_CATEGORY[rule] || rule;
-      fromFormatted.push({ year, category, isOfficial: true });
+      const tierRaw = row.publicNotificationTier ?? row.public_notification_tier;
+      const tier = tierRaw == null || tierRaw === '' ? null : Number(tierRaw);
+      fromFormatted.push({
+        year,
+        category,
+        isOfficial: true,
+        id: String(row.id || row.violation_id || '').trim() || undefined,
+        status: String(row.status || ''),
+        beginIso: typeof row.beginIso === 'string' && row.beginIso.length >= 8
+          ? row.beginIso.slice(0, 10)
+          : `${year}-01-01`,
+        publicNotificationTier: Number.isFinite(tier) ? tier : null,
+      });
     }
     if (fromFormatted.length) return fromFormatted;
   }

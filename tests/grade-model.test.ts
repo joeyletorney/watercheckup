@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sitemap from '../app/sitemap';
 import { FOOTER_COLUMNS, FOOTER_LEGAL_LINKS } from '../lib/footer-links';
-import { computeGrade, computeGradeFromRows } from '../lib/compute-grade';
+import { computeGrade, computeGradeFromRows, violationRecordsToGrade } from '../lib/compute-grade';
 import {
   bandA,
   computeGradeFromInputs,
@@ -218,9 +218,18 @@ test('Hard caps, missing-core rule, confidence, and B+ ceiling', () => {
   const twoMissing = computeGradeFromInputs(base({
     contaminants: null,
     leadPeriods: null,
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 20, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+    seriousViolator: true,
+    notices: [{ pwsid: 'TEST', kind: 'do-not-drink', startIso: '2026-12-01', endIso: null, source: 'hand file' }],
   }));
   assert.equal(twoMissing.grade, '—');
   assert.equal(twoMissing.label, 'Not enough recent EPA data');
+  assert.ok(twoMissing.alerts.some((a) => /Serious Violator/i.test(a.text)));
+  assert.ok(twoMissing.alerts.some((a) => /do-not-drink/i.test(a.text)));
+  assert.ok(twoMissing.alerts.some((a) => /PFAS/i.test(a.text)));
 
   const notice = computeGradeFromInputs(base({
     notices: [{ pwsid: 'TEST', kind: 'boil-water', startIso: '2026-12-01', endIso: null, source: 'hand file' }],
@@ -307,6 +316,49 @@ test('multi-system zip listing uses the compact index, not utilities.json', () =
   assert.ok(dayton.length > 0, 'Dayton zip reports should list other community systems');
   assert.equal(dayton.some((s) => s.pwsid === 'OH5703512'), false);
   assert.ok(dayton.some((s) => /dayton/i.test(s.name)));
+});
+
+test('contaminants older than 5 years are history, not a clean Factor A/B score', () => {
+  const g = computeGradeFromInputs(base({
+    contaminants: [
+      { name: 'Nitrate', value: 8, unit: 'ppm', year: 2018, complianceType: true, source: 'CCR' },
+    ],
+  }));
+  assert.equal(g.factors.A.points, null);
+  assert.equal(g.factors.B.points, null);
+  assert.match(g.factors.A.label, /last 5 years/i);
+});
+
+test('cached violation rows keep EPA id, status, date, and tier', () => {
+  const rows = violationRecordsToGrade([
+    {
+      year: 2026,
+      category: 'MCL',
+      isOfficial: true,
+      id: '12345',
+      status: 'Unaddressed',
+      beginIso: '2026-03-15',
+      publicNotificationTier: 1,
+    },
+  ]);
+  assert.equal(rows?.[0]?.id, '12345');
+  assert.equal(rows?.[0]?.status, 'Unaddressed');
+  assert.equal(rows?.[0]?.beginIso, '2026-03-15');
+  assert.equal(rows?.[0]?.publicNotificationTier, 1);
+  const g = computeGradeFromInputs(base({
+    violations: rows,
+  }));
+  assert.ok(g.caps.some((c) => c.grade === 'C' && /Open health-based/i.test(c.reason)));
+  assert.ok(g.alerts.some((a) => /Tier 1/i.test(a.text)));
+});
+
+test('ZIP metadata uses the 0–100 score, not a leftover 79 cap', () => {
+  const page = readFileSync(join(root, 'app/results/[zip]/page.tsx'), 'utf8');
+  assert.match(page, /capPublicWaterScore/);
+  assert.doesNotMatch(page, /Math\.min\([^)]*79/);
+  const fetchSrc = readFileSync(join(root, 'scripts/fetch-grade-epa.ts'), 'utf8');
+  assert.match(fetchSrc, /if \(!res\.ok\) throw/);
+  assert.match(fetchSrc, /existing\?\.byPwsid/);
 });
 
 test('computeGradeFromRows unit path does not treat missing cores as a blank report', () => {
