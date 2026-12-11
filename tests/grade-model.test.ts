@@ -359,6 +359,8 @@ test('ZIP metadata uses the 0–100 score, not a leftover 79 cap', () => {
   const fetchSrc = readFileSync(join(root, 'scripts/fetch-grade-epa.ts'), 'utf8');
   assert.match(fetchSrc, /if \(!res\.ok\) throw/);
   assert.match(fetchSrc, /existing\?\.byPwsid/);
+  assert.match(fetchSrc, /mergePreviousTiers/);
+  assert.match(fetchSrc, /one\(pwsid, existing\?\.byPwsid/);
 });
 
 test('computeGradeFromRows unit path does not treat missing cores as a blank report', () => {

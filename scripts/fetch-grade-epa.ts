@@ -93,7 +93,7 @@ function anySnc(status: Record<string, unknown> | undefined, pattern: RegExp): b
   return false;
 }
 
-type Packed = {
+export type Packed = {
   seriousViolator: boolean;
   enforcementPriority: boolean;
   snc: string;
@@ -142,9 +142,9 @@ function parseDfr(data: unknown, _pwsid: string): Packed | null {
 async function tiersFor(pwsid: string): Promise<Map<string, number>> {
   const url = `${EF}/VIOLATION/PWSID/${encodeURIComponent(pwsid)}/rows/1:200/JSON`;
   const data = await getJson(url);
-  const rows = Array.isArray(data) ? data : [];
+  if (!Array.isArray(data)) throw new Error(`tier response not an array for ${pwsid}`);
   const map = new Map<string, number>();
-  for (const raw of rows) {
+  for (const raw of data) {
     if (!raw || typeof raw !== 'object') continue;
     const row = raw as Record<string, unknown>;
     const id = String(field(row, 'violation_id', 'VIOLATION_ID') ?? '').trim();
@@ -155,7 +155,18 @@ async function tiersFor(pwsid: string): Promise<Map<string, number>> {
   return map;
 }
 
-async function one(pwsid: string): Promise<Packed> {
+/** Keep previously known Tier 1 (and other) classifications when the new fetch left a row blank. */
+export function mergePreviousTiers(packed: Packed, previous: Packed | undefined): void {
+  if (!previous?.violations.length) return;
+  const byId = new Map(previous.violations.map((v) => [v.id, v]));
+  for (const v of packed.violations) {
+    if (v.publicNotificationTier != null) continue;
+    const prev = byId.get(v.id);
+    if (prev?.publicNotificationTier != null) v.publicNotificationTier = prev.publicNotificationTier;
+  }
+}
+
+async function one(pwsid: string, previous?: Packed): Promise<Packed> {
   const dfr = await getJson(`${DFR}?output=JSON&p_id=${encodeURIComponent(pwsid)}`);
   const packed = parseDfr(dfr, pwsid);
   if (!packed) throw new Error(`ECHO DFR missing Results for ${pwsid}`);
@@ -168,6 +179,7 @@ async function one(pwsid: string): Promise<Packed> {
   } catch (err) {
     process.stderr.write(`  tier lookup failed ${pwsid}: ${err}\n`);
   }
+  mergePreviousTiers(packed, previous);
   return packed;
 }
 
@@ -187,7 +199,7 @@ async function main() {
     const pwsid = list[i]!;
     process.stderr.write(`[${i + 1}/${list.length}] ${pwsid}\n`);
     try {
-      byPwsid[pwsid] = await one(pwsid);
+      byPwsid[pwsid] = await one(pwsid, existing?.byPwsid?.[pwsid]);
     } catch (err) {
       process.stderr.write(`  fail ${pwsid}: ${err}\n`);
       if (existing?.byPwsid?.[pwsid]) byPwsid[pwsid] = existing.byPwsid[pwsid]!;
