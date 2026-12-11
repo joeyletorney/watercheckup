@@ -24,6 +24,10 @@ test('Boston, Worcester and Rochester map to their own community systems', () =>
   assert.notEqual(CITIES.boston.pwsid, 'MA4245000');
   assert.notEqual(CITIES.worcester.pwsid, 'MA4245000');
   assert.notEqual(CITIES.rochester.pwsid, 'NY5907717');
+
+  assert.equal(resolveCityPwsid('dayton', CITIES.dayton.pwsid), 'OH5703512');
+  assert.equal(CITIES.dayton.pwsid, 'OH5703512');
+  assert.notEqual(CITIES.dayton.pwsid, 'OH5700722');
 });
 
 test('city pages do not share a PWSID except documented regional systems, and none map to tiny non-community names', () => {

@@ -406,7 +406,7 @@ function scoreHeadline(
 ): string {
   if (score == null) return 'Open the full report for the current safety score.';
   const gradeBit = grade ? ` · Grade ${html ? escapeHtml(grade) : grade}` : '';
-  const base = `Safety score ${score}/88${gradeBit}`;
+  const base = `Safety score ${score}/100${gradeBit}`;
   if (!availability) return base;
   if (availability.kind === 'cached') return `${base} (using last successful EPA records; not a live compliance check)`;
   return `${base} (historical monitoring; current EPA violation records could not be verified)`;

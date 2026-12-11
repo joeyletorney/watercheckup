@@ -91,9 +91,9 @@ test('Chicago lead and Houston PFAS drive NSF 53 / 58 recommendations from real 
   assert.ok(chicago.leadFacts.some((fact) => /400,000 lead service lines/i.test(fact)));
   assert.match(chicago.h1, /Chicago/);
   const chicagoSummary = filterPageSafeSummary(chicago);
-  assert.doesNotMatch(chicagoSummary, /\(0\/88\)/);
+  assert.doesNotMatch(chicagoSummary, /\(0\/(88|100)\)/);
   if (chicago.grade === '—') {
-    assert.match(chicagoSummary, /incomplete|does not assign a 0–88 grade/i);
+    assert.match(chicagoSummary, /incomplete|does not assign a 0–100 grade/i);
   }
 
   const houston = getCityFilterPage('houston');

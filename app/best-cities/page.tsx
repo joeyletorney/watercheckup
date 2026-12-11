@@ -41,12 +41,12 @@ export default async function BestCitiesPage() {
   const faqs = [
     {
       question: 'Which US city has the best tap water?',
-      answer: `No single city ranks alone in this dataset. ${tiedCount} tracked cities share the displayed top score of ${topScore}/88, including ${exampleList}. The underlying numeric score breaks that tie. Check your ZIP for your utility.`,
+      answer: `No single city ranks alone in this dataset. ${tiedCount} tracked cities share the displayed top score of ${topScore}/100, including ${exampleList}. The underlying numeric score breaks that tie. Check your ZIP for your utility.`,
     },
     {
       question: 'How do you score cities?',
       answer:
-        'We use a health-weighted 0–88 Water Safety Score from EPA UCMR5 PFAS monitoring and the contaminant profile on each city page. Public systems cap at B+ (79/88) because treated water always carries residual disinfectant. It is not an EPA grade and not a test of your tap.',
+        'We use a 0–100 Water Safety Score from EPA public records (70% what’s in the water, 30% EPA-recorded track record). Public systems cap at B+ because treated water always carries residual disinfectant. It is not an EPA grade and not a test of your tap.',
     },
     {
       question: "Is my city's water safe?",
@@ -62,7 +62,7 @@ export default async function BestCitiesPage() {
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '48px 24px 80px' }}>
         <div style={{ marginBottom: 72 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#22d3ee', letterSpacing: 2, marginBottom: 10 }}>
-            WATER SAFETY SCORE · 0–88
+            WATER SAFETY SCORE · 0–100
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 12px' }}>
             Cities with the best tap water in the US (2026)
@@ -70,7 +70,7 @@ export default async function BestCitiesPage() {
           <AuthorByline />
           <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 18px' }}>{dataUpdated}</p>
           <p style={{ fontSize: 16, color: '#e2e8f0', lineHeight: 1.8, margin: '0 0 14px' }}>
-            Several cities share the displayed top score of {topScore}/88. {tiedCount} tracked cities share that score, including{' '}
+            Several cities share the displayed top score of {topScore}/100. {tiedCount} tracked cities share that score, including{' '}
             {exampleList}. This page lists the top {shown.length} by the underlying numeric score.
           </p>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 14px' }}>
@@ -112,7 +112,7 @@ export default async function BestCitiesPage() {
             subtitle: `Notes: ${c.keyFinding} · ${c.population} residents`,
             badge: `Grade ${c.grade}`,
             badgeColor: c.gradeColor,
-            rightLabel: `${c.score}/88`,
+            rightLabel: `${c.score}/100`,
             rightColor: c.gradeColor,
           }))}
           highlightTop={3}

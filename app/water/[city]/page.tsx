@@ -645,7 +645,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           {cd && waterScorePreview && (() => {
             const ws = waterScorePreview;
             const circumference = 2 * Math.PI * 36;
-            const dashOffset = circumference - (ws.score / 88) * circumference;
+            const dashOffset = circumference - (ws.score / 100) * circumference;
             return (
               <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
                 <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -672,7 +672,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
                     {ws.grade !== '—' ? (
                       <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
-                        Score {ws.score} on a 0–88 scale (public systems cap at B+ / 79)
+                        Score {ws.score} on a 0–100 scale (public systems cap at B+)
                       </div>
                     ) : null}
                     <GradeBreakdown result={ws} compact />

@@ -1278,7 +1278,7 @@ export const CITIES: Record<string, {
   },
   'dayton': {
     name: 'Dayton', state: 'OH', zip: '45401', population: '135K',
-    system: 'City of Dayton Water', pwsid: 'OH5700722',
+    system: 'City of Dayton Water', pwsid: 'OH5703512',
     issues: ['PFAS from Wright-Patterson AFB', 'Industrial legacy', 'Great Miami Aquifer risk'],
     facts: [
       'Wright-Patterson Air Force Base is one of the largest PFAS contamination sites in the US.',

@@ -75,6 +75,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'About WaterCheckup',
     links: [
       { href: '/faq', label: 'FAQ' },
+      { href: '/how-we-grade', label: 'How we grade' },
       { href: '/methodology', label: 'Data & scoring' },
       { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG' },
       { href: '/contaminants', label: 'Contaminants guide' },
@@ -94,6 +95,7 @@ export const FOOTER_LEGAL_LINKS: FooterLink[] = [
   { href: '/terms', label: 'Terms' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
+  { href: '/how-we-grade', label: 'How we grade' },
   { href: '/methodology', label: 'Methodology' },
   { href: '/corrections', label: 'Corrections' },
   { href: '/faq', label: 'FAQ' },

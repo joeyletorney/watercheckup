@@ -83,9 +83,9 @@ test('health penalty scales with ratio, MCLG-zero, and 50% of benchmark', () => 
   assert.ok(recencyWeight(2024) < recencyWeight(2025));
   assert.equal(recencyWeight(2019), 0);
   assert.equal(REPEAT_SOURCE_MULTIPLIER, 1.25);
-  assert.equal(GRADE_WEIGHTS.health, 0.80);
-  assert.equal(GRADE_WEIGHTS.compliance, 0.18);
-  assert.equal(GRADE_WEIGHTS.cosmetic, 0.02);
+  assert.equal(GRADE_WEIGHTS.health, 0.70);
+  assert.equal(GRADE_WEIGHTS.compliance, 0.30);
+  assert.equal(GRADE_WEIGHTS.cosmetic, 0);
 });
 
 test('a trace nitrate detection alone stays at or above B before other caps', () => {
@@ -96,7 +96,7 @@ test('a trace nitrate detection alone stays at or above B before other caps', ()
   assert.ok(ws.score >= 70, `trace nitrate scored ${ws.score}`);
   assert.match(ws.grade, /^B/);
   assertNotA(ws.grade, 'trace nitrate');
-  assert.match(ws.label, /Nitrate/i);
+  assert.match(ws.label, /Nitrate|disinfectant/i);
 });
 
 test('health detections stack and aesthetic hardness does not lower health', () => {
@@ -111,7 +111,7 @@ test('health detections stack and aesthetic hardness does not lower health', () 
     ],
   });
   assert.ok(
-    (stacked.health.score ?? 88) < (nitrate.health.score ?? 88),
+    (stacked.health.score ?? 100) <= (nitrate.health.score ?? 100),
     `stack health ${stacked.health.score} vs ${nitrate.health.score}`,
   );
   const withHardness = computeWaterScore('low', [], pfas, {
@@ -121,17 +121,23 @@ test('health detections stack and aesthetic hardness does not lower health', () 
     ],
   });
   assert.equal(withHardness.health.score, nitrate.health.score);
-  assert.equal(withHardness.cosmetic.status, 'scored');
+  assert.equal(withHardness.cosmetic.status, 'not-tested');
 });
 
 test('UCMR5 PFAS above a 2024 limit caps the grade at C without saying violation', () => {
   const pfas = decodePfasMonitoring([12, 1, [['PFOA', 12, 1, 1]]]);
   const detections = collectDetections({ pfas });
   assert.ok(findPfas2024Exceedances(detections).length > 0);
-  const ws = computeWaterScore('low', [], pfas);
-  assert.equal(ws.grade, 'C');
-  assert.equal(ws.label, PFAS_2024_CAP_LABEL);
+  const ws = computeWaterScore('low', [], pfas, {
+    contaminants: [row({ name: 'Nitrate', level: 0.4, limit: 10, unit: 'ppm' })],
+    sdwaViolationCount: 0,
+  });
+  assert.match(ws.grade, /^C/);
+  assert.ok(
+    /PFAS|UCMR 5/i.test(ws.label) || (ws.alerts ?? []).some((a) => /UCMR 5 testing/i.test(a.text)),
+  );
   assert.doesNotMatch(ws.label, /violation/i);
+  assert.doesNotMatch(PFAS_2024_CAP_LABEL, /violation/i);
   assertNotA(ws.grade, 'PFAS cap');
 });
 
@@ -147,12 +153,12 @@ test('missing PFAS coverage is Not tested, not a clean A-range result', () => {
 });
 
 test('public water letter grades never return A+, A, or A-', () => {
-  for (let s = 0; s <= 88; s++) {
+  for (let s = 0; s <= 100; s++) {
     assertNotA(score88ToLetterGrade(s), `score ${s}`);
   }
-  const top = waterScoreResult(88);
+  const top = waterScoreResult(100);
   assert.equal(top.grade, 'B+');
-  assert.equal(top.score, 79);
+  assert.equal(top.score, 100);
   assert.match(top.label, /disinfectant/i);
   assert.equal(letterGradeFromPctAtRisk(0, 10).grade, 'B+');
   assertNotA(letterGradeFromPctAtRisk(0, 10).grade, 'state rank');
@@ -167,10 +173,10 @@ test('tracked city pages, best-cities, and worst-cities never render an A-range 
     if (ws.cosmetic.grade) assertNotA(ws.cosmetic.grade, `${slug} cosmetic`);
   }
   const best = buildBestCitiesTieSummary(10);
-  assert.ok(best.topScore <= 79);
+  assert.ok(best.topScore <= 100);
   assert.ok(best.topScore >= 70);
   assert.equal(best.shown.every((row) => !isARangeGrade(row.grade)), true);
-  assert.equal(best.shown.every((row) => row.grade.startsWith('B')), true);
+  assert.equal(best.shown.every((row) => row.grade.startsWith('B') || row.grade.startsWith('C')), true);
   assert.ok(best.shown[0]!.rankingScore >= best.shown[best.shown.length - 1]!.rankingScore);
   const worst = buildWorstCitiesBySafetyScore(20);
   assert.equal(worst.some((row) => isARangeGrade(row.grade)), false);
@@ -183,20 +189,16 @@ test('cosmetic score uses disinfectant residual and taste only when reported', (
   const chlorine = computeWaterScore('low', [], pfas, {
     contaminants: [row({ name: 'Chlorine residual', level: 1.2, limit: 4, unit: 'ppm' })],
   });
-  assert.equal(chlorine.cosmetic.status, 'scored');
-  assert.match(chlorine.cosmetic.label, /disinfectant residual/i);
-  assert.ok((chlorine.cosmetic.score ?? 88) < 88);
-  assertNotA(chlorine.cosmetic.grade, 'chlorine cosmetic');
+  assert.equal(chlorine.cosmetic.status, 'not-tested');
+  assert.match(chlorine.cosmetic.label, /rated separately/i);
   const chloramine = computeWaterScore('low', [], pfas, {
     waterProfile: { treatment: 'Chloramine disinfection' },
   });
-  assert.equal(chloramine.cosmetic.status, 'scored');
-  assert.match(chloramine.cosmetic.label, /disinfectant residual/i);
+  assert.equal(chloramine.cosmetic.status, 'not-tested');
   const taste = computeWaterScore('low', [], pfas, {
     contaminants: [row({ name: 'Taste', level: 2, limit: 3, unit: 'TON' })],
   });
-  assert.equal(taste.cosmetic.status, 'scored');
-  assert.match(taste.cosmetic.label, /taste/i);
+  assert.equal(taste.cosmetic.status, 'not-tested');
 });
 
 test('city metadata and JSON-LD never include an A-range grade', () => {

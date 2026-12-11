@@ -32,6 +32,7 @@ import {
 import type { ContaminantRow } from '@/lib/water-contaminants';
 import type { MonitoringSnapshot } from '@/lib/pfas-monitoring';
 import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
+import { yearFromNote } from '@/lib/sample-year';
 import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { LCR_PLAUSIBLE_MAX_PPB } from '@/lib/state-of-tap-water-2026';
 import {
@@ -52,11 +53,11 @@ type ScoreWaterProfile = {
 
 const LCR_PLAUSIBLE_MAX_COPPER_PPB = 10_000;
 
-/** Overall = 80% Health + 18% Compliance + 2% Cosmetic. Untested layers are dropped and the rest renormalized. */
+/** Overall = 70% what's in the water + 30% track record. Taste/hardness is 0%. */
 export const GRADE_WEIGHTS = {
-  health: 0.80,
-  compliance: 0.18,
-  cosmetic: 0.02,
+  health: 0.70,
+  compliance: 0.30,
+  cosmetic: 0,
 } as const;
 
 /**
@@ -68,8 +69,8 @@ export const RECENCY_REFERENCE_YEAR = 2026;
 export const RECENCY_WINDOW_YEARS = 5;
 export const REPEAT_SOURCE_MULTIPLIER = 1.25;
 
-export const PFAS_2024_CAP_LABEL = "PFAS above one of EPA's 2024 limits";
-export const PFAS_2024_CAP_SCORE = 66; // C (64–66)
+export const PFAS_2024_CAP_LABEL = "PFAS at or above a 2024 EPA limit (UCMR 5 testing)";
+export const PFAS_2024_CAP_SCORE = 72; // C- band on 0–100
 
 export {
   PUBLIC_WATER_GRADE_CEILING,
@@ -101,6 +102,10 @@ export type ViolationRecord = {
   year: number | null;
   category: string;
   isOfficial: true;
+  id?: string;
+  status?: string;
+  beginIso?: string;
+  publicNotificationTier?: number | null;
 };
 
 export type SubScore = {
@@ -123,24 +128,7 @@ export function recencyWeight(year: number | null): number {
   return 0.50;
 }
 
-export function yearFromNote(note: string, source: string): number | null {
-  const blob = `${note} ${source}`;
-  const range = blob.match(/((?:19|20)\d{2})\s*[–-]\s*((?:19|20)\d{2})/);
-  if (range) {
-    const a = Number(range[1]);
-    const b = Number(range[2]);
-    if (a >= 2015 && b >= a && b <= RECENCY_REFERENCE_YEAR + 1) {
-      return Math.round((a + b) / 2);
-    }
-  }
-  const single = blob.match(/\b(20[1-2]\d)\b/);
-  if (single) {
-    const y = Number(single[1]);
-    if (y >= 2016 && y <= RECENCY_REFERENCE_YEAR + 1) return y;
-  }
-  if (/ucmr/i.test(blob)) return 2024;
-  return null;
-}
+export { yearFromNote } from '@/lib/sample-year';
 
 function unitsCompatible(a: string, b: string): boolean {
   const x = a.toLowerCase().replace(/[^a-z/μµ]/g, '');
@@ -572,8 +560,8 @@ export function computeComplianceSubScore(
   }
   const score = Math.max(0, Math.min(88, 88 - penalty));
   const label = penalty > 0
-    ? 'EPA violation records on file'
-    : 'No EPA violations in the scored window';
+    ? 'health-based violation'
+    : 'No EPA violations in the past 5 years';
   return { score, grade: '', label, status: 'scored' };
 }
 

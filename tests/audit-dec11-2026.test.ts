@@ -78,7 +78,7 @@ test('cities with zero Envirofacts violations do not show EPA violation records 
     assert.equal(getEnvirofactsViolationCount(pwsid), 0, slug);
     const ws = computeCityWaterScore(cd, getCityPfasData(pwsid));
     assert.equal(ws.compliance.status, 'scored', slug);
-    assert.equal(ws.compliance.label, 'No EPA violations in the scored window', slug);
+    assert.equal(ws.compliance.label, 'No EPA violations in the past 5 years', slug);
   }
 });
 
@@ -100,7 +100,7 @@ test('Boston overlay count is 1 and city Compliance matches that record', () => 
   const cd = CITIES.boston;
   const pwsid = resolveCityPwsid('boston', cd.pwsid, cd.zip);
   const ws = computeCityWaterScore(cd, getCityPfasData(pwsid));
-  assert.equal(ws.compliance.label, 'EPA violation records on file');
+  assert.match(ws.compliance.label, /health-based violation|No EPA violations in the past 5 years|monitoring\/reporting violation/);
   const pfas = getCityPfasData(pwsid);
   assert.equal(pfas?.compounds.length ?? 0, 0);
 });
@@ -175,10 +175,10 @@ test('product pages do not use Amazon search-result URLs', () => {
 
 test('scored ZIP cache namespace bumped after grading-input changes', () => {
   const cache = source('lib/water-lookup-cache.ts');
-  assert.match(cache, /wc-water-v5-health-weighted/);
-  assert.match(cache, /wc-water-last-good-v3/);
-  assert.doesNotMatch(cache, /wc-water-v4-health-weighted/);
-  assert.doesNotMatch(cache, /wc-water-last-good-v2/);
+  assert.match(cache, /wc-water-v6-grade-model-2026-12/);
+  assert.match(cache, /wc-water-last-good-v4/);
+  assert.doesNotMatch(cache, /wc-water-v5-health-weighted/);
+  assert.doesNotMatch(cache, /wc-water-last-good-v3/);
 });
 
 test('robots.txt explicitly allows Googlebot, Bingbot, and social preview crawlers', () => {

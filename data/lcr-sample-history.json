@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-11",
+  "source": "EPA Envirofacts LCR_SAMPLE_RESULT joined to LCR_SAMPLE sampling_end_date. Conflicting values in the same period are held. Rounded 10 ppb-step packaged rows are omitted.",
+  "byPwsid": {
+    "MA3035000": {
+      "periods": [
+        { "endIso": "2025-12-31", "ppb": 22.5 },
+        { "endIso": "2026-06-30", "ppb": 5.8 }
+      ]
+    },
+    "MS0250008": {
+      "periods": [
+        { "endIso": "2026-06-30", "ppb": 3.2 }
+      ]
+    },
+    "MI0002310": {
+      "periods": [
+        { "endIso": "2026-06-30", "ppb": 3 }
+      ]
+    },
+    "NJ0714001": {
+      "periods": [
+        { "endIso": "2026-12-01", "ppb": 4.03 }
+      ]
+    },
+    "WV3305407": {
+      "periods": [
+        { "endIso": "2026-12-01", "ppb": 0.44 }
+      ]
+    },
+    "TX1010013": {
+      "periods": [
+        { "endIso": "2024-06-30", "ppb": 5 }
+      ]
+    },
+    "CA3410020": {
+      "periods": [
+        { "endIso": "2023-12-31", "ppb": 0 }
+      ]
+    },
+    "NV0000090": {
+      "periods": [
+        { "endIso": "2025-12-31", "ppb": 2.08 }
+      ]
+    },
+    "OH5703512": {
+      "periods": [
+        { "endIso": "2023-12-31", "ppb": 0 },
+        { "endIso": "2026-06-30", "ppb": 0, "held": true },
+        { "endIso": "2026-06-30", "ppb": 470, "held": true }
+      ]
+    }
+  }
+}

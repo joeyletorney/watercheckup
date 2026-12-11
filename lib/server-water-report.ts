@@ -34,6 +34,7 @@ import {
   refreshZipReportScore,
 } from '@/lib/zip-water-score';
 import { mergePwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
+import { listCommunitySystemsServingCity } from '@/lib/utilities-data';
 import {
   buildDynamicSampleContaminants,
   buildEpaCatalogContaminants,
@@ -996,12 +997,19 @@ export async function lookupWaterReport(zip: string, refresh = false) {
 
     const violationRecords = viols
       .map((v) => {
-        const yearRaw = (violationBeginDate(v) || '').slice(0, 4);
+        const begin = violationBeginDate(v) || '';
+        const yearRaw = begin.slice(0, 4);
         const year = Number(yearRaw);
+        const tierRaw = f(v, 'public_notification_tier');
+        const tier = tierRaw == null || tierRaw === '' ? null : Number(tierRaw);
         return {
           year: Number.isFinite(year) && year >= 1990 ? year : null,
           category: String(f(v, 'violation_category_code') || ''),
           isOfficial: true as const,
+          id: String(f(v, 'violation_id') || ''),
+          status: String(f(v, 'violation_status') || ''),
+          beginIso: begin.slice(0, 10) || undefined,
+          publicNotificationTier: Number.isFinite(tier) ? tier : null,
         };
       })
       .filter((r) => r.year != null);
@@ -1012,6 +1020,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       contaminants: sortedContaminants,
       openViolations: violationCoverage === 'unavailable' ? null : openV.length,
       violationRecords: violationCoverage === 'unavailable' ? undefined : violationRecords,
+      liveViolations: violationCoverage === 'available' ? viols : undefined,
     });
     const score = safety.score;
     const grade = safety.grade;
@@ -1145,6 +1154,15 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       echo:             echoData,
       summary,
       pfasSummary,
+      confidence:       safety.confidence,
+      alerts:           safety.alerts,
+      notes:            safety.notes,
+      modelVersion:     safety.modelVersion,
+      otherSystems:     listCommunitySystemsServingCity({
+        state: String(stateCode || ''),
+        city: String(cityName || ''),
+        excludePwsid: pwsid,
+      }),
     }, zip);
     const { rawViolations: _rawViolations, ...publicPayload } = payload;
     if (violationCoverage === 'available' && isSaneLastGoodPayload(payload as Record<string, unknown>)) {

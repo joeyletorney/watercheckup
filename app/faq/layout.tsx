@@ -4,7 +4,7 @@ import { buildFaqPageSchema } from '@/lib/build-faq-schema';
 import { FAQ_PAGE_URL, faqSchemaEntities } from '@/lib/faq-content';
 
 const FAQ_DESCRIPTION =
-  'Answers about tap water safety, EPA limits vs health goals, the 0–88 Water Safety Score, PFAS, lead, filters, and how to read your Consumer Confidence Report.';
+  'Answers about tap water safety, EPA limits vs health goals, the 0–100 Water Safety Score, PFAS, lead, filters, and how to read your Consumer Confidence Report.';
 
 export const metadata: Metadata = {
   title: 'FAQ — Tap Water Safety, PFAS, Lead & Filters',

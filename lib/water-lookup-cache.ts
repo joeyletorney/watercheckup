@@ -7,8 +7,8 @@ export type CachedWaterResponse = {
   body: Record<string, unknown>;
 };
 
-const NS = 'wc-water-v5-health-weighted';
-const LAST_GOOD_NS = 'wc-water-last-good-v3';
+const NS = 'wc-water-v6-grade-model-2026-12';
+const LAST_GOOD_NS = 'wc-water-last-good-v4';
 
 /** Shared across serverless instances on Vercel (regional Runtime Cache). */
 export async function getCachedWaterResponse(zip: string): Promise<CachedWaterResponse | null> {
