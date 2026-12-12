@@ -34,10 +34,14 @@ export default function HomeLanding() {
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>
           <div className="wc-home-guide-links">
-            <Link href="/worst-states">Worst drinking water by state →</Link>
-            <Link href="/worst-cities">Worst drinking water by city →</Link>
-            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
-            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
+            <Link href="/worst-states">Worst drinking water by state{'\u00A0→'}</Link>
+            <Link href="/worst-cities">Worst drinking water by city{'\u00A0→'}</Link>
+            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters{'\u00A0→'}</Link>
+            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS?{'\u00A0→'}</Link>
+            <Link href="/worst-lead">Worst lead in drinking water{'\u00A0→'}</Link>
+            <Link href="/worst-pfas-cities">Worst PFAS by city{'\u00A0→'}</Link>
+            <Link href="/water-hardness">Water hardness by city{'\u00A0→'}</Link>
+            <Link href="/well">Private well water guide{'\u00A0→'}</Link>
           </div>
         </section>
         <section className="wc-home-expert" aria-labelledby="wc-home-expert-heading">

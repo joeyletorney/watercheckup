@@ -95,9 +95,19 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
     '/worst-cities',
     '/blog/best-water-filter-for-lead-removal',
     '/does-reverse-osmosis-remove-pfas',
+    '/worst-lead',
+    '/worst-pfas-cities',
+    '/water-hardness',
+    '/well',
   ]) {
     assert.match(popular, new RegExp(`href="${href}"`));
   }
+  assert.match(popular, /Worst lead in drinking water\{'\\u00A0→'\}/);
+  assert.match(popular, /Worst PFAS by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Water hardness by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Private well water guide\{'\\u00A0→'\}/);
+  const css = source('app/globals.css');
+  assert.match(css, /\.wc-home-popular \.wc-home-guide-links \{[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(popular, /\/water\/gaithersburg/);
   assert.doesNotMatch(popular, /\/utilities\/md\/annapolis/);
   assert.doesNotMatch(popular, /\/water\/san-antonio/);
