@@ -11,7 +11,7 @@ You have real EPA data that most reporters don't have easy access to in a single
 - NYC PFOS at **106 ppt** — 26× the EPA limit of 4 ppt
 - Parkersburg PFOA at **179.5 ppt** — 45× the EPA limit
 - Louisville GenX at 52 ppt (already covered by KFF Health News — your data matches)
-- San Antonio PFAS above EWG health guidelines
+- San Antonio UCMR5 PFAS peaks for SAWS (TX0150018)
 - Free ZIP lookup for any reader to check their own water
 
 The pitch: **"Here's a free tool your readers can use to check their own water quality."**
@@ -91,7 +91,7 @@ I noticed you cover San Antonio water issues. I run WaterCheckup.com, a free too
 
 The San Antonio report: watercheckup.com/water/san-antonio
 
-PFAS has been detected in SAWS water above EWG health guidelines. The page includes contaminant-by-contaminant breakdowns from EPA data.
+EPA UCMR5 lists PFAS peaks for SAWS (TX0150018). The page includes contaminant-by-contaminant breakdowns from EPA data.
 
 Might be useful as a resource link for readers wondering what's in their water.
 
@@ -150,7 +150,7 @@ These are places you can add your link directly:
 
 1. **Wikipedia** — PFAS contamination articles often have external links sections. Your data-backed city pages could qualify as references.
 
-2. **EWG** (ewg.org) — EWG links to external water quality tools. Contact their water team.
+2. **EPA SDWIS Public Search** — journalists already cite federal records; a ZIP lookup can sit next to those citations.
 
 3. **Local government water pages** — Some city water utility websites link to third-party resources. Check if SA, Houston, NYC utility sites have "additional resources" sections.
 

@@ -145,11 +145,11 @@ export default function SugarLandWaterPage() {
           }}
         >
           <strong style={{ color: '#fca5a5' }}>How to read the numbers:</strong> Rankings on{' '}
-          <Link prefetch href="/worst-pfas" style={{ color: '#22d3ee' }}>/worst-pfas</Link> compare historical regulated-compound peaks with April 2024 benchmarks; these are not official violations. Sugar Land&apos;s 672 ppt peak is{' '}
+          <Link prefetch href="/worst-water" style={{ color: '#22d3ee' }}>/worst-water</Link> compare historical regulated-compound peaks with April 2024 benchmarks; these are not official violations. Sugar Land&apos;s 672 ppt peak is{' '}
           <strong style={{ color: '#f1f5f9' }}>6:2 FTS</strong> (not yet in that regulated set). PFOA was found at{' '}
-          <strong style={{ color: '#f1f5f9' }}>4.1 ppt</strong> — a historical peak above the April 2024 4 ppt comparison benchmark, not an official compliance finding. See also our{' '}
-          <Link prefetch href="/blog/top-10-most-pfas-contaminated-cities" style={{ color: '#22d3ee' }}>
-            Top 10 PFAS cities report
+          <strong style={{ color: '#f1f5f9' }}>4.1 ppt</strong> — a historical peak above the April 2024 4 ppt comparison benchmark, not an official compliance finding. See also{' '}
+          <Link prefetch href="/worst-pfas-cities" style={{ color: '#22d3ee' }}>
+            worst PFAS cities
           </Link>
           .
         </div>

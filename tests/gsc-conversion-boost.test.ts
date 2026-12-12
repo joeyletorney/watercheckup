@@ -94,7 +94,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
     '/worst-states',
     '/worst-cities',
     '/blog/best-water-filter-for-lead-removal',
-    '/does-reverse-osmosis-remove-pfas',
+    '/blog/best-ro-system-for-pfas-removal',
   ]) {
     assert.match(popular, new RegExp(`href="${href}"`));
   }

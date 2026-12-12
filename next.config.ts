@@ -118,6 +118,26 @@ const nextConfig: NextConfig = {
         destination: '/state-of-tap-water-2026',
         permanent: true,
       },
+      {
+        source: '/worst-thm',
+        destination: '/blog/disinfection-byproducts-tthm-haa5-explained',
+        permanent: true,
+      },
+      {
+        source: '/blog/top-10-most-pfas-contaminated-cities',
+        destination: '/worst-pfas-cities',
+        permanent: true,
+      },
+      {
+        source: '/worst-pfas',
+        destination: '/worst-water',
+        permanent: true,
+      },
+      {
+        source: '/does-reverse-osmosis-remove-pfas',
+        destination: '/blog/best-ro-system-for-pfas-removal',
+        permanent: true,
+      },
       ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
         source: `/water/${abbr}`,
         // DE/MT/VT/WY have no city reports, so `/water/state/<slug>` 404s.

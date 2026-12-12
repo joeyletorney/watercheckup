@@ -25,13 +25,12 @@ The site earns affiliate commissions on some product links. That does not affect
 - [State of U.S. Tap Water 2026](https://watercheckup.com/state-of-tap-water-2026): National summary of EPA UCMR5 PFAS monitoring, lead sampling, and city-guide findings.
 - [Rankings](https://watercheckup.com/rankings): City and system rankings from EPA records.
 - [Rankings hub](https://watercheckup.com/worst): Index of WaterCheckup ranking pages.
-- [PFAS monitoring above EPA 2024 limits](https://watercheckup.com/worst-pfas): Public water systems with UCMR5 monitoring results above one of EPA's 2024 PFAS limits.
 - [Highest PFAS monitoring results](https://watercheckup.com/worst-water): Highest PFAS results in EPA UCMR5 monitoring.
 - [Cities with PFOA at the EPA 2024 limit](https://watercheckup.com/pfoa-at-epa-limit): Cities where UCMR5 found PFOA at or above EPA's 2024 PFOA limit.
 - [PFAS city guides](https://watercheckup.com/worst-pfas-cities): City reports with notable PFAS monitoring results, including monitoring results above one of EPA's 2024 PFAS limits.
 - [Lead sampling](https://watercheckup.com/worst-lead): Lead and Copper Rule sampling among tracked cities.
 - [Hard water](https://watercheckup.com/worst-hardness): Hard-water city guides from CCR profiles and monitoring data.
-- [Disinfection byproducts](https://watercheckup.com/worst-thm): Trihalomethane and disinfection-byproduct city guides.
+- [Disinfection byproducts](https://watercheckup.com/blog/disinfection-byproducts-tthm-haa5-explained): Trihalomethane and disinfection-byproduct explainer.
 - [SDWIS compliance records](https://watercheckup.com/worst-violations): Safe Drinking Water Act compliance records from EPA SDWIS.
 - [City safety-score rankings](https://watercheckup.com/worst-cities): Cities ranked by WaterCheckup's own safety index.
 - [Higher-scoring cities](https://watercheckup.com/best-cities): Cities with stronger records in the same index.
@@ -42,7 +41,7 @@ The site earns affiliate commissions on some product links. That does not affect
 - [FAQ](https://watercheckup.com/faq): Common questions about tap water reports and filters.
 - [Contaminants](https://watercheckup.com/contaminants): Guides to lead, PFAS, arsenic, and other drinking-water contaminants.
 - [PFAS guide](https://watercheckup.com/pfas): What EPA PFAS monitoring means for a public water system; methodology note, state tables, and a suggested citation.
-- [Does reverse osmosis remove PFAS?](https://watercheckup.com/does-reverse-osmosis-remove-pfas): Direct answer on NSF/ANSI 58 and 53 PFOA/PFOS listings, maintenance, and what to look for.
+- [Does reverse osmosis remove PFAS?](https://watercheckup.com/blog/best-ro-system-for-pfas-removal): Direct answer on NSF/ANSI 58 and 53 PFOA/PFOS listings, plus RO systems to compare.
 - [WaterCheckup vs EWG](https://watercheckup.com/watercheckup-vs-ewg): Why EWG health guidelines and EPA legal limits produce different numbers for the same water.
 - [Lead guide](https://watercheckup.com/lead): Lead in drinking water and EPA sampling rules.
 - [Blog](https://watercheckup.com/blog): Guides and city explainers.

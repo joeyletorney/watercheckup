@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'node:test';
 import sitemap from '../app/sitemap';
+import nextConfig from '../next.config';
 import { PfasCiteBlock } from '../components/PfasCiteBlock';
 import { POSTS } from '../app/blog/posts';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
@@ -16,12 +17,9 @@ import { getStateOfTapWater2026, formatCount } from '../lib/state-of-tap-water-2
 import {
   G3P600_NSF53_PFAS_LISTING,
   G3P600_NSF58_LISTING,
-  RO_PFAS_ANSWER_DESCRIPTION,
   RO_PFAS_ANSWER_PATH,
-  RO_PFAS_ANSWER_TITLE,
   RO_PFAS_DIRECT_ANSWER,
   RO_PFAS_FAQS,
-  RO_PFAS_H1,
 } from '../lib/ro-pfas-answer';
 import {
   EPA_ARSENIC_MCL_PPB,
@@ -47,11 +45,8 @@ function footerHrefs(): string[] {
   return FOOTER_COLUMNS.flatMap((col) => col.links.map((l) => l.href));
 }
 
-test('does-reverse-osmosis-remove-pfas answers the query first and stays in SERP limits', () => {
-  assert.ok(RO_PFAS_ANSWER_TITLE.length <= SERP_TITLE_MAX, RO_PFAS_ANSWER_TITLE);
-  assert.ok(RO_PFAS_ANSWER_DESCRIPTION.length <= SERP_DESCRIPTION_MAX, String(RO_PFAS_ANSWER_DESCRIPTION.length));
-  assert.equal(CTR_SERP_OVERRIDES[RO_PFAS_ANSWER_PATH].title, RO_PFAS_ANSWER_TITLE);
-  assert.equal(CTR_SERP_OVERRIDES[RO_PFAS_ANSWER_PATH].description, RO_PFAS_ANSWER_DESCRIPTION);
+test('does-reverse-osmosis-remove-pfas merged into the RO buying guide', async () => {
+  assert.equal(RO_PFAS_ANSWER_PATH, '/blog/best-ro-system-for-pfas-removal');
   assert.match(RO_PFAS_DIRECT_ANSWER, /^Yes\./);
   assert.match(RO_PFAS_DIRECT_ANSWER, /NSF\/ANSI 58/);
   assert.match(RO_PFAS_DIRECT_ANSWER, /NSF\/ANSI 53/);
@@ -60,29 +55,25 @@ test('does-reverse-osmosis-remove-pfas answers the query first and stays in SERP
   assert.equal(G3P600_NSF58_LISTING, 'WC-13976');
   assert.ok(RO_PFAS_FAQS.length >= 4);
 
-  const page = source('app/does-reverse-osmosis-remove-pfas/page.tsx');
-  assert.match(page, new RegExp(RO_PFAS_H1));
-  assert.match(page, /RO_PFAS_DIRECT_ANSWER/);
-  assert.match(page, /WC-14805|G3P600_NSF53_PFAS_LISTING/);
-  assert.match(page, /PageFaq/);
-  assert.match(page, /'@type': 'Article'/);
-  assert.doesNotMatch(page, /\$\d/);
-  assert.doesNotMatch(page, /clearlyfiltered\.com/);
-  assert.doesNotMatch(page, /violation/i);
-  assert.match(page, /zip code/);
+  assert.equal(existsSync(join(root, 'app/does-reverse-osmosis-remove-pfas/page.tsx')), false);
+  const redirects = await nextConfig.redirects!();
+  const rule = redirects.find((row) => row.source === '/does-reverse-osmosis-remove-pfas');
+  assert.equal(rule?.destination, '/blog/best-ro-system-for-pfas-removal');
+  assert.equal(rule?.permanent, true);
 
   const map = sitemap();
   assert.ok(map.some((row) => row.url === `https://watercheckup.com${RO_PFAS_ANSWER_PATH}`));
-  assert.equal(STATIC_PATH_LASTMOD[RO_PFAS_ANSWER_PATH], '2026-12-10');
+  assert.ok(!map.some((row) => row.url.includes('/does-reverse-osmosis-remove-pfas')));
+  assert.equal(STATIC_PATH_LASTMOD['/does-reverse-osmosis-remove-pfas'], undefined);
   assert.ok(footerHrefs().includes(RO_PFAS_ANSWER_PATH));
   assert.match(source('app/pfas/page.tsx'), /RO_PFAS_DIRECT_ANSWER/);
-  assert.match(source('app/sitemap.ts'), /does-reverse-osmosis-remove-pfas/);
-  assert.match(source('public/llms.txt'), /does-reverse-osmosis-remove-pfas/);
+  assert.doesNotMatch(source('app/sitemap.ts'), /does-reverse-osmosis-remove-pfas/);
+  assert.match(source('public/llms.txt'), /blog\/best-ro-system-for-pfas-removal/);
 
   const roHtml = renderToStaticMarkup(createElement('div', null, POSTS['best-ro-system-for-pfas-removal'].content));
-  assert.match(roHtml, /href="\/does-reverse-osmosis-remove-pfas"/);
+  assert.match(roHtml, /Does reverse osmosis remove PFAS\? Yes/);
   const whatHtml = renderToStaticMarkup(createElement('div', null, POSTS['what-water-filter-removes-pfas'].content));
-  assert.match(whatHtml, /href="\/does-reverse-osmosis-remove-pfas"/);
+  assert.match(whatHtml, /href="\/blog\/best-ro-system-for-pfas-removal"/);
 });
 
 test('Gaithersburg and Annapolis pilot pages keep short local testing sections and Tap Score Awin', () => {
@@ -120,7 +111,7 @@ test('WaterCheckup vs EWG explainer is factual, cites EPA and EWG, and uses cata
   assert.doesNotMatch(page, /alarmist|misleading|inaccurate/i);
   assert.doesNotMatch(page, /\$\d/);
   assert.match(page, /zip code/);
-  assert.match(source('app/methodology/page.tsx'), /href="\/watercheckup-vs-ewg"/);
+  assert.match(source('app/methodology/page.tsx'), /We do not use EWG data/);
   assert.ok(footerHrefs().includes(WATERCHECKUP_VS_EWG_PATH));
   const map = sitemap();
   assert.ok(map.some((row) => row.url === `https://watercheckup.com${WATERCHECKUP_VS_EWG_PATH}`));

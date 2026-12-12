@@ -392,7 +392,7 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
     eyebrow: 'KANSAS CITY TAP WATER',
     title: 'Kansas City, MO water quality: Missouri River, DBPs and agricultural runoff',
     intro:
-      'Kansas City Water Services draws from the Missouri River — one of the most heavily modified rivers in the US, with upstream agriculture and industrial discharge. Disinfection byproducts and independent health-guideline exceedances are why KC residents search for a clearer tap-water picture than the annual report.',
+      'Kansas City Water Services draws from the Missouri River, one of the most heavily modified rivers in the US, with upstream agriculture and industrial discharge. Disinfection byproducts show up even when the city is inside federal legal limits. EPA health goals are often lower, which is why KC residents look up a graded report.',
     sections: [
       {
         heading: 'Missouri River source water',

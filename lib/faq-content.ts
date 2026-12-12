@@ -19,7 +19,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
     items: [
       {
         q: 'Is my tap water safe to drink?',
-        a: 'Most U.S. tap water meets EPA legal standards — but "meeting standards" is not the same as being free of contaminants. EPA limits are set based on what\'s technically and economically feasible to achieve, not always what\'s safest for health. The EPA\'s own Maximum Contaminant Level Goals (MCLGs), which represent the health-ideal level, are often zero for the same contaminants that have a non-zero legal limit. Independent organizations like the Environmental Working Group (EWG) regularly find contaminants in compliant tap water at levels above what independent health scientists consider safe. Enter your ZIP code on our home page to see exactly what EPA data shows for your water system.',
+        a: 'Most U.S. tap water meets EPA legal standards, but meeting standards is not the same as being free of contaminants. EPA limits are set based on what is technically and economically feasible to achieve, not always what is safest for health. The EPA\'s own Maximum Contaminant Level Goals (MCLGs) are often zero for the same contaminants that have a non-zero legal limit. Enter your zip code on our home page to see exactly what EPA data shows for your water system.',
       },
       {
         q: 'What is TDS and does it matter?',
@@ -53,7 +53,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         q: 'Does reverse osmosis remove PFAS?',
         a: 'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule.',
-        links: [{ href: '/does-reverse-osmosis-remove-pfas', label: 'Does reverse osmosis remove PFAS?' }],
+        links: [{ href: '/blog/best-ro-system-for-pfas-removal', label: 'Does reverse osmosis remove PFAS?' }],
       },
       {
         q: 'What is the difference between a carbon filter and a reverse osmosis (RO) system?',
@@ -122,9 +122,9 @@ export const FAQ_SECTIONS: FaqSection[] = [
     category: 'Our Data & Methodology',
     items: [
       {
-        q: 'Why does EWG flag contaminants that WaterCheckup shows as within EPA limits?',
-        a: "EWG's Tap Water Database compares utility-reported averages to EWG's own health guidelines. WaterCheckup reports EPA legal limits and monitoring records. A result can exceed an EWG guideline while remaining at or below the EPA legal limit. Neither site is a test of your kitchen tap.",
-        links: [{ href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG explainer' }],
+        q: 'Why can tap water meet EPA legal limits and still have contaminants?',
+        a: 'EPA legal limits (MCLs) are set with treatment cost and technology in mind. EPA health goals (MCLGs) are often lower, and for lead, arsenic, PFOA, and PFOS the health goal is zero. WaterCheckup reports EPA legal limits and monitoring records. A result can sit below the legal limit and still sit above the health goal. That is not a test of your kitchen tap.',
+        links: [{ href: '/how-we-grade', label: 'How we grade' }],
       },
       {
         q: 'Where does WaterCheckup\'s data come from?',

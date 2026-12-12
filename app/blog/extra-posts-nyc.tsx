@@ -201,12 +201,12 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
         { style: pStyle },
         'NYC water is chlorinated for disinfection — necessary and effective, but it creates ',
         React.createElement('strong', { style: strongStyle }, 'trihalomethanes (TTHMs) and haloacetic acids (HAA5)'),
-        ' when chlorine reacts with natural organic matter. These are regulated and typically below EPA limits, but EWG health guidelines are far stricter than federal law.',
+        ' when chlorine reacts with natural organic matter. These are regulated and typically below EPA limits. The EPA health goal for TTHM components is still lower than the legal group limit.',
       ),
       React.createElement(
         'p',
         { style: pStyle },
-        'PFAS (“forever chemicals”) have also been detected in NYC water at low levels in EPA monitoring and third-party databases. The EPA set enforceable limits for PFOA and PFOS in 2024. NYC public water systems are working to meet them — but many health advocates argue even tiny amounts carry long-term risk.',
+        'This UCMR5 snapshot lists no reportable PFAS detections for NYCDEP (NY7003493). That does not prove every compound is absent or that a household tap was tested. The EPA set enforceable limits for PFOA and PFOS in 2024, and the health goal for both is zero.',
       ),
       React.createElement(
         'p',

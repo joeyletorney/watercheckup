@@ -45,7 +45,7 @@ export function issuesFromZipSignals(
   if (/thm|trihalomethane|haloacetic|byproduct|dbp/i.test(names)) {
     issues.push('Disinfection byproducts');
   }
-  if (/arsenic/i.test(names)) issues.push('Arsenic above health guidelines');
+  if (/arsenic/i.test(names)) issues.push('Arsenic detected');
   if (/radium/i.test(names)) issues.push('Radium from aquifer geology');
   if (/lead|service line/i.test(names)) issues.push('Lead pipe risk');
   if (/chromium/i.test(names)) issues.push('Chromium-6 flagged');

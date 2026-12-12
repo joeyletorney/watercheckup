@@ -3,7 +3,7 @@ export const losAngelesFAQs = [
   {
     question: "Is Los Angeles, CA tap water safe to drink?",
     answer:
-      "LADWP reports that LA's water meets all EPA and California state drinking water requirements. Independent analysis has flagged chromium-6 detected above EWG's health guideline (though below any current federal legal limit, since chromium-6 has no federal enforceable standard yet), along with documented PFAS contamination history tied to industrial and fire-training activity in some groundwater sources.",
+      "LADWP reports that LA's water meets EPA and California state drinking water requirements. Chromium-6 has no federal enforceable MCL yet, and California's public health goal is far below what EPA requires nationally. PFAS monitoring in the region is tied to industrial and fire-training activity in some groundwater sources. Check the city report for the EPA snapshot.",
   },
   {
     question: "Where does LA get its drinking water?",

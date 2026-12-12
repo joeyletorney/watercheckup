@@ -610,7 +610,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         'For certification, maintenance, and what to look for, see ',
-        React.createElement('a', { href: '/does-reverse-osmosis-remove-pfas', style: linkStyle }, 'Does reverse osmosis remove PFAS?'),
+        React.createElement('a', { href: '/blog/best-ro-system-for-pfas-removal', style: linkStyle }, 'Does reverse osmosis remove PFAS?'),
         '.'
       ),
 

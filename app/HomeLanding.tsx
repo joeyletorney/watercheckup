@@ -37,7 +37,7 @@ export default function HomeLanding() {
             <Link href="/worst-states">Worst drinking water by state →</Link>
             <Link href="/worst-cities">Worst drinking water by city →</Link>
             <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
-            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
+            <Link href="/blog/best-ro-system-for-pfas-removal">Does reverse osmosis remove PFAS? →</Link>
           </div>
         </section>
         <section className="wc-home-expert" aria-labelledby="wc-home-expert-heading">
@@ -47,7 +47,7 @@ export default function HomeLanding() {
         <section aria-labelledby="wc-home-guides-heading"><h2 id="wc-home-guides-heading">Need help deciding?</h2><div className="wc-home-guide-links">
           <Link href="/lead">Lead in tap water →</Link>
           <Link href="/pfas">PFAS in tap water →</Link>
-          <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
+          <Link href="/blog/best-ro-system-for-pfas-removal">Does reverse osmosis remove PFAS? →</Link>
           <Link href="/watercheckup-vs-ewg">WaterCheckup vs EWG →</Link>
           <Link href="/rankings">Worst drinking water by city — rankings →</Link>
           <Link href="/worst-cities">Worst drinking water cities (safety score) →</Link>

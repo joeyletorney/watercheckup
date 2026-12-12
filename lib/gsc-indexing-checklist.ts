@@ -37,7 +37,7 @@ export const GSC_INDEXING_PATHS = [
   '/best-water-filter/gaithersburg',
   '/rankings',
   '/worst-cities',
-  '/worst-pfas',
+  '/worst-water',
   '/pfoa-at-epa-limit',
   '/best-cities',
   '/worst-pfas-cities',
@@ -81,7 +81,7 @@ export const GSC_SITEMAP_URL = gscIndexingUrl('/sitemap.xml');
  * https://watercheckup.com/water
  * https://watercheckup.com/rankings
  * https://watercheckup.com/worst-cities
- * https://watercheckup.com/worst-pfas
+ * https://watercheckup.com/worst-water
  * https://watercheckup.com/pfoa-at-epa-limit
  * https://watercheckup.com/best-cities
  * https://watercheckup.com/worst-pfas-cities

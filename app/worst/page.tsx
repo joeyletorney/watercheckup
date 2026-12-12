@@ -41,12 +41,6 @@ const SECTIONS: HubSection[] = [
     title: 'PFAS',
     items: [
       {
-        href: '/worst-pfas',
-        title: 'Top 10 systems over PFAS MCL',
-        tag: 'EPA UCMR5 · regulated violations',
-        desc: 'Highest regulated PFAS above federal limits — compound-by-compound ppt.',
-      },
-      {
         href: '/worst-pfas-cities',
         title: 'Worst cities for PFAS',
         tag: 'MCL cities + unregulated peaks',
@@ -64,12 +58,6 @@ const SECTIONS: HubSection[] = [
         tag: 'All detections',
         desc: 'Largest aggregate PFAS across public water systems in UCMR5.',
       },
-      {
-        href: '/blog/top-10-most-pfas-contaminated-cities',
-        title: 'Top 10 PFAS cities (blog)',
-        tag: 'Editorial · 2026',
-        desc: 'Sugar Land 672 ppt 6:2 FTS and links to every city report.',
-      },
     ],
   },
   {
@@ -82,10 +70,10 @@ const SECTIONS: HubSection[] = [
         desc: 'Cities flagging lead or LSL risk — sorted by Water Safety Score.',
       },
       {
-        href: '/worst-thm',
-        title: 'Top THM / disinfection byproduct risk',
+        href: '/blog/disinfection-byproducts-tthm-haa5-explained',
+        title: 'THM / disinfection byproduct explainer',
         tag: 'Chlorine · chloramine · DBPs',
-        desc: 'Cities with THM, HAA, or DBP called out in structured profiles.',
+        desc: 'How TTHM and HAA5 form, EPA limits, and what they mean on a city report.',
       },
       {
         href: '/worst-violations',

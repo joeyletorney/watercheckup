@@ -414,7 +414,7 @@ export default function SanAntonioWaterPage() {
             },
             {
               theme: '"SAWS meets legal limits — but that\'s not the same as clean"',
-              detail: 'A recurring theme in r/sanantonio water threads: residents understanding the difference between EPA compliance and independent health guidelines. Many reference EWG data showing contaminants above health-advisory levels even when legal limits are met.',
+              detail: 'A recurring theme in r/sanantonio water threads: residents understanding the difference between EPA legal limits and EPA health goals. A result can sit below the MCL and still sit above the health goal, which is zero for arsenic, PFOA, and PFOS.',
               tag: 'EPA Compliance',
               tagColor: '#cbd5e1',
             },
@@ -517,7 +517,7 @@ export default function SanAntonioWaterPage() {
               { href: '/blog/best-water-filter-hard-water', label: 'Best filters for hard water — San Antonio & more' },
               { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me — certified lab or mail-in kit' },
               { href: '/pfas', label: 'PFAS in tap water — EPA limits & filters' },
-              { href: '/worst-pfas', label: 'US water systems with the highest PFAS — ranked' },
+              { href: '/worst-water', label: 'US water systems with the highest PFAS — ranked' },
               { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },
               { href: '/best-cities', label: 'Best tap water cities (safety score)' },
               { href: '/worst-hardness', label: 'Hardest tap water in America' },

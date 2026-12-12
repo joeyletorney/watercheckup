@@ -195,13 +195,13 @@ export const POSTS: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Meeting the Legal Limit ≠ Safe'),
       React.createElement('p', { style: pStyle },
         'Here\'s something that surprises most people: ',
-        React.createElement('strong', { style: strongStyle }, 'your water can meet all EPA standards and still contain contaminants at levels that independent health scientists consider harmful.'),
+        React.createElement('strong', { style: strongStyle }, 'your water can meet all EPA legal limits and still contain contaminants whose EPA health goal is zero.'),
       ),
       React.createElement('p', { style: pStyle },
         'EPA limits are set by balancing health risk against what\'s technically and economically feasible to achieve — not purely on what\'s safest. For example, the EPA\'s arsenic limit is 10 ppb, but the WHO recommends 10 ppb as a maximum and notes that even lower is better. The EPA\'s lead "action level" is 15 ppb, but the CDC says there\'s no safe level of lead.'
       ),
       React.createElement('p', { style: pStyle },
-        'The Environmental Working Group (EWG) maintains a health guideline database that uses more conservative, health-only thresholds. Many water systems that pass all EPA tests still exceed EWG health guidelines for chromium-6, PFAS, disinfection byproducts, and other contaminants.'
+        'EPA health goals (MCLGs) are often lower than the legal limit. For lead, arsenic, PFOA, and PFOS the health goal is zero. A system can meet every MCL and still show detections you might want to filter at the tap.'
       ),
 
       React.createElement('div', { style: calloutStyle },

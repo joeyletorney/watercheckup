@@ -571,7 +571,6 @@ export const BLOG_SLUG_PICK_SEGMENT: Record<string, BlogPickSegment> = {
   'pfas-in-new-york-city-water': 'pfas',
   'best-ro-system-for-pfas-removal': 'pfas',
   'bottled-water-vs-tap-water-cost-safety-and-pfas': 'pfas',
-  'top-10-most-pfas-contaminated-cities': 'pfas',
   'best-water-filter-pitcher-2025': 'pitcher',
   'is-new-york-city-tap-water-safe-2026': 'pitcher',
   'best-countertop-water-filter': 'countertop',
