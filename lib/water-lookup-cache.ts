@@ -8,7 +8,7 @@ export type CachedWaterResponse = {
 };
 
 const NS = 'wc-water-v8-epa-only-2026-12';
-const LAST_GOOD_NS = 'wc-water-last-good-v5';
+const LAST_GOOD_NS = 'wc-water-last-good-v6-epa-only-2026-12';
 
 /** Shared across serverless instances on Vercel (regional Runtime Cache). */
 export async function getCachedWaterResponse(zip: string): Promise<CachedWaterResponse | null> {

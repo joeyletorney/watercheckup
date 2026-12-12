@@ -28,6 +28,12 @@ test('EWG atlas JSON, scrape script, and parser are gone', () => {
   assert.equal(pkg.scripts['build-pwsid-ccr-contaminants'], undefined);
 });
 
+test('last-good ZIP cache is not the pre-EWG-removal namespace', () => {
+  const cache = source('lib/water-lookup-cache.ts');
+  assert.match(cache, /wc-water-last-good-v6-epa-only-2026-12/);
+  assert.doesNotMatch(cache, /wc-water-last-good-v5['"]/);
+});
+
 test('ZIP reports unique live VIOLATION_IDs and do not fetch USGS river hardness', () => {
   const report = source('lib/server-water-report.ts');
   assert.match(report, /uniqueLiveViolationRows/);

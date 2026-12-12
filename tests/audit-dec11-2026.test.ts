@@ -179,9 +179,9 @@ test('product pages do not use Amazon search-result URLs', () => {
 test('scored ZIP cache namespace bumped after grading-input changes', () => {
   const cache = source('lib/water-lookup-cache.ts');
   assert.match(cache, /wc-water-v8-epa-only-2026-12/);
-  assert.match(cache, /wc-water-last-good-v5/);
+  assert.match(cache, /wc-water-last-good-v6-epa-only-2026-12/);
   assert.doesNotMatch(cache, /wc-water-v6-grade-model-2026-12/);
-  assert.doesNotMatch(cache, /wc-water-last-good-v4/);
+  assert.doesNotMatch(cache, /wc-water-last-good-v5/);
 });
 
 test('robots.txt explicitly allows Googlebot, Bingbot, and social preview crawlers', () => {
