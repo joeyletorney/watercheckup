@@ -74,7 +74,7 @@ export default function HowWeGradePage() {
           <li style={li}>A core factor missing (contaminants, lead, or violations): no higher than B. Two missing: no letter — we show “Not enough recent EPA data.”</li>
         </ul>
         <p style={p}>
-          We only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations.
+          We only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations. When a state agency publishes a PFAS result that is not in the UCMR5 snapshot, we layer that notice on top of UCMR5. If the state result is at or above a 2024 EPA PFOA or PFOS limit, the grade caps at C the same way a UCMR5 peak would. That cap is not an EPA-recorded violation, and federal PFOA/PFOS compliance is due in 2029.
         </p>
 
         <h2 style={h2}>Your tap is not the treatment plant</h2>

@@ -1,5 +1,5 @@
 /** Published grading model. Bump when factor math or cap rules change. */
-export const GRADE_MODEL_VERSION = '2026.12.1';
+export const GRADE_MODEL_VERSION = '2026.12.2';
 
 /** Calendar day used for recency, open-notice, and lead-action-level drop. Tests may override. */
 export const DEFAULT_GRADE_REFERENCE_ISO = '2026-12-11';

@@ -314,13 +314,15 @@ export function zipFilterSignalsFromUtility(opts: {
   pfasAboveMcl?: number;
   pfasCompounds?: Array<[string, number, ...unknown[]]>;
   score?: number;
+  contaminants?: ZipFilterSignals['contaminants'];
 }): ZipFilterSignals {
   const compounds = opts.pfasCompounds ?? [];
+  const fromCompounds = compounds.map(([name, level]) => ({ name, level }));
   return {
     pfasCount: opts.pfasCount ?? compounds.length,
     pfasAboveMcl: opts.pfasAboveMcl ?? 0,
     score: opts.score,
-    contaminants: compounds.map(([name, level]) => ({ name, level })),
+    contaminants: [...fromCompounds, ...(opts.contaminants ?? [])],
   };
 }
 

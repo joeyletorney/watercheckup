@@ -11,6 +11,12 @@ export type CorrectionEntry = {
 
 export const CORRECTIONS_ENTRIES: CorrectionEntry[] = [
   {
+    date: '2026-12-12',
+    dateDisplay: 'December 2026',
+    title: 'Creve Coeur, IL: Illinois EPA PFOS notice and unique EPA violations',
+    body: 'The Creve Coeur Community Water System pages (ZIP 61610 and PWSID IL1790100) showed 0 PFAS from UCMR5 only, and the utility page counted 55 rows from EPA’s enforcement-join file as violation records. Illinois EPA’s December 11, 2026 Right-to-Know notice reports PFOS at 5.47 ppt against a 4.0 ppt Class I groundwater standard. That result is now shown next to the UCMR5 non-detect, labeled as a state exceedance, not an EPA-recorded violation. Both pages now use unique Envirofacts violation IDs: two resolved records (2017 chlorine monitoring and reporting, 2013 Consumer Confidence Rule) and zero open, matching EPA ECHO.',
+  },
+  {
     date: '2026-12-04',
     dateDisplay: 'December 2026',
     title: 'Homepage: removed AquaTru Classic dollar price',

@@ -25,6 +25,8 @@ import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { decodePfasMonitoring } from '@/lib/pfas-monitoring';
 import { PFAS_GRADE_CONFIG } from '@/lib/pfas-grade-config';
 import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
+import { uniqueViolationGradeRows } from '@/lib/sdwis-unique-violations';
+import { getStatePfasResults } from '@/lib/state-pfas';
 import { getWaterNotices } from '@/lib/water-notices';
 import { isInactivePwsid, resolveActivePwsid } from '@/lib/pws-active';
 import { yearFromNote } from '@/lib/sample-year';
@@ -91,11 +93,63 @@ export function leadPeriodsForPwsid(pwsid: string): LeadPeriod[] | null {
   return [{ endIso: `${year}-12-31`, ppb: overlay.leadPpb, trusted: overlay.kind !== 'packaged' }];
 }
 
+function applyStatePfasToAverages(id: string, base: PfasPointAverages | null): PfasPointAverages | null {
+  const state = getStatePfasResults(id);
+  if (!state.length) return base;
+  const next: PfasPointAverages = base ?? {
+    method: 'peak-fallback',
+    pfoa: 0,
+    pfos: 0,
+    pfhxs: 0,
+    pfna: 0,
+    hfpoDa: 0,
+    pfbs: 0,
+    hazardIndex: 0,
+  };
+  let { pfoa, pfos, pfhxs, pfna, hfpoDa, pfbs } = next;
+  let pfoaSource = next.pfoaSource ?? (pfoa > 0 ? 'ucmr5' as const : undefined);
+  let pfosSource = next.pfosSource ?? (pfos > 0 ? 'ucmr5' as const : undefined);
+  for (const row of state) {
+    if (row.unit !== 'ppt' || !(row.value > 0)) continue;
+    const key = row.analyte.trim().toUpperCase();
+    if (key === 'PFOA' && row.value > pfoa) {
+      pfoaSource = pfoa > 0 ? 'both' : 'state';
+      pfoa = row.value;
+    } else if (key === 'PFOS' && row.value > pfos) {
+      pfosSource = pfos > 0 ? 'both' : 'state';
+      pfos = row.value;
+    } else if (key === 'PFHXS' && row.value > pfhxs) {
+      pfhxs = row.value;
+    } else if (key === 'PFNA' && row.value > pfna) {
+      pfna = row.value;
+    } else if ((key === 'HFPO-DA' || key === 'GENX') && row.value > hfpoDa) {
+      hfpoDa = row.value;
+    } else if (key === 'PFBS' && row.value > pfbs) {
+      pfbs = row.value;
+    }
+  }
+  const hb = PFAS_GRADE_CONFIG.hbwcPpt;
+  const hazardIndex = pfhxs / hb.pfhxs + pfna / hb.pfna + hfpoDa / hb['hfpo-da'] + pfbs / hb.pfbs;
+  return {
+    ...next,
+    pfoa,
+    pfos,
+    pfhxs,
+    pfna,
+    hfpoDa,
+    pfbs,
+    hazardIndex: Math.round(hazardIndex * 1000) / 1000,
+    pfoaSource,
+    pfosSource,
+  };
+}
+
 export function pfasForPwsid(pwsid: string): PfasPointAverages | null {
   const id = pwsid.trim().toUpperCase();
   const avg = UCMR_AVG?.byPwsid?.[id];
+  let base: PfasPointAverages | null = null;
   if (avg) {
-    return {
+    base = {
       method: 'sample-point-average',
       pfoa: avg.pfoa,
       pfos: avg.pfos,
@@ -106,27 +160,34 @@ export function pfasForPwsid(pwsid: string): PfasPointAverages | null {
       hazardIndex: avg.hazardIndex,
       singleSamplePoints: avg.singleSamplePoints,
     };
+  } else {
+    const snap = getCityPfasData(id);
+    if (snap) {
+      const byName = (n: string) => snap.compounds.find(([name]) => name.toUpperCase() === n)?.[1] ?? 0;
+      const pfoa = byName('PFOA');
+      const pfos = byName('PFOS');
+      const pfhxs = byName('PFHXS');
+      const pfna = byName('PFNA');
+      const hfpoDa = byName('HFPO-DA');
+      const pfbs = byName('PFBS');
+      const hb = PFAS_GRADE_CONFIG.hbwcPpt;
+      const hazardIndex = pfhxs / hb.pfhxs + pfna / hb.pfna + hfpoDa / hb['hfpo-da'] + pfbs / hb.pfbs;
+      base = {
+        method: 'peak-fallback',
+        pfoa, pfos, pfhxs, pfna, hfpoDa, pfbs,
+        hazardIndex: Math.round(hazardIndex * 1000) / 1000,
+      };
+    }
   }
-  const snap = getCityPfasData(id);
-  if (!snap) return null;
-  const byName = (n: string) => snap.compounds.find(([name]) => name.toUpperCase() === n)?.[1] ?? 0;
-  const pfoa = byName('PFOA');
-  const pfos = byName('PFOS');
-  const pfhxs = byName('PFHXS');
-  const pfna = byName('PFNA');
-  const hfpoDa = byName('HFPO-DA');
-  const pfbs = byName('PFBS');
-  const hb = PFAS_GRADE_CONFIG.hbwcPpt;
-  const hazardIndex = pfhxs / hb.pfhxs + pfna / hb.pfna + hfpoDa / hb['hfpo-da'] + pfbs / hb.pfbs;
-  return {
-    method: 'peak-fallback',
-    pfoa, pfos, pfhxs, pfna, hfpoDa, pfbs,
-    hazardIndex: Math.round(hazardIndex * 1000) / 1000,
-  };
+  return applyStatePfasToAverages(id, base);
 }
 
 function packagedViolations(pwsid: string): { records: GradeViolation[] | null; knownEmpty: boolean } {
   const id = pwsid.trim().toUpperCase();
+  const unique = uniqueViolationGradeRows(id);
+  if (unique) {
+    return { records: unique, knownEmpty: unique.length === 0 };
+  }
   const packed = echoFile()?.byPwsid?.[id];
   if (packed?.violations) {
     return { records: packed.violations, knownEmpty: packed.violations.length === 0 };
@@ -134,6 +195,20 @@ function packagedViolations(pwsid: string): { records: GradeViolation[] | null; 
   const count = getEnvirofactsViolationCount(id);
   if (count === 0) return { records: [], knownEmpty: true };
   return { records: null, knownEmpty: false };
+}
+
+function ucmrLithiumContaminants(pwsid: string): ContaminantRow[] {
+  const snap = getCityPfasData(pwsid);
+  if (snap?.lithiumUgL == null || !(snap.lithiumUgL > 0)) return [];
+  return [{
+    name: 'Lithium',
+    level: snap.lithiumUgL,
+    limit: 10,
+    unit: 'μg/L',
+    severity: snap.lithiumUgL > 10 ? 'moderate' : 'low',
+    note: 'EPA UCMR5 2023-2025',
+    source: 'EPA UCMR5',
+  }];
 }
 
 export function violationRecordsToGrade(records: ViolationRecord[] | undefined): GradeViolation[] | undefined {
@@ -246,7 +321,8 @@ export function computeGrade(pwsid: string, opts?: ComputeGradeOptions): GradeRe
   const ccr = opts?.skipPackagedContaminants ? [] : getPwsidCcrContaminants(active);
   const profileFill = ccr.length ? [] : waterProfileContaminants(active);
   const extra = opts?.contaminants ?? [];
-  const merged = [...ccr, ...profileFill];
+  const lithiumFill = opts?.skipPackagedContaminants ? [] : ucmrLithiumContaminants(active);
+  const merged = [...ccr, ...profileFill, ...lithiumFill];
   const names = new Set(merged.map((r) => normalizeAnalyteName(r.name)));
   for (const row of extra) {
     const key = normalizeAnalyteName(row.name);
@@ -277,7 +353,7 @@ export function computeGrade(pwsid: string, opts?: ComputeGradeOptions): GradeRe
     referenceIso: opts?.referenceIso,
     contaminants: hasContaminants ? contaminants : (opts?.contaminants ? contaminantRowsToGrade(opts.contaminants) : (ccr.length ? contaminantRowsToGrade(ccr) : null)),
     leadPeriods: opts?.leadPeriods ?? leadPeriodsForPwsid(active),
-    pfas: opts?.pfas === undefined ? pfasForPwsid(active) : opts.pfas,
+    pfas: opts?.pfas === undefined ? pfasForPwsid(active) : applyStatePfasToAverages(active, opts.pfas),
     violations,
     violationsKnownEmpty: knownEmpty,
     seriousViolator: echo?.seriousViolator,

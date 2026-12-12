@@ -13,6 +13,7 @@ import { isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '@/lib/l
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
+import { envirofactsRowRange } from '@/lib/epa-data';
 import {
   cachedBodyMatchesSupplierOverride,
   getZipSupplier,
@@ -20,6 +21,8 @@ import {
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
 import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
+import { combinedPfasSignals } from '@/lib/combined-pfas';
+import { statePfasContaminantRows } from '@/lib/state-pfas';
 import {
   cachedBodyMatchesPrivateWellOverride,
   getPrivateWellAreaPayload,
@@ -777,7 +780,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       stateCode = override.city.includes(',') ? override.city.split(',')[1].trim().split(' ')[0] : '';
       if (!isEpaCircuitOpen()) {
         try {
-          const rows: any[] = await epaGet(`WATER_SYSTEM/PWSID/${override.pwsid}/PWS_ACTIVITY_CODE/A/rows/1:1/JSON`);
+          const rows: any[] = await epaGet(`WATER_SYSTEM/PWSID/${override.pwsid}/PWS_ACTIVITY_CODE/A/${envirofactsRowRange(0, 0)}/JSON`);
           if (rows?.length) {
             pwsName  = f(rows[0], 'pws_name') || pwsName;
             srcCode  = f(rows[0], 'primary_source_code') || '';
@@ -794,7 +797,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       if (systems.length && !epaDown) {
         // One enrich call for name/pop/source — not a multi-endpoint cascade
         const rows = await epaGetList(
-          `WATER_SYSTEM/PWSID/${systems[0].pwsid}/PWS_ACTIVITY_CODE/A/rows/1:1/JSON`
+          `WATER_SYSTEM/PWSID/${systems[0].pwsid}/PWS_ACTIVITY_CODE/A/${envirofactsRowRange(0, 0)}/JSON`
         );
         if (rows === null) {
           epaDown = true;
@@ -833,8 +836,8 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     // ─── Parallel data fetch ────────────────────────────────────────────────
     const skipLiveEpa = isEpaCircuitOpen();
     const [violations, lcr, sdwaSamples, usgsData, echoData, usgsHardness] = await Promise.all([
-      skipLiveEpa ? Promise.resolve(null) : epaGet(`VIOLATION/PWSID/${pwsid}/rows/1:50/JSON`, refresh).catch(() => null),
-      skipLiveEpa ? Promise.resolve([]) : epaGet(`LCR_SAMPLE_RESULT/PWSID/${pwsid}/rows/1:250/JSON`, refresh).catch(() => []),
+      skipLiveEpa ? Promise.resolve(null) : epaGet(`VIOLATION/PWSID/${pwsid}/${envirofactsRowRange(0, 49)}/JSON`, refresh).catch(() => null),
+      skipLiveEpa ? Promise.resolve([]) : epaGet(`LCR_SAMPLE_RESULT/PWSID/${pwsid}/${envirofactsRowRange(0, 249)}/JSON`, refresh).catch(() => []),
       // SDWA_SAMPLES was retired from Envirofacts; LCR_SAMPLE_RESULT still covers lead/copper.
       Promise.resolve([]),
       stateCode && !skipLiveEpa ? getUsgsSourceWater(stateCode) : Promise.resolve(null),
@@ -879,6 +882,8 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const healthV = viols.filter(v => ['MCL', 'MRDL', 'TT'].includes(f(v, 'violation_category_code') || ''));
     const pfasContaminants = getPfasForPwsid(pwsid);
     const pfasAboveMcl = pfasContaminants.filter(p => p.severity === 'high');
+    const combinedPfas = combinedPfasSignals(pwsid);
+    const statePfasRows = statePfasContaminantRows(pwsid);
 
 
     // ─── Contaminants ────────────────────────────────────────────────────────
@@ -951,6 +956,17 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       // Deduplicate: skip if a contaminant with exact same name already exists
       if (!contaminants.find(c => c.name === p.name)) {
         contaminants.push(p);
+      }
+    }
+    for (const p of statePfasRows) {
+      if (!contaminants.find(c => c.name === p.name && c.source === p.source)) {
+        const ctx = HEALTH_CONTEXT[p.name] || HEALTH_CONTEXT['PFAS (Total)'];
+        contaminants.push({
+          ...p,
+          healthEffects: ctx?.effects,
+          healthSources: ctx?.sources,
+          epaAction: ctx?.epa_action,
+        });
       }
     }
 
@@ -1064,8 +1080,10 @@ export async function lookupWaterReport(zip: string, refresh = false) {
         };
       });
 
-    const pfasCount = pfasContaminants.length;
-    const pfasAbove = pfasAboveMcl.length;
+    const pfasCount = combinedPfas.pfasCount;
+    const pfasAbove = combinedPfas.pfasAboveLimit;
+    const ucmr5PfasCount = pfasContaminants.length;
+    const ucmr5PfasAbove = pfasAboveMcl.length;
     const openCount = openV.length;
 
     const ucmr5Summary = ucmr5Row ? {
@@ -1078,7 +1096,10 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const dataSources =
       violationCoverage === 'unavailable' ? ['Historical EPA records'] : ['EPA SDWIS'];
     if (LCR_DATA[pwsid]) dataSources.push('EPA LCR National Dataset');
-    if (pfasCount > 0 || ucmr5Row) dataSources.push('EPA UCMR5 PFAS');
+    if (ucmr5PfasCount > 0 || ucmr5Row) dataSources.push('EPA UCMR5 PFAS');
+    for (const agency of Array.from(new Set(combinedPfas.stateResults.map((row) => `${row.sourceAgency} PFAS notice`)))) {
+      dataSources.push(agency);
+    }
     if (countMeasuredContaminants(contaminants) > measuredBeforeCcr) {
       dataSources.push('Public water system CCR');
     }
@@ -1097,7 +1118,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       ? `${pwsName} has ${overlayViolations ?? viols.length} EPA violation record(s) on file.`
       : `${pwsName} returned no violation records in this lookup. This is not a certification of current compliance.`;
 
-    const pfasSummary = pfasCount > 0
+    const pfasSummary = combinedPfas.stateResults.length
+      ? combinedPfas.stateResults.map((row) => `${row.sourceAgency} reported ${row.analyte} at ${row.value} ${row.unit}.`).join(' ')
+      : pfasCount > 0
       ? pfasAbove > 0
         ? `⚠️ ${pfasAbove} historical PFAS compound peak(s) above April 2024 benchmarks; not official violations.`
         : `${pfasCount} PFAS compound(s) detected. Regulated peaks are at or below April 2024 benchmarks; some compounds have no individual benchmark.`
@@ -1152,6 +1175,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       violationCoverage,
       pfasCount,
       pfasAboveMcl:     pfasAbove,
+      ucmr5PfasCount,
+      ucmr5PfasAboveMcl: ucmr5PfasAbove,
+      statePfas:        combinedPfas.stateResults,
       ucmr5:            ucmr5Summary,
       usgs:             usgsData,
       contaminants: sortedContaminants,

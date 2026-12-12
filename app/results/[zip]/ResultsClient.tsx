@@ -15,11 +15,13 @@ import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/Priv
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
-import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
+import { getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { GradeBreakdown } from '@/components/GradeBreakdown';
 import type { WaterScoreResult } from '@/lib/city-water-score';
 import { presentPublicWaterGrade, presentPublicWaterLabel } from '@/lib/water-grade';
+import { StatePfasNotice } from '@/components/StatePfasNotice';
+import type { StatePfasResult } from '@/lib/state-pfas';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -659,6 +661,17 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               </p>
             ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {Array.isArray(data.statePfas) && data.statePfas.length > 0 ? (
+                <>
+                  <StatePfasNotice results={data.statePfas as StatePfasResult[]} compact />
+                  {data.pfasCoverage === 'available' && Number(data.ucmr5PfasCount ?? 0) === 0 ? (
+                    <p style={{ fontSize: 14, color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
+                      The {getUcmrSnapshotLabel()} UCMR5 snapshot lists no reportable PFAS detections for this system.
+                      {' '}{getUcmrVintageLine()}. That federal monitoring result is separate from the state notice above.
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>🚨</span>
@@ -667,11 +680,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   </p>
                 </div>
               )}
-              {data.pfasAboveMcl > 0 && (
+              {Number(data.ucmr5PfasAboveMcl ?? (!data.statePfas?.length && data.pfasAboveMcl)) > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>⚠️</span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    <strong>{data.pfasAboveMcl} historical PFAS compound{data.pfasAboveMcl !== 1 ? 's' : ''} above comparison benchmarks</strong> — these measurements do not establish current compliance or the concentration at your tap. Check the exact filter model’s listed reduction claims before choosing treatment.
+                    <strong>{data.ucmr5PfasAboveMcl ?? data.pfasAboveMcl} historical UCMR5 PFAS compound{(data.ucmr5PfasAboveMcl ?? data.pfasAboveMcl) !== 1 ? 's' : ''} above comparison benchmarks</strong>. These measurements do not establish current compliance or the concentration at your tap. Check the exact filter model’s listed reduction claims before choosing treatment.
                   </p>
                 </div>
               )}
@@ -765,11 +778,18 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 These PFAS records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
               </p>
             ) : null}
-            {data.pfasCoverage !== 'available' || data.pfasCount === 0 ? (
+            {Array.isArray(data.statePfas) && data.statePfas.length > 0 ? (
+              <StatePfasNotice results={data.statePfas as StatePfasResult[]} compact />
+            ) : null}
+            {data.pfasCoverage !== 'available' || Number(data.ucmr5PfasCount ?? data.pfasCount) === 0 ? (
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: '#cbd5e1' }}>{pfasNotice.title}</div>
-                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>{pfasNotice.detail}</div>
+                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
+                    {data.pfasCoverage === 'available'
+                      ? `The ${getUcmrSnapshotLabel()} UCMR5 snapshot lists no reportable PFAS detections. ${getUcmrVintageLine()}. Missing a later state result is not a contradiction: UCMR5 and state notices are separate records.`
+                      : pfasNotice.detail}
+                  </div>
                 </div>
               </div>
             ) : (

@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-12-12",
+  "source": "EPA Envirofacts VIOLATION table, unique violation_id rows for PWSID IL1790100 (https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/JSON). Not the ECHO SDWA_VIOLATIONS_ENFORCEMENT.csv join used in data/utilities.json.",
+  "sourceUrl": "https://data.epa.gov/efservice/VIOLATION/PWSID/IL1790100/JSON",
+  "byPwsid": {
+    "IL1790100": {
+      "count": 2,
+      "openCount": 0,
+      "violations": [
+        {
+          "id": "7169819",
+          "category": "MR",
+          "beginIso": "2017-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Chlorine",
+          "ruleCode": "350"
+        },
+        {
+          "id": "7169810",
+          "category": "Other",
+          "beginIso": "2013-07-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "7000",
+          "contaminantName": "Consumer Confidence Rule",
+          "ruleCode": "420"
+        }
+      ]
+    }
+  }
+}
