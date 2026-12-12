@@ -118,6 +118,11 @@ const nextConfig: NextConfig = {
         destination: '/state-of-tap-water-2026',
         permanent: true,
       },
+      {
+        source: '/watercheckup-vs-ewg',
+        destination: '/how-we-grade',
+        permanent: true,
+      },
       ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
         source: `/water/${abbr}`,
         // DE/MT/VT/WY have no city reports, so `/water/state/<slug>` 404s.

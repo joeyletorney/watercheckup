@@ -2733,14 +2733,16 @@ button.wc-nav-badge-nsf:focus-visible {
 @media (min-width: 840px) {
   .wc-home-guide-links a { max-width: calc(33.333% - 8px); }
 }
-/* Popular guides: two rows of four on desktop; wrap 2 / 1 on tablet / mobile. */
-.wc-home-popular .wc-home-guide-links {
+/* Popular guides + Need help deciding: even 1 / 2 / 4 columns, no leftover row. */
+.wc-home-popular .wc-home-guide-links,
+.wc-home-decide .wc-home-guide-links {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
   align-items: stretch;
 }
-.wc-home-popular .wc-home-guide-links a {
+.wc-home-popular .wc-home-guide-links a,
+.wc-home-decide .wc-home-guide-links a {
   flex: none;
   max-width: none;
   min-width: 0;
@@ -2748,12 +2750,14 @@ button.wc-nav-badge-nsf:focus-visible {
   height: 100%;
 }
 @media (min-width: 560px) {
-  .wc-home-popular .wc-home-guide-links {
+  .wc-home-popular .wc-home-guide-links,
+  .wc-home-decide .wc-home-guide-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (min-width: 840px) {
-  .wc-home-popular .wc-home-guide-links {
+  .wc-home-popular .wc-home-guide-links,
+  .wc-home-decide .wc-home-guide-links {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -215,7 +215,6 @@ export default function DoesReverseOsmosisRemovePfasPage() {
               { href: '/blog/best-ro-system-for-pfas-removal', label: 'Best RO systems for PFAS (buying guide)' },
               { href: '/blog/what-water-filter-removes-pfas', label: 'What water filter removes PFAS' },
               { href: '/blog/reverse-osmosis-vs-distilled-water', label: 'Reverse osmosis vs distilled water' },
-              { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG: legal limits vs health guidelines' },
               { href: '/methodology', label: 'Data sources and methodology' },
               { href: '/', label: 'Free water quality check by zip code' },
             ].map((item) => (

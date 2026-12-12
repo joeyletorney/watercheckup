@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'node:test';
 import sitemap from '../app/sitemap';
+import nextConfig from '../next.config';
 import { PfasCiteBlock } from '../components/PfasCiteBlock';
 import { POSTS } from '../app/blog/posts';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
@@ -23,18 +24,7 @@ import {
   RO_PFAS_FAQS,
   RO_PFAS_H1,
 } from '../lib/ro-pfas-answer';
-import {
-  EPA_ARSENIC_MCL_PPB,
-  EPA_PFOA_MCL_PPT,
-  EWG_ARSENIC_GUIDELINE_PPB,
-  EWG_TAP_WATER_DATABASE_URL,
-  WATERCHECKUP_VS_EWG_DESCRIPTION,
-  WATERCHECKUP_VS_EWG_H1,
-  WATERCHECKUP_VS_EWG_PATH,
-  WATERCHECKUP_VS_EWG_TITLE,
-} from '../lib/watercheckup-vs-ewg';
 import { pfasPageCitation, pfasCiteMethodology, pfasStateTableRows } from '../lib/pfas-cite';
-import { EPA_CONTAMINANT_SPECS, EXTRA_EWG_GUIDELINES } from '../lib/water-contaminants';
 import { CITY_TAP_TESTING } from '../lib/city-tap-testing';
 
 const root = process.cwd();
@@ -99,32 +89,22 @@ test('Gaithersburg and Annapolis pilot pages keep short local testing sections a
   assert.doesNotMatch(source('lib/newsletter-issues-early-2027.ts'), /CITY_TAP_TESTING/);
 });
 
-test('WaterCheckup vs EWG explainer is factual, cites EPA and EWG, and uses catalog numbers', () => {
-  assert.ok(WATERCHECKUP_VS_EWG_TITLE.length <= SERP_TITLE_MAX, WATERCHECKUP_VS_EWG_TITLE);
-  assert.ok(WATERCHECKUP_VS_EWG_DESCRIPTION.length <= SERP_DESCRIPTION_MAX, String(WATERCHECKUP_VS_EWG_DESCRIPTION.length));
-  assert.equal(CTR_SERP_OVERRIDES[WATERCHECKUP_VS_EWG_PATH].title, WATERCHECKUP_VS_EWG_TITLE);
-  assert.doesNotMatch(WATERCHECKUP_VS_EWG_TITLE, /WaterCheckup/);
-  assert.equal(EPA_ARSENIC_MCL_PPB, EPA_CONTAMINANT_SPECS.find((s) => s.name === 'Arsenic')!.limit);
-  assert.equal(EWG_ARSENIC_GUIDELINE_PPB, EXTRA_EWG_GUIDELINES.Arsenic.limit);
-  assert.equal(EPA_PFOA_MCL_PPT, 4);
-  assert.equal(EWG_TAP_WATER_DATABASE_URL, 'https://www.ewg.org/tapwater/');
-
-  assert.match(WATERCHECKUP_VS_EWG_H1, /legal limits vs health guidelines/i);
-  const page = source('app/watercheckup-vs-ewg/page.tsx');
-  assert.match(page, /WATERCHECKUP_VS_EWG_H1/);
-  assert.match(page, /EWG_TAP_WATER_DATABASE_URL|ewg\.org\/tapwater/);
-  assert.match(page, /EPA_ARSENIC_MCL_PPB/);
-  assert.match(page, /EWG_ARSENIC_GUIDELINE_PPB/);
-  assert.match(page, /PageFaq/);
-  assert.match(page, /'@type': 'Article'/);
-  assert.doesNotMatch(page, /alarmist|misleading|inaccurate/i);
-  assert.doesNotMatch(page, /\$\d/);
-  assert.match(page, /zip code/);
-  assert.match(source('app/methodology/page.tsx'), /href="\/watercheckup-vs-ewg"/);
-  assert.ok(footerHrefs().includes(WATERCHECKUP_VS_EWG_PATH));
+test('retired WaterCheckup vs EWG page permanently redirects to how-we-grade', async () => {
+  const redirects = await nextConfig.redirects!();
+  const rule = redirects.find((row) => row.source === '/watercheckup-vs-ewg');
+  assert.equal(rule?.destination, '/how-we-grade');
+  assert.equal(rule?.permanent, true);
+  assert.equal(existsSync(join(root, 'app/watercheckup-vs-ewg/page.tsx')), false);
+  assert.equal(existsSync(join(root, 'lib/watercheckup-vs-ewg.ts')), false);
+  assert.equal(CTR_SERP_OVERRIDES['/watercheckup-vs-ewg'], undefined);
+  assert.equal(STATIC_PATH_LASTMOD['/watercheckup-vs-ewg'], undefined);
+  assert.ok(!footerHrefs().includes('/watercheckup-vs-ewg'));
   const map = sitemap();
-  assert.ok(map.some((row) => row.url === `https://watercheckup.com${WATERCHECKUP_VS_EWG_PATH}`));
-  assert.equal(STATIC_PATH_LASTMOD[WATERCHECKUP_VS_EWG_PATH], '2026-12-10');
+  assert.ok(!map.some((row) => row.url.includes('/watercheckup-vs-ewg')));
+  assert.doesNotMatch(source('app/sitemap.ts'), /watercheckup-vs-ewg/);
+  assert.doesNotMatch(source('app/HomeLanding.tsx'), /watercheckup-vs-ewg/);
+  assert.doesNotMatch(source('lib/footer-links.ts'), /watercheckup-vs-ewg/);
+  assert.doesNotMatch(source('public/llms.txt'), /watercheckup-vs-ewg/);
 });
 
 test('PFAS page citation block uses study numbers and state tables, never invented counts', () => {
