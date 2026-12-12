@@ -171,7 +171,7 @@ async function main(): Promise<void> {
     await pacedDelay();
     try {
       const rows = await epaGetJson(
-        `${EPA}/LCR_SAMPLE_RESULT/PWSID/${encodeURIComponent(pwsid)}/rows/1:250/JSON`,
+        `${EPA}/LCR_SAMPLE_RESULT/PWSID/${encodeURIComponent(pwsid)}/rows/0:249/JSON`,
       );
       if (!Array.isArray(rows) || rows.length === 0) {
         lcrFail += 1;

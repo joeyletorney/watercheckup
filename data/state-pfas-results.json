@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-12",
+  "note": "Hand-maintained state-reported PFAS results layered on top of packaged UCMR5. Keyed by PWSID. Do not invent sample dates. An exceedance of a state groundwater standard is not an EPA-recorded SDWA violation.",
+  "byPwsid": {
+    "IL1790100": {
+      "results": [
+        {
+          "analyte": "PFOS",
+          "value": 5.47,
+          "unit": "ppt",
+          "standard": 4.0,
+          "standardLabel": "Illinois Class I groundwater standard",
+          "sourceAgency": "Illinois EPA",
+          "noticeDate": "2026-12-11",
+          "sourceUrl": "https://epa.illinois.gov/content/dam/soi/en/web/epa/topics/drinking-water/public-water-users/documents/rtk/2026-pfas/notice-to-Creve-Coeur-CWS-12-11-26.pdf",
+          "sampleDate": null
+        }
+      ]
+    }
+  }
+}

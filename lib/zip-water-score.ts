@@ -7,6 +7,7 @@ import {
   type WaterScoreResult,
 } from '@/lib/city-water-score';
 import type { ViolationRecord } from '@/lib/health-weighted-grade';
+import { combinedPfasSignals } from '@/lib/combined-pfas';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import type { ContaminantRow } from '@/lib/water-contaminants';
 import { replaceLeadWithLcrNinetieth } from '@/lib/lcr-lead';
@@ -26,10 +27,11 @@ function ucmrSnapshot(pwsid: string): CityPfasSnapshot {
 /** Build issue tags from measured contaminants when no city profile exists */
 export function issuesFromZipSignals(
   contaminants: ContaminantRow[],
-  opts: { hardnessMgL?: number; openViolations: number; pfas: CityPfasSnapshot },
+  opts: { hardnessMgL?: number; openViolations: number; pfas: CityPfasSnapshot; pwsid?: string },
 ): string[] {
   const issues: string[] = [];
   const names = contaminants.map((c) => c.name.toLowerCase()).join(' ');
+  const combined = opts.pwsid ? combinedPfasSignals(opts.pwsid) : null;
 
   const hardness =
     opts.hardnessMgL ??
@@ -39,7 +41,7 @@ export function issuesFromZipSignals(
     issues.push('Hard water / high mineral content');
   }
 
-  if (opts.pfas?.compounds?.length) issues.push('PFAS detected');
+  if ((combined?.pfasCount ?? 0) > 0 || opts.pfas?.compounds?.length) issues.push('PFAS detected');
   if (/thm|trihalomethane|haloacetic|byproduct|dbp/i.test(names)) {
     issues.push('Disinfection byproducts');
   }
@@ -73,7 +75,12 @@ export function computeZipWaterScore(params: {
     return computeCityWaterScore(matched.cd, pfas, { pwsid });
   }
 
-  const issues = issuesFromZipSignals(contaminants, { hardnessMgL, openViolations: openViolations ?? 0, pfas });
+  const issues = issuesFromZipSignals(contaminants, {
+    hardnessMgL,
+    openViolations: openViolations ?? 0,
+    pfas,
+    pwsid,
+  });
   const arsenic = contaminants.find((c) => c.name === 'Arsenic')?.level;
   const radium = contaminants.find((c) => /radium/i.test(c.name))?.level;
   const profile = {

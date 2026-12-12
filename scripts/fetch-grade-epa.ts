@@ -140,7 +140,7 @@ function parseDfr(data: unknown, _pwsid: string): Packed | null {
 }
 
 async function tiersFor(pwsid: string): Promise<Map<string, number>> {
-  const url = `${EF}/VIOLATION/PWSID/${encodeURIComponent(pwsid)}/rows/1:200/JSON`;
+  const url = `${EF}/VIOLATION/PWSID/${encodeURIComponent(pwsid)}/rows/0:199/JSON`;
   const data = await getJson(url);
   if (!Array.isArray(data)) throw new Error(`tier response not an array for ${pwsid}`);
   const map = new Map<string, number>();

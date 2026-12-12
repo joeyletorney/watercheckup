@@ -86,6 +86,8 @@ export type LeadPeriod = {
   trusted?: boolean;
 };
 
+export type PfasValueSource = 'ucmr5' | 'state' | 'both';
+
 export type PfasPointAverages = {
   method: 'sample-point-average' | 'peak-fallback';
   pfoa: number;
@@ -96,6 +98,9 @@ export type PfasPointAverages = {
   pfbs: number;
   hazardIndex: number;
   singleSamplePoints?: boolean;
+  /** Set when a state notice supplied PFOA or PFOS used in Factor D. */
+  pfoaSource?: PfasValueSource;
+  pfosSource?: PfasValueSource;
 };
 
 export type GradeViolation = {
@@ -504,12 +509,24 @@ function factorD(
     if (pfoa >= cfg.pfoaPfosLimitPpt) parts.push(`PFOA ${pfoa} ppt`);
     if (pfos >= cfg.pfoaPfosLimitPpt) parts.push(`PFOS ${pfos} ppt`);
     if (hi >= 1) parts.push(`Hazard Index ${hi}`);
-    caps.push({ grade: 'C', reason: 'PFAS at or above a 2024 EPA limit (UCMR 5 testing)' });
+    const stateOnly =
+      (pfoa >= cfg.pfoaPfosLimitPpt ? u.pfoaSource === 'state' : true)
+      && (pfos >= cfg.pfoaPfosLimitPpt ? u.pfosSource === 'state' : true)
+      && hi < 1
+      && (u.pfoaSource === 'state' || u.pfosSource === 'state');
+    caps.push({
+      grade: 'C',
+      reason: stateOnly
+        ? 'State-reported PFAS at or above a 2024 EPA limit (not an EPA-recorded violation; federal PFOA/PFOS compliance due 2029)'
+        : 'PFAS at or above a 2024 EPA limit (UCMR 5 testing)',
+    });
     if (Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt) {
       caps.push({ grade: 'C-', reason: 'PFOA or PFOS average at or above 12 ppt (3× the limit)' });
     }
     alerts.push({
-      text: `PFAS above EPA limit in UCMR 5 testing: ${parts.join(', ')} (highest sample-point average)`,
+      text: stateOnly
+        ? `State-reported PFAS above the 4 ppt EPA 2024 limit: ${parts.join(', ')}. This is not an EPA-recorded violation.`
+        : `PFAS above EPA limit in UCMR 5 testing: ${parts.join(', ')} (highest sample-point average)`,
       cap: Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt ? 'C-' : 'C',
     });
     label = 'PFAS at or above a 2024 EPA limit';
@@ -736,9 +753,10 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
     disputed: inputs.pwsDisputed === true,
   });
 
+  const pfasHeadline = D.points && /pfas/i.test(D.label) ? D.label : null;
   let label = grade === PUBLIC_WATER_GRADE_CEILING
     ? PUBLIC_WATER_GRADE_CEILING_LABEL
-    : (A.label || C.label || D.label || E.label || 'EPA public records');
+    : (pfasHeadline || A.label || C.label || D.label || E.label || 'EPA public records');
   if (twoCoresMissing) {
     grade = '—';
     unclampedGrade = '—';

@@ -34,7 +34,7 @@
   "envirofactsViolationCounts": {
     "id": "envirofactsViolationCounts",
     "asOf": "2026-12-11",
-    "recordCount": 143,
+    "recordCount": 144,
     "source": "EPA Envirofacts VIOLATION REQUESTRECORDCOUNT overlay",
     "sourceUrl": "https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/count"
   },

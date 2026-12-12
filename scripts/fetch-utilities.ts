@@ -237,13 +237,16 @@ async function buildFromSdwaZip(zipPath: string): Promise<Omit<UtilityRecord, "s
     cities.get(pwsid)!.add(city);
   });
 
-  const violations = new Map<string, number>();
-  process.stderr.write(`Reading SDWA_VIOLATIONS_ENFORCEMENT.csv …\n`);
+  const violations = new Map<string, Set<string>>();
+  process.stderr.write(`Reading SDWA_VIOLATIONS_ENFORCEMENT.csv (unique ViolationID) …\n`);
   await forEachZipCsvRow(zipPath, "SDWA_VIOLATIONS_ENFORCEMENT.csv", (row) => {
     const pwsid = (row.PWSID ?? "").trim();
     const sys = systems.get(pwsid);
     if (!sys || normQuarter(row.SUBMISSIONYEARQUARTER) !== sys.quarter) return;
-    violations.set(pwsid, (violations.get(pwsid) ?? 0) + 1);
+    const vid = (row.VIOLATION_ID ?? row.ViolationID ?? "").trim();
+    if (!vid) return;
+    if (!violations.has(pwsid)) violations.set(pwsid, new Set());
+    violations.get(pwsid)!.add(vid);
   });
 
   const out: Omit<UtilityRecord, "slug">[] = [];
@@ -256,7 +259,7 @@ async function buildFromSdwaZip(zipPath: string): Promise<Omit<UtilityRecord, "s
       state: s.state,
       populationServed: s.populationServed,
       citiesServed: citySet?.size ? Array.from(citySet).sort((a, b) => a.localeCompare(b, "en")).join(", ") : null,
-      violationCount: violations.get(s.pwsid) ?? 0,
+      violationCount: violations.get(s.pwsid)?.size ?? 0,
       primarySource: s.primarySource,
       pwsType: s.pwsType,
     });

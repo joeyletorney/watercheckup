@@ -12,9 +12,19 @@ import EmailCapture from "@/app/water/[city]/EmailCapture";
 import { MatchedFilterPicks } from "@/components/MatchedFilterPicks";
 import { echoFacilityUrl, sdwisPublicReportUrl } from "@/lib/epa-data";
 import { stateLabel } from "@/lib/us-state-names";
-import { computeUtilityWaterScore } from "@/lib/city-water-score";
-import ucmr5Raw from "@/lib/ucmr5.json";
+import { computeWaterScore } from "@/lib/city-water-score";
 import { getAllUtilityStaticParams, getUtilityByStateSlug, type UtilityJsonRecord } from "@/lib/utilities-data";
+import { StatePfasNotice } from "@/components/StatePfasNotice";
+import { combinedPfasSignals } from "@/lib/combined-pfas";
+import { statePfasContaminantRows } from "@/lib/state-pfas";
+import {
+  formatUniqueViolationSubject,
+  formatViolationCategory,
+  getUniqueViolationSummary,
+  packagedEnforcementJoinCount,
+} from "@/lib/sdwis-unique-violations";
+import { EPA_DATA_AS_OF } from "@/lib/epa-data-as-of";
+import { getUcmrSnapshotLabel, getUcmrVintageLine, isoToMonthYear } from "@/lib/water-data-meta";
 import { shouldIndexUtility } from "@/lib/utility-indexability";
 import { getCtrSerpOverride } from "@/lib/ctr-serp-seo";
 import { withoutBrandSuffix } from "@/lib/serp-copy";
@@ -46,11 +56,6 @@ const UTILITY_TESTING_H1: Record<string, string> = {
 //   return getAllUtilityStaticParams();
 // }
 
-const UCMR5 = ucmr5Raw as unknown as Record<
-  string,
-  [number, number, [string, number, number, number][], number?]
->;
-
 const EPA_MCL: Record<string, number> = {
   PFOA: 4,
   PFOS: 4,
@@ -68,17 +73,24 @@ function buildUtilityIssues(
   pfas: ReturnType<typeof getPfasData>,
 ): string[] {
   const issues: string[] = [];
-  const vc = u.violationCount ?? 0;
-  if (vc > 0) {
-    issues.push(`${vc} violation record(s) in the latest EPA SDWA quarterly snapshot`);
+  const unique = getUniqueViolationSummary(u.pwsid);
+  const combined = combinedPfasSignals(u.pwsid);
+  if (unique) {
+    if (unique.openCount > 0) {
+      issues.push(`${unique.openCount} open EPA violation${unique.openCount === 1 ? '' : 's'}`);
+    } else {
+      issues.push('No open EPA violations');
+    }
   }
-  if (pfas?.violations) {
-    issues.push("PFAS above EPA MCL (UCMR5 regulated compounds)");
-  } else if (pfas && pfas.compounds.length > 0) {
-    issues.push("PFAS compounds detected in UCMR5 monitoring");
+  if (combined.pfasAboveLimit > 0) {
+    issues.push('PFAS reported above a health limit');
+  } else if (pfas?.violations) {
+    issues.push('PFAS above EPA MCL (UCMR5 regulated compounds)');
+  } else if ((pfas && pfas.compounds.length > 0) || combined.pfasCount > 0) {
+    issues.push('PFAS compounds detected');
   }
   if (issues.length === 0) {
-    issues.push("No major violations flagged in the latest federal quarterly snapshot");
+    issues.push('No open EPA violations in unique federal records');
   }
   return issues;
 }
@@ -128,13 +140,22 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
 
   const pfas = getPfasData(u.pwsid);
   const issues = buildUtilityIssues(u, pfas);
-  const grade = computeUtilityWaterScore(u.violationCount ?? 0, issues, pfas, undefined, u.pwsid);
+  const grade = computeWaterScore('low', issues, pfas, { pwsid: u.pwsid });
   const stLabel = stateLabel(u.state);
   const pickSlug = `${params.state}-${params.slug}`;
-  const vc = u.violationCount ?? 0;
+  const unique = getUniqueViolationSummary(u.pwsid);
+  const combined = combinedPfasSignals(u.pwsid);
+  const statePfas = combined.stateResults;
+  const joinCount = packagedEnforcementJoinCount(u.pwsid);
 
   const hasPfasTable = pfas && pfas.compounds.length > 0;
   const echoUrl = echoFacilityUrl(u.pwsid);
+  const ucmrCollectionStart = EPA_DATA_AS_OF.ucmr5.collectionStart
+    ? isoToMonthYear(EPA_DATA_AS_OF.ucmr5.collectionStart)
+    : '2023';
+  const ucmrCollectionEnd = EPA_DATA_AS_OF.ucmr5.collectionEnd
+    ? isoToMonthYear(EPA_DATA_AS_OF.ucmr5.collectionEnd)
+    : 'June 2026';
 
   return (
     <div style={{ minHeight: "100vh", color: "#e2e8f0", fontFamily: "'Inter', sans-serif" }}>
@@ -288,6 +309,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               </span>
             ))}
           </div>
+          {statePfas.length ? <StatePfasNotice results={statePfas} /> : null}
         </div>
 
         {/* Contaminants table — UCMR5 */}
@@ -308,9 +330,9 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           {!hasPfasTable ? (
             <div style={{ padding: "18px 20px", background: "#0d2240", border: "1px solid #1a3a5c", borderRadius: 12 }}>
               <p style={{ fontSize: 14, color: "#cbd5e1", lineHeight: 1.8, margin: 0 }}>
-                No UCMR5 PFAS detections on file for this water system in the packaged national snapshot — the system may be smaller than
-                UCMR5 thresholds, had non-detects, or results are not yet linked to this ID. Your utility&apos;s Annual Water Quality
-                Report lists other regulated contaminants (chlorine, DBPs, nitrates, etc.).
+                {pfas
+                  ? `The ${getUcmrSnapshotLabel()} UCMR5 snapshot lists no reportable PFAS detections for this water system. Sample collection in that file runs from ${ucmrCollectionStart} through ${ucmrCollectionEnd}. That federal monitoring result is separate from any later state PFAS notice on this page.`
+                  : `No matching UCMR5 PFAS record is in the packaged national snapshot. The system may be smaller than UCMR5 thresholds, or results are not yet linked to this ID. ${getUcmrVintageLine()}. Your utility's Annual Water Quality Report lists other regulated contaminants (chlorine, DBPs, nitrates, etc.).`}
               </p>
             </div>
           ) : (
@@ -425,10 +447,11 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
 
         <MatchedFilterPicks
           data={zipFilterSignalsFromUtility({
-            pfasCount: pfas?.compounds.length ?? 0,
-            pfasAboveMcl: pfas?.violations ?? 0,
+            pfasCount: combined.pfasCount,
+            pfasAboveMcl: combined.pfasAboveLimit,
             pfasCompounds: pfas?.compounds,
             score: grade.score,
+            contaminants: statePfasContaminantRows(u.pwsid),
           })}
           cappedScore={grade.score}
           city={u.name}
@@ -466,15 +489,57 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               borderBottom: "1px solid #0f2336",
             }}
           >
-            VIOLATIONS HISTORY (FEDERAL SNAPSHOT)
+            EPA VIOLATION HISTORY (UNIQUE RECORDS)
           </div>
           <div style={{ padding: "18px 20px", background: "#0d2240", border: "1px solid #1a3a5c", borderRadius: 12 }}>
-            <p style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.75, margin: "0 0 14px" }}>
-              EPA’s national SDWA quarterly files associate{" "}
-              <strong style={{ color: "#f1f5f9" }}>{vc}</strong> violation-related record
-              {vc === 1 ? "" : "s"} with this system in the same reporting quarter as the public water system snapshot used on WaterCheckup.
-              This is not a complete historical docket — see ECHO and SDWIS for full compliance context.
-            </p>
+            {unique && unique.records.length > 0 ? (
+              <>
+                <p style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.75, margin: "0 0 14px" }}>
+                  EPA Envirofacts lists <strong style={{ color: "#f1f5f9" }}>{unique.count}</strong> unique
+                  violation{unique.count === 1 ? "" : "s"} for this system, with{" "}
+                  <strong style={{ color: unique.openCount > 0 ? "#fca5a5" : "#67e8f9" }}>{unique.openCount} open</strong>.
+                  Counts are once per violation ID, not enforcement-action rows.
+                </p>
+                <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 14 }}>
+                  {unique.records.map((row) => (
+                    <div
+                      key={row.id}
+                      style={{ padding: "12px 14px", background: "#071828", border: "1px solid #1a3a5c", borderRadius: 8 }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                        <div>
+                          <div style={{ fontSize: 13, fontWeight: 700, color: "#e2e8f0" }}>
+                            {formatViolationCategory(row.category)}
+                          </div>
+                          {formatUniqueViolationSubject(row) ? (
+                            <div style={{ fontSize: 13, color: "#cbd5e1" }}>{formatUniqueViolationSubject(row)}</div>
+                          ) : null}
+                        </div>
+                        <div style={{ fontSize: 13, color: "#a8b4c4" }}>
+                          {(row.beginIso || "").slice(0, 4) || "—"} · {row.status || "Status not listed"}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : unique && unique.count === 0 ? (
+              <p style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.75, margin: "0 0 14px" }}>
+                EPA Envirofacts lists no unique violation records for this system. That is not a certification of current compliance.
+              </p>
+            ) : unique ? (
+              <p style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.75, margin: "0 0 14px" }}>
+                EPA Envirofacts associates {unique.count} unique violation record{unique.count === 1 ? "" : "s"} with this
+                system. Open and resolved detail is on the EPA ECHO facility report.
+              </p>
+            ) : (
+              <p style={{ fontSize: 14, color: "#e2e8f0", lineHeight: 1.75, margin: "0 0 14px" }}>
+                This page does not treat the packaged EPA enforcement-file row count
+                {joinCount != null ? ` (${joinCount})` : ""} as a unique-violation total. That quarterly file joins
+                violations with enforcement actions, so one violation can appear many times. See EPA ECHO for the official
+                docket.
+              </p>
+            )}
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               <a
                 href={echoUrl}

@@ -49,3 +49,14 @@ export function echoFacilityUrl(pwsid: string): string {
 export function internalSdwisPath(pwsid: string): string {
   return `/epa/sdwis/${encodeURIComponent(pwsid.trim())}`;
 }
+
+/**
+ * EPA Envirofacts `/rows/{start}:{end}` is 0-indexed and inclusive on both ends.
+ * `rows/1:50` skips the first record. `rows/1:1` returns nothing when a table
+ * has only one row (for example a single WATER_SYSTEM match).
+ */
+export function envirofactsRowRange(firstIndexZeroBased: number, lastIndexZeroBased: number): string {
+  const start = Math.max(0, Math.floor(firstIndexZeroBased));
+  const end = Math.max(start, Math.floor(lastIndexZeroBased));
+  return `rows/${start}:${end}`;
+}
