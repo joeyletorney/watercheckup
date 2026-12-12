@@ -143,11 +143,6 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
     description:
       'Yes. RO with a listed PFOA/PFOS claim under NSF/ANSI 53 or 58 reduces PFAS. NSF/ANSI 58 alone is not a PFAS listing. Check maintenance and the listing.',
   },
-  '/watercheckup-vs-ewg': {
-    title: 'Legal Limits vs EWG Health Guidelines (2026)',
-    description:
-      'EWG flags tap water against its own health guidelines. WaterCheckup reports EPA legal limits and monitoring records. Same water, different benchmarks.',
-  },
   '/lead': {
     title: 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check',
     description:

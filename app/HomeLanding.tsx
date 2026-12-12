@@ -12,9 +12,20 @@ import { getEpaRecordsFreshnessLine, getPageUpdatedLine, getUtilityDataAsOfLine 
 
 /** Keep the homepage content on the server; only search, category selection and signup need browser code. */
 export default function HomeLanding() {
-  const latestPosts = latestBlogLinks(4).filter(
-    (post) => post.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md',
-  );
+  const popularHrefs = new Set([
+    '/worst-states',
+    '/worst-cities',
+    '/blog/best-water-filter-for-lead-removal',
+    '/does-reverse-osmosis-remove-pfas',
+    '/worst-lead',
+    '/worst-pfas-cities',
+    '/water-hardness',
+    '/well',
+  ]);
+  const latestPosts = latestBlogLinks(8)
+    .filter((post) => post.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md')
+    .filter((post) => !popularHrefs.has(post.href))
+    .slice(0, 3);
   return <div className="wc-home-simple" style={{ minHeight: '100vh', position: 'relative', color: '#e2e8f0' }}>
     <SiteHeader variant="bar" navStyle={{ marginLeft: 'auto' }} />
     <HomeStickyCta />
@@ -34,28 +45,28 @@ export default function HomeLanding() {
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>
           <div className="wc-home-guide-links">
-            <Link href="/worst-states">Worst drinking water by state →</Link>
-            <Link href="/worst-cities">Worst drinking water by city →</Link>
-            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters →</Link>
-            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
+            <Link href="/worst-states">Worst drinking water by state{'\u00A0→'}</Link>
+            <Link href="/worst-cities">Worst drinking water by city{'\u00A0→'}</Link>
+            <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters{'\u00A0→'}</Link>
+            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS?{'\u00A0→'}</Link>
+            <Link href="/worst-lead">Worst lead in drinking water{'\u00A0→'}</Link>
+            <Link href="/worst-pfas-cities">Worst PFAS by city{'\u00A0→'}</Link>
+            <Link href="/water-hardness">Water hardness by city{'\u00A0→'}</Link>
+            <Link href="/well">Private well water guide{'\u00A0→'}</Link>
           </div>
         </section>
         <section className="wc-home-expert" aria-labelledby="wc-home-expert-heading">
           <Image src="/joe-letorney.jpeg" alt="Joe Letorney, founder of WaterCheckup" width={96} height={96} style={{ borderRadius: '50%', objectFit: 'cover' }} />
           <div><h2 id="wc-home-expert-heading">Meet Joe</h2><p>A real water expert with hands-on experience in water treatment, giving honest recommendations.</p><Link href="/about/joe-letorney">Meet Joe →</Link> · <Link href="/methodology">How we use water records →</Link></div>
         </section>
-        <section aria-labelledby="wc-home-guides-heading"><h2 id="wc-home-guides-heading">Need help deciding?</h2><div className="wc-home-guide-links">
-          <Link href="/lead">Lead in tap water →</Link>
-          <Link href="/pfas">PFAS in tap water →</Link>
-          <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS? →</Link>
-          <Link href="/watercheckup-vs-ewg">WaterCheckup vs EWG →</Link>
-          <Link href="/rankings">Worst drinking water by city — rankings →</Link>
-          <Link href="/worst-cities">Worst drinking water cities (safety score) →</Link>
-          <Link href="/blog/best-water-filter-for-lead-removal">Filters for lead concerns →</Link>
-          <Link href="/blog/best-countertop-water-filter">Countertop and pitcher comparison →</Link>
-          <Link href="/blog/best-water-filter-hard-water">Hard water: softener or filter? →</Link>
+        <section className="wc-home-decide" aria-labelledby="wc-home-guides-heading"><h2 id="wc-home-guides-heading">Need help deciding?</h2><div className="wc-home-guide-links">
+          <Link href="/lead">Lead in tap water{'\u00A0→'}</Link>
+          <Link href="/pfas">PFAS in tap water{'\u00A0→'}</Link>
+          <Link href="/rankings">Worst drinking water by city — rankings{'\u00A0→'}</Link>
+          <Link href="/blog/best-countertop-water-filter">Countertop and pitcher comparison{'\u00A0→'}</Link>
+          <Link href="/blog/best-water-filter-hard-water">Hard water: softener or filter?{'\u00A0→'}</Link>
           {latestPosts.map((post) => (
-            <Link key={post.href} href={post.href}>{post.label} →</Link>
+            <Link key={post.href} href={post.href}>{post.label}{'\u00A0→'}</Link>
           ))}
         </div></section>
         <details className="wc-home-resources"><summary>Explore water reports and learning resources</summary><div className="wc-home-guide-links">

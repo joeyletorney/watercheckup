@@ -95,9 +95,19 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
     '/worst-cities',
     '/blog/best-water-filter-for-lead-removal',
     '/does-reverse-osmosis-remove-pfas',
+    '/worst-lead',
+    '/worst-pfas-cities',
+    '/water-hardness',
+    '/well',
   ]) {
     assert.match(popular, new RegExp(`href="${href}"`));
   }
+  assert.match(popular, /Worst lead in drinking water\{'\\u00A0→'\}/);
+  assert.match(popular, /Worst PFAS by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Water hardness by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Private well water guide\{'\\u00A0→'\}/);
+  const css = source('app/globals.css');
+  assert.match(css, /\.wc-home-popular \.wc-home-guide-links,[\s\S]*\.wc-home-decide \.wc-home-guide-links \{[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(popular, /\/water\/gaithersburg/);
   assert.doesNotMatch(popular, /\/utilities\/md\/annapolis/);
   assert.doesNotMatch(popular, /\/water\/san-antonio/);
@@ -112,6 +122,21 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(source('components/MatchedFilterPicks.tsx'), /MatchedFilterPicks/);
   assert.match(source('lib/waterdrop-buy.ts'), /ref=anbyjkqb|WATERDROP_REF/);
   assert.match(source('lib/amazon-affiliate.ts'), /watercheckup-20/);
+
+  const decide = home.slice(
+    home.indexOf('id="wc-home-guides-heading"'),
+    home.indexOf('wc-home-resources'),
+  );
+  assert.match(decide, /Need help deciding\?/);
+  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water']) {
+    assert.match(decide, new RegExp(`href="${href}"`));
+  }
+  assert.doesNotMatch(decide, /href="\/does-reverse-osmosis-remove-pfas"/);
+  assert.doesNotMatch(decide, /href="\/worst-cities"/);
+  assert.doesNotMatch(decide, /href="\/blog\/best-water-filter-for-lead-removal"/);
+  assert.doesNotMatch(decide, /watercheckup-vs-ewg/);
+  assert.match(home, /latestBlogLinks\(8\)/);
+  assert.match(home, /\.slice\(0, 3\)/);
 });
 
 test('water hub and Maryland state page link Gaithersburg testing', () => {

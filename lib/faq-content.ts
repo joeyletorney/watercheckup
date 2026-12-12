@@ -124,7 +124,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       {
         q: 'Why does EWG flag contaminants that WaterCheckup shows as within EPA limits?',
         a: "EWG's Tap Water Database compares utility-reported averages to EWG's own health guidelines. WaterCheckup reports EPA legal limits and monitoring records. A result can exceed an EWG guideline while remaining at or below the EPA legal limit. Neither site is a test of your kitchen tap.",
-        links: [{ href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG explainer' }],
+        links: [{ href: '/how-we-grade', label: 'How we grade' }],
       },
       {
         q: 'Where does WaterCheckup\'s data come from?',

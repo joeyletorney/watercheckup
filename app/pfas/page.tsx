@@ -309,7 +309,6 @@ export default function PfasPage() {
               { href: '/water/san-antonio', label: 'PFAS in San Antonio water — free city report' },
               { href: '/water/miami', label: 'Miami-Dade PFAS monitoring — free city report' },
               { href: RO_PFAS_ANSWER_PATH, label: 'Does reverse osmosis remove PFAS?' },
-              { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG: legal limits vs health guidelines' },
               { href: '/water/parkersburg', label: 'Parkersburg WV — DuPont PFOA legacy report' },
               { href: '/water/state/maryland', label: 'Maryland water quality — PFAS, lead & city testing' },
               { href: '/water/gaithersburg', label: 'Gaithersburg water testing — WSSC and wells' },

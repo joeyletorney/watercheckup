@@ -84,7 +84,7 @@ export default function MethodologyPage() {
           </p>
         </div>
         <p style={{ fontSize: 14, color: '#475569', margin: '0 0 40px' }}>
-          Lead service line inventories are not loaded in this app. Grade cards show Not reported and link to EPA&apos;s inventory search. For how WaterCheckup&apos;s EPA snapshot differs from EWG&apos;s health-guideline database, see <Link prefetch href="/watercheckup-vs-ewg">WaterCheckup vs EWG</Link>.
+          Lead service line inventories are not loaded in this app. Grade cards show Not reported and link to EPA&apos;s inventory search.
         </p>
 
         {/* ── SCORE ── */}
