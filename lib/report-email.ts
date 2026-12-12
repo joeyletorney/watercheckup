@@ -4,7 +4,7 @@
  */
 
 import { EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
-import { capPublicWaterScore } from '@/lib/water-grade';
+import { capPublicWaterScore, isUngraded, NOT_ENOUGH_EPA_DATA_LABEL } from '@/lib/water-grade';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { quizHrefFromReport } from '@/lib/results-quiz-link';
 import { tapScoreUrl } from '@/lib/simplelab-links';
@@ -343,8 +343,10 @@ export function buildReportEmail(input: {
   const subject = buildReportEmailSubject(city || input.cityHint, zip);
   const findings = loaded ? selectFlaggedFindings(report) : [];
   const pick = loaded ? matchedFilterPick(report) : null;
-  const score = report.score != null && Number.isFinite(Number(report.score)) ? capScore(report.score) : null;
-  const grade = report.grade && report.grade !== '—' ? String(report.grade) : null;
+  const score = isUngraded(report.grade) || report.score == null || !Number.isFinite(Number(report.score))
+    ? null
+    : capScore(report.score);
+  const grade = report.grade && !isUngraded(report.grade) ? String(report.grade) : null;
   const reportUrl = reportPageUrl(zip);
   const quizUrl = quizPageUrl(zip);
   const unsubUrl = unsubscribeUrl(input.email);
@@ -405,7 +407,7 @@ function scoreHeadline(
   availability: { kind: 'cached' | 'unavailable' } | null,
   html: boolean,
 ): string {
-  if (score == null) return 'Open the full report for the current safety score.';
+  if (score == null) return NOT_ENOUGH_EPA_DATA_LABEL;
   const gradeBit = grade ? ` · Grade ${html ? escapeHtml(grade) : grade}` : '';
   const base = `Safety score ${score}/100${gradeBit}`;
   if (!availability) return base;

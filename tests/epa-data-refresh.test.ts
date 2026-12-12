@@ -87,6 +87,8 @@ test('last-good rejects empty or garbage live EPA payloads', () => {
   assert.equal(isSaneLastGoodPayload({ ...good, pwsid: '' }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, score: 101 }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, contaminants: 'nope' }), false);
+  assert.equal(isSaneLastGoodPayload({ ...good, grade: '—', score: 0 }), false);
+  assert.equal(isSaneLastGoodPayload({ ...good, grade: '—', score: null }), true);
   assert.equal(liveViolationsLookEmptyOrGarbage(null, good.rawViolations), true);
   assert.equal(liveViolationsLookEmptyOrGarbage([], good.rawViolations), true);
   assert.equal(liveViolationsLookEmptyOrGarbage([], []), false);

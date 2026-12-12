@@ -67,7 +67,7 @@ export type CityFilterPageModel = {
   zip: string;
   issues: string[];
   grade: string;
-  score: number;
+  score: number | null;
   rows: ContaminantRow[];
   pfas: CityPfasSnapshot;
   hasLeadSection: boolean;
@@ -222,7 +222,7 @@ function buildFaqs(model: Omit<CityFilterPageModel, 'faqs'>): CityFilterFaq[] {
       question: `Is ${model.displayName} tap water safe to drink?`,
       answer:
         model.grade === '—'
-          ? `This ${model.displayName} page summarizes historical ${model.system} monitoring. The packaged UCMR5 snapshot has no matching PFAS record, so WaterCheckup does not assign a 0–100 grade. That gap is not a clean test result. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`
+          ? `This ${model.displayName} page summarizes historical ${model.system} monitoring. Not enough recent EPA data is on file, so WaterCheckup does not assign a 0–100 grade. That gap is not a clean test result. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`
           : `This ${model.displayName} report is a WaterCheckup Safety Score ${model.score}/100 (grade ${model.grade}) from historical public-supplier data. It is not a determination that every tap is safe or legally compliant. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`,
     },
   ];
@@ -304,7 +304,7 @@ export function filterPageSafeSummary(model: CityFilterPageModel): string {
   const names = measured.slice(0, 3).map((row) => row.name).join(', ');
   const measuredBit = names ? `This snapshot includes ${names}. ` : '';
   if (model.grade === '—') {
-    return `Historical monitoring coverage for ${model.system} (PWSID ${model.pwsid}) is incomplete in this packaged UCMR5 snapshot, so WaterCheckup does not assign a 0–100 grade. Missing coverage does not establish detection or nondetection. ${measuredBit}A citywide report is not a tap test.`;
+    return `Not enough recent EPA data for ${model.system} (PWSID ${model.pwsid}) to assign a 0–100 grade. Missing coverage does not establish detection or nondetection. ${measuredBit}A citywide report is not a tap test.`;
   }
   return `WaterCheckup grades ${model.displayName} ${model.grade} (${model.score}/100) from historical ${model.system} monitoring (PWSID ${model.pwsid}). ${measuredBit}A grade is not a tap test or a compliance finding.`;
 }

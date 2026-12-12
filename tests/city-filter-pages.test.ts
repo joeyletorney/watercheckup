@@ -93,7 +93,7 @@ test('Chicago lead and Houston PFAS drive NSF 53 / 58 recommendations from real 
   const chicagoSummary = filterPageSafeSummary(chicago);
   assert.doesNotMatch(chicagoSummary, /\(0\/(88|100)\)/);
   if (chicago.grade === '—') {
-    assert.match(chicagoSummary, /incomplete|does not assign a 0–100 grade/i);
+    assert.match(chicagoSummary, /Not enough recent EPA data|does not assign a 0–100 grade|incomplete/i);
   }
 
   const houston = getCityFilterPage('houston');

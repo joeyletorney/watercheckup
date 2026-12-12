@@ -3,6 +3,7 @@ import { buildStateRankingRows } from './water-rankings';
 import { resolveCityPwsid } from './city-pwsid';
 import { getCityPfasData } from './ucmr5-city-pfas';
 import { computeCityWaterScore } from './city-water-score';
+import { isUngraded } from './water-grade';
 
 export type WorstStateRow = {
   stateAbbr: string;
@@ -33,14 +34,14 @@ export function buildWorstStatesRankings(): WorstStateRow[] {
       // Tracked city pages without UCMR5 still appear on /rankings; they cannot supply a graded "worst city".
       if (!cityEntries.length) return [];
 
-      let worstSlug = cityEntries[0]?.[0] ?? '';
-      let worstCityName = cityEntries[0]?.[1]?.name ?? '—';
-      let worstScore = 999;
+      let worstSlug = '';
+      let worstCityName = '';
+      let worstScore = Number.POSITIVE_INFINITY;
 
       for (const [slug, cd] of cityEntries) {
         const pfas = getCityPfasData(resolveCityPwsid(slug, cd.pwsid, cd.zip));
         const ws = computeCityWaterScore(cd, pfas);
-        if (ws.grade === '—') continue;
+        if (isUngraded(ws.grade) || ws.score == null) continue;
         if (ws.score < worstScore) {
           worstScore = ws.score;
           worstSlug = slug;

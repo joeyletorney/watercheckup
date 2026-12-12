@@ -1,7 +1,12 @@
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
 import { checkRateLimitShared, getClientIp, RATE } from '@/lib/rate-limit';
-import { capPublicWaterScore, presentPublicWaterGrade } from '@/lib/water-grade';
+import {
+  capPublicWaterScore,
+  isUngraded,
+  NOT_ENOUGH_EPA_DATA_LABEL,
+  presentPublicWaterGrade,
+} from '@/lib/water-grade';
 
 // export const runtime = 'edge';
 
@@ -30,22 +35,25 @@ export async function GET(req: NextRequest) {
 
     const { searchParams } = new URL(req.url);
     const city       = getTextParam(searchParams, 'city', 'Your City', 80);
-    const rawScore   = getTextParam(searchParams, 'score', '--', 4);
+    const rawScore   = getTextParam(searchParams, 'score', '', 4);
     const parsedScore = parseInt(rawScore, 10);
-    const score      = Number.isFinite(parsedScore) ? String(capPublicWaterScore(parsedScore)) : rawScore;
-    const grade      = presentPublicWaterGrade(getTextParam(searchParams, 'grade', '--', 3));
+    const grade      = presentPublicWaterGrade(getTextParam(searchParams, 'grade', '—', 3));
+    const ungraded   = isUngraded(grade) || !Number.isFinite(parsedScore);
+    const score      = ungraded ? '' : String(capPublicWaterScore(parsedScore));
     const violations = getTextParam(searchParams, 'violations', '0', 4);
     const pwsid      = getTextParam(searchParams, 'pwsid', '', 16);
 
-    const scoreNum   = parseInt(score, 10) || 0;
-    const scoreColor = scoreNum >= 77 ? '#22d3ee' : scoreNum >= 65 ? '#f59e0b' : '#ef4444';
+    const scoreNum   = ungraded ? NaN : parsedScore;
+    const scoreColor = ungraded ? '#94a3b8' : scoreNum >= 77 ? '#22d3ee' : scoreNum >= 65 ? '#f59e0b' : '#ef4444';
     const violNum    = parseInt(violations, 10) || 0;
     const scoreGlow =
-      scoreNum >= 77
-        ? 'rgba(34,211,238,0.12)'
-        : scoreNum >= 65
-          ? 'rgba(245,158,11,0.12)'
-          : 'rgba(239,68,68,0.12)';
+      ungraded
+        ? 'rgba(148,163,184,0.12)'
+        : scoreNum >= 77
+          ? 'rgba(34,211,238,0.12)'
+          : scoreNum >= 65
+            ? 'rgba(245,158,11,0.12)'
+            : 'rgba(239,68,68,0.12)';
     const violBorder = violNum > 0 ? 'rgba(245,158,11,0.27)' : 'rgba(34,211,238,0.27)';
 
     return new ImageResponse(
@@ -111,8 +119,16 @@ export async function GET(req: NextRequest) {
               background: `radial-gradient(circle, ${scoreGlow} 0%, transparent 70%)`,
               flexShrink: 0,
             }}>
-              <div style={{ fontSize: 88, fontWeight: 900, color: scoreColor, lineHeight: 1, display: 'flex' }}>{score}</div>
-              <div style={{ fontSize: 24, color: '#cbd5e1', marginTop: 4, display: 'flex' }}>Grade: {grade}</div>
+              {ungraded ? (
+                <div style={{ fontSize: 22, fontWeight: 800, color: scoreColor, lineHeight: 1.25, textAlign: 'center', padding: '0 18px', display: 'flex' }}>
+                  {NOT_ENOUGH_EPA_DATA_LABEL}
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                  <div style={{ fontSize: 88, fontWeight: 900, color: scoreColor, lineHeight: 1, display: 'flex' }}>{score}</div>
+                  <div style={{ fontSize: 24, color: '#cbd5e1', marginTop: 4, display: 'flex' }}>Grade: {grade}</div>
+                </div>
+              )}
             </div>
 
             {/* Info */}

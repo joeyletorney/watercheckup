@@ -227,6 +227,8 @@ test('Hard caps, missing-core rule, confidence, and B+ ceiling', () => {
   }));
   assert.equal(twoMissing.grade, '—');
   assert.equal(twoMissing.label, 'Not enough recent EPA data');
+  assert.equal(twoMissing.score, null);
+  assert.equal(twoMissing.rankingScore, null);
   assert.ok(twoMissing.alerts.some((a) => /Serious Violator/i.test(a.text)));
   assert.ok(twoMissing.alerts.some((a) => /do-not-drink/i.test(a.text)));
   assert.ok(twoMissing.alerts.some((a) => /PFAS/i.test(a.text)));
@@ -354,7 +356,7 @@ test('cached violation rows keep EPA id, status, date, and tier', () => {
 
 test('ZIP metadata uses the 0–100 score, not a leftover 79 cap', () => {
   const page = readFileSync(join(root, 'app/results/[zip]/page.tsx'), 'utf8');
-  assert.match(page, /capPublicWaterScore/);
+  assert.match(page, /numericSafetyScore/);
   assert.doesNotMatch(page, /Math\.min\([^)]*79/);
   const fetchSrc = readFileSync(join(root, 'scripts/fetch-grade-epa.ts'), 'utf8');
   assert.match(fetchSrc, /if \(!res\.ok\) throw/);
