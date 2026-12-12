@@ -7,6 +7,8 @@ import {
 } from './city-water-score';
 import { getCtrSerpOverride } from './ctr-serp-seo';
 import {
+  isUngraded,
+  NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
 } from './water-grade';
@@ -56,18 +58,27 @@ export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
   const ceilingNote = result.grade === PUBLIC_WATER_GRADE_CEILING
     ? PUBLIC_WATER_GRADE_CEILING_LABEL
     : undefined;
-  return [
+  const nodes: Array<{
+    '@type': 'PropertyValue';
+    name: string;
+    value: string | number;
+    description?: string;
+  }> = [
     {
       '@type': 'PropertyValue',
       name: 'Water Safety Grade',
-      value: result.grade,
+      value: isUngraded(result.grade) ? NOT_ENOUGH_EPA_DATA_LABEL : result.grade,
       ...(ceilingNote ? { description: ceilingNote } : {}),
     },
-    {
+  ];
+  if (!isUngraded(result.grade) && result.score != null) {
+    nodes.push({
       '@type': 'PropertyValue',
       name: 'Water Safety Score',
       value: result.score,
-    },
+    });
+  }
+  nodes.push(
     {
       '@type': 'PropertyValue',
       name: 'Health grade',
@@ -83,7 +94,8 @@ export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
       name: 'Cosmetic grade',
       value: result.cosmetic.grade,
     },
-  ];
+  );
+  return nodes;
 }
 
 export function buildCityPageMetadata(
@@ -108,7 +120,9 @@ export function buildCityPageMetadata(
   const ctr = getCtrSerpOverride(`/water/${slug}`);
   const title = ctr?.title ?? generatedTitle;
   const description = ctr?.description ?? generatedDescription;
-  const ogQuery = `city=${encodeURIComponent(city.name + ', ' + city.state)}&score=${ws.score}&grade=${encodeURIComponent(ws.grade)}&violations=${pfas?.violations ?? 0}`;
+  const ogScore = isUngraded(ws.grade) || ws.score == null ? '' : String(ws.score);
+  const ogGrade = isUngraded(ws.grade) ? '—' : ws.grade;
+  const ogQuery = `city=${encodeURIComponent(city.name + ', ' + city.state)}&score=${ogScore}&grade=${encodeURIComponent(ogGrade)}&violations=${pfas?.violations ?? 0}`;
 
   return {
     title,

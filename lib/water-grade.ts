@@ -3,6 +3,23 @@ export const PUBLIC_WATER_SCORE_CEILING = 89;
 export const PUBLIC_WATER_GRADE_CEILING = 'B+';
 export const PUBLIC_WATER_GRADE_CEILING_LABEL =
   'Treated public water always carries residual disinfectant';
+export const NOT_ENOUGH_EPA_DATA_LABEL = 'Not enough recent EPA data';
+
+/** True when the model withheld a letter grade (missing core EPA factors). */
+export function isUngraded(grade: string | null | undefined): boolean {
+  const g = (grade ?? '').trim();
+  return !g || g === '—' || g === '--';
+}
+
+/**
+ * Numeric 0–100 score only when a letter grade exists.
+ * Ungraded systems must not display or rank as 0 (that reads as worst water).
+ */
+export function numericSafetyScore(score: unknown, grade?: string | null): number | null {
+  if (isUngraded(grade)) return null;
+  if (typeof score !== 'number' || !Number.isFinite(score)) return null;
+  return capPublicWaterScore(score);
+}
 
 function bandSuffix(score: number, base: number): string {
   const off = score - base;
@@ -81,6 +98,10 @@ export function presentPublicWaterGrade(grade: string | undefined | null): strin
 
 export function presentPublicWaterLabel(grade: string | undefined | null, label?: string | null): string {
   const g = presentPublicWaterGrade(grade);
+  if (isUngraded(g)) {
+    const text = (label ?? '').trim();
+    return text || NOT_ENOUGH_EPA_DATA_LABEL;
+  }
   if (g === PUBLIC_WATER_GRADE_CEILING && (!label || /excellent|^good$/i.test(label.trim()))) {
     return PUBLIC_WATER_GRADE_CEILING_LABEL;
   }

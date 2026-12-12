@@ -9,6 +9,7 @@
 
 import uniqueRaw from '@/data/sdwis-unique-violations.json';
 import echoGradeRaw from '@/data/echo-grade-inputs.json';
+import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
 import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
 import { getPackagedViolationCount } from '@/lib/utilities-data';
 import type { GradeViolation } from '@/lib/grade-model';
@@ -28,6 +29,13 @@ export type UniqueViolationSummary = {
   openCount: number;
   records: UniqueViolationRow[];
   source: 'envirofacts-unique' | 'echo-dfr' | 'envirofacts-count';
+};
+
+export type UniqueViolationDisplayCounts = {
+  openCount: number | null;
+  totalCount: number | null;
+  asOf: string;
+  source: UniqueViolationSummary['source'] | 'live-unique' | 'unavailable';
 };
 
 type UniqueFile = {
@@ -162,4 +170,71 @@ export function formatUniqueViolationSubject(row: UniqueViolationRow): string {
  */
 export function packagedEnforcementJoinCount(pwsid: string): number | null {
   return getPackagedViolationCount(pwsid);
+}
+
+function liveViolationId(row: Record<string, unknown>): string {
+  return String(
+    row.violation_id ?? row.VIOLATION_ID ?? row.ViolationID ?? '',
+  ).trim();
+}
+
+function liveViolationStatus(row: Record<string, unknown>): string {
+  return String(
+    row.violation_status
+      ?? row.VIOLATION_STATUS
+      ?? row.violation_status_code
+      ?? row.VIOLATION_STATUS_CODE
+      ?? '',
+  );
+}
+
+/** One Envirofacts VIOLATION row per VIOLATION_ID. */
+export function uniqueLiveViolationRows<T extends Record<string, unknown>>(rows: T[]): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const row of rows) {
+    const id = liveViolationId(row);
+    if (id) {
+      if (seen.has(id)) continue;
+      seen.add(id);
+    }
+    out.push(row);
+  }
+  return out;
+}
+
+export function uniqueOpenLiveCount(rows: Array<Record<string, unknown>>): number {
+  return uniqueLiveViolationRows(rows).filter((row) =>
+    isOpenViolationStatus(liveViolationStatus(row)),
+  ).length;
+}
+
+/**
+ * Open count from unique live VIOLATION_IDs when a live pull exists.
+ * Total from the unique-file / ECHO / Envirofacts overlay used on utility and city pages.
+ */
+export function uniqueViolationDisplayCounts(
+  pwsid: string,
+  liveRows?: Array<Record<string, unknown>> | null,
+): UniqueViolationDisplayCounts {
+  const asOf = EPA_DATA_AS_OF.envirofactsViolationCounts.asOf;
+  const packed = getUniqueViolationSummary(pwsid);
+  if (liveRows) {
+    const uniqueLive = uniqueLiveViolationRows(liveRows);
+    return {
+      openCount: uniqueOpenLiveCount(uniqueLive),
+      totalCount: packed?.count ?? uniqueLive.length,
+      asOf,
+      source: packed?.source ?? 'live-unique',
+    };
+  }
+  if (!packed) {
+    return { openCount: null, totalCount: null, asOf, source: 'unavailable' };
+  }
+  return {
+    openCount: packed.openCount,
+    totalCount: packed.count,
+    asOf,
+    source: packed.source,
+  };
 }

@@ -98,7 +98,8 @@ export function reportSnapshotFromLookupBody(
   const hasReport =
     typeof body.city === 'string' ||
     Array.isArray(body.contaminants) ||
-    typeof body.score === 'number';
+    typeof body.score === 'number' ||
+    typeof body.grade === 'string';
   if (!hasReport) return null;
   const contaminants = Array.isArray(body.contaminants)
     ? (body.contaminants as ReportEmailSnapshot['contaminants'])

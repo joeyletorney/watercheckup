@@ -20,7 +20,11 @@ import {
   isLookupableZip,
   pickLocalCommunitySystem,
 } from '@/lib/zip-supplier';
-import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
+import {
+  uniqueLiveViolationRows,
+  uniqueViolationDisplayCounts,
+} from '@/lib/sdwis-unique-violations';
+import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
 import { combinedPfasSignals } from '@/lib/combined-pfas';
 import { statePfasContaminantRows } from '@/lib/state-pfas';
 import {
@@ -36,14 +40,11 @@ import {
   nationalPercentileFromSafetyScore,
   refreshZipReportScore,
 } from '@/lib/zip-water-score';
-import { mergePwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { listCommunitySystemsServingCity } from '@/lib/city-community-systems';
 import {
   buildDynamicSampleContaminants,
   buildEpaCatalogContaminants,
   CONTAM_CODE_NAMES,
-  countMeasuredContaminants,
-  EXTRA_EWG_GUIDELINES,
   EXTRA_HEALTH_CONTEXT,
   sortContaminants,
   type ContaminantRow,
@@ -268,38 +269,6 @@ const PFAS_NAMES: Record<string, string> = {
   lithium: 'Lithium',
 };
 
-// ─── EWG Health Guidelines (stricter than EPA legal limits) ──────────────────
-// Sources: EWG Tap Water Database 2025 methodology, California PHGs, WHO guidelines
-const EWG_GUIDELINES: Record<string, { limit: number; unit: string; label: string }> = {
-  // Disinfection byproducts
-  'Total Trihalomethanes': { limit: 0.15,  unit: 'ppb',    label: 'EWG health guideline: 0.15 ppb' },
-  'Trihalomethanes':       { limit: 0.15,  unit: 'ppb',    label: 'EWG health guideline: 0.15 ppb' },
-  'Chloroform':            { limit: 0.4,   unit: 'ppb',    label: 'EWG health guideline: 0.4 ppb' },
-  'Bromodichloromethane':  { limit: 0.06,  unit: 'ppb',    label: 'EWG health guideline: 0.06 ppb' },
-  'Dibromochloromethane':  { limit: 0.1,   unit: 'ppb',    label: 'EWG health guideline: 0.1 ppb' },
-  'Bromoform':             { limit: 0.05,  unit: 'ppb',    label: 'EWG health guideline: 0.05 ppb' },
-  'Haloacetic Acids':      { limit: 0.1,   unit: 'ppb',    label: 'EWG health guideline: 0.1 ppb' },
-  'Haloacetic Acids (HAA5)': { limit: 0.1, unit: 'ppb',    label: 'EWG health guideline: 0.1 ppb' },
-  'Haloacetic Acids (HAA9)': { limit: 0.06,unit: 'ppb',    label: 'EWG health guideline: 0.06 ppb' },
-  'Dichloroacetic Acid':   { limit: 0.2,   unit: 'ppb',    label: 'EWG health guideline: 0.2 ppb' },
-  'Trichloroacetic Acid':  { limit: 0.4,   unit: 'ppb',    label: 'EWG health guideline: 0.4 ppb' },
-  // Metals & inorganics
-  'Arsenic':               { limit: 0.004, unit: 'ppb',    label: 'EWG health guideline: 0.004 ppb' },
-  'Lead':                  { limit: 0.0001,unit: 'ppb',    label: 'No safe level (EWG)' },
-  'Chromium-6':            { limit: 0.02,  unit: 'ppb',    label: 'California PHG: 0.02 ppb' },
-  'Hexavalent Chromium':   { limit: 0.02,  unit: 'ppb',    label: 'California PHG: 0.02 ppb' },
-  'Nitrate':               { limit: 5,     unit: 'mg/L',   label: 'EWG health guideline: 5 mg/L' },
-  'Nitrite':               { limit: 0.6,   unit: 'mg/L',   label: 'EWG health guideline: 0.6 mg/L' },
-  'Radium':                { limit: 0.05,  unit: 'pCi/L',  label: 'EWG health guideline: 0.05 pCi/L' },
-  'Uranium':               { limit: 0.43,  unit: 'ppb',    label: 'EWG health guideline: 0.43 ppb' },
-  // Pesticides
-  'Atrazine':              { limit: 0.1,   unit: 'ppb',    label: 'EWG health guideline: 0.1 ppb' },
-  // PFAS
-  'PFOA':                  { limit: 0.001, unit: 'ppt',    label: 'EWG health guideline: 0.001 ppt' },
-  'PFOS':                  { limit: 0.001, unit: 'ppt',    label: 'EWG health guideline: 0.001 ppt' },
-  ...EXTRA_EWG_GUIDELINES,
-};
-
 // ─── Health context per contaminant ──────────────────────────────────────────
 const HEALTH_CONTEXT: Record<string, { effects: string; sources: string; epa_action: string }> = {
   Lead: {
@@ -335,7 +304,7 @@ const HEALTH_CONTEXT: Record<string, { effects: string; sources: string; epa_act
   'Chromium-6': {
     effects: 'Known human carcinogen when ingested. Linked to stomach and intestinal cancer. California determined 0.02 ppb causes 1-in-1-million cancer risk.',
     sources: 'Industrial discharge (chrome plating, leather tanning), naturally occurring in some aquifers, coal ash disposal.',
-    epa_action: 'No federal MCL. CA: 0.01 ppb goal. EWG: 0.02 ppb health guideline.',
+    epa_action: 'No federal MCL for chromium-6. California public health goal: 0.02 ppb.',
   },
   Copper: {
     effects: 'Short-term high exposure causes nausea, vomiting, liver and kidney damage. Long-term exposure linked to Wilson\'s disease in genetically susceptible individuals.',
@@ -380,17 +349,17 @@ const HEALTH_CONTEXT: Record<string, { effects: string; sources: string; epa_act
   'Total Trihalomethanes (TTHMs)': {
     effects: 'Long-term exposure linked to bladder cancer and possible reproductive harm. Formed as a byproduct of chlorine disinfection reacting with natural organic matter.',
     sources: 'Disinfection byproduct — created during water treatment. Higher in systems using surface water with high organic content.',
-    epa_action: 'EPA MCL: 80 ppb. EWG health guideline: 0.15 ppb — more than 500x stricter.',
+    epa_action: 'EPA MCL: 80 ppb. EPA health goal (MCLG) for several TTHM components is zero.',
   },
   'Haloacetic Acids (HAA5)': {
     effects: 'Group of five disinfection byproducts linked to bladder cancer and possible reproductive effects including miscarriage.',
     sources: 'Byproduct of chlorine treatment reacting with organic matter in source water. Higher in summer months.',
-    epa_action: 'EPA MCL: 60 ppb for HAA5. EWG health guideline: 0.1 ppb.',
+    epa_action: 'EPA MCL: 60 ppb for HAA5.',
   },
   'Arsenic': {
     effects: 'Long-term exposure causes bladder, lung, and skin cancer. Affects heart, nerves, and skin even at lower levels. No truly safe level for cancer risk.',
     sources: 'Naturally occurring in rock and soil. Also from industrial waste, agricultural pesticides, and mining runoff.',
-    epa_action: 'EPA MCL: 10 ppb. EWG health goal: 0.004 ppb — 2,500x stricter than federal law.',
+    epa_action: 'EPA MCL: 10 ppb. EPA health goal (MCLG) is zero.',
   },
   'Nitrate': {
     effects: '"Blue baby syndrome" in infants under 6 months. Emerging links to colorectal cancer and thyroid disruption in adults.',
@@ -430,7 +399,7 @@ const HEALTH_CONTEXT: Record<string, { effects: string; sources: string; epa_act
   'Atrazine': {
     effects: 'Endocrine disruptor linked to hormone disruption, low sperm count, birth defects, and potential cancer risk.',
     sources: 'Most widely used herbicide in the US — applied to corn crops. Highest in spring runoff.',
-    epa_action: 'EPA MCL: 3 ppb. EWG health guideline: 0.1 ppb.',
+    epa_action: 'EPA MCL: 3 ppb.',
   },
   ...EXTRA_HEALTH_CONTEXT,
 };
@@ -460,21 +429,17 @@ const CONTAM_NAMES: Record<string, string> = {
 function upsertCanonicalLeadRow(contaminants: ContaminantRow[], lcrLead: LcrLeadResult): void {
   const val = lcrLead.leadPpb;
   const ctx = HEALTH_CONTEXT['Lead'];
-  const ewgG = EWG_GUIDELINES['Lead'];
   const row: ContaminantRow = {
     name: 'Lead',
     level: val,
     limit: 15,
     unit: 'ppb',
     severity: val > 15 ? 'high' : val > 5 ? 'moderate' : 'low',
-    note: `Lead 90th percentile — ${lcrLead.source}`,
+    note: `Lead 90th percentile. ${lcrLead.source}`,
     source: lcrLead.kind === 'packaged' ? 'EPA SDWA LCR' : lcrLead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
     healthEffects: ctx?.effects,
     healthSources: ctx?.sources,
     epaAction: ctx?.epa_action,
-    ewgGuideline: ewgG?.limit ?? null,
-    ewgGuidelineLabel: ewgG?.label ?? null,
-    ewgTimesOver: ewgG && val > 0 ? +(val / ewgG.limit).toFixed(1) : null,
   };
   const idx = contaminants.findIndex((c) => c.name === 'Lead');
   if (idx >= 0) contaminants[idx] = { ...contaminants[idx], ...row };
@@ -522,37 +487,6 @@ function getPfasForPwsid(pwsid: string): any[] {
       if (b.severity === 'high' && a.severity !== 'high') return 1;
       return b.level - a.level;
     });
-}
-
-// ─── Try USGS NWIS for source water context ───────────────────────────────────
-async function getUsgsSourceWater(state: string, lat?: number, lng?: number): Promise<any> {
-  try {
-    // USGS NWIS current conditions — surface water quality sites
-    const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=${state.toLowerCase()}&parameterCd=00010,00095,00300&siteType=ST&period=P1D&siteStatus=active`;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), EPA_TIMEOUT_MS);
-    let res: Response;
-    try {
-      res = await fetch(url, { next: { revalidate: 86400 }, signal: ctrl.signal });
-    } finally {
-      clearTimeout(timer);
-    }
-    if (!res.ok) return null;
-    const data = await res.json();
-    const sites = data?.value?.timeSeries?.slice(0, 3) || [];
-    if (!sites.length) return null;
-    return {
-      source: 'USGS NWIS',
-      sites: sites.map((s: any) => ({
-        name: s.sourceInfo?.siteName || 'Unnamed site',
-        param: s.variable?.variableDescription || '',
-        value: s.values?.[0]?.value?.[0]?.value || null,
-        unit: s.variable?.unit?.unitCode || '',
-      })).filter((s: any) => s.value !== null && s.value !== '-999999' && s.value !== -999999).slice(0, 3),
-    };
-  } catch {
-    return null;
-  }
 }
 
 // ─── EPA ECHO Enforcement & Compliance ───────────────────────────────────────
@@ -604,59 +538,6 @@ async function getEchoEnforcement(pwsid: string): Promise<any> {
     };
   } catch {
     return null;
-  }
-}
-
-async function getUsgsHardnessTDS(stateCode: string): Promise<any[]> {
-  try {
-    const url = `https://waterservices.usgs.gov/nwis/iv/?format=json&stateCd=${stateCode.toLowerCase()}&parameterCd=00900,70300&siteType=ST&period=P7D&siteStatus=active`;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), EPA_TIMEOUT_MS);
-    let res: Response;
-    try {
-      res = await fetch(url, { next: { revalidate: 86400 }, signal: ctrl.signal });
-    } finally {
-      clearTimeout(timer);
-    }
-    if (!res.ok) return [];
-    const data = await res.json();
-    const series = data?.value?.timeSeries || [];
-    const results: any[] = [];
-    for (const s of series.slice(0, 6)) {
-      const paramCode = s.variable?.variableCode?.[0]?.value;
-      const val = parseFloat(s.values?.[0]?.value?.[0]?.value);
-      if (!val || val < 0) continue;
-      if (paramCode === '00900') {
-        results.push({
-          name: 'Hardness',
-          level: +val.toFixed(1),
-          limit: 300,
-          unit: 'mg/L',
-          severity: val > 300 ? 'moderate' : val > 150 ? 'low' : 'low',
-          note: `USGS NWIS regional surface water sample — ${val > 300 ? 'Very Hard' : val > 150 ? 'Hard' : val > 75 ? 'Moderately Hard' : 'Soft'}`,
-          source: 'USGS NWIS',
-          healthEffects: 'Hard water is not a health hazard. However it causes scale buildup in pipes and appliances, reduces soap lathering, and can dry out skin and hair. Softening recommended above 150 mg/L.',
-          healthSources: 'Dissolved calcium and magnesium from limestone and dolomite aquifers and rock formations in your region.',
-          epaAction: 'No EPA MCL for hardness. USGS classifies: <75 mg/L soft, 75–150 moderately hard, 150–300 hard, >300 very hard.',
-        });
-      } else if (paramCode === '70300') {
-        results.push({
-          name: 'Total Dissolved Solids (TDS)',
-          level: +val.toFixed(0),
-          limit: 500,
-          unit: 'mg/L',
-          severity: val > 500 ? 'moderate' : 'low',
-          note: `USGS NWIS regional surface water sample — EPA secondary standard 500 mg/L`,
-          source: 'USGS NWIS',
-          healthEffects: 'High TDS affects taste and can indicate elevated mineral or salt content. Not a primary health concern but may indicate presence of other dissolved contaminants.',
-          healthSources: 'Dissolved minerals, salts, metals and organic matter from soil, pipes, and industrial runoff.',
-          epaAction: 'EPA secondary standard (aesthetic): 500 mg/L. Not enforceable but affects taste.',
-        });
-      }
-    }
-    return results;
-  } catch {
-    return [];
   }
 }
 
@@ -835,14 +716,12 @@ export async function lookupWaterReport(zip: string, refresh = false) {
 
     // ─── Parallel data fetch ────────────────────────────────────────────────
     const skipLiveEpa = isEpaCircuitOpen();
-    const [violations, lcr, sdwaSamples, usgsData, echoData, usgsHardness] = await Promise.all([
+    const [violations, lcr, sdwaSamples, echoData] = await Promise.all([
       skipLiveEpa ? Promise.resolve(null) : epaGet(`VIOLATION/PWSID/${pwsid}/${envirofactsRowRange(0, 49)}/JSON`, refresh).catch(() => null),
       skipLiveEpa ? Promise.resolve([]) : epaGet(`LCR_SAMPLE_RESULT/PWSID/${pwsid}/${envirofactsRowRange(0, 249)}/JSON`, refresh).catch(() => []),
       // SDWA_SAMPLES was retired from Envirofacts; LCR_SAMPLE_RESULT still covers lead/copper.
       Promise.resolve([]),
-      stateCode && !skipLiveEpa ? getUsgsSourceWater(stateCode) : Promise.resolve(null),
       skipLiveEpa ? Promise.resolve(null) : getEchoEnforcement(pwsid),
-      stateCode && !skipLiveEpa ? getUsgsHardnessTDS(stateCode) : Promise.resolve([]),
     ]);
     const lastGoodForViolations = await getLastGoodWaterResponse(zip);
     let liveViolations = Array.isArray(violations) ? violations : null;
@@ -864,7 +743,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
         liveViolations = rawCached as any[];
       }
     }
-    const viols: any[] = Array.isArray(liveViolations) ? liveViolations : [];
+    const viols: any[] = uniqueLiveViolationRows(
+      Array.isArray(liveViolations) ? liveViolations : [],
+    );
     const allSamples = [...(Array.isArray(lcr) ? lcr : []), ...(Array.isArray(sdwaSamples) ? sdwaSamples : [])];
 
     /** Winning sample by max raw measure; ppb display converts mg/L → ppb when UOM says mg/L */
@@ -888,7 +769,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
 
     // ─── Contaminants ────────────────────────────────────────────────────────
     const contaminants: ContaminantRow[] = buildEpaCatalogContaminants(
-      allSamples, f, maxSampleLevel, HEALTH_CONTEXT, EWG_GUIDELINES,
+      allSamples, f, maxSampleLevel, HEALTH_CONTEXT,
     );
     contaminants.push(
       ...buildDynamicSampleContaminants(
@@ -989,26 +870,6 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       });
     }
 
-    const measuredBeforeCcr = countMeasuredContaminants(contaminants);
-    mergePwsidCcrContaminants(contaminants, pwsid, { minMeasuredBeforeFill: 8 });
-    if (countMeasuredContaminants(contaminants) > measuredBeforeCcr) {
-      for (const c of contaminants) {
-        if (c.healthEffects) continue;
-        const ctx = HEALTH_CONTEXT[c.name];
-        if (ctx) {
-          c.healthEffects = ctx.effects;
-          c.healthSources = ctx.sources;
-          c.epaAction = ctx.epa_action;
-        }
-        const ewgG = EWG_GUIDELINES[c.name];
-        if (ewgG && c.level != null && c.level > 0 && !c.ewgGuideline) {
-          c.ewgGuideline = ewgG.limit;
-          c.ewgGuidelineLabel = ewgG.label;
-          c.ewgTimesOver = +(c.level / ewgG.limit).toFixed(1);
-        }
-      }
-    }
-
     const sortedContaminants = sortContaminants(contaminants);
 
     const violationRecords = viols
@@ -1084,7 +945,13 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const pfasAbove = combinedPfas.pfasAboveLimit;
     const ucmr5PfasCount = pfasContaminants.length;
     const ucmr5PfasAbove = pfasAboveMcl.length;
+    const uniqueCounts = uniqueViolationDisplayCounts(
+      pwsid,
+      violationCoverage === 'unavailable' ? null : viols,
+    );
     const openCount = openV.length;
+    const totalUniqueCount = uniqueCounts.totalCount ?? viols.length;
+    const violationAsOf = uniqueCounts.asOf || EPA_DATA_AS_OF.envirofactsViolationCounts.asOf;
 
     const ucmr5Summary = ucmr5Row ? {
       maxPfasPpt: ucmr5Row[0],
@@ -1100,23 +967,18 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     for (const agency of Array.from(new Set(combinedPfas.stateResults.map((row) => `${row.sourceAgency} PFAS notice`)))) {
       dataSources.push(agency);
     }
-    if (countMeasuredContaminants(contaminants) > measuredBeforeCcr) {
-      dataSources.push('Public water system CCR');
-    }
-    if (usgsData)      dataSources.push('USGS NWIS');
     if (lithiumVal)    dataSources.push('UCMR5 Lithium');
     if (echoData)      dataSources.push('EPA ECHO Enforcement');
 
-    const overlayViolations = getEnvirofactsViolationCount(pwsid);
     const summary = violationCoverage === 'unavailable'
       ? 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'
       : violationCoverage === 'cached'
       ? 'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.'
       : openCount > 0
-      ? `${pwsName} has ${openCount} open violation(s) on record with EPA.`
-      : (overlayViolations ?? viols.length) > 0
-      ? `${pwsName} has ${overlayViolations ?? viols.length} EPA violation record(s) on file.`
-      : `${pwsName} returned no violation records in this lookup. This is not a certification of current compliance.`;
+      ? `${pwsName} has ${openCount} open EPA violation${openCount === 1 ? '' : 's'} (unique violation IDs, as of ${violationAsOf}).`
+      : totalUniqueCount > 0
+      ? `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file (as of ${violationAsOf}).`
+      : `${pwsName} returned no unique EPA violation records in this lookup. This is not a certification of current compliance.`;
 
     const pfasSummary = combinedPfas.stateResults.length
       ? combinedPfas.stateResults.map((row) => `${row.sourceAgency} reported ${row.analyte} at ${row.value} ${row.unit}.`).join(' ')
@@ -1131,7 +993,6 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       outcome: 'ok',
       pwsid,
       ms: Date.now() - t0,
-      hasEwg: false,
       pfasCount,
       openViolations: openCount,
     });
@@ -1164,12 +1025,11 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       dataFreshness:    getDataFreshness(),
       epaCheckedAt:     new Date().toISOString(),
       openViolations:   violationCoverage === 'unavailable' ? null : openCount,
-      totalViolations:  violationCoverage === 'unavailable'
-        ? null
-        : (getEnvirofactsViolationCount(pwsid) ?? viols.length),
+      totalViolations:  violationCoverage === 'unavailable' ? null : totalUniqueCount,
+      violationAsOf,
+      uniqueViolationSource: uniqueCounts.source,
       rawViolations:    violationCoverage === 'available' ? viols : undefined,
       hasLCR:           allSamples.length > 0 || !!(LCR_DATA[pwsid]?.lead || LCR_DATA[pwsid]?.copper),
-      hasEWG:           false,
       hasPFAS:          pfasCount > 0,
       pfasCoverage:     ucmr5Row ? 'available' : 'unavailable',
       violationCoverage,
@@ -1179,7 +1039,6 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       ucmr5PfasAboveMcl: ucmr5PfasAbove,
       statePfas:        combinedPfas.stateResults,
       ucmr5:            ucmr5Summary,
-      usgs:             usgsData,
       contaminants: sortedContaminants,
       violations:       fmtViols,
       echo:             echoData,

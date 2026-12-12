@@ -99,7 +99,7 @@ export default function HoustonWaterPage() {
           Houston Water · Trinity River / Lake Houston source · 2024–2026 data
         </p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>
-          Source: Houston Water CCR 2024 · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database
+          Source: Houston Water CCR 2024 · EPA SDWIS · EPA UCMR5
         </p>
 
         <CityDedicatedScoreHero
@@ -283,7 +283,7 @@ export default function HoustonWaterPage() {
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from Houston Water CCR 2024, EPA SDWIS, EPA UCMR5, and EWG Tap Water Database. WaterCheckup is not affiliated with Houston Water or the EPA. Some filter links are affiliate links.
+          Data sourced from Houston Water CCR 2024, EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with Houston Water or the EPA. Some filter links are affiliate links.
         </p>
       </div>
     </div>

@@ -326,8 +326,11 @@ export function zipFilterSignalsFromUtility(opts: {
   };
 }
 
-export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: number): MatchedFilterPickSet {
-  const flags = reportFilterFlags({ ...data, score: cappedScore });
+export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: number | null | undefined): MatchedFilterPickSet {
+  const flags = reportFilterFlags({
+    ...data,
+    score: typeof cappedScore === 'number' ? cappedScore : data.score,
+  });
   const concernFlags = zipConcernFlags(flags);
   const withMeta = (
     prod: (typeof PRODUCTS)[keyof typeof PRODUCTS],
@@ -494,6 +497,6 @@ export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: num
   };
 }
 
-export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number): ZipFilterPick[] {
+export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number | null | undefined): ZipFilterPick[] {
   return buildMatchedFilterPicks(data, cappedScore).picks;
 }

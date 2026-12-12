@@ -72,7 +72,7 @@ test('editorial wording and hardness cannot change the health-related index', ()
   const a = computeWaterScore('low', [], data, { waterProfile: { hardness: 10 } });
   const b = computeWaterScore('high', ['lead', 'PFAS', 'chromium', 'very hard water'], data, { waterProfile: { hardness: 525 } });
   assert.equal(a.health.score, b.health.score);
-  assert.ok(Math.abs(a.score - b.score) <= 2);
+  assert.ok(a.score != null && b.score != null && Math.abs(a.score - b.score) <= 2);
   assert.equal(nationalPercentileFromSafetyScore(88), null);
 });
 
@@ -238,7 +238,7 @@ test('metals affect an uncurated supplier index even without a hardness measurem
   ] });
   assert.equal(withMetals.health.status, 'scored');
   if (withoutMetals.grade !== '—') {
-    assert.ok(withMetals.score < withoutMetals.score);
+    assert.ok(withMetals.score != null && withoutMetals.score != null && withMetals.score < withoutMetals.score);
   }
   assert.match(withMetals.label, /Arsenic|Radium/i);
 });

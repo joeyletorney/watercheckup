@@ -186,16 +186,14 @@ export default function WaterCheckupVsEwgPage() {
             treat an EWG guideline as a legal limit.
           </p>
           <p style={p}>
-            Concrete examples already used on WaterCheckup: EPA&apos;s arsenic MCL is {EPA_ARSENIC_MCL_PPB}{' '}
-            ppb; EWG&apos;s health guideline for arsenic, as packaged on this site, is{' '}
-            {EWG_ARSENIC_GUIDELINE_PPB} ppb. EPA&apos;s total trihalomethanes MCL is {EPA_TTHM_MCL_PPB} ppb;
-            EWG&apos;s packaged TTHM guideline is {EWG_TTHM_GUIDELINE_PPB} ppb. A utility average between
-            those pairs can be legal under EPA rules and still flagged on EWG.
+            Concrete examples: EPA&apos;s arsenic MCL is {EPA_ARSENIC_MCL_PPB}{' '}
+            ppb; EWG publishes a health guideline of {EWG_ARSENIC_GUIDELINE_PPB} ppb. EPA&apos;s total
+            trihalomethanes MCL is {EPA_TTHM_MCL_PPB} ppb; EWG publishes {EWG_TTHM_GUIDELINE_PPB} ppb. A
+            utility average between those pairs can be legal under EPA rules and still flagged on EWG.
           </p>
           <p style={{ ...p, margin: 0 }}>
-            WaterCheckup&apos;s primary published figures remain EPA legal limits and monitoring records.
-            Some reports also show EWG health guidelines as a clearly labeled secondary comparison. That
-            layer is explained on the{' '}
+            WaterCheckup grades and tables use EPA legal limits and monitoring records only. This page cites
+            EWG&apos;s published guidelines so you can see why the two sites can disagree. See the{' '}
             <Link prefetch href="/methodology" style={link}>
               methodology
             </Link>{' '}

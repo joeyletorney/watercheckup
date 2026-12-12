@@ -3,6 +3,8 @@
  * Empty or garbage EPA responses must not replace a previously good report.
  */
 
+import { isUngraded } from './water-grade';
+
 export type LiveWaterPayload = Record<string, unknown>;
 
 /**
@@ -22,7 +24,10 @@ export function isSaneLastGoodPayload(body: unknown): body is LiveWaterPayload {
   if (typeof row.pwsid !== 'string' || !isPlausiblePwsid(row.pwsid)) return false;
   if (typeof row.systemName !== 'string' || row.systemName.trim().length < 2) return false;
   if (!Array.isArray(row.contaminants)) return false;
-  if (typeof row.score !== 'number' || !Number.isFinite(row.score) || row.score < 0 || row.score > 100) {
+  const ungraded = typeof row.grade === 'string' && isUngraded(row.grade);
+  if (ungraded) {
+    if (row.score != null) return false;
+  } else if (typeof row.score !== 'number' || !Number.isFinite(row.score) || row.score < 0 || row.score > 100) {
     return false;
   }
   if (row.rawViolations !== undefined && !Array.isArray(row.rawViolations)) return false;

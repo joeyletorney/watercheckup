@@ -1,4 +1,4 @@
-import { EPA_CONTAMINANT_SPECS, EXTRA_EWG_GUIDELINES } from '@/lib/water-contaminants';
+import { EPA_CONTAMINANT_SPECS } from '@/lib/water-contaminants';
 import { EPA_REFERENCE_LINKS, EPA_REGULATED_PFAS_MCL_PPT } from '@/lib/epa-data';
 
 export const WATERCHECKUP_VS_EWG_PATH = '/watercheckup-vs-ewg';
@@ -22,12 +22,12 @@ if (!arsenicSpec || !tthmSpec) {
 
 /** EPA arsenic MCL from the site contaminant catalog (ppb). */
 export const EPA_ARSENIC_MCL_PPB = arsenicSpec.limit;
-/** EWG arsenic health guideline already packaged on this site (ppb). */
-export const EWG_ARSENIC_GUIDELINE_PPB = EXTRA_EWG_GUIDELINES.Arsenic.limit;
+/** EWG-published arsenic health guideline, cited only on the comparison page (ppb). */
+export const EWG_ARSENIC_GUIDELINE_PPB = 0.004;
 /** EPA TTHM MCL from the site contaminant catalog (ppb). */
 export const EPA_TTHM_MCL_PPB = tthmSpec.limit;
-/** EWG TTHM health guideline already packaged on this site (ppb). */
-export const EWG_TTHM_GUIDELINE_PPB = EXTRA_EWG_GUIDELINES['Total Trihalomethanes (TTHMs)'].limit;
+/** EWG-published TTHM health guideline, cited only on the comparison page (ppb). */
+export const EWG_TTHM_GUIDELINE_PPB = 0.15;
 
 export const EPA_PFOA_MCL_PPT = EPA_REGULATED_PFAS_MCL_PPT.PFOA;
 export const EPA_PFOS_MCL_PPT = EPA_REGULATED_PFAS_MCL_PPT.PFOS;
@@ -46,7 +46,7 @@ export const WATERCHECKUP_VS_EWG_FAQS = [
   {
     question: 'Does WaterCheckup use EWG numbers at all?',
     answer:
-      "WaterCheckup's primary published figures are EPA legal limits and monitoring records. Some reports also show EWG health guidelines as a clearly labeled secondary comparison — not as a substitute for the EPA legal limit. See the methodology page.",
+      "No. WaterCheckup grades and contaminant tables use EPA legal limits, EPA health goals, UCMR5 monitoring, Lead and Copper Rule sampling, and SDWIS violation records. This page cites EWG's published guidelines only to explain why the two sites can disagree. See the methodology page.",
   },
   {
     question: 'Is either site a test of my kitchen tap?',

@@ -3,16 +3,16 @@ import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { CITIES } from '../water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
-import { getEnvirofactsViolationCount } from '@/lib/epa-violation-counts';
+import { getUniqueViolationSummary } from '@/lib/sdwis-unique-violations';
 import { formatPopulationServed, getUtilityByPwsid } from '@/lib/utilities-data';
 
 export const metadata: Metadata = {
   title: 'Top 25 Cities with the Most EPA Water Violations (2026)',
-  description: 'The 25 US cities with the worst EPA Safe Drinking Water Act violation records — ranked by EPA Envirofacts violation counts. Based on federal SDWIS data.',
+  description: 'The 25 US cities with the worst EPA Safe Drinking Water Act violation records, ranked by unique EPA violation IDs. Based on federal SDWIS data.',
   alternates: { canonical: 'https://watercheckup.com/worst-violations' },
   openGraph: {
     title: 'Top 25 Cities with the Most EPA Water Violations — 2026',
-    description: 'Which US cities have the worst EPA drinking water compliance records? Ranked by EPA Envirofacts violation counts from the federal SDWIS database.',
+    description: 'Which US cities have the worst EPA drinking water compliance records? Ranked by unique EPA violation IDs from the federal SDWIS database.',
   },
 };
 
@@ -28,7 +28,7 @@ type RankedCity = {
 const TOP25_VIOLATIONS: RankedCity[] = Object.entries(CITIES)
   .map(([slug, c]) => {
     const pwsid = resolveCityPwsid(slug, c.pwsid, c.zip);
-    const violationCount = getEnvirofactsViolationCount(pwsid) ?? 0;
+    const violationCount = getUniqueViolationSummary(pwsid)?.count ?? 0;
     const sdwisPop = formatPopulationServed(getUtilityByPwsid(pwsid)?.populationServed);
     return {
       slug,
@@ -58,7 +58,7 @@ export default function WorstViolationsPage() {
             Top 25 cities with the most EPA water violations
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 20px' }}>
-            The EPA&apos;s Safe Drinking Water Information System tracks violations at every public water system in the country. A violation means a public water system failed to meet a federal standard — either by exceeding a maximum contaminant level, failing to monitor, or failing to notify residents. Cities are ranked by EPA Envirofacts violation counts for the mapped public water system — the same source used for the Compliance score. Hard-water and other water-quality concerns that are not EPA violations are not listed here.
+            The EPA&apos;s Safe Drinking Water Information System tracks violations at every public water system in the country. A violation means a public water system failed to meet a federal standard: exceeding a maximum contaminant level, failing to monitor, or failing to notify residents. Cities are ranked by unique EPA violation IDs for the mapped public water system, the same definition used on utility, ZIP, and city reports. Hard-water and other water-quality concerns that are not EPA violations are not listed here.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
             {[
@@ -86,7 +86,7 @@ export default function WorstViolationsPage() {
 
         <div style={{ marginBottom: 72 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#cbd5e1', letterSpacing: 2, marginBottom: 16 }}>
-            TOP 25 CITIES — RANKED BY EPA VIOLATION COUNT
+            TOP 25 CITIES — RANKED BY UNIQUE EPA VIOLATION IDS
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {TOP25_VIOLATIONS.map(({ slug, name, state, violationCount, population, pwsid }, i) => {

@@ -3,7 +3,7 @@
  * AESTHETIC (secondary). Aesthetic detections never lower the health grade.
  *
  * Names are matched after stripping punctuation, units, and trailing asterisks
- * so EWG atlas labels ("Chloroform*", "Perfluorooctanoic acid (PFOA)") line up
+ * so CCR and EPA labels ("Chloroform*", "Perfluorooctanoic acid (PFOA)") line up
  * with EPA catalog names.
  */
 

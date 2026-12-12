@@ -93,7 +93,7 @@ test('Chicago lead and Houston PFAS drive NSF 53 / 58 recommendations from real 
   const chicagoSummary = filterPageSafeSummary(chicago);
   assert.doesNotMatch(chicagoSummary, /\(0\/(88|100)\)/);
   if (chicago.grade === '—') {
-    assert.match(chicagoSummary, /incomplete|does not assign a 0–100 grade/i);
+    assert.match(chicagoSummary, /Not enough recent EPA data|does not assign a 0–100 grade|incomplete/i);
   }
 
   const houston = getCityFilterPage('houston');
@@ -162,7 +162,7 @@ test('filter-page breadcrumbs keep named items; city and state hubs link in', ()
   assert.match(waterHub, /href="\/best-water-filter"/);
 });
 
-test('San Diego does not treat EWG/CCR PFAS as detections when UCMR5 is zero', () => {
+test('San Diego does not treat PFAS as detections when UCMR5 is zero', () => {
   const city = CITIES['san-diego'];
   assert.ok(city);
   const isPfas = (row: { isPFAS?: boolean; name: string }) =>
@@ -187,12 +187,7 @@ test('San Diego does not treat EWG/CCR PFAS as detections when UCMR5 is zero', (
   assert.ok(full.length >= capped.length);
   assert.equal(capped.some(isPfas), false);
   assert.equal(full.some(isPfas), false);
-
-  const page = getCityFilterPage('san-diego');
-  assert.ok(page);
-  assert.equal(page.concerns.hasPfas, false);
-  assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58') || page.concerns.hasChromium6);
-  assert.match(page.picks[0]!.product, /G3P600|Fleck/);
+  assert.equal(hasCityFilterPage('san-diego'), false);
 });
 
 test('Phoenix hardness + dissolved contaminants rank RO first, not a pitcher', () => {
