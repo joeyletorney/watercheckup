@@ -121,5 +121,5 @@ test('dead-end pages get a ZIP/quiz close; radon discloses the Tap Score link; a
 
   const alerts = renderToStaticMarkup(createElement('div', null, POSTS['drinking-water-alerts-november-2026'].content));
   assert.match(alerts, /Status as of November 21, 2026/);
-  assert.match(alerts, /confirm with your water utility/i);
+  assert.match(alerts, /check with your local water utility/i);
 });
