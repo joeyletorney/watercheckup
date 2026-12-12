@@ -146,6 +146,13 @@ test('sitemap lastmod is a real content date, not Date.now, and omits bulk utili
   assert.equal(map.some((row) => row.url.includes('/results/')), false);
   assert.equal(map.some((row) => row.url.endsWith('/mayfair-mall')), false);
   assert.equal(map.some((row) => row.url.endsWith('/university-of-utah')), false);
+
+  const claim = map.find((row) => row.url === 'https://watercheckup.com/utilities/claim');
+  assert.ok(claim, 'sitemap missing /utilities/claim');
+  assert.equal(String(claim?.lastModified ?? ''), STATIC_PATH_LASTMOD['/utilities/claim']);
+  assert.equal(map.some((row) => row.url.includes('/utilities/claim/thank-you')), false);
+  assert.equal(map.some((row) => row.url === 'https://watercheckup.com/water/washington-dc'), false);
+  assert.ok(map.some((row) => row.url === 'https://watercheckup.com/water/state/washington-dc'));
 });
 
 test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and Maryland', () => {

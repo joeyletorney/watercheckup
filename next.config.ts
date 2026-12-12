@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { CITY_FILTER_FALLBACK_SLUGS } from './lib/city-filter-fallback-slugs';
 
 const STATE_SLUGS = [
   'alabama', 'alaska', 'arizona', 'arkansas', 'california',
@@ -143,6 +144,11 @@ const nextConfig: NextConfig = {
         destination: '/how-we-grade',
         permanent: true,
       },
+      ...CITY_FILTER_FALLBACK_SLUGS.map((slug) => ({
+        source: `/best-water-filter/${slug}`,
+        destination: `/water/${slug}`,
+        permanent: true,
+      })),
       ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
         source: `/water/${abbr}`,
         // DE/MT/VT/WY have no city reports, so `/water/state/<slug>` 404s.
