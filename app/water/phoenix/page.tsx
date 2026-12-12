@@ -91,7 +91,7 @@ export default function PhoenixWaterPage() {
         />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>Phoenix Water Services · Colorado River / Salt River Project · 2024–2026 data</p>
-        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database</p>
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5</p>
         <CityDedicatedScoreHero
           urgency={CITIES.phoenix.urgency}
           issues={CITIES.phoenix.issues}
@@ -205,7 +205,7 @@ export default function PhoenixWaterPage() {
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, EPA UCMR5, and EWG Tap Water Database. Some filter links are affiliate links.
+          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, and EPA UCMR5. Some filter links are affiliate links.
         </p>
       </div>
     </div>

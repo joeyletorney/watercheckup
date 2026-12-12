@@ -1,6 +1,7 @@
 import { CITIES } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from './city-pwsid';
 import { computeCityWaterScore, getCityKeyFinding } from './city-water-score';
+import { isUngraded } from './water-grade';
 import { getCityPfasData } from './ucmr5-city-pfas';
 import { getUcmrHardnessMgL, buildStateHardnessTable } from './water-hardness';
 import { analyzeHardnessMgL } from './water-hardness-shared';
@@ -36,23 +37,25 @@ function withRanks(rows: CityScoreRow[]): CityScoreRow[] {
 }
 
 function buildAllCityScoreRows(): CityScoreRow[] {
-  const rows = Object.entries(CITIES).map(([slug, cd]) => {
+  const rows: CityScoreRow[] = [];
+  for (const [slug, cd] of Object.entries(CITIES)) {
     const pfas = getCityPfasData(resolveCityPwsid(slug, cd.pwsid, cd.zip));
     const ws = computeCityWaterScore(cd, pfas);
-    return {
+    if (isUngraded(ws.grade) || ws.score == null || ws.rankingScore == null) continue;
+    rows.push({
       slug,
       name: cd.name,
       state: cd.state,
       population: cd.population,
       score: ws.score,
-      rankingScore: ws.rankingScore ?? ws.score,
+      rankingScore: ws.rankingScore,
       rank: 0,
       grade: ws.grade,
       gradeColor: ws.gradeColor,
       label: ws.label,
       keyFinding: getCityKeyFinding(cd.urgency, cd.issues, pfas),
-    };
-  }).filter(row => row.grade !== '—');
+    });
+  }
   return withRanks([...rows].sort(compareBestFirst));
 }
 

@@ -6,10 +6,8 @@ import {
   sdwisPublicReportUrl,
 } from '@/lib/epa-data';
 import type { CityPfasSnapshot } from '@/lib/city-water-score';
-import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { getZipSupplier } from '@/lib/zip-supplier';
 import { getUcmrSnapshotLabel, OFFICIAL_LINKS } from '@/lib/water-data-meta';
-import type { ContaminantRow } from '@/lib/water-contaminants';
 import { getLcrLead, LCR_LEAD_RESOLUTION_PPB, lcrLeadPpb } from '@/lib/lcr-lead';
 
 export { LCR_LEAD_RESOLUTION_PPB, lcrLeadPpb };
@@ -21,22 +19,6 @@ const SOURCE_TYPE_LABEL: Record<string, string> = {
   GWP: 'purchased groundwater',
   GU: 'groundwater under the influence of surface water',
   GUP: 'purchased groundwater under the influence of surface water',
-};
-
-const PFAS_NAME_ALIASES: Record<string, string> = {
-  pfoa: 'PFOA',
-  'perfluorooctanoic acid': 'PFOA',
-  'perfluorooctanoic acid (pfoa)': 'PFOA',
-  pfos: 'PFOS',
-  'perfluorooctane sulfonate': 'PFOS',
-  'perfluorooctane sulfonate (pfos)': 'PFOS',
-  pfhxs: 'PFHxS',
-  pfhxS: 'PFHxS',
-  'perfluorohexane sulfonate': 'PFHxS',
-  'perfluorohexane sulfonate (pfhxs)': 'PFHxS',
-  pfna: 'PFNA',
-  'hfpo-da': 'HFPO-DA',
-  genx: 'HFPO-DA',
 };
 
 export const CITY_TAP_CAVEAT =
@@ -80,32 +62,6 @@ export function sourceTypeFromZip(zip: string, pwsid?: string): string | null {
   return SOURCE_TYPE_LABEL[row.src.trim().toUpperCase()] ?? null;
 }
 
-function canonicalPfasName(raw: string): string {
-  const key = raw.trim().toLowerCase();
-  return PFAS_NAME_ALIASES[key] ?? raw.trim();
-}
-
-function ccrPfasRows(pwsid: string): { name: string; ppt: number; note: string }[] {
-  const rows = getPwsidCcrContaminants(pwsid);
-  const out: { name: string; ppt: number; note: string }[] = [];
-  for (const row of rows) {
-    if (!isPfasContaminant(row) || row.level == null || row.level <= 0) continue;
-    const unit = (row.unit || '').toLowerCase();
-    if (unit && unit !== 'ppt' && unit !== 'ng/l') continue;
-    out.push({
-      name: canonicalPfasName(row.name),
-      ppt: row.level,
-      note: row.note || row.source || 'Utility report average',
-    });
-  }
-  return out.sort((a, b) => b.ppt - a.ppt);
-}
-
-function isPfasContaminant(row: ContaminantRow): boolean {
-  if (row.isPFAS) return true;
-  return /pfoa|pfos|pfas|pfhx|pfna|hfpo|genx|perfluoro/i.test(row.name);
-}
-
 function joinFigures(items: { name: string; ppt: number }[], limit = 3): string {
   const slice = items.slice(0, limit);
   if (!slice.length) return '';
@@ -136,7 +92,7 @@ export function buildCityDirectAnswer(input: {
     }))
     .sort((a, b) => b.ppt - a.ppt);
   const ucmrOverBenchmarkCount = input.pfas?.violations ?? ucmrPfas.filter((row) => row.overBenchmark).length;
-  const ccrPfas = ccrPfasRows(input.pwsid);
+  const ccrPfas: { name: string; ppt: number; note: string }[] = [];
 
   const parts: string[] = [];
   const sourceClause = sourceType

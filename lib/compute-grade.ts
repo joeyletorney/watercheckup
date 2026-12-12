@@ -19,7 +19,6 @@ import {
 import { GRADE_MODEL_VERSION } from '@/lib/grade-model-version';
 import { CITIES } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
-import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { getLcrLead } from '@/lib/lcr-lead';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import { decodePfasMonitoring } from '@/lib/pfas-monitoring';
@@ -318,11 +317,10 @@ function waterProfileContaminants(pwsid: string): ContaminantRow[] {
 
 export function computeGrade(pwsid: string, opts?: ComputeGradeOptions): GradeResult {
   const active = resolveActivePwsid(pwsid);
-  const ccr = opts?.skipPackagedContaminants ? [] : getPwsidCcrContaminants(active);
-  const profileFill = ccr.length ? [] : waterProfileContaminants(active);
+  const profileFill = opts?.skipPackagedContaminants ? [] : waterProfileContaminants(active);
   const extra = opts?.contaminants ?? [];
   const lithiumFill = opts?.skipPackagedContaminants ? [] : ucmrLithiumContaminants(active);
-  const merged = [...ccr, ...profileFill, ...lithiumFill];
+  const merged = [...profileFill, ...lithiumFill];
   const names = new Set(merged.map((r) => normalizeAnalyteName(r.name)));
   for (const row of extra) {
     const key = normalizeAnalyteName(row.name);
@@ -351,7 +349,7 @@ export function computeGrade(pwsid: string, opts?: ComputeGradeOptions): GradeRe
   const inputs: GradeInputs = {
     pwsid: active,
     referenceIso: opts?.referenceIso,
-    contaminants: hasContaminants ? contaminants : (opts?.contaminants ? contaminantRowsToGrade(opts.contaminants) : (ccr.length ? contaminantRowsToGrade(ccr) : null)),
+    contaminants: hasContaminants ? contaminants : (opts?.contaminants ? contaminantRowsToGrade(opts.contaminants) : null),
     leadPeriods: opts?.leadPeriods ?? leadPeriodsForPwsid(active),
     pfas: opts?.pfas === undefined ? pfasForPwsid(active) : applyStatePfasToAverages(active, opts.pfas),
     violations,
@@ -362,9 +360,6 @@ export function computeGrade(pwsid: string, opts?: ComputeGradeOptions): GradeRe
     pwsActive: !isInactivePwsid(pwsid),
     echoAsOfIso: echoFile()?.generatedAt ?? EPA_DATA_AS_OF.envirofactsViolationCounts.asOf,
   };
-  if (!inputs.contaminants?.length && !opts?.contaminants) {
-    inputs.contaminants = ccr.length ? contaminantRowsToGrade(ccr) : null;
-  }
   return computeGradeFromInputs(inputs);
 }
 

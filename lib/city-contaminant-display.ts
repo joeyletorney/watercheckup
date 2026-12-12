@@ -5,7 +5,6 @@ import { EPA_COPPER_ACTION_LEVEL_UGL, EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/ep
 import { isPfasName } from '@/lib/health-analyte';
 import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
-import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { enrichContaminantRows } from '@/lib/contaminant-benchmarks';
 import { sortContaminants, type ContaminantRow } from '@/lib/water-contaminants';
 
@@ -70,19 +69,75 @@ function lcrCopperRow(pwsid: string): ContaminantRow | null {
   };
 }
 
+function profileSource(profile?: WaterProfile): string {
+  return profile?.source ? `Utility CCR · ${profile.source}` : 'Utility CCR (city profile)';
+}
+
 function hardnessRow(profile?: WaterProfile): ContaminantRow | null {
   const h = profile?.hardness;
   if (h == null || !Number.isFinite(h)) return null;
-  const severity = h > 250 ? 'moderate' as const : h > 150 ? 'low' as const : 'low' as const;
+  const severity = h > 250 ? 'moderate' as const : 'low' as const;
+  const source = profileSource(profile);
   return {
     name: 'Water Hardness',
     level: h,
     limit: 150,
     unit: 'mg/L',
     severity,
-    note: profile?.source ? `Latest utility report · ${profile.source}` : 'Latest utility report',
-    source: 'Latest utility report',
+    note: source,
+    source,
   };
+}
+
+function profileChemistryRows(profile?: WaterProfile): ContaminantRow[] {
+  if (!profile) return [];
+  const source = profileSource(profile);
+  const rows: ContaminantRow[] = [];
+  if (profile.nitrate != null && Number.isFinite(profile.nitrate) && profile.nitrate > 0) {
+    rows.push({
+      name: 'Nitrate',
+      level: profile.nitrate,
+      limit: 10,
+      unit: 'ppm',
+      severity: profile.nitrate > 10 ? 'high' : profile.nitrate > 5 ? 'moderate' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.arsenicPpb != null && Number.isFinite(profile.arsenicPpb) && profile.arsenicPpb > 0) {
+    rows.push({
+      name: 'Arsenic',
+      level: profile.arsenicPpb,
+      limit: 10,
+      unit: 'ppb',
+      severity: profile.arsenicPpb > 10 ? 'high' : profile.arsenicPpb > 5 ? 'moderate' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.radiumPciL != null && Number.isFinite(profile.radiumPciL) && profile.radiumPciL > 0) {
+    rows.push({
+      name: 'Radium',
+      level: profile.radiumPciL,
+      limit: 5,
+      unit: 'pCi/L',
+      severity: profile.radiumPciL > 5 ? 'high' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.fluoride != null && Number.isFinite(profile.fluoride) && profile.fluoride > 0) {
+    rows.push({
+      name: 'Fluoride',
+      level: profile.fluoride,
+      limit: 4,
+      unit: 'ppm',
+      severity: profile.fluoride > 4 ? 'high' : 'low',
+      note: source,
+      source,
+    });
+  }
+  return rows;
 }
 
 function isLcrNinetieth(row: ContaminantRow): boolean {
@@ -111,7 +166,7 @@ function mergeByName(rows: ContaminantRow[]): ContaminantRow[] {
 /** City-page table cap. Filter-guide analysis must use the uncapped set. */
 export const CITY_PAGE_CONTAMINANT_LIMIT = 18;
 
-/** City-page contaminant table: UCMR5 PFAS + packaged EWG/CCR + optional CCR hardness. */
+/** City-page contaminant table: UCMR5 PFAS + EPA LCR + city CCR profile chemistry. */
 export function buildCityContaminantDisplay(
   slug: string,
   fallbackPwsid: string,
@@ -122,15 +177,14 @@ export function buildCityContaminantDisplay(
 ): ContaminantRow[] {
   const pwsid = resolveCityPwsid(slug, fallbackPwsid, zip);
   const pfas = getCityPfasData(pwsid);
-  const ccr = getPwsidCcrContaminants(pwsid);
-  const ccrWithoutUcmr5Pfas = pfas
-    ? ccr.filter((row) => !isPfasName(row.name))
-    : ccr;
+  const profileRows = profileChemistryRows(waterProfile).filter((row) =>
+    pfas ? !isPfasName(row.name) : true,
+  );
   const rows = mergeByName([
     ...pfasRows(pfas),
     ...(lcrLeadRow(pwsid) ? [lcrLeadRow(pwsid)!] : []),
     ...(lcrCopperRow(pwsid) ? [lcrCopperRow(pwsid)!] : []),
-    ...ccrWithoutUcmr5Pfas,
+    ...profileRows,
     ...(hardnessRow(waterProfile) ? [hardnessRow(waterProfile)!] : []),
   ]);
   const enriched = enrichContaminantRows(rows, stateCode ?? '');

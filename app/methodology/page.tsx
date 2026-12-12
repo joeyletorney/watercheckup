@@ -7,7 +7,7 @@ import { getUcmrVintageLine } from '@/lib/water-data-meta';
 export const metadata: Metadata = {
   title: 'Data Sources & Methodology',
   description:
-    'How WaterCheckup combines EPA SDWIS, UCMR5 PFAS monitoring, Lead & Copper Rule sampling, EPA enforcement data, and EWG health guidelines into a plain-language ZIP-level water quality report.',
+    'How WaterCheckup combines EPA SDWIS, UCMR5 PFAS monitoring, Lead & Copper Rule sampling, and EPA enforcement data into a plain-language ZIP-level water quality report.',
   alternates: { canonical: 'https://watercheckup.com/methodology' },
   openGraph: {
     title: 'Data Sources & Methodology',
@@ -29,17 +29,17 @@ export default function MethodologyPage() {
           WaterCheckup pulls from the same public federal databases that public water systems report to. We merge them by ZIP code, translate the results into plain language, and match them to filter recommendations. We are not a laboratory and we do not sample your tap.
         </p>
         <p style={{ marginBottom: 72 }}>
-          This page explains every data source we use, how the Water Quality Score is calculated, and what our reports do — and don't — tell you.
+          This page explains every data source we use, how the Water Quality Score is calculated, and what our reports do and do not tell you.
         </p>
 
-        {/* ── THE 6 DATA SOURCES ── */}
-        <h2>Our 6 data sources</h2>
+        {/* ── DATA SOURCES ── */}
+        <h2>Our data sources</h2>
 
         <div className="wc-method-card">
           <span style={tag}>SOURCE 1</span>
           <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EPA SDWIS — Safe Drinking Water Information System</span>
           <p style={{ margin: '10px 0 0' }}>
-            SDWIS is the EPA's master registry of public drinking-water systems in the United States, including community and non-community systems. It tracks every reported violation — health-based, monitoring, and reporting — along with enforcement actions, penalties, and compliance status. We request SDWIS records and cache successful lookups for up to {liveEpaCacheDaysLabel()}. Failed violation requests return an availability error instead of a clean history. A "violation" means a public water system exceeded an EPA limit or failed to properly test and report. Most violations are monitoring failures (late or missing tests), but health-based violations for things like PFAS, nitrates, or disinfection byproducts are the ones that matter most.
+            SDWIS is the EPA's master registry of public drinking-water systems in the United States, including community and non-community systems. It tracks every reported violation (health-based, monitoring, and reporting) along with enforcement actions, penalties, and compliance status. We count unique violation IDs, not enforcement-join rows. We request SDWIS records and cache successful lookups for up to {liveEpaCacheDaysLabel()}. Failed violation requests return an availability error instead of a clean history. A "violation" means a public water system exceeded an EPA limit or failed to properly test and report. Most violations are monitoring failures (late or missing tests), but health-based violations for things like PFAS, nitrates, or disinfection byproducts are the ones that matter most.
           </p>
           <p style={{ fontSize: 13, color: '#64748b', margin: '8px 0 0' }}>
             Source: <a href="https://echo.epa.gov/" target="_blank" rel="noreferrer">EPA ECHO / SDWIS public API</a>
@@ -67,14 +67,6 @@ export default function MethodologyPage() {
 
         <div className="wc-method-card">
           <span style={tag}>SOURCE 4</span>
-          <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EPA Lead Service Line Inventory</span>
-          <p style={{ margin: '10px 0 0' }}>
-            As of October 2024, all US public water systems are required by federal rule to publish an inventory of their lead service lines. We pull this data where available to flag whether your public water system has a significant number of known lead lines still in service. This is a public water system-level number — it tells you whether lead line risk exists in your system, not whether your specific address is affected. For address-level lookup tools, we link to city-specific resources where they exist (e.g. Chicago, NYC, Philadelphia).
-          </p>
-        </div>
-
-        <div className="wc-method-card">
-          <span style={tag}>SOURCE 5</span>
           <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EPA ECHO Enforcement & Compliance History</span>
           <p style={{ margin: '10px 0 0' }}>
             Beyond violation records, ECHO tracks formal enforcement actions, inspection history, and penalty data. A public water system can have an open violation and still be working toward compliance — or it can have a history of repeat violations that suggest a systemic problem. We use enforcement history to contextualize the violation record and flag public water systems with patterns of non-compliance that a raw violation count might underrepresent.
@@ -85,15 +77,15 @@ export default function MethodologyPage() {
         </div>
 
         <div className="wc-method-card">
-          <span style={tag}>SOURCE 6</span>
-          <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EWG Health Guidelines — where available</span>
+          <span style={tag}>SOURCE 5</span>
+          <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>City utility CCR profile fields</span>
           <p style={{ margin: '10px 0 0' }}>
-            The EPA's legal limits (MCLs) are set with economic and technical feasibility in mind, not pure health science. The Environmental Working Group publishes independent health guidelines for many contaminants that are often much stricter than EPA limits — for example, the EWG health guideline for PFOA is 0.1 ppt, compared to EPA's legal limit of 4 ppt. We use EWG health guidelines as a secondary layer to show when your water may be technically "within limits" but still above a stricter independent health benchmark. This context is clearly labeled as a health guideline, not a legal limit.
-          </p>
-          <p style={{ fontSize: 13, color: '#94a3b8', margin: '8px 0 0' }}>
-            Source: <a href="https://www.ewg.org/tapwater/" target="_blank" rel="noreferrer">EWG Tap Water Database</a>.
+            On city guide pages we also show hardness, nitrate, arsenic, radium, or fluoride when the city record includes those figures from a public Consumer Confidence Report. Those fields are labeled as utility CCR. Missing chemistry is shown as Not tested, never as clean. We do not scrape a third-party tap-water atlas.
           </p>
         </div>
+        <p style={{ fontSize: 14, color: '#475569', margin: '0 0 40px' }}>
+          Lead service line inventories are not loaded in this app. Grade cards show Not reported and link to EPA&apos;s inventory search.
+        </p>
 
         {/* ── SCORE ── */}
         <h2 >How the Water Quality Score is calculated</h2>
@@ -104,11 +96,11 @@ export default function MethodologyPage() {
         <p >We start at 100 and subtract. No public water system may receive an A-range grade (A+, A, or A−). The best overall grade is B+. Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when every legal limit is met. That ceiling is applied after all other scoring.</p>
         <h3 >Health deductions</h3>
         <p >
-          Health analytes (primary standards and health-based contaminants: lead, copper, nitrate, PFAS, arsenic, TTHM/HAA5, radionuclides, VOCs/SOCs with MCLs, coliform, and similar) lower the Health score when they are detected above a reporting/detection level. The penalty scales with value ÷ health benchmark (EPA MCL, or the action level for lead/copper; for PFAS, EPA’s 2024 limits of 4 ppt PFOA/PFOS, 10 ppt PFHxS/PFNA/GenX, and Hazard Index 1). Analytes with an MCLG of zero (lead, arsenic, PFOA, PFOS, radium, uranium, TTHM components) cost more, as do results at 50% or more of the benchmark. Detections stack. UCMR5 PFAS uses the historical peak per compound; Lead and Copper Rule figures are 90th-percentile tap samples; other packaged rows use the reported value (EWG atlas averages or SDWIS sample maxima). Fluoride is scored as health only above 2 mg/L. A trace nitrate detection alone does not drop a system below B before the B+ ceiling.
+          Health analytes (primary standards and health-based contaminants: lead, copper, nitrate, PFAS, arsenic, TTHM/HAA5, radionuclides, VOCs/SOCs with MCLs, coliform, and similar) lower the Health score when they are detected above a reporting/detection level. The penalty scales with value ÷ health benchmark (EPA MCL, or the action level for lead/copper; for PFAS, EPA’s 2024 limits of 4 ppt PFOA/PFOS, 10 ppt PFHxS/PFNA/GenX, and Hazard Index 1). Analytes with an MCLG of zero (lead, arsenic, PFOA, PFOS, radium, uranium, TTHM components) cost more, as do results at 50% or more of the benchmark. Detections stack. UCMR5 PFAS uses the historical peak per compound; Lead and Copper Rule figures are 90th-percentile tap samples; other packaged rows use SDWIS sample maxima or city CCR profile values. Fluoride is scored as health only above 2 mg/L. A trace nitrate detection alone does not drop a system below B before the B+ ceiling.
         </p>
         <h3 >Taste and hardness</h3>
         <p >
-          Hardness, iron, manganese, and TDS are rated separately (USGS hardness breaks 60 / 120 / 180 mg/L). They never move the safety grade.
+          Hardness, iron, manganese, and TDS are rated separately using USGS classification breaks (60 / 120 / 180 mg/L) when a utility CCR reports hardness. River-water USGS samples are not treated as tap water. They never move the safety grade.
         </p>
         <h3 >Compliance and recency</h3>
         <p >
@@ -159,7 +151,7 @@ export default function MethodologyPage() {
 
         <h2 >Data freshness</h2>
         <p >
-          SDWIS requests use EPA Envirofacts, with successful responses cached for up to {liveEpaCacheDaysLabel()}. Federal records may lag real events. {getUcmrVintageLine()}. The packaged file includes every public water system with any UCMR5 result, not only systems with a detected result. Lead pipe inventory data is pulled from federal reporting as of late 2024. Each report includes data freshness notes where we can surface them.
+          SDWIS requests use EPA Envirofacts, with successful responses cached for up to {liveEpaCacheDaysLabel()}. Federal records may lag real events. {getUcmrVintageLine()}. The packaged file includes every public water system with any UCMR5 result, not only systems with a detected result. Lead service line inventory counts are not loaded; reports show Not reported. Each report includes data freshness notes where we can surface them.
         </p>
         <p >
           For the most current data, always cross-reference the official EPA links included in your report, and call your public water system directly if you have concerns about recent events.

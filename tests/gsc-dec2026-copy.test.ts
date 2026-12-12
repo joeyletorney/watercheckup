@@ -149,7 +149,7 @@ test('city short answers are data-driven and do not use unverified Jersey City 2
   assert.match(answer.paragraph, /historical peak \(UCMR/i);
   assert.match(answer.paragraph, /PFOA 9\.2 ppt/);
   assert.match(answer.paragraph, /PFOS 7\.7 ppt/);
-  assert.match(answer.paragraph, /Utility report average/);
+  assert.doesNotMatch(answer.paragraph, /Utility report average/);
   assert.match(answer.caveat, /test your tap/i);
   assert.match(answer.sdwisUrl, /NJ0906001/);
   assert.match(answer.echoUrl, /echo\.epa\.gov/);
@@ -206,10 +206,10 @@ test('city template and filter-page count stay intact', () => {
   assert.match(cityPage, /CityDirectAnswer/);
   assert.match(cityPage, /Historical peak \(UCMR\)/);
   assert.match(cityPage, /sdwisPublicReportUrl/);
-  assert.equal(listCityFilterPageSlugs().length, 145);
+  assert.equal(listCityFilterPageSlugs().length, 136);
 
   const map = sitemap();
   const filterUrls = map.filter((row) => row.url.includes('/best-water-filter/'));
-  assert.equal(filterUrls.length, 145);
+  assert.equal(filterUrls.length, 136);
   assert.ok(map.some((row) => row.url.endsWith('/water/jersey-city')));
 });

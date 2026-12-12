@@ -93,7 +93,7 @@ test('a trace nitrate detection alone stays at or above B before other caps', ()
   const ws = computeWaterScore('low', [], pfas, {
     contaminants: [row({ name: 'Nitrate', level: 0.4, limit: 10, unit: 'ppm', note: '1 EPA sample(s)' })],
   });
-  assert.ok(ws.score >= 70, `trace nitrate scored ${ws.score}`);
+  assert.ok(ws.score != null && ws.score >= 70, `trace nitrate scored ${ws.score}`);
   assert.match(ws.grade, /^B/);
   assertNotA(ws.grade, 'trace nitrate');
   assert.match(ws.label, /Nitrate|disinfectant/i);

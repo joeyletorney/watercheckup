@@ -645,7 +645,9 @@ export default async function CityPage(props: { params: Promise<{ city: string }
           {cd && waterScorePreview && (() => {
             const ws = waterScorePreview;
             const circumference = 2 * Math.PI * 36;
-            const dashOffset = circumference - (ws.score / 100) * circumference;
+            const dashOffset = ws.grade === '—' || ws.score == null
+              ? circumference
+              : circumference - (ws.score / 100) * circumference;
             return (
               <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
                 <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -661,14 +663,16 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                       />
                     </svg>
                     <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                      <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade}</span>
+                      {ws.grade !== '—' ? (
+                        <span style={{ fontSize: 22, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade}</span>
+                      ) : null}
                     </div>
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
                       WATERCHECKUP SAFETY SCORE
                     </div>
-                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>Grade: {ws.grade}</div>
+                    <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>{ws.grade !== '—' ? `Grade: ${ws.grade}` : (ws.label || 'Not enough recent EPA data')}</div>
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
                     {ws.grade !== '—' ? (
                       <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
@@ -920,7 +924,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     cityName={cd.name}
                     stateCode={cd.state}
                     rows={contaminantRows}
-                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Latest utility report rows are CCR/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
+                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Other rows are EPA Lead and Copper Rule samples or public utility CCR profile fields. Run a ZIP report for live SDWIS samples at your address."
                   />
                 </>
               ) : null}

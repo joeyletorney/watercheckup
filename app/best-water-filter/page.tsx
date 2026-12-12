@@ -61,7 +61,7 @@ export default function BestWaterFilterHubPage() {
         <AuthorReviewBadge />
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
           {count} city guides — one page per city, and only where WaterCheckup already has measured
-          contaminant data (UCMR5 PFAS, CCR/EWG averages, or a utility hardness profile). We do not
+          contaminant data (UCMR5 PFAS, EPA LCR samples, or a utility hardness profile). We do not
           publish a page for a city with no numbers, and we do not add a second “is tap water safe”
           URL on top of the existing city reports.
         </p>

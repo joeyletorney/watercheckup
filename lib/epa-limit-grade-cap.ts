@@ -178,7 +178,7 @@ export function capGradeForEpaLimits(
 ): WaterScoreResult {
   if (!exceedances.length || result.grade === '—') return result;
   const label = formatEpaLimitCapLabel(exceedances);
-  if (gradeIsAOrB(result.grade) || result.score > EPA_LIMIT_GRADE_CAP_SCORE) {
+  if (gradeIsAOrB(result.grade) || (result.score != null && result.score > EPA_LIMIT_GRADE_CAP_SCORE)) {
     return {
       ...result,
       score: EPA_LIMIT_GRADE_CAP_SCORE,

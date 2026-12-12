@@ -265,6 +265,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               marginBottom: 56,
             }}
           >
+            {grade.grade !== '—' ? (
             <div
               style={{
                 fontSize: 36,
@@ -277,14 +278,16 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             >
               {grade.grade}
             </div>
+            ) : null}
             <div>
               <div style={{ fontSize: 13, fontWeight: 800, color: grade.gradeColor, letterSpacing: 1 }}>
                 TAP WATER GRADE
               </div>
               <div style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0", marginTop: 4 }} title={grade.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{grade.label}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 4 }}>
-                Model score {grade.score}/100 — 70/30 water vs track record, with a B+ ceiling because treated public water always
-                carries residual disinfectant. Not a laboratory test of your faucet.
+                {grade.grade === '—' || grade.score == null
+                  ? 'Not enough recent EPA data to assign a 0–100 score. Missing coverage is not a failing grade.'
+                  : `Model score ${grade.score}/100 — 70/30 water vs track record, with a B+ ceiling because treated public water always carries residual disinfectant. Not a laboratory test of your faucet.`}
               </div>
               <GradeBreakdown result={grade} compact />
             </div>
@@ -450,7 +453,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             pfasCount: combined.pfasCount,
             pfasAboveMcl: combined.pfasAboveLimit,
             pfasCompounds: pfas?.compounds,
-            score: grade.score,
+            score: grade.score ?? undefined,
             contaminants: statePfasContaminantRows(u.pwsid),
           })}
           cappedScore={grade.score}

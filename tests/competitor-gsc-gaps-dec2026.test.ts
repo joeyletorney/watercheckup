@@ -105,6 +105,7 @@ test('retired WaterCheckup vs EWG page permanently redirects to how-we-grade', a
   assert.doesNotMatch(source('app/HomeLanding.tsx'), /watercheckup-vs-ewg/);
   assert.doesNotMatch(source('lib/footer-links.ts'), /watercheckup-vs-ewg/);
   assert.doesNotMatch(source('public/llms.txt'), /watercheckup-vs-ewg/);
+  assert.doesNotMatch(source('app/methodology/page.tsx'), /watercheckup-vs-ewg/);
 });
 
 test('PFAS page citation block uses study numbers and state tables, never invented counts', () => {

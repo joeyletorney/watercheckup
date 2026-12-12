@@ -87,6 +87,8 @@ test('last-good rejects empty or garbage live EPA payloads', () => {
   assert.equal(isSaneLastGoodPayload({ ...good, pwsid: '' }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, score: 101 }), false);
   assert.equal(isSaneLastGoodPayload({ ...good, contaminants: 'nope' }), false);
+  assert.equal(isSaneLastGoodPayload({ ...good, grade: '—', score: 0 }), false);
+  assert.equal(isSaneLastGoodPayload({ ...good, grade: '—', score: null }), true);
   assert.equal(liveViolationsLookEmptyOrGarbage(null, good.rawViolations), true);
   assert.equal(liveViolationsLookEmptyOrGarbage([], good.rawViolations), true);
   assert.equal(liveViolationsLookEmptyOrGarbage([], []), false);
@@ -139,8 +141,8 @@ test('Vercel cron warms live ZIP caches and live fetch uses the shared TTL', () 
   assert.match(report, /liveViolationsLookEmptyOrGarbage/);
   const cache = source('lib/water-lookup-cache.ts');
   assert.match(cache, /isSaneLastGoodPayload/);
-  assert.match(cache, /wc-water-v7-state-pfas-2026-12/);
-  assert.match(cache, /wc-water-last-good-v5/);
+  assert.match(cache, /wc-water-v8-epa-only-2026-12/);
+  assert.match(cache, /wc-water-last-good-v6-epa-only-2026-12/);
 });
 
 test('as-of sidecars are ignored unless they match the packaged file still on disk', () => {

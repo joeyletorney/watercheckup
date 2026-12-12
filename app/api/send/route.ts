@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AMAZON_ASSOCIATE_TAG } from '@/lib/amazon-affiliate';
+import { isUngraded, NOT_ENOUGH_EPA_DATA_LABEL } from '@/lib/water-grade';
 import { syncContactToBrevoAsync } from '@/lib/brevo-sync';
 import { getOrCreateWatercheckupAudienceId, resendRequest } from '../newsletter/resend-audience';
 import { checkRateLimit, getClientIp, RATE } from '@/lib/rate-limit';
@@ -63,9 +64,10 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, skipped: true }, { headers: CORS });
     }
 
-    const scoreColor = score >= 80 ? '#22d3ee' : score >= 65 ? '#f59e0b' : '#ef4444';
-    const scoreBg = score >= 80 ? '#051a10' : score >= 65 ? '#1c1102' : '#1f0707';
-    const gradeLabel = score >= 80 ? 'Good' : score >= 65 ? 'Moderate' : score >= 50 ? 'Poor' : 'Critical';
+    const ungraded = isUngraded(grade) || score == null || !Number.isFinite(Number(score));
+    const scoreColor = ungraded ? '#94a3b8' : score >= 80 ? '#22d3ee' : score >= 65 ? '#f59e0b' : '#ef4444';
+    const scoreBg = ungraded ? '#071018' : score >= 80 ? '#051a10' : score >= 65 ? '#1c1102' : '#1f0707';
+    const gradeLabel = ungraded ? NOT_ENOUGH_EPA_DATA_LABEL : score >= 80 ? 'Good' : score >= 65 ? 'Moderate' : score >= 50 ? 'Poor' : 'Critical';
 
     const violationHtml = openViolations > 0
       ? `⚠️ <strong style="color:#ef4444">${openViolations} open violation(s)</strong> on record`
@@ -88,8 +90,8 @@ export async function POST(req: NextRequest) {
   </div>
   <div style="background:${scoreBg};border:1px solid ${scoreColor}33;border-radius:12px;padding:28px;margin-bottom:20px;text-align:center;">
     <div style="font-size:9px;letter-spacing:3px;color:#0891b2;margin-bottom:10px;">YOUR WATER QUALITY REPORT</div>
-    <div style="font-size:64px;font-weight:900;color:${scoreColor};line-height:1;margin-bottom:4px;">${score}</div>
-    <div style="font-size:11px;color:${scoreColor};letter-spacing:2px;margin-bottom:16px;">${gradeLabel.toUpperCase()} · GRADE ${grade}</div>
+    <div style="font-size:${ungraded ? 22 : 64}px;font-weight:900;color:${scoreColor};line-height:1.2;margin-bottom:4px;">${ungraded ? NOT_ENOUGH_EPA_DATA_LABEL : score}</div>
+    <div style="font-size:11px;color:${scoreColor};letter-spacing:2px;margin-bottom:16px;">${ungraded ? 'NO NUMERIC SCORE' : `${gradeLabel.toUpperCase()} · GRADE ${grade}`}</div>
     <div style="font-size:17px;font-weight:700;color:#e2e8f0;margin-bottom:4px;">${systemName}</div>
     <div style="font-size:11px;color:#475569;margin-bottom:12px;">${city} · PWSID: ${pwsid}</div>
     <div style="font-size:11px;color:#94a3b8;">${violationHtml}</div>
@@ -140,7 +142,9 @@ export async function POST(req: NextRequest) {
       body: JSON.stringify({
         from,
         to: [email],
-        subject: `Your ${city} Water Quality Report — Score ${score}/100 (${gradeLabel})`,
+        subject: ungraded
+          ? `Your ${city} Water Quality Report — ${NOT_ENOUGH_EPA_DATA_LABEL}`
+          : `Your ${city} Water Quality Report — Score ${score}/100 (${gradeLabel})`,
         html,
       }),
     });

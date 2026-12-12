@@ -23,6 +23,7 @@ import {
 } from '@/lib/health-analyte';
 import {
   applyPublicWaterGradeCeiling,
+  NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
   publicWaterGradeRank,
@@ -73,7 +74,7 @@ export type ContaminantForGrade = {
   unit: string;
   /** Sample / report year. Null if unknown. */
   year: number | null;
-  /** True only for EPA compliance-type values (LRAA, SDWIS compliance). CCR/EWG averages are false. */
+  /** True only for EPA compliance-type values (LRAA, SDWIS compliance). CCR averages are false. */
   complianceType: boolean;
   source: string;
 };
@@ -144,8 +145,9 @@ export type GradeInputs = {
 export type GradeResult = {
   modelVersion: string;
   pwsid: string;
-  score: number;
-  rankingScore: number;
+  /** Null when the system has no letter grade (not enough recent EPA data). */
+  score: number | null;
+  rankingScore: number | null;
   grade: string;
   unclampedGrade: string;
   label: string;
@@ -714,7 +716,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   const healthCombined = scaleToAvailable(healthFactors);
   const complianceCombined = scaleToAvailable(complianceFactors);
 
-  let rankingScore = combined.score;
+  let rankingScore: number | null = combined.score;
   let unclampedGrade = letterFromScore100(rankingScore, false);
   let grade = letterFromScore100(rankingScore, true);
   grade = lowestCap(grade, caps);
@@ -760,8 +762,8 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   if (twoCoresMissing) {
     grade = '—';
     unclampedGrade = '—';
-    rankingScore = 0;
-    label = 'Not enough recent EPA data';
+    rankingScore = null;
+    label = NOT_ENOUGH_EPA_DATA_LABEL;
     caps.push({ grade: '—', reason: `Core data missing: ${missingCore.join(',')}` });
   }
 
@@ -781,7 +783,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   return {
     modelVersion: GRADE_MODEL_VERSION,
     pwsid: inputs.pwsid,
-    score: twoCoresMissing ? 0 : rankingScore,
+    score: twoCoresMissing ? null : rankingScore,
     rankingScore,
     grade,
     unclampedGrade,

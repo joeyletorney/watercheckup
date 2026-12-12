@@ -28,7 +28,6 @@ const WELL_CONTAMINANTS: Record<string, {
     healthEffects: '"Blue baby syndrome" (methemoglobinemia) in infants. Emerging links to colorectal cancer and thyroid disruption in adults.',
     testFor: 'Nitrate-N, Nitrite-N',
     mcl: 'EPA MCL: 10 mg/L (nitrate), 1 mg/L (nitrite)',
-    ewgGuideline: 'EWG health goal: 5 mg/L',
   },
   lead: {
     name: 'Lead',
@@ -36,8 +35,7 @@ const WELL_CONTAMINANTS: Record<string, {
     why: 'Old well casings, pumps, and household plumbing can leach lead. Homes built before 1986 are at higher risk.',
     healthEffects: 'No safe level. Irreversible brain damage in children. Kidney and cardiovascular damage in adults.',
     testFor: 'Lead (dissolved)',
-    mcl: 'EPA Action Level: 15 ppb. EWG: No safe level.',
-    ewgGuideline: 'EWG: No safe level — zero is the only health goal',
+    mcl: 'EPA Action Level: 15 ppb. EPA health goal is zero.',
   },
   arsenic: {
     name: 'Arsenic',
@@ -45,8 +43,7 @@ const WELL_CONTAMINANTS: Record<string, {
     why: 'Naturally occurring in rock and soil in many regions (New England, Southwest, Upper Midwest). Dissolves into groundwater over time.',
     healthEffects: 'Long-term exposure linked to bladder, lung, and skin cancer. Affects heart and nervous system.',
     testFor: 'Total arsenic',
-    mcl: 'EPA MCL: 10 ppb',
-    ewgGuideline: 'EWG health goal: 0.004 ppb',
+    mcl: 'EPA MCL: 10 ppb. EPA health goal is zero.',
   },
   pfas: {
     name: 'PFAS "Forever Chemicals"',
@@ -54,8 +51,7 @@ const WELL_CONTAMINANTS: Record<string, {
     why: 'PFAS from military bases, manufacturing plants, airports, and firefighting training sites contaminate groundwater for miles. Private wells near these sites are unmonitored.',
     healthEffects: 'Cancer, thyroid disease, immune suppression, reproductive harm, elevated cholesterol. Does not break down in the body or environment.',
     testFor: 'PFOA, PFOS, PFAS panel (20–40 compounds)',
-    mcl: 'EPA MCL: 4 ppt for PFOA/PFOS (2024)',
-    ewgGuideline: 'EWG health goal: 0.001 ppt — essentially zero',
+    mcl: 'EPA MCL: 4 ppt for PFOA/PFOS (2024). EPA health goal is zero.',
   },
   radon: {
     name: 'Radon',
@@ -96,7 +92,6 @@ const WELL_CONTAMINANTS: Record<string, {
     healthEffects: 'Kidney toxicity. Increased cancer risk with long-term exposure.',
     testFor: 'Uranium',
     mcl: 'EPA MCL: 30 μg/L',
-    ewgGuideline: 'EWG health goal: 0.43 μg/L',
   },
   vocs: {
     name: 'VOCs (Gasoline, Solvents)',

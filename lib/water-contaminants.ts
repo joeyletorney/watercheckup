@@ -233,24 +233,6 @@ export const EXTRA_HEALTH_CONTEXT: Record<string, { effects: string; sources: st
   },
 };
 
-export const EXTRA_EWG_GUIDELINES: Record<string, { limit: number; unit: string; label: string }> = {
-  'Total Trihalomethanes (TTHMs)': { limit: 0.15, unit: 'ppb', label: 'EWG health guideline: 0.15 ppb' },
-  'Haloacetic Acids (HAA5)': { limit: 0.06, unit: 'ppb', label: 'EWG health guideline: 0.06 ppb (HAA5)' },
-  Sodium: { limit: 20, unit: 'mg/L', label: 'EWG / EPA taste advisory: 20 mg/L' },
-  Manganese: { limit: 0.1, unit: 'ppm', label: 'EWG health guideline: 100 ppb' },
-  Barium: { limit: 700, unit: 'ppb', label: 'EWG health guideline: 700 ppb' },
-  Bromodichloromethane: { limit: 0.06, unit: 'ppb', label: 'EWG health guideline: 0.06 ppb' },
-  Dibromochloromethane: { limit: 0.1, unit: 'ppb', label: 'EWG health guideline: 0.1 ppb' },
-  'Dichloroacetic Acid': { limit: 0.2, unit: 'ppb', label: 'EWG health guideline: 0.2 ppb' },
-  'Trichloroacetic Acid': { limit: 0.4, unit: 'ppb', label: 'EWG health guideline: 0.4 ppb' },
-  'Bromochloroacetic acid': { limit: 0.02, unit: 'ppb', label: 'EWG health guideline: 0.02 ppb' },
-  'Dibromoacetic Acid': { limit: 0.06, unit: 'ppb', label: 'EWG health guideline: 0.06 ppb' },
-  'Chromium-6': { limit: 0.02, unit: 'ppb', label: 'EWG health guideline: 0.02 ppb (chromium-6)' },
-  Arsenic: { limit: 0.004, unit: 'ppb', label: 'EWG health guideline: 0.004 ppb' },
-  Nitrate: { limit: 0.14, unit: 'ppm', label: 'EWG health guideline: 0.14 ppm' },
-  'Radium (combined)': { limit: 0.05, unit: 'pCi/L', label: 'EWG health guideline: 0.05 pCi/L' },
-};
-
 const CATALOG_CODE_SET = new Set(
   EPA_CONTAMINANT_SPECS.flatMap(s => s.codes),
 );
@@ -273,7 +255,6 @@ export function buildEpaCatalogContaminants(
   f: (o: any, k: string) => any,
   maxSampleLevel: (hits: any[], displayUnit: string) => number,
   healthContext: Record<string, { effects: string; sources: string; epa_action: string }>,
-  ewgGuidelines: Record<string, { limit: number; unit: string; label: string }>,
 ): ContaminantRow[] {
   const out: ContaminantRow[] = [];
 
@@ -293,9 +274,6 @@ export function buildEpaCatalogContaminants(
     if (val <= 0 && spec.unit !== 'presence') continue;
 
     const ctx = healthContext[spec.name];
-    const ewgG = ewgGuidelines[spec.name];
-    const ewgTimesOver =
-      ewgG && ewgG.limit > 0 && val > 0 ? +(val / ewgG.limit).toFixed(1) : null;
 
     out.push({
       name: spec.name,
@@ -304,15 +282,12 @@ export function buildEpaCatalogContaminants(
       unit: spec.unit,
       severity: severityForLevel(val, spec.limit, spec.unit, spec.secondary),
       note: ninetieth.length
-        ? `Lead/copper 90th percentile — ${ninetieth.length} EPA sample(s); limit ${spec.limit} ${spec.unit}`
-        : `${hits.length} EPA sample(s) — limit ${spec.limit} ${spec.unit}`,
+        ? `Lead/copper 90th percentile. ${ninetieth.length} EPA sample(s); limit ${spec.limit} ${spec.unit}`
+        : `${hits.length} EPA sample(s). Limit ${spec.limit} ${spec.unit}`,
       source: 'EPA SDWIS',
       healthEffects: ctx?.effects,
       healthSources: ctx?.sources,
       epaAction: ctx?.epa_action,
-      ewgGuideline: ewgG?.limit ?? null,
-      ewgGuidelineLabel: ewgG?.label ?? null,
-      ewgTimesOver,
     });
   }
 

@@ -2,6 +2,7 @@ import type { ContaminantRow } from './water-contaminants';
 import {
   applyPublicWaterGradeCeiling,
   capPublicWaterScore,
+  NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
   score88ToLetterGrade,
@@ -12,7 +13,7 @@ import {
   type ViolationRecord,
 } from './health-weighted-grade';
 import { getLslInventory } from './lsl-inventory';
-import { getEnvirofactsViolationCount } from './epa-violation-counts';
+import { getUniqueViolationSummary } from './sdwis-unique-violations';
 import {
   computeGrade,
   computeGradeFromRows,
@@ -35,9 +36,10 @@ export type ScoreWaterProfile = {
 };
 
 export type WaterScoreResult = {
-  score: number;
-  /** Pre-ceiling numeric score used as a ranking tiebreaker. */
-  rankingScore: number;
+  /** Null when the system has no letter grade (not enough recent EPA data). */
+  score: number | null;
+  /** Pre-ceiling numeric score used as a ranking tiebreaker. Null when ungraded. */
+  rankingScore: number | null;
   grade: string;
   gradeColor: string;
   label: string;
@@ -69,10 +71,10 @@ function presentationFromGrade(grade: string): Pick<WaterScoreResult, 'gradeColo
   return { gradeColor: '#ef4444', scoreColor: '#ef4444' };
 }
 
-function incompleteResult(label = 'Not enough recent EPA data'): WaterScoreResult {
+function incompleteResult(label = NOT_ENOUGH_EPA_DATA_LABEL): WaterScoreResult {
   return {
-    score: 0,
-    rankingScore: 0,
+    score: null,
+    rankingScore: null,
     grade: '—',
     gradeColor: '#94a3b8',
     label,
@@ -157,7 +159,8 @@ export function waterScoreResult(score: number, label?: string): WaterScoreResul
 }
 
 /** Concern badge aligned to numeric score (not editorial urgency field). */
-export function concernLevelFromScore(score: number): 'high' | 'medium' | 'low' {
+export function concernLevelFromScore(score: number | null | undefined): 'high' | 'medium' | 'low' {
+  if (score == null || !Number.isFinite(score)) return 'medium';
   if (score < 60) return 'high';
   if (score < 80) return 'medium';
   return 'low';
@@ -188,14 +191,14 @@ export function computeCityWaterScore(
   opts?: Omit<ComputeWaterScoreOptions, 'waterProfile'>
 ): WaterScoreResult {
   const pwsid = opts?.pwsid ?? city.pwsid;
-  const overlayCount = opts?.sdwaViolationCount == null && pwsid
-    ? getEnvirofactsViolationCount(pwsid)
+  const uniqueCount = opts?.sdwaViolationCount == null && pwsid
+    ? getUniqueViolationSummary(pwsid)?.count
     : null;
   return computeWaterScore(city.urgency, city.issues, pfasData, {
     ...opts,
     waterProfile: city.waterProfile,
     pwsid,
-    sdwaViolationCount: opts?.sdwaViolationCount ?? overlayCount ?? undefined,
+    sdwaViolationCount: opts?.sdwaViolationCount ?? uniqueCount ?? undefined,
   });
 }
 
@@ -292,7 +295,7 @@ export function formatPrioritySeoDescription(
   grade: string,
   score?: number
 ): string {
-  if (grade === '—') return 'Historical monitoring coverage is incomplete. Confirm the supplier and current utility report; missing records do not establish nondetection.';
+  if (grade === '—') return `${NOT_ENOUGH_EPA_DATA_LABEL}. Confirm the supplier and current utility report; missing records do not establish nondetection.`;
   const cleaned = description.replace(/^[A-F][+-]?\s+grade:\s*/i, '').trim();
   const scoreBit = score != null ? ` (${grade} · ${score}/100)` : ` (${grade})`;
   const freeBit = /no signup|free report|free ·/i.test(cleaned) ? '' : ' Free EPA report · no signup.';

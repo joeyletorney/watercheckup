@@ -5,7 +5,7 @@ export type WaterProfile = {
   treatment?: 'chlorine' | 'chloramine' | 'ozone+chlorine';
   fluoride?: number;       // mg/L
   nitrate?: number;        // mg/L (EPA limit 10)
-  /** CCR average — scored vs EWG 0.004 ppb guideline when present */
+  /** CCR average arsenic, scored vs EPA MCL 10 ppb when present */
   arsenicPpb?: number;
   /** Combined radium pCi/L — scored vs ~1 pCi/L health advisory when present */
   radiumPciL?: number;

@@ -5,9 +5,9 @@
  * - PFAS (UCMR5): historical **peak** per compound in the 2023–2025 window.
  *   Not a running annual average and not an SDWA compliance determination.
  * - Lead / copper (LCR): **90th-percentile** tap sample (PB90 / CU90).
- * - Other analytes (CCR / EWG atlas / SDWIS samples): the packaged **reported
- *   value** — EWG atlas rows are utility averages; SDWIS sample rows use the
- *   maximum measured sample already computed by the lookup.
+ * - Other analytes (city CCR profile / SDWIS samples): the packaged **reported
+ *   value**. SDWIS sample rows use the maximum measured sample already computed
+ *   by the lookup.
  *
  * Missing data is excluded (shown as "Not tested"). It is never treated as
  * clean and never treated as a failure.
@@ -33,7 +33,6 @@ import type { ContaminantRow } from '@/lib/water-contaminants';
 import type { MonitoringSnapshot } from '@/lib/pfas-monitoring';
 import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
 import { yearFromNote } from '@/lib/sample-year';
-import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { LCR_PLAUSIBLE_MAX_PPB } from '@/lib/state-of-tap-water-2026';
 import {
   EPA_COPPER_ACTION_LEVEL_UGL,
@@ -477,10 +476,6 @@ export function collectDetections(opts: {
     }
   }
   if (opts.pwsid && opts.autoLoadPackaged !== false) {
-    for (const row of getPwsidCcrContaminants(opts.pwsid)) {
-      const d = detectionFromRow(row);
-      if (d) rows.push(d);
-    }
     rows.push(...lcrDetections(opts.pwsid));
   }
   if (opts.pfas) rows.push(...pfasDetections(opts.pfas));

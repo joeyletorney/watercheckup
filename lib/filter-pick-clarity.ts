@@ -77,6 +77,8 @@ export function listedCertsFromCatalog(certs: unknown): ListedCert[] {
     if (/no NSF reduction listing/i.test(raw)) continue;
     if (/see .*(performance|listing)/i.test(raw)) continue;
     if (/manufacturer specs/i.test(raw)) continue;
+    if (/manufacturer-tested/i.test(raw)) continue;
+    if (/not NSF/i.test(raw)) continue;
     if (/KDF\/GAC/i.test(raw)) continue;
     if (/NSF-certified filters/i.test(raw) && !/NSF\/?ANSI/i.test(raw)) continue;
     if (/\b372\b/.test(raw)) continue;

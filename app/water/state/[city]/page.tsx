@@ -531,7 +531,7 @@ export default async function StatePage({ params }: { params: Promise<{ city: st
                       )}
                     </td>
                     <td style={{ padding: '12px 14px' }}>
-                      <span style={{ fontWeight: 900, color: city.gradeColor }}>{city.grade}</span>
+                      <span style={{ fontWeight: 900, color: city.gradeColor }}>{city.grade === '—' ? 'Not enough recent EPA data' : city.grade}</span>
                       <span
                         style={{
                           marginLeft: 8,
