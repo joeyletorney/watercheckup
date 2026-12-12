@@ -6,6 +6,7 @@ import { CITIES } from '../app/water/[city]/cities-data';
 import sitemap from '../app/sitemap';
 import {
   CITY_FILTER_HUB_PATH,
+  cityFilterFallbackRedirects,
   cityFilterPagePath,
   cityHasMeasuredFilterData,
   filterPageSafeSummary,
@@ -14,6 +15,8 @@ import {
   listCityFilterPageSlugs,
   MAX_CITY_FILTER_PAGES,
 } from '../lib/city-filter-pages';
+import { CITY_FILTER_FALLBACK_SLUGS } from '../lib/city-filter-fallback-slugs';
+import nextConfig from '../next.config';
 import {
   CITY_PAGE_CONTAMINANT_LIMIT,
   buildCityContaminantDisplay,
@@ -207,4 +210,40 @@ test('unknown or data-less slugs do not mint a filter page', () => {
   assert.equal(getCityFilterPage('not-a-city'), null);
   assert.equal(hasCityFilterPage('not-a-city'), false);
   assert.equal(cityFilterPagePath('chicago'), '/best-water-filter/chicago');
+});
+
+test('cities without a filter guide permanently redirect to the matching city report', async () => {
+  const generated = cityFilterFallbackRedirects();
+  assert.deepEqual(
+    generated.map((row) => row.source.replace(`${CITY_FILTER_HUB_PATH}/`, '')),
+    [...CITY_FILTER_FALLBACK_SLUGS],
+  );
+
+  const redirects = await nextConfig.redirects!();
+  const map = sitemap();
+
+  for (const slug of CITY_FILTER_FALLBACK_SLUGS) {
+    assert.ok(CITIES[slug], slug);
+    assert.equal(hasCityFilterPage(slug), false, slug);
+    const rule = redirects.find((row) => row.source === `/best-water-filter/${slug}`);
+    assert.equal(rule?.destination, `/water/${slug}`, slug);
+    assert.equal(rule?.permanent, true, slug);
+    assert.ok(
+      map.some((row) => row.url === `https://watercheckup.com/water/${slug}`),
+      `sitemap missing /water/${slug}`,
+    );
+    assert.equal(
+      map.some((row) => row.url === `https://watercheckup.com/best-water-filter/${slug}`),
+      false,
+      slug,
+    );
+  }
+
+  for (const slug of listCityFilterPageSlugs()) {
+    assert.equal(
+      redirects.some((row) => row.source === `/best-water-filter/${slug}`),
+      false,
+      `redirect must not shadow live guide ${slug}`,
+    );
+  }
 });

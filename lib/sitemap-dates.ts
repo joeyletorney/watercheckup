@@ -59,6 +59,7 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/state-of-tap-water-2026': '2026-12-02',
   '/water-hardness': '2026-12-01',
   '/best-water-filter': '2026-11-28',
+  '/utilities/claim': '2026-12-04',
 };
 
 /** City filter guides: first publish of /best-water-filter/[city]. */

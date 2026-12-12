@@ -83,6 +83,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/water-hardness', priority: 0.7, changeFreq: 'monthly' as const },
     { path: '/best-water-filter', priority: 0.86, changeFreq: 'weekly' as const },
     { path: '/utilities',     priority: 0.7,  changeFreq: 'monthly' as const },
+    { path: '/utilities/claim', priority: 0.6, changeFreq: 'monthly' as const },
   ].map(p => ({
     url: `${base}${p.path}`,
     lastModified: staticPathLastmod(p.path),
@@ -97,7 +98,9 @@ function buildSitemap(): MetadataRoute.Sitemap {
     priority: HIGH_PRIORITY_BLOG_SLUGS.has(slug) ? 0.9 : 0.75,
   }))
 
-  const cityEntries = WATER_CITY_SLUGS.map(slug => ({
+  // `/water/washington-dc` is rewritten to the DC state hub; canonical is
+  // `/water/state/washington-dc`. Listing the rewrite URL duplicates that page.
+  const cityEntries = WATER_CITY_SLUGS.filter((slug) => slug !== 'washington-dc').map((slug) => ({
     url: `${base}/water/${slug}`,
     lastModified: CITY_PAGE_LASTMOD,
     changeFrequency: 'monthly' as const,

@@ -134,6 +134,27 @@ export function hasCityFilterPage(slug: string): boolean {
   return listCityFilterPageSlugs().includes(slug);
 }
 
+/**
+ * Permanent redirects for `/best-water-filter/<city>` when the city report
+ * exists but no filter guide is generated (measured-data eligibility).
+ * Live guides are never included, so these cannot shadow a real page.
+ */
+export function cityFilterFallbackRedirects(): {
+  source: string;
+  destination: string;
+  permanent: true;
+}[] {
+  const live = new Set(listCityFilterPageSlugs());
+  return Object.keys(CITIES)
+    .filter((slug) => !live.has(slug))
+    .sort()
+    .map((slug) => ({
+      source: cityFilterPagePath(slug),
+      destination: `/water/${slug}`,
+      permanent: true as const,
+    }));
+}
+
 export function listCityFilterPagesByState(): {
   state: string;
   stateName: string;
