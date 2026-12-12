@@ -1,7 +1,7 @@
 /**
  * City-level “best water filter” pages.
  *
- * Eligibility is measured-data only: UCMR5 PFAS, packaged CCR/EWG rows, or CCR
+ * Eligibility is measured-data only: UCMR5 PFAS, EPA LCR, or CCR
  * hardness from the city water profile. Cities without those numbers are omitted
  * (no thin pages, no noindex stubs). Capped at the 500 largest eligible cities.
  *

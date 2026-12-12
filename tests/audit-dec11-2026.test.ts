@@ -7,6 +7,7 @@ import { AMAZON_ASIN_REMAP } from '../lib/amazon-affiliate';
 import { resolveCityPwsid } from '../lib/city-pwsid';
 import { computeCityWaterScore } from '../lib/city-water-score';
 import { getEnvirofactsViolationCount } from '../lib/epa-violation-counts';
+import { getUniqueViolationSummary } from '../lib/sdwis-unique-violations';
 import { getLcrLead } from '../lib/lcr-lead';
 import { lookupWaterReport } from '../lib/server-water-report';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
@@ -24,28 +25,30 @@ function source(rel: string) {
   return readFileSync(join(root, rel), 'utf8');
 }
 
-function rankCitiesByEnvirofacts() {
+function rankCitiesByUniqueViolations() {
   return Object.entries(CITIES)
     .map(([slug, c]) => {
       const pwsid = resolveCityPwsid(slug, c.pwsid, c.zip);
-      return { slug, name: c.name, pwsid, count: getEnvirofactsViolationCount(pwsid) ?? 0 };
+      return { slug, name: c.name, pwsid, count: getUniqueViolationSummary(pwsid)?.count ?? 0 };
     })
     .filter((row) => row.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-test('worst-violations ranking uses Envirofacts counts: Jackson is listed, Las Vegas is not', () => {
-  const ranked = rankCitiesByEnvirofacts();
+test('worst-violations ranking uses unique EPA violation IDs: Jackson is listed, Las Vegas is not', () => {
+  const ranked = rankCitiesByUniqueViolations();
   const jackson = ranked.find((row) => row.slug === 'jackson');
   const lasVegas = ranked.find((row) => row.slug === 'las-vegas');
-  assert.ok(jackson, 'Jackson, MS must appear when ranking by EPA violation counts');
-  assert.equal(jackson?.count, 43);
+  assert.ok(jackson, 'Jackson, MS must appear when ranking by unique EPA violation IDs');
+  assert.equal(jackson?.count, 19);
+  assert.equal(getUniqueViolationSummary('MS0250008')?.count, 19);
+  assert.equal(getUniqueViolationSummary('MS0250008')?.source, 'echo-dfr');
   assert.equal(getEnvirofactsViolationCount('MS0250008'), 43);
   assert.equal(getEnvirofactsViolationCount('NV0000090'), 0);
   assert.equal(lasVegas, undefined);
 
   const page = source('app/worst-violations/page.tsx');
-  assert.match(page, /getEnvirofactsViolationCount/);
+  assert.match(page, /getUniqueViolationSummary/);
   assert.doesNotMatch(page, /Extremely hard water/);
   assert.match(page, /Hard-water/);
 });
@@ -105,13 +108,13 @@ test('Boston overlay count is 1 and city Compliance matches that record', () => 
   assert.equal(pfas?.compounds.length ?? 0, 0);
 });
 
-test('Boston ZIP summary uses the Envirofacts overlay, not an empty live pull', () => {
+test('Boston ZIP summary uses unique EPA violation IDs, not an empty live pull', () => {
   const src = source('lib/server-water-report.ts');
-  assert.match(src, /overlayViolations = getEnvirofactsViolationCount/);
-  assert.match(src, /has \$\{overlayViolations \?\? viols\.length\} EPA violation record/);
+  assert.match(src, /uniqueViolationDisplayCounts/);
+  assert.match(src, /unique EPA violation record/);
 });
 
-test('Boston does not list EWG/CCR PFAS when UCMR5 reports zero detections', () => {
+test('Boston does not list PFAS when UCMR5 reports zero detections', () => {
   const cd = CITIES.boston;
   const pwsid = resolveCityPwsid('boston', cd.pwsid, cd.zip);
   assert.equal(getCityPfasData(pwsid)?.compounds.length ?? 0, 0);
@@ -175,7 +178,7 @@ test('product pages do not use Amazon search-result URLs', () => {
 
 test('scored ZIP cache namespace bumped after grading-input changes', () => {
   const cache = source('lib/water-lookup-cache.ts');
-  assert.match(cache, /wc-water-v7-state-pfas-2026-12/);
+  assert.match(cache, /wc-water-v8-epa-only-2026-12/);
   assert.match(cache, /wc-water-last-good-v5/);
   assert.doesNotMatch(cache, /wc-water-v6-grade-model-2026-12/);
   assert.doesNotMatch(cache, /wc-water-last-good-v4/);

@@ -73,7 +73,7 @@ export type ContaminantForGrade = {
   unit: string;
   /** Sample / report year. Null if unknown. */
   year: number | null;
-  /** True only for EPA compliance-type values (LRAA, SDWIS compliance). CCR/EWG averages are false. */
+  /** True only for EPA compliance-type values (LRAA, SDWIS compliance). CCR averages are false. */
   complianceType: boolean;
   source: string;
 };

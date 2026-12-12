@@ -118,7 +118,7 @@ export async function GET(req: NextRequest) {
             {/* Info */}
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ fontSize: 54, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.05, display: 'flex' }}>{city}</div>
-              <div style={{ fontSize: 24, color: '#a8b4c4', marginBottom: 8, display: 'flex' }}>Water Quality Report — EPA SDWIS · UCMR5 · EWG</div>
+              <div style={{ fontSize: 24, color: '#a8b4c4', marginBottom: 8, display: 'flex' }}>Water Quality Report — EPA SDWIS · UCMR5 · LCR</div>
 
               <div style={{ display: 'flex', gap: 16 }}>
                 <div style={{

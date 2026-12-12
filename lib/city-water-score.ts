@@ -12,7 +12,7 @@ import {
   type ViolationRecord,
 } from './health-weighted-grade';
 import { getLslInventory } from './lsl-inventory';
-import { getEnvirofactsViolationCount } from './epa-violation-counts';
+import { getUniqueViolationSummary } from './sdwis-unique-violations';
 import {
   computeGrade,
   computeGradeFromRows,
@@ -188,14 +188,14 @@ export function computeCityWaterScore(
   opts?: Omit<ComputeWaterScoreOptions, 'waterProfile'>
 ): WaterScoreResult {
   const pwsid = opts?.pwsid ?? city.pwsid;
-  const overlayCount = opts?.sdwaViolationCount == null && pwsid
-    ? getEnvirofactsViolationCount(pwsid)
+  const uniqueCount = opts?.sdwaViolationCount == null && pwsid
+    ? getUniqueViolationSummary(pwsid)?.count
     : null;
   return computeWaterScore(city.urgency, city.issues, pfasData, {
     ...opts,
     waterProfile: city.waterProfile,
     pwsid,
-    sdwaViolationCount: opts?.sdwaViolationCount ?? overlayCount ?? undefined,
+    sdwaViolationCount: opts?.sdwaViolationCount ?? uniqueCount ?? undefined,
   });
 }
 

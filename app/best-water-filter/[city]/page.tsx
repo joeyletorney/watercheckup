@@ -173,7 +173,7 @@ export default async function CityBestWaterFilterPage({
             Contaminants detected in {page.displayName} water
           </h2>
           <p style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.65, margin: '0 0 16px' }}>
-            Figures below come from this city&apos;s packaged UCMR5 PFAS snapshot, CCR/EWG averages, and
+            Figures below come from this city&apos;s packaged UCMR5 PFAS snapshot, EPA LCR samples, and
             utility hardness profile. Levels are historical peaks or averages — not a reading at your faucet.
           </p>
           <div style={{ border: '1px solid #1a3a5c', borderRadius: 12, overflow: 'hidden', marginBottom: 16 }}>

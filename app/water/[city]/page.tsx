@@ -920,7 +920,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     cityName={cd.name}
                     stateCode={cd.state}
                     rows={contaminantRows}
-                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Latest utility report rows are CCR/EWG averages from our contaminant bundle. Run a ZIP report for live SDWIS samples at your address."
+                    sourceNote="Historical peak (UCMR) rows are EPA UCMR5 monitoring (2023–2025). Other rows are EPA Lead and Copper Rule samples or public utility CCR profile fields. Run a ZIP report for live SDWIS samples at your address."
                   />
                 </>
               ) : null}

@@ -7,7 +7,7 @@ export type CachedWaterResponse = {
   body: Record<string, unknown>;
 };
 
-const NS = 'wc-water-v7-state-pfas-2026-12';
+const NS = 'wc-water-v8-epa-only-2026-12';
 const LAST_GOOD_NS = 'wc-water-last-good-v5';
 
 /** Shared across serverless instances on Vercel (regional Runtime Cache). */

@@ -57,7 +57,7 @@ export function PriorityCityLiveDataBlock({ slug, showTapScore = true }: Props) 
             cityName={cd.name}
             stateCode={cd.state}
             rows={contaminantRows}
-            sourceNote="EPA UCMR5 PFAS plus utility/EWG averages with national and state benchmarks. Run a ZIP report for SDWIS samples at your address."
+            sourceNote="EPA UCMR5 PFAS plus EPA Lead and Copper Rule samples and public utility CCR profile fields. Run a ZIP report for SDWIS samples at your address."
           />
         </>
       ) : null}

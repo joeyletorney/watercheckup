@@ -206,7 +206,7 @@ export default function FAQPage() {
             Ready to check your actual water?
           </div>
           <p style={{ fontSize: 15, color: '#cbd5e1', marginBottom: 24, lineHeight: 1.6 }}>
-            Enter your ZIP code and get a free report from five EPA datasets plus EWG health guidelines.
+            Enter your ZIP code and get a free report from EPA SDWIS, UCMR5, Lead and Copper Rule sampling, and ECHO enforcement records.
           </p>
           <a
             href="/"

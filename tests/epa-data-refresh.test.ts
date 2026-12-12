@@ -139,7 +139,7 @@ test('Vercel cron warms live ZIP caches and live fetch uses the shared TTL', () 
   assert.match(report, /liveViolationsLookEmptyOrGarbage/);
   const cache = source('lib/water-lookup-cache.ts');
   assert.match(cache, /isSaneLastGoodPayload/);
-  assert.match(cache, /wc-water-v7-state-pfas-2026-12/);
+  assert.match(cache, /wc-water-v8-epa-only-2026-12/);
   assert.match(cache, /wc-water-last-good-v5/);
 });
 

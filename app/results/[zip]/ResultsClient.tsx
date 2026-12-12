@@ -88,7 +88,7 @@ function ContaminantBar({ c }: { c: any }) {
         : null;
 
   const hasExpand =
-    !!(c.healthEffects || c.healthSources || c.epaAction || c.ewgGuidelineLabel);
+    !!(c.healthEffects || c.healthSources || c.epaAction);
 
   const statusLabel =
     c.status ||
@@ -189,12 +189,6 @@ function ContaminantBar({ c }: { c: any }) {
             <div>
               <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1, marginBottom: 4 }}>EPA ACTION / LIMITS</div>
               <p style={{ margin: 0 }}>{c.epaAction}</p>
-            </div>
-          ) : null}
-          {c.ewgGuidelineLabel ? (
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1, marginBottom: 4 }}>EWG HEALTH GUIDELINE</div>
-              <p style={{ margin: 0 }}>{c.ewgGuidelineLabel}</p>
             </div>
           ) : null}
         </div>
@@ -472,8 +466,8 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
             {[
-              { label: 'Open Violations', value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations, color: data.openViolations > 0 ? '#ef4444' : '#22d3ee' },
-              { label: 'Total Violations', value: data.violationCoverage === 'unavailable' ? '—' : data.totalViolations, color: '#cbd5e1' },
+              { label: 'Open EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations, color: data.openViolations > 0 ? '#ef4444' : '#22d3ee' },
+              { label: 'Total unique EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.totalViolations, color: '#cbd5e1' },
               { label: 'PFAS Detected', value: data.pfasCoverage === 'available' ? data.pfasCount : '—', color: data.pfasCoverage !== 'available' ? '#94a3b8' : data.pfasCount > 0 ? '#f59e0b' : '#22d3ee' },
             ].map(({ label, value, color }) => (
               <div key={label} style={{ textAlign: 'center', padding: '8px 16px', background: '#0d2240', borderRadius: 8 }}>
@@ -481,6 +475,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 <div style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 0.5 }}>{label}</div>
               </div>
             ))}
+            {data.violationCoverage !== 'unavailable' && data.violationAsOf ? (
+              <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', maxWidth: 180 }}>
+                Unique EPA violation IDs as of {data.violationAsOf}
+              </div>
+            ) : null}
           </div>
         </div>
         )}
@@ -676,7 +675,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>🚨</span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong> — listed in the available EPA records. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
+                    <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
                   </p>
                 </div>
               )}

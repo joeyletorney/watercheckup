@@ -104,7 +104,7 @@ export default function HowWeGradePage() {
           </li>
         </ul>
         <p style={p}>
-          Stricter guidelines such as California public health goals or EWG numbers may appear on a report, labeled as guidelines. They are never scored.
+          Grades use EPA legal limits and EPA health goals. Independent guidelines from other organizations are not scored and are not shown on reports.
         </p>
         <p style={p}>
           Full dataset notes live on the{' '}

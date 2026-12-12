@@ -34,7 +34,7 @@ import {
   WATERCHECKUP_VS_EWG_TITLE,
 } from '../lib/watercheckup-vs-ewg';
 import { pfasPageCitation, pfasCiteMethodology, pfasStateTableRows } from '../lib/pfas-cite';
-import { EPA_CONTAMINANT_SPECS, EXTRA_EWG_GUIDELINES } from '../lib/water-contaminants';
+import { EPA_CONTAMINANT_SPECS } from '../lib/water-contaminants';
 import { CITY_TAP_TESTING } from '../lib/city-tap-testing';
 
 const root = process.cwd();
@@ -105,7 +105,7 @@ test('WaterCheckup vs EWG explainer is factual, cites EPA and EWG, and uses cata
   assert.equal(CTR_SERP_OVERRIDES[WATERCHECKUP_VS_EWG_PATH].title, WATERCHECKUP_VS_EWG_TITLE);
   assert.doesNotMatch(WATERCHECKUP_VS_EWG_TITLE, /WaterCheckup/);
   assert.equal(EPA_ARSENIC_MCL_PPB, EPA_CONTAMINANT_SPECS.find((s) => s.name === 'Arsenic')!.limit);
-  assert.equal(EWG_ARSENIC_GUIDELINE_PPB, EXTRA_EWG_GUIDELINES.Arsenic.limit);
+  assert.equal(EWG_ARSENIC_GUIDELINE_PPB, 0.004);
   assert.equal(EPA_PFOA_MCL_PPT, 4);
   assert.equal(EWG_TAP_WATER_DATABASE_URL, 'https://www.ewg.org/tapwater/');
 

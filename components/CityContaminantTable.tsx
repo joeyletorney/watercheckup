@@ -115,20 +115,6 @@ function ContaminantDetailRow({
         </span>
         <div className="wc-contam-row-meta">
           <span className="wc-contam-row-value">{levelStr}</span>
-          {(c.ewgTimesOver ?? 0) >= 1 && c.ewgGuidelineLabel ? (
-            <span
-              style={{
-                fontSize: 11,
-                fontWeight: 700,
-                padding: '3px 8px',
-                borderRadius: 6,
-                background: '#7c1d1d44',
-                color: '#fca5a5',
-              }}
-            >
-              {c.ewgTimesOver}× health guideline
-            </span>
-          ) : null}
           <span
             style={{
               fontSize: 12,
@@ -160,12 +146,6 @@ function ContaminantDetailRow({
           {c.stateAvg != null && stateCode ? (
             <span>{stateCode} utility avg: {formatAvg(c.stateAvg, c.unit)}</span>
           ) : null}
-        </p>
-      ) : null}
-
-      {c.ewgGuidelineLabel ? (
-        <p style={{ fontSize: 12, color: '#fbbf24', margin: '0 0 6px', lineHeight: 1.5 }}>
-          {c.ewgGuidelineLabel}
         </p>
       ) : null}
 
@@ -234,7 +214,7 @@ export function CityContaminantTable({ cityName, stateCode, rows, sourceNote }: 
       ) : null}
 
       <p style={{ fontSize: 12, color: '#64748b', margin: '14px 0 0', lineHeight: 1.5 }}>
-        U.S. and state averages from EWG Tap Water Atlas utilities in our database.
+        Levels are EPA UCMR5, EPA Lead and Copper Rule, or public utility CCR figures. Compared with EPA legal limits.
       </p>
     </div>
   );
