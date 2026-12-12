@@ -84,7 +84,7 @@ export default function MethodologyPage() {
           </p>
         </div>
         <p style={{ fontSize: 14, color: '#475569', margin: '0 0 40px' }}>
-          Lead service line inventories are not loaded in this app. Grade cards show Not reported and link to EPA&apos;s inventory search.
+          Lead service line inventories are not loaded in this app. Grade cards show Not reported and link to EPA&apos;s inventory search. Grades and contaminant tables use EPA legal limits, EPA health goals, UCMR5, Lead and Copper Rule sampling, and SDWIS/ECHO records. We do not use EWG data.
         </p>
 
         {/* ── SCORE ── */}
@@ -159,7 +159,7 @@ export default function MethodologyPage() {
 
         <h2 >Who we are</h2>
         <p >
-          WaterCheckup is an independent water quality information service. We are not affiliated with the EPA, the EWG, or any public water system. We earn revenue through affiliate links to water filters — our recommendations are based on certifications and third-party test data, not paid placements. The affiliate relationship does not influence which data we surface or how we calculate scores.
+          WaterCheckup is an independent water quality information service. We are not affiliated with the EPA or any public water system. We do not use EWG data. We earn revenue through affiliate links to water filters. Our recommendations are based on certifications and third-party test data, not paid placements. The affiliate relationship does not influence which data we surface or how we calculate scores.
         </p>
 
         <h2>Legal notice</h2>

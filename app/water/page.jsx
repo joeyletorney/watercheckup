@@ -210,10 +210,10 @@ export default function WaterDirectoryPage() {
           </Link>
           <Link
             prefetch
-            href="/blog/top-10-most-pfas-contaminated-cities"
+            href="/worst-pfas-cities"
             className="font-semibold text-blue-700 hover:text-blue-900 underline-offset-2 hover:underline"
           >
-            Top 10 PFAS cities →
+            Worst PFAS cities →
           </Link>
           <Link
             prefetch

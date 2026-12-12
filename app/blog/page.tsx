@@ -37,15 +37,6 @@ const POST_BY_SLUG: Record<
     badge: 'Safety',
     badgeColor: '#ef4444',
   },
-  'top-10-most-pfas-contaminated-cities': {
-    title: 'Top 10 Most PFAS-Contaminated Cities in America (2026 EPA Data)',
-    excerpt:
-      'Sugar Land TX leads Texas at 672 ppt 6:2 FTS in EPA UCMR5 data. Ranked list of the worst PFAS in US tap water — MCL violations and peak readings — with links to every city report.',
-    date: 'June 1, 2026',
-    readTime: '10 min read',
-    badge: 'PFAS',
-    badgeColor: '#ef4444',
-  },
   'san-antonio-water-quality': {
     title: 'San Antonio Water Quality: SAWS Hardness & PFAS',
     excerpt: 'San Antonio water quality from SAWS and EPA data: hardness, radium, and PFAS monitoring. Not a tap test — see the city report and PFAS guide.',
@@ -436,7 +427,6 @@ const POST_BY_SLUG: Record<
  */
 const BLOG_INDEX_ORDER = [
   'drinking-water-alerts-november-2026',
-  'top-10-most-pfas-contaminated-cities',
   'san-antonio-water-quality',
   'pfas-in-san-antonio-water',
   'is-new-york-city-tap-water-safe-2026',

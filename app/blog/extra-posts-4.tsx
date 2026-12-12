@@ -194,12 +194,6 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
         'Does reverse osmosis remove PFAS? Yes — reverse osmosis systems certified for PFOA/PFOS reduction (for example under NSF/ANSI 58 or 53) reduce PFAS at the drinking tap. Many basic pitchers aren’t certified for PFAS, so check the listing. Here are RO systems to compare, at every budget.'
       ),
       React.createElement('p', { style: pStyle },
-        'For the short answer on NSF/ANSI 58 vs 53 claims, maintenance, and what to look for on the listing, see ',
-        React.createElement('a', { href: '/does-reverse-osmosis-remove-pfas', style: { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' } }, 'Does reverse osmosis remove PFAS?'),
-        '.'
-      ),
-
-      React.createElement('p', { style: pStyle },
         'At 22.4 ppt total PFAS, Houston exceeds the EPA MCL — see our ',
         React.createElement('a', { href: '/water/houston', style: { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' } }, 'Houston water quality report'),
         ' for the full contaminant profile and city-specific filter recommendations.'
@@ -290,7 +284,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, 'Midwest (Iowa, Nebraska, Indiana, Illinois)'),
       React.createElement('p', { style: pStyle },
-        'Agricultural nitrate contamination is severe and pervasive. Atrazine (a pesticide herbicide) regularly appears above health guidelines. Des Moines Water Works literally sued upstream counties over nitrate pollution. If you are moving to a Midwest city, check nitrate levels specifically and consider RO.'
+        'Agricultural nitrate contamination is severe and pervasive. Atrazine (a pesticide herbicide) regularly shows up in Midwest source water. Des Moines Water Works sued upstream counties over nitrate pollution. If you are moving to a Midwest city, check nitrate levels specifically and consider RO.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'Michigan, Ohio, Pennsylvania (Detroit, Dayton, Pittsburgh, Newark)'),
@@ -403,7 +397,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
         'Your body doesn\'t flush lead or PFAS like it does water. Lead binds to bone. PFAS bind to proteins in your blood and accumulate in organs. Every glass you drink adds to the total. A child who drinks water with 15 ppb lead every day for 10 years has been accumulating lead in their developing brain for a decade. The individual daily dose sounds harmless — the lifetime accumulation is not.'
       ),
       React.createElement('p', { style: pStyle },
-        'This is also why scientists often argue for limits far below what\'s legally allowed. The EPA sets MCLs based on a combination of health science and what\'s technically feasible for public water systems to achieve. The Environmental Working Group\'s health guideline for PFOA is 0.1 ppt — 40 times stricter than the EPA\'s limit of 4 ppt. Both are based on health research. The difference is what regulators believe public water systems can practically achieve.'
+        'This is also why scientists often argue for limits far below what is legally allowed. The EPA sets MCLs based on a combination of health science and what is technically feasible for public water systems to achieve. The EPA health goal (MCLG) for PFOA and PFOS is zero. The legal limit is 4 ppt. The gap is what regulators believe public water systems can practically achieve.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How to read your own water report'),
@@ -413,7 +407,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
       React.createElement('div', { style: { margin: '16px 0 28px', display: 'flex', flexDirection: 'column' as const, gap: 10 } },
         ...[
           { label: 'Check the unit', text: 'Is the number in ppm, ppb, or ppt? A 6 ppt reading and a 6 ppm reading are a million times different. Always confirm the unit before reacting.' },
-          { label: 'Compare to the limit', text: 'Is the detected level above or below the EPA MCL? Above means a legal violation. Below means it\'s within the legal limit — but not necessarily safe by independent health standards.' },
+          { label: 'Compare to the limit', text: 'Is the detected level above or below the EPA MCL? Above the MCL is a legal violation only when EPA records it as one. Below the MCL is still worth checking against the EPA health goal (MCLG), which is often lower.' },
           { label: 'Look for PFAS in ppt', text: 'PFAS are always measured in ppt because they\'re dangerous at such tiny concentrations. Anything above 4 ppt for PFOA or PFOS is above the 2024 EPA limit.' },
           { label: 'Lead is always in ppb', text: 'The EPA action level is 15 ppb. But the CDC and AAP say no level of lead is safe for children. If you see any lead detected, a certified filter is worth it.' },
         ].map(({ label, text }) =>

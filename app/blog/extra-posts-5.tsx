@@ -129,7 +129,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       ),
       whatsCertifiedLine(WHATS_CERTIFIED_RHINO, AQUASANA_RHINO_URL, 'Aquasana Rhino product page'),
       React.createElement('p', { style: pStyle },
-        React.createElement('a', { href: '/worst-pfas', style: linkStyle }, 'Check if your city has PFAS violations →')
+        React.createElement('a', { href: '/worst-water', style: linkStyle }, 'See the highest UCMR5 PFAS monitoring results →')
       ),
 
       React.createElement('h2', { style: h2Style }, 'Aquasana HealthShield — Certified PFAS Reduction at Point of Entry'),
@@ -489,7 +489,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       canonical: 'https://watercheckup.com/blog/best-water-filter-gaithersburg-md',
       openGraph: {
         title: 'Best Water Filter for Gaithersburg MD 2026 — WSSC Water Report',
-        description: 'WSSC water has PFAS above EWG health guidelines, Potomac River DBPs, and lead risk in older homes. Here\'s what EPA data shows and the right filter for Gaithersburg residents.',
+        description: 'WSSC water has PFAS in EPA UCMR5 monitoring, Potomac River DBPs, and lead risk in older homes. Here is what EPA data shows and a filter match for Gaithersburg residents.',
       },
     },
     ...blogPostDateFields('best-water-filter-gaithersburg-md', '2026-06-01'),
@@ -502,8 +502,8 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
-      { q: 'Is Gaithersburg tap water safe to drink?', a: 'WSSC water meets all federal EPA standards and has no active violations. However, EPA UCMR5 monitoring detected PFAS at 6.7 ppt in the WSSC system — above EWG health guidelines. Homes built before 1986 also face lead risk from premise plumbing. For the cleanest possible drinking water, a reverse osmosis filter certified to NSF 58 removes PFAS and lead at the tap.' },
-      { q: 'Does Gaithersburg water have PFAS?', a: 'Yes. EPA UCMR5 monitoring detected PFPeA at 6.7 ppt in the WSSC water system serving Gaithersburg. This is below the EPA\'s new legal limit of 10 ppt for PFPeA but above EWG\'s health guideline of 0.001 ppt. Only reverse osmosis or NSF 58/P473-certified filters remove PFAS reliably.' },
+      { q: 'Is Gaithersburg tap water safe to drink?', a: 'WSSC water meets federal EPA standards in this snapshot and has no open EPA-recorded violations in the copy we cite. EPA UCMR5 monitoring detected PFPeA at 6.7 ppt in WSSC (MD0150005). Homes built before 1986 also face lead risk from premise plumbing. Reverse osmosis with a listed PFOA/PFOS claim under NSF/ANSI 58 or 53 is the residential option if you want PFAS and lead reduced at the tap.' },
+      { q: 'Does Gaithersburg water have PFAS?', a: 'Yes. EPA UCMR5 monitoring detected PFPeA at 6.7 ppt in the WSSC system serving Gaithersburg (MD0150005). PFPeA is not one of the six PFAS with a 2024 EPA MCL. Reverse osmosis or a filter with a listed PFOA/PFOS claim is the residential option if you want reduction at the tap.' },
       { q: 'Where does Gaithersburg water come from?', a: 'Gaithersburg is served by WSSC Water (Washington Suburban Sanitary Commission), one of the largest public water systems in the US. WSSC draws primarily from the Potomac River at Little Falls and the Patuxent River at Rocky Gorge and Brighton Dam reservoirs.' },
       { q: 'What filter removes DBPs from Gaithersburg water?', a: 'Disinfection byproducts (TTHMs and HAAs) form when chlorine reacts with organic matter in Potomac River source water. Reverse osmosis and activated carbon filters both reduce DBPs. NSF 58 certified RO systems like the Waterdrop G3P600 remove DBPs along with PFAS and lead in one system.' },
     ],
@@ -515,7 +515,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'What EPA Data Shows for WSSC / Gaithersburg'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'PFAS: '),
-        'PFPeA detected at 6.7 ppt in EPA UCMR5 monitoring. Below EPA\'s legal limit (10 ppt) but above EWG health guidelines (0.001 ppt).',
+        'PFPeA detected at 6.7 ppt in EPA UCMR5 monitoring for WSSC (MD0150005). PFPeA is not one of the six PFAS with a 2024 EPA MCL.',
         React.createElement('br', null), React.createElement('br', null),
         React.createElement('strong', { style: strongStyle }, 'Disinfection Byproducts: '),
         'WSSC uses chlorine treatment. Potomac River organic matter produces trihalomethanes (TTHMs) and haloacetic acids (HAAs) as byproducts. Below EPA limits but present at every tap.',
@@ -562,39 +562,6 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         React.createElement('a', { href: '/quiz', style: linkStyle }, 'take the filter quiz'),
         '.'
       ),
-    ),
-  },
-
-  // ─── POST 7: TOP 10 MOST PFAS-CONTAMINATED CITIES ────────────────────────
-  'top-10-most-pfas-contaminated-cities': {
-    title: 'PFAS in City Water: Compare Historical Monitoring Carefully',
-    excerpt: 'EPA UCMR5 monitoring revealed which US water systems have the highest PFAS — regulated MCL violations and peak readings. Sugar Land TX leads Texas at 672 ppt 6:2 FTS. Here are the worst 10 — and what residents can do.',
-    seo: {
-      title: 'Highest PFAS in US Tap Water: 2026 City List',
-      description: 'Compare historical UCMR5 PFAS monitoring by verified supplier and compound, with official source links and clear limitations. Not a household tap test.',
-      canonical: 'https://watercheckup.com/blog/top-10-most-pfas-contaminated-cities',
-      openGraph: {
-        title: 'Highest PFAS in US Tap Water: 2026 City List',
-        description: 'Compare historical UCMR5 PFAS monitoring by verified supplier and compound, with official source links and clear limitations. Not a household tap test.',
-      },
-    },
-    ...blogPostDateFields('top-10-most-pfas-contaminated-cities', '2026-06-01'),
-    readTime: '10 min read',
-    badge: 'PFAS',
-    badgeColor: '#ef4444',
-    topPicks: TOP_3_UNDERSINK,
-    faq: [
-      { q: 'Can an individual PFAS peak establish a legal violation?', a: 'No. UCMR5 monitoring is a historical dataset. Compliance is determined under the applicable regulatory monitoring and averaging rules.' },
-      { q: 'How do I choose the right local report?', a: 'Match the PWSID and supplier on your water bill. A neighboring system’s measurements must not be substituted for your own supplier.' },
-    ],
-    content: React.createElement('div', null,
-      React.createElement('h2', null, 'Compare supplier-specific historical results'),
-      React.createElement('p', null, 'A national top-ten list depends on which compounds, sample dates, suppliers, and statistic are compared. This article’s former fixed city ordering has been withdrawn while source attribution is corrected. Use the current supplier-specific reports instead. UCMR5 monitoring ran 2023–2025; the April 2024 PFAS MCLs (PFOA/PFOS 4 ppt) have a 2029 compliance deadline, so a historical peak is not the same as a 2026 treated-water violation.'),
-      React.createElement('p', null, 'Sugar Land’s official results support a historical 672 ppt peak of 6:2 FTS and a PFOA peak of 4.1 ppt. The 4 ppt PFOA benchmark does not apply to 6:2 FTS. The city reports a PFOA annual average of 1.03 ppt at the affected sampling location, so that individual peak does not establish a compliance violation.'),
-      React.createElement('a', { href: 'https://www.sugarlandtx.gov/2461/PFAS' }, 'Sugar Land’s official PFAS results'),
-      React.createElement('p', null, 'New York City System is NY7003493; a 106 ppt result from another New York supplier must not be attributed to NYCDEP. Philadelphia Water Department is PA1510001; Collegeville–Trappe is a separate utility. Parkersburg Utility Board and Lubeck PSD are also separate suppliers.'),
-      React.createElement('a', { href: '/worst-pfas' }, 'Compare historical compound-specific peaks by system ID'),
-      React.createElement('p', null, 'Confirm the current utility report and sample dates before choosing a laboratory test or filter. Verify the exact model’s certified reduction claim, capacity, and replacement schedule.'),
     ),
   },
 };

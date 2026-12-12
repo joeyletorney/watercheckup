@@ -16,7 +16,7 @@ export default function HomeLanding() {
     '/worst-states',
     '/worst-cities',
     '/blog/best-water-filter-for-lead-removal',
-    '/does-reverse-osmosis-remove-pfas',
+    '/blog/best-ro-system-for-pfas-removal',
     '/worst-lead',
     '/worst-pfas-cities',
     '/water-hardness',
@@ -48,7 +48,7 @@ export default function HomeLanding() {
             <Link href="/worst-states">Worst drinking water by state{'\u00A0→'}</Link>
             <Link href="/worst-cities">Worst drinking water by city{'\u00A0→'}</Link>
             <Link href="/blog/best-water-filter-for-lead-removal">Top-rated NSF 53 lead filters{'\u00A0→'}</Link>
-            <Link href="/does-reverse-osmosis-remove-pfas">Does reverse osmosis remove PFAS?{'\u00A0→'}</Link>
+            <Link href="/blog/best-ro-system-for-pfas-removal">Does reverse osmosis remove PFAS?{'\u00A0→'}</Link>
             <Link href="/worst-lead">Worst lead in drinking water{'\u00A0→'}</Link>
             <Link href="/worst-pfas-cities">Worst PFAS by city{'\u00A0→'}</Link>
             <Link href="/water-hardness">Water hardness by city{'\u00A0→'}</Link>

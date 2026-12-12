@@ -138,11 +138,6 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
     description:
       'What PFAS are, EPA 2024 limits (4 ppt PFOA/PFOS), health effects, and certified filters. Check PFAS in your tap water by ZIP code — free lookup.',
   },
-  '/does-reverse-osmosis-remove-pfas': {
-    title: 'Does Reverse Osmosis Remove PFAS? Yes, If Listed',
-    description:
-      'Yes. RO with a listed PFOA/PFOS claim under NSF/ANSI 53 or 58 reduces PFAS. NSF/ANSI 58 alone is not a PFAS listing. Check maintenance and the listing.',
-  },
   '/lead': {
     title: 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check',
     description:

@@ -94,7 +94,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
     '/worst-states',
     '/worst-cities',
     '/blog/best-water-filter-for-lead-removal',
-    '/does-reverse-osmosis-remove-pfas',
+    '/blog/best-ro-system-for-pfas-removal',
     '/worst-lead',
     '/worst-pfas-cities',
     '/water-hardness',

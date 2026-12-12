@@ -119,6 +119,26 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/worst-thm',
+        destination: '/blog/disinfection-byproducts-tthm-haa5-explained',
+        permanent: true,
+      },
+      {
+        source: '/blog/top-10-most-pfas-contaminated-cities',
+        destination: '/worst-pfas-cities',
+        permanent: true,
+      },
+      {
+        source: '/worst-pfas',
+        destination: '/worst-water',
+        permanent: true,
+      },
+      {
+        source: '/does-reverse-osmosis-remove-pfas',
+        destination: '/blog/best-ro-system-for-pfas-removal',
+        permanent: true,
+      },
+      {
         source: '/watercheckup-vs-ewg',
         destination: '/how-we-grade',
         permanent: true,

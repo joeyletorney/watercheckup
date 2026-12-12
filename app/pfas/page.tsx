@@ -301,10 +301,9 @@ export default function PfasPage() {
           <span style={label}>RELATED GUIDES</span>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {[
-              { href: '/blog/top-10-most-pfas-contaminated-cities', label: 'Top 10 most PFAS-contaminated US cities (2026 EPA data)' },
+              { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },
               { href: '/water/sugar-land', label: 'Sugar Land TX water — 672 ppt 6:2 FTS in UCMR5' },
-              { href: '/worst-pfas', label: 'US water systems with the highest UCMR5 PFAS monitoring results' },
-              { href: '/worst-water', label: 'Top 50 cities by peak PFAS detections (all compounds)' },
+              { href: '/worst-water', label: 'US water systems with the highest UCMR5 PFAS monitoring results' },
               { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — NSF certified options' },
               { href: '/water/san-antonio', label: 'PFAS in San Antonio water — free city report' },
               { href: '/water/miami', label: 'Miami-Dade PFAS monitoring — free city report' },

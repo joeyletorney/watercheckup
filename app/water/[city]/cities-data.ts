@@ -91,7 +91,7 @@ export const CITIES: Record<string, {
     facts: [
       'Philadelphia has thousands of lead service lines still in use throughout the city.',
       "Delaware River -- Philadelphia's source water -- carries PFAS from upstream industrial discharge.",
-      'In 2021, EWG detected multiple PFAS compounds in Philadelphia tap water above health guidelines.',
+      'EPA UCMR5 monitoring includes Philadelphia Water Department (PA1510001). Check the city report for compound-level PFAS results.',
       'Both RO and Clearly Filtered-certified pitchers remove PFAS for Philly residents.',
     ],
     urgency: 'high',
@@ -164,7 +164,7 @@ export const CITIES: Record<string, {
       'Atlanta pulls from the Chattahoochee River, which carries industrial and agricultural runoff.',
       'The system has logged multiple violations for disinfection byproducts over the years.',
       "Significant aging infrastructure in Atlanta's distribution system creates contamination risk.",
-      'EWG flagged Atlanta water for exceeding health guidelines on several detected contaminants.',
+      'Atlanta Watershed monitoring is scored from EPA SDWIS, UCMR5, and Lead and Copper Rule records on the city report.',
     ],
     urgency: 'medium',
   },
@@ -200,7 +200,7 @@ export const CITIES: Record<string, {
       'Minneapolis has been proactively replacing lead service lines but many older homes still have them.',
       'The Mississippi River carries nitrates and agricultural runoff from upstream sources.',
       'Chloramine is used for disinfection -- standard activated carbon filters do not remove its byproducts.',
-      'Minneapolis water meets all EPA standards but EWG found contaminants above health guidelines.',
+      'Minneapolis water is scored against EPA legal limits and monitoring records. Meeting a legal limit is not the same as a kitchen-tap test.',
     ],
     urgency: 'medium',
   },
@@ -247,7 +247,7 @@ export const CITIES: Record<string, {
     facts: [
       'Baltimore has one of the highest concentrations of lead service lines on the East Coast.',
       'The city has experienced main breaks and water quality events tied to aging infrastructure.',
-      'EWG found multiple contaminants in Baltimore water exceeding health guidelines.',
+      'Baltimore City DPW monitoring is scored from EPA SDWIS, UCMR5, and Lead and Copper Rule records on the city report.',
       'Homes built before 1986 in Baltimore should test for lead and use RO filtration.',
     ],
     urgency: 'high',
@@ -323,7 +323,7 @@ export const CITIES: Record<string, {
     facts: [
       'Louisville draws from the Ohio River -- one of the most industrially impacted rivers in the US.',
       'The Ohio River carries agricultural runoff, industrial discharge, and pharmaceutical residues.',
-      'Louisville Water has logged DBP violations and is frequently flagged by EWG for contamination.',
+      'Louisville Water has logged DBP violations in EPA records.',
       'RO filtration is strongly recommended -- it handles the wide range of Ohio River contaminants.',
     ],
     urgency: 'high',
@@ -407,7 +407,7 @@ export const CITIES: Record<string, {
     facts: [
       'Kansas City draws from the Missouri River -- heavily impacted by upstream agriculture.',
       'The Missouri River has been called one of the most heavily modified rivers in the US.',
-      'Kansas City water has exceeded EPA health guidelines for multiple contaminants per EWG data.',
+      'Kansas City water is scored from EPA SDWIS, UCMR5, and Lead and Copper Rule records on the city report.',
       "Carbon block or RO filtration addresses KC's main water concerns.",
     ],
     urgency: 'medium',
@@ -420,7 +420,7 @@ export const CITIES: Record<string, {
       'New Orleans has severe aging infrastructure -- water main breaks are a near-daily occurrence.',
       'The city has significant lead contamination risk from old service lines and building plumbing.',
       'Katrina and subsequent flooding events have compounded infrastructure challenges.',
-      'EWG has flagged New Orleans water for numerous contaminants above health guidelines.',
+      'Sewerage & Water Board of New Orleans monitoring is scored from EPA SDWIS and related public records on the city report.',
     ],
     urgency: 'high',
   },
@@ -527,7 +527,7 @@ export const CITIES: Record<string, {
     facts: [
       'DC faced a major lead crisis in the early 2000s and still has thousands of lead service lines.',
       'The Potomac River receives agricultural runoff, stormwater, and treated sewage from upstream.',
-      'DC Water has made significant improvements but EWG still flags contaminants above health goals.',
+      'DC Water has made significant improvements since the early-2000s lead crisis, and thousands of lead service lines remain.',
       'Homes built before 1986 in DC should test for lead and use certified RO filtration.',
     ],
     urgency: 'high',
@@ -600,7 +600,7 @@ export const CITIES: Record<string, {
       'Baton Rouge sits in "Cancer Alley" -- the stretch of Louisiana with the highest concentration of industrial plants.',
       'The Mississippi River at Baton Rouge receives discharge from hundreds of industrial facilities upstream.',
       'PFAS and industrial chemicals have been detected in Baton Rouge area water.',
-      'EWG consistently flags Louisiana water systems for some of the worst contamination nationally.',
+      'Baton Rouge Water Company monitoring is scored from EPA SDWIS, UCMR5, and ECHO records on the city report.',
     ],
     urgency: 'high',
   },
@@ -611,7 +611,7 @@ export const CITIES: Record<string, {
     facts: [
       'Richmond draws from the James River, which carries industrial discharge from upstream facilities.',
       'The James River was once declared biologically dead from industrial pollution -- recovery is ongoing.',
-      'Richmond water has been flagged for DBP violations and elevated contaminant levels per EWG.',
+      'Richmond water has been flagged for DBP violations in EPA records.',
       'Certified filtration addressing both DBPs and industrial contaminants is recommended.',
     ],
     urgency: 'medium',
@@ -694,7 +694,7 @@ export const CITIES: Record<string, {
     issues: ['Atrazine from agriculture', 'Nitrates', 'Disinfection byproducts'],
     facts: [
       "Wichita lies at the heart of Kansas wheat and corn country -- atrazine runoff is a chronic issue.",
-      'Atrazine is a pesticide linked to endocrine disruption -- EPA limits are above many health guidelines.',
+      'Atrazine is a pesticide linked to endocrine disruption. Wichita monitoring is scored from EPA SDWIS records on the city report.',
       'Nitrate levels in Wichita area wells have exceeded EPA limits during agricultural runoff season.',
       'Certified RO removes atrazine, nitrates, and DBPs -- all relevant to Wichita water.',
     ],
@@ -815,7 +815,7 @@ export const CITIES: Record<string, {
     facts: [
       "Greensboro sits within North Carolina's broader PFAS contamination zone.",
       'Industrial facilities in the Piedmont Triad region have historically discharged into waterways.',
-      'Greensboro water has logged THM violations and elevated contaminant levels per EWG.',
+      'Greensboro water has logged THM violations in EPA records.',
       'Certified RO filtration addresses PFAS and DBPs for Greensboro residents.',
     ],
     urgency: 'high',
@@ -959,7 +959,7 @@ export const CITIES: Record<string, {
     facts: [
       'Winston-Salem draws from the Yadkin River -- which receives industrial discharge from the Piedmont Triad.',
       "North Carolina's statewide PFAS contamination issue extends into the Winston-Salem watershed.",
-      'The city has logged DBP violations and elevated contaminant levels flagged by EWG.',
+      'The city has logged DBP violations in EPA records.',
       'RO filtration is recommended for Winston-Salem residents for PFAS and DBP protection.',
     ],
     urgency: 'high',
@@ -995,7 +995,7 @@ export const CITIES: Record<string, {
     facts: [
       'Jersey City has extensive 19th-century pipe infrastructure -- lead contamination is a real risk.',
       'The Hudson County industrial legacy includes chromium contamination from chrome ore processing.',
-      "Hexavalent chromium (Cr-6) has been detected in Jersey City water above health guidelines.",
+      'Hexavalent chromium (Cr-6) has been detected in Jersey City monitoring. Chromium-6 has no federal enforceable MCL yet.',
       'RO filtration addresses lead, chromium-6, and industrial contaminants for Jersey City residents.',
     ],
     urgency: 'high',
@@ -1163,7 +1163,7 @@ export const CITIES: Record<string, {
     facts: [
       'Des Moines Water Works sued upstream counties for agricultural nitrate pollution -- raising national awareness.',
       'Iowa is the most agriculturally intensive state in the US -- nitrate contamination is severe.',
-      'Atrazine is regularly detected in Des Moines source water above health guidelines.',
+      'Atrazine is regularly detected in Des Moines source water. Check the city report for EPA monitoring results.',
       'RO removes nitrates, atrazine, and DBPs -- essential for Des Moines residents.',
     ],
     urgency: 'high',
@@ -1211,7 +1211,7 @@ export const CITIES: Record<string, {
     facts: [
       'Little Rock draws from Lake Maumelle and the Arkansas River -- both receiving agricultural runoff.',
       'DBP violations have been logged in Little Rock water in prior EPA reporting cycles.',
-      'EWG has flagged Little Rock water for multiple contaminants above health guidelines.',
+      'Central Arkansas Water monitoring is scored from EPA SDWIS and related public records on the city report.',
       'Carbon block or RO filtration is recommended for Little Rock residents.',
     ],
     urgency: 'medium',
@@ -1595,7 +1595,7 @@ export const CITIES: Record<string, {
     facts: [
       'Montgomery draws from the Alabama River -- which receives agricultural and industrial discharge.',
       'DBP violations have been logged by Montgomery water in past EPA reporting periods.',
-      'EWG has flagged Montgomery water for multiple contaminants above health guidelines.',
+      'Montgomery water monitoring is scored from EPA SDWIS and related public records on the city report.',
       'Certified carbon block or RO filtration is recommended for Montgomery residents.',
     ],
     urgency: 'medium',

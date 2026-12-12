@@ -1,7 +1,7 @@
 import { IAPMO_PLD_URL } from '@/lib/whole-house-certifications';
 
-/** Dedicated answer page for the “does reverse osmosis remove PFAS” query. */
-export const RO_PFAS_ANSWER_PATH = '/does-reverse-osmosis-remove-pfas';
+/** Canonical answer lives on the RO buying guide after the dedicated page was merged. */
+export const RO_PFAS_ANSWER_PATH = '/blog/best-ro-system-for-pfas-removal';
 
 export const RO_PFAS_ANSWER_TITLE = 'Does Reverse Osmosis Remove PFAS? Yes, If Listed';
 

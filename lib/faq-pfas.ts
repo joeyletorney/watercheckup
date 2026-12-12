@@ -28,7 +28,7 @@ export const PFAS_PAGE_FAQS = [
   {
     question: 'Does reverse osmosis remove PFAS?',
     answer:
-      'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule. Full answer: https://watercheckup.com/does-reverse-osmosis-remove-pfas',
+      'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule. Full answer: https://watercheckup.com/blog/best-ro-system-for-pfas-removal',
   },
   {
     question: 'Do refrigerator or faucet filters remove PFAS?',

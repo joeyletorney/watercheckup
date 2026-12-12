@@ -81,7 +81,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         ),
         React.createElement('li', null,
           React.createElement('strong', { style: strongStyle }, 'Arsenic: '),
-          '3.8 ppb — below the EPA limit of 10 ppb but above EWG\'s 0.004 ppb health guideline. Long-term exposure is linked to bladder and lung cancer.'
+          '3.8 ppb in the SAWS CCR profile, below the EPA limit of 10 ppb. The EPA health goal for arsenic is zero. Long-term exposure is linked to bladder and lung cancer.'
         ),
         React.createElement('li', null,
           React.createElement('strong', { style: strongStyle }, 'Sodium: '),
@@ -140,7 +140,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Is San Antonio Tap Water Safe to Drink?'),
       React.createElement('p', { style: pStyle },
-        'By EPA standards: yes. SAWS has no open violations and the water meets all federal legal limits. But "meets EPA standards" and "contaminant-free" are not the same thing. PFAS, radium, and arsenic are all present at levels that exceed independent health guidelines, even if they\'re below legal limits.'
+        'By EPA legal limits: SAWS has no open EPA-recorded violations in this snapshot and the water meets federal MCLs. Meeting a legal limit is not the same as contaminant-free. UCMR5 still lists PFAS peaks, and the SAWS CCR profile lists radium and arsenic below their EPA MCLs. The EPA health goal for arsenic, PFOA, and PFOS is zero.'
       ),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Bottom line: '),
@@ -156,7 +156,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Frequently Asked Questions'),
       ...[
-        { q: 'Is San Antonio tap water safe to drink in 2026?', a: 'SAWS meets all EPA legal standards with no open violations. However, PFAS, radium, and arsenic are present above independent health guidelines. For healthy adults, SA tap water poses low acute risk. For children, pregnant women, or immunocompromised individuals, a certified RO filter is strongly recommended.' },
+        { q: 'Is San Antonio tap water safe to drink in 2026?', a: 'SAWS meets EPA legal standards in this snapshot with no open EPA-recorded violations. UCMR5 still lists PFAS peaks, and the CCR profile lists radium and arsenic below their EPA MCLs. For children, pregnant women, or immunocompromised individuals, a certified RO filter is a common next step.' },
         { q: 'Why does San Antonio water taste different?', a: 'The Edwards Aquifer water has naturally high mineral content — calcium, magnesium, and sodium — which gives it a distinctive taste. The hardness (272 mg/L) is one of the highest of any major US city. An RO filter removes these minerals and significantly improves taste.' },
         { q: 'Why is San Antonio water so hard?', a: 'Rainwater percolates through Texas Hill Country limestone before reaching the Edwards Aquifer. As it travels through porous rock, it dissolves calcium and magnesium — the minerals that cause hardness. At 272 mg/L, SA water is classified as "very hard."' },
         { q: 'Does San Antonio water have PFAS contamination?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not official compliance findings. None of the six EPA-regulated PFAS sit above April 2024 MCL benchmarks in this snapshot. NSF 58 RO or a PFAS-certified pitcher is the residential option if you want reduction at the tap.' },
@@ -213,12 +213,12 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'How Do San Antonio\'s PFAS Levels Compare?'),
       React.createElement('p', { style: pStyle },
-        'Compare the SAWS snapshot with the federal MCLs and with independent health guidelines. Do not treat a historical peak as today\'s tap reading:'
+        'Compare the SAWS snapshot with the federal MCLs. Do not treat a historical peak as today\'s tap reading:'
       ),
       React.createElement('ul', { style: { ...pStyle, paddingLeft: 20 } },
         React.createElement('li', null, React.createElement('strong', { style: strongStyle }, 'EPA MCL (PFOA/PFOS): '), '4 ppt — PFBA and PFPeA are not currently subject to this limit; PFBS is used in the Hazard Index, not a standalone 4 ppt MCL'),
         React.createElement('li', null, React.createElement('strong', { style: strongStyle }, 'This snapshot: '), '0 of 6 regulated PFAS above April 2024 MCL benchmarks for TX0150018'),
-        React.createElement('li', null, React.createElement('strong', { style: strongStyle }, 'EWG health guideline: '), '1 ppt — independent of EPA MCLs; PFBA 9.2 ppt is above that guideline'),
+        React.createElement('li', null, React.createElement('strong', { style: strongStyle }, 'EPA health goal (MCLG) for PFOA/PFOS: '), 'zero'),
       ),
       React.createElement('p', { style: pStyle },
         'For hardness, radium, and the scored San Antonio profile next to this PFAS snapshot, see the ',
@@ -289,7 +289,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Frequently Asked Questions'),
       ...[
         { q: 'Does San Antonio tap water have PFAS?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those are historical peaks for this supplier, not a test of your kitchen tap. See the San Antonio city report for the scored profile and filter context.' },
-        { q: 'Is the PFAS level in San Antonio water dangerous?', a: 'None of the six EPA-regulated PFAS have peaks above April 2024 MCL benchmarks in this SAWS snapshot. Independent guidelines such as EWG’s 1 ppt are tighter. The EPA health goal (MCLG) for PFOA and PFOS is zero. A historical peak is not an official compliance finding.' },
+        { q: 'Is the PFAS level in San Antonio water dangerous?', a: 'None of the six EPA-regulated PFAS have peaks above April 2024 MCL benchmarks in this SAWS snapshot. The EPA health goal (MCLG) for PFOA and PFOS is zero. A historical peak is not an official compliance finding.' },
         { q: 'How do I remove PFAS from San Antonio tap water?', a: 'Use a reverse osmosis system (NSF 58 certified) or a carbon pitcher with published PFAS lab tests. RO is the most comprehensive option — it also removes SA\'s radium, arsenic, and hardness minerals. Renters without the ability to install under-sink systems can use the Clearly Filtered pitcher (NSF/ANSI 42 and 372 certified; broader PFAS figures are lab tests, not NSF listings).' },
         { q: 'Does boiling San Antonio water remove PFAS?', a: 'No. Boiling concentrates PFAS because it evaporates water while leaving the chemicals behind. The remaining water has higher PFAS concentration after boiling, not lower.' },
         { q: 'Does SAWS test for PFAS?', a: 'Yes — SAWS was included in the EPA\'s mandatory UCMR5 PFAS testing program (2023–2025). Results are publicly available. SAWS also conducts its own monitoring. Check the SAWS website or watercheckup.com for current data.' },
