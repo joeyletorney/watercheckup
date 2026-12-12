@@ -42,7 +42,7 @@ The site earns affiliate commissions on some product links. That does not affect
 - [Contaminants](https://watercheckup.com/contaminants): Guides to lead, PFAS, arsenic, and other drinking-water contaminants.
 - [PFAS guide](https://watercheckup.com/pfas): What EPA PFAS monitoring means for a public water system; methodology note, state tables, and a suggested citation.
 - [Does reverse osmosis remove PFAS?](https://watercheckup.com/blog/best-ro-system-for-pfas-removal): Direct answer on NSF/ANSI 58 and 53 PFOA/PFOS listings, plus RO systems to compare.
-- [WaterCheckup vs EWG](https://watercheckup.com/watercheckup-vs-ewg): Why EWG health guidelines and EPA legal limits produce different numbers for the same water.
+- [How we grade](https://watercheckup.com/how-we-grade): Plain-English rules behind WaterCheckup letter grades from public EPA data.
 - [Lead guide](https://watercheckup.com/lead): Lead in drinking water and EPA sampling rules.
 - [Blog](https://watercheckup.com/blog): Guides and city explainers.
 - [Private wells](https://watercheckup.com/well): Well water is not an EPA public water system; how to think about testing and treatment.

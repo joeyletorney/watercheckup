@@ -10,7 +10,6 @@ export const PRIORITY_GUIDE_LINKS: HubLink[] = [
   { href: '/lead', label: 'Lead in tap water' },
   { href: '/pfas', label: 'PFAS in tap water' },
   { href: '/blog/best-ro-system-for-pfas-removal', label: 'Does reverse osmosis remove PFAS?' },
-  { href: '/watercheckup-vs-ewg', label: 'WaterCheckup vs EWG' },
   { href: '/best-water-filter', label: 'Best water filter by city' },
   { href: '/faq', label: 'Water quality FAQ' },
   { href: '/about/joe-letorney', label: 'Meet Joe Letorney' },

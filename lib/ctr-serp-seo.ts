@@ -138,11 +138,6 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
     description:
       'What PFAS are, EPA 2024 limits (4 ppt PFOA/PFOS), health effects, and certified filters. Check PFAS in your tap water by ZIP code — free lookup.',
   },
-  '/watercheckup-vs-ewg': {
-    title: 'Legal Limits vs EWG Health Guidelines (2026)',
-    description:
-      'EWG flags tap water against its own health guidelines. WaterCheckup reports EPA legal limits and monitoring records. Same water, different benchmarks.',
-  },
   '/lead': {
     title: 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check',
     description:

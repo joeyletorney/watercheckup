@@ -54,7 +54,6 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/pfoa-at-epa-limit': '2026-11-19',
   '/well': '2026-12-01',
   '/pfas': '2026-12-10',
-  '/watercheckup-vs-ewg': '2026-12-10',
   '/lead': '2026-11-28',
   '/rankings': '2026-12-01',
   '/state-of-tap-water-2026': '2026-12-02',

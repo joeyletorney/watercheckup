@@ -77,7 +77,6 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/pfoa-at-epa-limit', priority: 0.94, changeFreq: 'monthly' as const },
     { path: '/well',         priority: 0.85, changeFreq: 'monthly' as const },
     { path: '/pfas',         priority: 0.9,  changeFreq: 'monthly' as const },
-    { path: '/watercheckup-vs-ewg', priority: 0.8, changeFreq: 'monthly' as const },
     { path: '/lead',         priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/rankings',     priority: 0.9,  changeFreq: 'weekly'  as const },
     { path: '/state-of-tap-water-2026', priority: 0.95, changeFreq: 'monthly' as const },
