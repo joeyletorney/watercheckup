@@ -29,9 +29,9 @@ const POST_BY_SLUG: Record<
   { title: string; excerpt: string; date: string; readTime: string; badge: string; badgeColor: string }
 > = {
   'drinking-water-alerts-november-2026': {
-    title: 'Drinking Water Alerts This Week (Nov 2026): Spartanburg, Watertown, Marshfield & What to Do',
+    title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
     excerpt:
-      'A calm weekly roundup of current drinking-water notices: Spartanburg’s boil advisory, Watertown lead, Marshfield PFAS, and what actually helps at the tap.',
+      'A calm weekly roundup of current drinking-water notices: Spartanburg, South Carolina, and Watertown and Marshfield, Wisconsin, and what actually helps at the tap.',
     date: 'November 21, 2026',
     readTime: '11 min read',
     badge: 'Safety',
