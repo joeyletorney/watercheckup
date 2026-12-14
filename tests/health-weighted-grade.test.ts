@@ -158,7 +158,7 @@ test('public water letter grades never return A+, A, or A-', () => {
   }
   const top = waterScoreResult(100);
   assert.equal(top.grade, 'B+');
-  assert.equal(top.score, 100);
+  assert.equal(top.score, 89);
   assert.match(top.label, /disinfectant/i);
   assert.equal(letterGradeFromPctAtRisk(0, 10).grade, 'B+');
   assertNotA(letterGradeFromPctAtRisk(0, 10).grade, 'state rank');
@@ -173,7 +173,7 @@ test('tracked city pages, best-cities, and worst-cities never render an A-range 
     if (ws.cosmetic.grade) assertNotA(ws.cosmetic.grade, `${slug} cosmetic`);
   }
   const best = buildBestCitiesTieSummary(10);
-  assert.ok(best.topScore <= 100);
+  assert.ok(best.topScore <= 89);
   assert.ok(best.topScore >= 70);
   assert.equal(best.shown.every((row) => !isARangeGrade(row.grade)), true);
   assert.equal(best.shown.every((row) => row.grade.startsWith('B') || row.grade.startsWith('C')), true);

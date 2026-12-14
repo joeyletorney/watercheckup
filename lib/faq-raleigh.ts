@@ -1,7 +1,7 @@
 // lib/faq-raleigh.ts
 export const raleighFAQs = [
   {
-    question: "Is Raleigh, NC tap water safe to drink?",
+    question: "What is in Raleigh, NC tap water?",
     answer:
       "Raleigh Water treats Falls Lake and Lake Benson water and publishes a Consumer Confidence Report. This site’s UCMR5 snapshot for City of Raleigh (NC0392010) lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits. That peak is not a current tap reading and is not labeled a violation here; systems have until 2029 to meet the 2024 PFAS MCLs. Home plumbing can still add lead. This page is not a test of your tap.",
   },

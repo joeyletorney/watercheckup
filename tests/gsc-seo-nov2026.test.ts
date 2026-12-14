@@ -67,9 +67,9 @@ test('Nov 2026 CTR titles and descriptions stay within SERP limits and match GSC
 
 test('shared city title template uses the tap-water-safe 2026 report pattern', () => {
   const title = buildCitySeoTitle('Honolulu');
-  assert.equal(title, 'Is Honolulu Tap Water Safe? 2026 Report');
+  assert.equal(title, 'Honolulu Tap Water Quality 2026');
   assert.ok(title.length <= SERP_TITLE_MAX);
-  assert.match(buildCitySeoTitle('Parkersburg'), /Is Parkersburg Tap Water Safe/);
+  assert.match(buildCitySeoTitle('Parkersburg'), /Parkersburg Tap Water Quality/);
 });
 
 test('BreadcrumbList JSON-LD names every item and uses absolute watercheckup.com URLs', () => {

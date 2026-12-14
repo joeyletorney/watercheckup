@@ -169,7 +169,7 @@ test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and
   assert.match(home, /latestBlogLinks/);
   assert.match(home, /post\.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md'/);
   assert.doesNotMatch(home, /href="\/blog\/water-testing-annapolis/);
-  assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
+  assert.match(home, /<h1 id="wc-home-heading">What&apos;s in Your Tap Water\?<\/h1>/);
 
   const footerHrefs = FOOTER_COLUMNS.flatMap((col) => col.links.map((l) => l.href));
   assert.ok(footerHrefs.includes('/lead'));

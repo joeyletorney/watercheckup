@@ -7,7 +7,7 @@ import type { CityPfasSnapshot } from './city-water-score';
 /** High-traffic city pages — custom titles & descriptions for SEO */
 export const PRIORITY_CITY_SEO: Record<string, { title: string; description: string }> = {
   'new-york': {
-    title: 'NYC Tap Water Quality 2026 — Safe to Drink? PFAS & Lead',
+    title: 'NYC Tap Water Quality 2026 — PFAS & Lead',
     description:
       'New York City tap water quality: PFOS in EPA monitoring, lead in pre-1986 buildings. Free 2026 NYC water report with grade and NSF filter picks.',
   },
@@ -19,25 +19,25 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
   gaithersburg: {
     title: 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead',
     description:
-      'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
+      'What is in Gaithersburg tap water? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   raleigh: {
-    title: 'Is Raleigh Tap Water Safe? 2026 PFAS Report',
+    title: 'Raleigh Tap Water Quality 2026 PFAS Report',
     description:
-      "Is Raleigh tap water safe? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
+      "What is in Raleigh tap water? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
   },
   'los-angeles': {
-    title: 'Los Angeles Tap Water 2026 — Chromium-6, Hardness & Safety Grade',
+    title: 'Los Angeles Tap Water 2026 — Chromium-6, Hardness & Grade',
     description:
       'LADWP tap water: chromium-6 is the main documented concern in this profile. This UCMR5 snapshot lists no reportable PFAS for CA1910067. Free 2026 Los Angeles water quality report from EPA data.',
   },
   houston: {
-    title: 'Is Houston Tap Water Safe? 2026 PFAS & DBP Report',
+    title: 'Houston Tap Water Quality 2026 PFAS & DBP Report',
     description:
       'Houston water has disinfection byproduct concerns and PFAS detections. Free EPA report — contaminant levels, violation history, and the right filter for your home.',
   },
   philadelphia: {
-    title: 'Philadelphia Tap Water 2026 — Is It Safe? Lead, PFAS & Full Report',
+    title: 'Philadelphia Tap Water 2026: Lead, PFAS & Full Report',
     description:
       'D+ grade: Philly water has 16.1 ppt PFAS, lead service lines in 25% of homes, and Delaware River DBPs. See what\'s in your tap water and the one filter that removes all three.',
   },
@@ -77,7 +77,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       "Parkersburg Utility Board historical PFAS monitoring, supplier identification, and official source links. Nearby Lubeck PSD is a separate system.",
   },
   scottsdale: {
-    title: 'Scottsdale Tap Water 2026 — Is It Safe to Drink?',
+    title: 'Scottsdale Tap Water Quality 2026',
     description:
       'Scottsdale water comes from Colorado River and local groundwater. See current PFAS and contaminant levels, and get filter recommendations for your home.',
   },
@@ -127,12 +127,12 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'Pensacola/ECUA: 220 ppt 6:2 FTS peak and 4 compounds above 2024 comparison limits, linked to Eglin AFB AFFF. See the 2026 report.',
   },
   fresno: {
-    title: 'Fresno Tap Water 2026 — PFAS at 47 ppt & Safety Grade',
+    title: 'Fresno Tap Water 2026 — PFAS at 47 ppt & Water Grade',
     description:
       'F grade: Fresno tap water has PFAS at 47 ppt with PFOS, PFOA, and PFHxS above EPA limits. Free 2026 Fresno water quality report from EPA UCMR5 data.',
   },
   austin: {
-    title: 'Austin Tap Water 2026 — PFAS at 8.4 ppt & Safety Grade',
+    title: 'Austin Tap Water 2026 — PFAS at 8.4 ppt & Water Grade',
     description:
       'PFOS above EPA limit: Austin tap water has 8.4 ppt PFAS in UCMR5 monitoring. Free 2026 Austin water quality report with filter picks from EPA data.',
   },
@@ -142,12 +142,12 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'PFOA and PFOS above EPA MCLs: Fairfax County area water tested at 21.9 ppt PFAS. Free 2026 Northern Virginia water quality report from EPA data.',
   },
   seattle: {
-    title: 'Seattle Tap Water 2026 — Safe to Drink? PFAS & Chloramine',
+    title: 'Seattle Tap Water 2026 — PFAS & Chloramine',
     description:
       'Seattle Public Utilities: UCMR5 PFAS snapshot, chloramine disinfection, and Pacific Northwest source water. Free 2026 report with grade and NSF filter picks.',
   },
   denver: {
-    title: 'Denver Tap Water 2026 — PFAS, Hardness & Safety Grade',
+    title: 'Denver Tap Water 2026 — PFAS, Hardness & Water Grade',
     description:
       'Denver Water: mountain source water with hardness and UCMR5 PFAS monitoring. Free 2026 Denver tap water report from EPA data.',
   },
@@ -192,7 +192,7 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
       'San Diego imported Colorado River water: hardness, chloramine, UCMR5 PFAS. Free 2026 San Diego water quality report.',
   },
   orlando: {
-    title: 'Orlando Tap Water 2026 — Is It Safe to Drink?',
+    title: 'Orlando Tap Water Quality 2026',
     description:
       'Orlando Utilities Commission: Florida groundwater blend, chloramine, UCMR5 PFAS. Free 2026 Orlando tap water report.',
   },
@@ -213,37 +213,37 @@ export const PRIORITY_CITY_SEO: Record<string, { title: string; description: str
   },
 };
 
-/** H1 copy for priority city pages — matches the “is tap water safe?” SERP intent */
+/** H1 copy for priority city pages — matches city water-quality SERP intent */
 export const PRIORITY_CITY_H1: Record<string, string> = {
   gaithersburg: 'Gaithersburg Water Quality & Testing: City vs Well',
   'san-antonio': 'PFAS in San Antonio Water: Contamination & Hardness',
-  raleigh: 'Is Raleigh Tap Water Safe?',
-  houston: 'Is Houston Tap Water Safe?',
+  raleigh: 'What is in Raleigh Tap Water?',
+  houston: 'What is in Houston Tap Water?',
   baltimore: 'Baltimore Water Testing: Free & Certified Options',
-  chicago: 'Is Chicago Tap Water Safe?',
-  phoenix: 'Is Phoenix Tap Water Safe?',
-  'new-york': 'Is New York City Tap Water Safe?',
-  'los-angeles': 'Is Los Angeles Tap Water Safe?',
-  philadelphia: 'Is Philadelphia Tap Water Safe?',
-  'san-diego': 'Is San Diego Tap Water Safe?',
-  'sugar-land': 'Is Sugar Land Tap Water Safe?',
-  miami: 'Is Miami Tap Water Safe?',
-  'fort-worth': 'Is Fort Worth Tap Water Safe?',
-  columbus: 'Is Columbus Tap Water Safe?',
-  dallas: 'Is Dallas Tap Water Safe?',
-  sacramento: 'Is Sacramento Tap Water Safe?',
-  pensacola: 'Is Pensacola Tap Water Safe?',
-  fresno: 'Is Fresno Tap Water Safe?',
-  austin: 'Is Austin Tap Water Safe?',
-  'fairfax-county': 'Is Fairfax County Tap Water Safe?',
-  stamford: 'Is Stamford Tap Water Safe?',
-  'jersey-city': 'Is Jersey City Tap Water Safe to Drink?',
-  indianapolis: 'Is Indianapolis Tap Water Safe to Drink?',
-  atlanta: 'Atlanta Water Contamination: Is Tap Water Safe?',
-  nashville: 'Is Nashville Tap Water Safe?',
-  'kansas-city': 'Is Kansas City Tap Water Safe?',
-  richmond: 'Is Richmond Tap Water Safe?',
-  parkersburg: 'Is Parkersburg Tap Water Safe?',
+  chicago: 'What is in Chicago Tap Water?',
+  phoenix: 'What is in Phoenix Tap Water?',
+  'new-york': 'What is in New York City Tap Water?',
+  'los-angeles': 'What is in Los Angeles Tap Water?',
+  philadelphia: 'What is in Philadelphia Tap Water?',
+  'san-diego': 'What is in San Diego Tap Water?',
+  'sugar-land': 'What is in Sugar Land Tap Water?',
+  miami: 'What is in Miami Tap Water?',
+  'fort-worth': 'What is in Fort Worth Tap Water?',
+  columbus: 'What is in Columbus Tap Water?',
+  dallas: 'What is in Dallas Tap Water?',
+  sacramento: 'What is in Sacramento Tap Water?',
+  pensacola: 'What is in Pensacola Tap Water?',
+  fresno: 'What is in Fresno Tap Water?',
+  austin: 'What is in Austin Tap Water?',
+  'fairfax-county': 'What is in Fairfax County Tap Water?',
+  stamford: 'What is in Stamford Tap Water?',
+  'jersey-city': 'Jersey City Tap Water Quality 2026',
+  indianapolis: 'Indianapolis Tap Water Quality 2026',
+  atlanta: 'Atlanta Water Contamination: 2026 Tap Report',
+  nashville: 'What is in Nashville Tap Water?',
+  'kansas-city': 'What is in Kansas City Tap Water?',
+  richmond: 'What is in Richmond Tap Water?',
+  parkersburg: 'What is in Parkersburg Tap Water?',
 };
 
 type PriorityCityRecord = {

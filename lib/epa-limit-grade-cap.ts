@@ -1,5 +1,5 @@
 /**
- * Cap the Water Safety Score when a reported value can be compared to an EPA
+ * Cap the Water Score when a reported value can be compared to an EPA
  * MCL or Lead/Copper Rule action level.
  *
  * Lead and copper action levels apply only to 90th-percentile LCR tap samples
@@ -19,12 +19,14 @@ import {
   type ContaminantRow,
 } from '@/lib/water-contaminants';
 import type { WaterScoreResult } from '@/lib/city-water-score';
+import { formatOverEpaLimitVerdict } from '@/lib/grade-copy';
+import { EPA_LIMIT_GRADE_CAP_SCORE as SHARED_C_CAP } from '@/lib/water-grade';
 
 /** Packaged copper CU90 above this (ppb) is almost certainly a unit error. */
 export const LCR_PLAUSIBLE_MAX_COPPER_PPB = 10_000;
 
-/** C (64–66) — no better than C when a valid EPA limit is exceeded. */
-export const EPA_LIMIT_GRADE_CAP_SCORE = 66;
+/** C on the displayed 0–89 scale. No better than C when a valid EPA limit is exceeded. */
+export const EPA_LIMIT_GRADE_CAP_SCORE = SHARED_C_CAP;
 
 export type EpaLimitKind = 'action-level' | 'mcl';
 
@@ -178,6 +180,7 @@ export function capGradeForEpaLimits(
 ): WaterScoreResult {
   if (!exceedances.length || result.grade === '—') return result;
   const label = formatEpaLimitCapLabel(exceedances);
+  const verdict = formatOverEpaLimitVerdict(exceedances.map((e) => e.name));
   if (gradeIsAOrB(result.grade) || (result.score != null && result.score > EPA_LIMIT_GRADE_CAP_SCORE)) {
     return {
       ...result,
@@ -186,9 +189,10 @@ export function capGradeForEpaLimits(
       gradeColor: '#f59e0b',
       label,
       scoreColor: '#f59e0b',
+      verdict,
     };
   }
-  return { ...result, label };
+  return { ...result, label, verdict: result.verdict ?? verdict };
 }
 
 export function applyEpaLimitGradeCap(

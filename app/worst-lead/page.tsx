@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: ctr?.title ?? 'Lead in Tap Water by City: 2026 Rankings',
     description:
       ctr?.description ??
-      'Lead has no safe level for children. These tracked cities have the highest lead-risk profiles in our database.',
+      'Lead has an EPA health goal of zero. These tracked cities have the highest lead-risk profiles in our database.',
   },
 };
 
@@ -46,10 +46,10 @@ export default function WorstLeadPage() {
             Lead in tap water by city: 2026 rankings
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: '0 0 20px' }}>
-            The EPA has no safe level for lead exposure in children. Lead in tap water usually comes from pipes, solder,
+            The EPA health goal for lead is zero. Lead in tap water usually comes from pipes, solder,
             and fixtures — not the treatment plant. This list includes only tracked cities where our profiles explicitly
             flag <strong style={{ color: '#e2e8f0' }}>lead service lines or plumbing risk</strong>, ordered by{' '}
-            <strong style={{ color: '#e2e8f0' }}>Water Safety Score</strong> (lowest first). It is not a national ranking
+            <strong style={{ color: '#e2e8f0' }}>Water Score</strong> (lowest first). It is not a national ranking
             of measured lead parts per billion at every public water system.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -91,7 +91,7 @@ export default function WorstLeadPage() {
 
         <div style={{ marginBottom: 72 }}>
           <div style={{ fontSize: 13, fontWeight: 700, color: '#cbd5e1', letterSpacing: 2, marginBottom: 16 }}>
-            TOP 25 — LEAD PIPE RISK (BY SAFETY SCORE)
+            TOP 25 — LEAD PIPE RISK (BY WATER SCORE)
           </div>
           <CityRankingList
             items={top25.map((c) => {
@@ -104,7 +104,7 @@ export default function WorstLeadPage() {
                 subtitle: `${issue} · ${c.population} residents`,
                 badge: `Grade ${c.grade}`,
                 badgeColor: c.gradeColor,
-                rightLabel: `${c.score}/100`,
+                rightLabel: `${c.score}/89`,
                 rightColor: c.gradeColor,
               };
             })}
@@ -135,7 +135,7 @@ export default function WorstLeadPage() {
                         {c.name}, {c.state}
                       </span>
                     </div>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: c.gradeColor }}>{c.score}/100</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: c.gradeColor }}>{c.score}/89</span>
                   </div>
                 </Link>
               ))}
@@ -229,7 +229,7 @@ export default function WorstLeadPage() {
 
         <RankingRelatedLinks
           links={[
-            { href: '/worst-cities', label: 'Worst cities overall', desc: 'Lowest Water Safety Scores' },
+            { href: '/worst-cities', label: 'Worst cities overall', desc: 'Lowest Water Scores' },
             { href: '/lead', label: 'Lead explainer', desc: 'How lead gets into tap water' },
             { href: '/worst-violations', label: 'EPA violations', desc: 'Worst compliance records' },
           ]}

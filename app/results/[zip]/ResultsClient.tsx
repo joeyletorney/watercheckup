@@ -50,7 +50,7 @@ const SCORE_LABEL = (s: number) =>
 const CAP_SCORE = (s: unknown) => {
   const n = typeof s === 'number' ? s : Number(s);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 100);
+  return Math.min(Math.max(0, n), 89);
 };
 
 function hasRenderableScore(data: { score?: unknown; grade?: unknown } | null | undefined): boolean {
@@ -206,7 +206,7 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
   const gradeStr = grade || '—';
   const r = 52;
   const circ = 2 * Math.PI * r;
-  const offset = circ - (capped / 100) * circ;
+  const offset = circ - (capped / 89) * circ;
   const sc = gradeStr === '—' ? '#94a3b8' : SCORE_COLOR(capped);
   return (
     <div style={{ position: 'relative', width: 120, height: 120, flexShrink: 0 }}>
@@ -427,7 +427,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           <ScoreDial score={cappedScore} grade={letterGrade} />
           <div style={{ flex: 1, minWidth: 200 }}>
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-              {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SAFETY SCORE'}
+              {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SCORE'}
             </div>
             <div style={{ fontSize: 28, fontWeight: 900, color: sc, marginBottom: 4 }}>
               {letterGrade !== '—' ? `Grade: ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL}
@@ -441,7 +441,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             )}
             {letterGrade !== '—' ? (
               <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
-                Score {cappedScore} on a 0–100 scale (public systems cap at B+)
+                Score {cappedScore} on a 0–89 scale (public systems cap at B+)
               </p>
             ) : null}
             <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
@@ -473,6 +473,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   alerts: data.alerts,
                   notes: data.notes,
                   modelVersion: data.modelVersion,
+                  verdict: data.verdict,
+                  topReasons: data.topReasons,
+                  lifetimeLine: data.lifetimeLine,
+                  acuteWarnings: data.acuteWarnings,
+                  limitedData: data.limitedData,
+                  limitedDataTag: data.limitedDataTag,
+                  filterRecommendation: data.filterRecommendation,
                 } as WaterScoreResult}
               />
             ) : null}
@@ -576,7 +583,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
           {wellArea ? null : (
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(letterGrade !== '—' ? `My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–100 scale) on EPA data. Check yours free watercheckup.com/results/${zip}` : `${data.city} tap water: ${NOT_ENOUGH_EPA_DATA_LABEL}. Check yours free watercheckup.com/results/${zip}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(letterGrade !== '—' ? `My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–89 scale) on EPA data. Check yours free watercheckup.com/results/${zip}` : `${data.city} tap water: ${NOT_ENOUGH_EPA_DATA_LABEL}. Check yours free watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >
@@ -854,7 +861,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               </p>
             ) : null}
             {data.violationCoverage === 'unavailable' ? (
-              <p style={{ fontSize: 14, color: '#fbbf24', margin: 0 }}>Current EPA violation records could not be loaded. Historical measurements and the safety grade still use packaged UCMR5 and sample data.</p>
+              <p style={{ fontSize: 14, color: '#fbbf24', margin: 0 }}>Current EPA violation records could not be loaded. Historical measurements and the water grade still use packaged UCMR5 and sample data.</p>
             ) : !data.violations?.length ? (
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <span style={{ fontSize: 24 }}>✅</span>

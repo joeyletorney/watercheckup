@@ -81,7 +81,7 @@ export default function PhoenixWaterPage() {
           <span>Phoenix, AZ</span>
         </nav>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
-        <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>Is Phoenix Tap Water Safe?</h1>
+        <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>What is in Phoenix Tap Water?</h1>
         <CityDirectAnswer
           cityName={CITIES.phoenix.name}
           system={CITIES.phoenix.system}

@@ -93,7 +93,7 @@ test('Factor A does not treat HAA9 as the HAA5 MCL', () => {
   assert.equal(g.caps.some((c) => /MCL exceeded/i.test(c.reason)), false);
 });
 
-test('Factor A over-MCL on a non-compliance average is 10 points with a note and no cap', () => {
+test('Factor A over-MCL on a non-compliance average still caps at C without calling it a violation', () => {
   const g = computeGradeFromInputs(base({
     contaminants: [
       { name: 'HAA5', value: 66, unit: 'ppb', year: 2022, complianceType: false, source: '2022 EWG/CCR average' },
@@ -101,7 +101,9 @@ test('Factor A over-MCL on a non-compliance average is 10 points with a note and
   }));
   assert.equal(g.factors.A.points, 10);
   assert.ok(g.notes.some((n) => /not an EPA compliance value/i.test(n)));
-  assert.equal(g.caps.some((c) => /MCL exceeded/i.test(c.reason)), false);
+  assert.ok(g.caps.some((c) => /MCL exceeded/i.test(c.reason) && c.grade === 'C'));
+  assert.match(g.grade, /^C/);
+  assert.doesNotMatch(g.label, /violation/i);
 });
 
 test('Factor B: zero-MCLG detections and non-zero MCLG exceedances', () => {
@@ -254,6 +256,8 @@ test('how-we-grade is linked from footer, reports, and sitemap', () => {
   const page = readFileSync(join(root, 'app/how-we-grade/page.tsx'), 'utf8');
   assert.match(page, /Every grade on watercheckup.com comes from public EPA data/);
   assert.match(page, /No public water system gets an A from us/);
+  assert.match(page, /ceiling of 89/);
+  assert.match(page, /Joe Letorney, Water Expert/);
   assert.match(page, /zip code/);
   assert.doesNotMatch(page, /\$\d/);
   const breakdown = readFileSync(join(root, 'components/GradeBreakdown.tsx'), 'utf8');
@@ -354,7 +358,7 @@ test('cached violation rows keep EPA id, status, date, and tier', () => {
   assert.ok(g.alerts.some((a) => /Tier 1/i.test(a.text)));
 });
 
-test('ZIP metadata uses the 0–100 score, not a leftover 79 cap', () => {
+test('ZIP metadata uses the displayed 0–89 score, not a leftover 79 cap', () => {
   const page = readFileSync(join(root, 'app/results/[zip]/page.tsx'), 'utf8');
   assert.match(page, /numericSafetyScore/);
   assert.doesNotMatch(page, /Math\.min\([^)]*79/);

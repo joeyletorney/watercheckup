@@ -18,12 +18,12 @@ export const FAQ_SECTIONS: FaqSection[] = [
     category: 'Understanding Your Water',
     items: [
       {
-        q: 'Is my tap water safe to drink?',
-        a: 'Most U.S. tap water meets EPA legal standards, but meeting standards is not the same as being free of contaminants. EPA limits are set based on what is technically and economically feasible to achieve, not always what is safest for health. The EPA\'s own Maximum Contaminant Level Goals (MCLGs) are often zero for the same contaminants that have a non-zero legal limit. Enter your zip code on our home page to see exactly what EPA data shows for your water system.',
+        q: 'Does my tap water meet EPA limits?',
+        a: 'Most U.S. tap water meets EPA legal standards, but meeting standards is not the same as being free of contaminants. EPA limits are set based on what is technically and economically feasible to achieve, not always the EPA health goal. The EPA\'s own Maximum Contaminant Level Goals (MCLGs) are often zero for the same contaminants that have a non-zero legal limit. Enter your zip code on our home page to see exactly what EPA data shows for your water system.',
       },
       {
         q: 'What is TDS and does it matter?',
-        a: 'TDS stands for Total Dissolved Solids — it measures everything dissolved in your water, including minerals (calcium, magnesium, sodium), salts, and metals. A high TDS reading alone does not mean your water is unsafe — most TDS is made up of healthy minerals. However, TDS can include harmful contaminants like lead, arsenic, or nitrates. A TDS meter is a useful screening tool, but it cannot tell you what specific contaminants are present. For that, you need water testing or an EPA water quality report. The EPA secondary standard for TDS is 500 mg/L for aesthetic reasons (taste, odor).',
+        a: 'TDS stands for Total Dissolved Solids. It measures everything dissolved in your water, including minerals (calcium, magnesium, sodium), salts, and metals. A high TDS reading alone does not mean the water fails an EPA health limit. Most TDS is made up of minerals. TDS can also include contaminants like lead, arsenic, or nitrates. A TDS meter is a useful screening tool, but it cannot tell you what specific contaminants are present. For that, you need water testing or an EPA water quality report. The EPA secondary standard for TDS is 500 mg/L for aesthetic reasons (taste, odor).',
       },
       {
         q: 'How do I read my water quality report (Consumer Confidence Report)?',
@@ -31,11 +31,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: 'What is the difference between the MCL and the MCLG?',
-        a: 'The MCLG (Maximum Contaminant Level Goal) is what the EPA considers safe for health with no margin of risk — it is set purely on health science. The MCL (Maximum Contaminant Level) is the enforceable legal limit — it is set based on what\'s achievable with the best available technology at a reasonable cost. For many of the most dangerous contaminants — including lead, arsenic, PFAS, and chromium-6 — the MCLG is zero, meaning no safe level exists. But the legal MCL allows detectable amounts because removing them completely is difficult. This gap is why filtering your water even when it "passes" EPA standards makes sense.',
+        a: 'The MCLG (Maximum Contaminant Level Goal) is the EPA health goal with no extra margin of risk. It is set purely on health science. The MCL (Maximum Contaminant Level) is the enforceable legal limit. It is set based on what\'s achievable with the best available technology at a reasonable cost. For many of the most serious contaminants, including lead, arsenic, PFAS, and chromium-6, the MCLG is zero. The legal MCL still allows detectable amounts because removing them completely is difficult. That gap is why I still recommend a home filter even when a utility meets EPA legal limits.',
       },
       {
         q: 'Why does my tap water smell or taste like chlorine?',
-        a: 'Public water systems add chlorine or chloramine to disinfect water as it travels through pipes — a small residual keeps bacteria from growing in the distribution system. A strong bleach-like smell usually means more disinfectant is present (often after maintenance, line flushing, or summer algae control). It does not automatically mean your water is unsafe, but it can irritate skin and lungs in the shower and affect taste. Carbon filters and shower filters reduce chlorine and chloramine at the tap; your Consumer Confidence Report lists which disinfectant your system uses.',
+        a: 'Public water systems add chlorine or chloramine to disinfect water as it travels through pipes. A small residual keeps bacteria from growing in the distribution system. A strong bleach-like smell usually means more disinfectant is present (often after maintenance, line flushing, or summer algae control). It can irritate skin and lungs in the shower and affect taste. Carbon filters and shower filters reduce chlorine and chloramine at the tap. Your Consumer Confidence Report lists which disinfectant your system uses.',
       },
       {
         q: 'What is chloramine, and how is it different from chlorine?',
@@ -131,8 +131,8 @@ export const FAQ_SECTIONS: FaqSection[] = [
         a: `WaterCheckup pulls from EPA public records. (1) EPA SDWIS / Envirofacts violation records, counted once per unique violation ID. (2) EPA UCMR5 PFAS monitoring covering ${SITE_UCMR5_PFAS_SYSTEM_COUNT} water systems (2023–2025). (3) EPA ECHO enforcement history. (4) EPA Lead and Copper Rule tap sampling (90th percentile). Missing chemistry is labeled Not tested, never treated as clean. We do not use a third-party tap-water atlas. Lead service line inventories are not loaded in this app; grade cards show Not reported. Your ZIP code is matched to your public water system and available EPA data is combined into a single free report.`,
       },
       {
-        q: 'How is the Water Safety Score calculated?',
-        a: 'The Water Safety Score (0–100) starts at 100 and subtracts. 70% is what’s in the water (EPA legal limits, health goals, lead, and PFAS). 30% is EPA-recorded violations over five years. Taste and hardness are rated separately and never pull down a safety grade. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range — the ceiling is B+. City and zip code lookups use the same formula. A higher score still does not mean you should skip filtration or a home lead test.',
+        q: 'How is the WaterCheckup score calculated?',
+        a: 'The WaterCheckup score is shown on a 0–89 scale. Public systems start at 89 (B+) because even water that meets every EPA limit still has chlorine or chloramine and can pick up sediment in pipes. 70% is what’s in the water (EPA legal limits and health goals, lead, and PFAS). 30% is EPA-recorded violations over five years. Extra contaminant hits after the first count 70%, then 50%. Taste and hardness are rated separately and never pull down the grade. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range. The grade is no better than C if an EPA MCL is exceeded, lead 90th percentile is over 15 ppb, or PFOA or PFOS is over 4 ppt. City and zip code lookups use the same formula.',
         links: [{ href: '/how-we-grade', label: 'How we grade' }, { href: '/methodology', label: 'Full data sources' }],
       },
       {
@@ -149,7 +149,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: 'How do I compare the best tap water by city?',
-        a: 'Use the rankings table to compare best tap water by city and by state (it defaults to best rank first). The worst-cities list ranks the lowest Water Safety Scores among tracked metros. Both use EPA monitoring and our city profiles — not a test of your kitchen faucet.',
+        a: 'Use the rankings table to compare best tap water by city and by state (it defaults to best rank first). The worst-cities list ranks the lowest Water Scores among tracked metros. Both use EPA monitoring and our city profiles — not a test of your kitchen faucet.',
         links: [
           { href: '/rankings', label: 'Best tap water by city rankings' },
           { href: '/worst-cities', label: 'Worst drinking water by city' },

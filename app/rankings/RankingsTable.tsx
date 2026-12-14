@@ -13,7 +13,7 @@ const SORT_OPTIONS: { key: SortKey; label: string }[] = [
   { key: 'state', label: 'State' },
   { key: 'grade', label: 'Grade' },
   { key: 'atRisk', label: 'Cities at risk' },
-  { key: 'safe', label: 'Cities safer' },
+  { key: 'safe', label: 'No UCMR5 flag' },
   { key: 'worst', label: 'Worst contaminant' },
 ];
 
@@ -149,7 +149,7 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
             {header('STATE', 'state')}
             {header('GRADE', 'grade')}
             {header('CITIES AT RISK', 'atRisk')}
-            {header('CITIES SAFER*', 'safe')}
+            {header('NO UCMR5 FLAG*', 'safe')}
             {header('WORST CONTAMINANT', 'worst')}
           </tr>
         </thead>
@@ -192,7 +192,7 @@ export function RankingsTable({ rows }: { rows: StateRankingRowSerializable[] })
               <span className="wc-rankings-card-name">{r.stateName}</span>
               <span className="wc-rankings-card-grade" style={{ color: r.gradeColor }}>Grade {r.grade}</span>
               <span className="wc-rankings-card-meta">
-                {r.citiesAtRisk} at risk · {r.citiesSafe} safer · {r.worstContaminant}
+                {r.citiesAtRisk} at risk · {r.citiesSafe} with no UCMR5 flag · {r.worstContaminant}
               </span>
             </Link>
           ) : (

@@ -121,11 +121,11 @@ test('hard-water explained post answers the query and is linked from hard-water 
 });
 
 test('Raleigh city page answers is Raleigh tap water safe with existing UCMR5 data', () => {
-  assert.equal(PRIORITY_CITY_SEO.raleigh.title, 'Is Raleigh Tap Water Safe? 2026 PFAS Report');
-  assert.equal(PRIORITY_CITY_H1.raleigh, 'Is Raleigh Tap Water Safe?');
+  assert.equal(PRIORITY_CITY_SEO.raleigh.title, 'Raleigh Tap Water Quality 2026 PFAS Report');
+  assert.equal(PRIORITY_CITY_H1.raleigh, 'What is in Raleigh Tap Water?');
   assert.match(PRIORITY_CITY_SEO.raleigh.description, /PFOS 5\.6 ppt/);
   assert.match(PRIORITY_CITY_SEO.raleigh.description, /monitoring result above one of EPA's 2024 PFAS limits/);
-  assert.match(PRIORITY_CITY_INTROS.raleigh[0]!, /Is Raleigh tap water safe/);
+  assert.match(PRIORITY_CITY_INTROS.raleigh[0]!, /What is in Raleigh tap water/);
   assert.match(PRIORITY_CITY_INTROS.raleigh[0]!, /PFOS at 5\.6 ppt/);
   assert.match(PRIORITY_CITY_INTROS.raleigh[0]!, /monitoring result above one of EPA/);
   assert.match(PRIORITY_CITY_INTROS.raleigh[0]!, /not labeled a violation/);

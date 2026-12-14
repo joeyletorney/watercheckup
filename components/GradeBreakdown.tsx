@@ -3,6 +3,7 @@ import type { WaterScoreResult } from '@/lib/city-water-score';
 import { EPA_SERVICE_LINE_INVENTORY_URL } from '@/lib/certified-labs';
 import { PUBLIC_WATER_GRADE_CEILING } from '@/lib/water-grade';
 import { GRADE_MODEL_VERSION } from '@/lib/grade-model-version';
+import { GradeExplanationBlock } from '@/components/GradeExplanationBlock';
 
 type Props = {
   result: WaterScoreResult;
@@ -33,12 +34,13 @@ export function GradeBreakdown({ result, compact }: Props) {
       {result.alerts?.length ? (
         <div className="wc-grade-alerts" role="status" style={{ marginBottom: 10 }}>
           {result.alerts.map((alert) => (
-            <p key={alert.text} style={{ margin: '0 0 6px', fontSize: 13, fontWeight: 700, color: '#b45309' }}>
+            <p key={alert.text} style={{ margin: '0 0 6px', fontSize: 13, color: '#b45309' }}>
               {alert.text}
             </p>
           ))}
         </div>
       ) : null}
+      <GradeExplanationBlock result={result} />
       {result.sourceLine ? (
         <p className="wc-grade-source">{result.sourceLine}</p>
       ) : null}

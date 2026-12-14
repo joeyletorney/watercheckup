@@ -1,6 +1,6 @@
 export const stamfordFAQs = [
   {
-    question: 'Is Stamford, CT tap water safe to drink?',
+    question: 'What is in Stamford, CT tap water?',
     answer:
       'Aquarion Water Company of Connecticut treats Stamford’s public supply to meet federal legal limits. Meeting those limits is not the same as “nothing at the tap.” Connecticut has documented PFAS from industrial and military sources, and pre-1986 buildings can still add lead after the water leaves the plant. Use this EPA snapshot first, then test the kitchen faucet if the building is older or you want address-level confirmation.',
   },

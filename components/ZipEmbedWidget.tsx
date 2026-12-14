@@ -27,7 +27,7 @@ export function ZipEmbedWidget() {
   return (
     <div className="wc-embed-widget">
       <p className="wc-embed-widget-eyebrow">FREE TAP WATER REPORT</p>
-      <p className="wc-embed-widget-title">Is your tap water safe?</p>
+      <p className="wc-embed-widget-title">What&apos;s in your tap water?</p>
       <form action={reportAction} method="get" target="_blank" onSubmit={submit}>
         <label htmlFor="wc-embed-zip" className="sr-only">
           5-digit ZIP code

@@ -69,14 +69,14 @@ export default function WorstStatesPage() {
             </Link>
             : each state is ordered by the <strong style={{ color: '#e2e8f0' }}>% of tracked cities</strong> with UCMR5 PFAS
             over an EPA limit or an MCL violation flag. Letter grades use that percentage (B+ = 0–10% at risk, … F = 75%+).
-            Public systems never receive an A-range grade. &quot;Worst city&quot; links use the lowest Water Safety Score in that state.
+            Public systems never receive an A-range grade. &quot;Worst city&quot; links use the lowest Water Score in that state.
           </p>
           <div style={{ padding: '14px 18px', background: '#071828', border: '1px solid #f59e0b30', borderRadius: 10 }}>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
               <strong style={{ color: '#f59e0b' }}>Note:</strong> Rankings reflect WaterCheckup city guides, not every public water
               system in the state. For a composite city score list see{' '}
               <Link prefetch href="/worst-cities" style={{ color: '#22d3ee' }}>
-                worst cities by safety score
+                worst cities by water score
               </Link>
               .
             </p>
@@ -130,7 +130,7 @@ export default function WorstStatesPage() {
                         ))}
                       </div>
                       <Link prefetch href={`/water/${row.worstSlug}`} style={{ fontSize: 13, color: '#0891b2', fontWeight: 700, textDecoration: 'none' }}>
-                        Lowest safety score: {row.worstCityName} → view report
+                        Lowest water score: {row.worstCityName} → view report
                       </Link>
                       <span style={{ margin: '0 8px', color: '#475569' }}>·</span>
                       <Link prefetch href={`/water/state/${row.stateSlug}`} style={{ fontSize: 13, color: '#67e8f9', fontWeight: 600, textDecoration: 'none' }}>
@@ -184,9 +184,9 @@ export default function WorstStatesPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(180px,1fr))', gap: 10 }}>
           {[
             { href: '/rankings',         label: 'Full state table',         desc: 'Sortable 50-state comparison' },
-            { href: '/worst-cities',     label: 'Worst cities (safety score)', desc: 'Lowest 0–100 composite scores' },
+            { href: '/worst-cities',     label: 'Worst cities (WaterCheckup score)', desc: 'Lowest 0–89 composite scores' },
             { href: '/worst-pfas-cities', label: 'Worst PFAS cities',       desc: 'MCL violations + peak readings' },
-            { href: '/worst-lead',       label: 'Lead pipe risk cities',    desc: 'Lead / LSL flags by safety score' },
+            { href: '/worst-lead',       label: 'Lead pipe risk cities',    desc: 'Lead / LSL flags by water score' },
             { href: '/worst-hardness',   label: 'Hardest water',            desc: 'States and cities by hardness' },
             { href: '/worst',            label: 'Rankings hub',             desc: 'Every ranking in one place' },
           ].map(({ href, label, desc }) => (

@@ -55,7 +55,7 @@ export function issuesFromZipSignals(
   return issues.length ? issues : ['EPA report available'];
 }
 
-/** Single Water Safety Score (0–100) for ZIP and city pages */
+/** Single WaterCheckup score (0–89 displayed) for ZIP and city pages */
 export function computeZipWaterScore(params: {
   pwsid: string;
   zip: string;

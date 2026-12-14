@@ -5,7 +5,7 @@ export const atlantaFAQs = [
       'Atlanta Watershed draws from the Chattahoochee. This page summarizes historical EPA monitoring — PFAS under UCMR5, chloramine disinfection byproducts, and infrastructure context. It is not a current contamination alert and not a test of your tap. Read Atlanta’s current Consumer Confidence Report and boil-water notices after main breaks.',
   },
   {
-    question: 'Is Atlanta tap water safe to drink?',
+    question: 'What is in Atlanta tap water?',
     answer:
       'This historical report cannot verify current compliance. EPA legal limits and EPA health goals are different questions. Use the zip code report for the supplier snapshot, then a certified lab if you need an address-level result.',
   },

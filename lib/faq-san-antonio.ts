@@ -1,7 +1,7 @@
 // lib/faq-san-antonio.ts
 export const sanAntonioFAQs = [
   {
-    question: "Is San Antonio, TX tap water safe to drink?",
+    question: "What is in San Antonio, TX tap water?",
     answer:
       "Yes. San Antonio Water System (SAWS) reports full compliance with federal drinking water standards, and 2024 testing showed lead at just 1.6 ppb (90th percentile) — well below the EPA action level of 15 ppb. PFAS levels detected under UCMR5 monitoring were also below the EPA's enforceable limit, one of the more favorable PFAS profiles among large US cities.",
   },

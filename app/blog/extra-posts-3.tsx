@@ -90,35 +90,33 @@ const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, text
 
 export const EXTRA_POSTS_3: Record<string, Post> = {
   'is-tap-water-safe-to-drink': {
-    title: 'Is Tap Water Safe to Drink? The Honest Answer by City and Water Source',
-    excerpt: 'Most US tap water meets federal standards — but "meets standards" and "safe" are not the same thing. Here is what the data actually shows.',
+    title: 'Tap Water Quality: The Honest Answer by City and Water Source',
+    excerpt: 'Most US tap water meets federal EPA limits. Meeting those limits is not the same as a test of your kitchen faucet. Here is what the data actually shows.',
     seo: {
-      title: 'Is Tap Water Safe to Drink? The Honest Answer (2026)',
-      description: 'Most US tap water meets EPA standards — but 200 million Americans have PFAS in their water and 9 million homes still have lead pipes. Here\'s what "safe" actually means for your city.',
+      title: 'Tap Water Quality: The Honest Answer (2026)',
+      description: 'Most US tap water meets EPA standards. 200 million Americans have PFAS in their water and 9 million homes still have lead pipes. Here is how to read a city report.',
       canonical: 'https://watercheckup.com/blog/is-tap-water-safe-to-drink',
       openGraph: {
-        title: 'Is Tap Water Safe to Drink? The Honest Answer (2026)',
-        description: 'Most US tap water meets EPA standards — but 200 million Americans have PFAS in their water and 9 million homes still have lead pipes. Here\'s what "safe" actually means for your city.',
+        title: 'Tap Water Quality: The Honest Answer (2026)',
+        description: 'Most US tap water meets EPA standards. 200 million Americans have PFAS in their water and 9 million homes still have lead pipes. Here is how to read a city report.',
       },
     },
     ...blogPostDateFields('is-tap-water-safe-to-drink', '2026-04-15'),
     readTime: '9 min read',
-    badge: 'Safety',
+    badge: 'Quality',
     badgeColor: '#ef4444',
     topPicks: TOP_3_RO,
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'The short answer: for most Americans on public water systems, tap water is ',
-        React.createElement('strong', { style: strongStyle }, 'probably safe in the short term'),
-        '. But "probably safe" and "safe" are not the same thing — and the long-term picture is more complicated than regulators typically acknowledge.'
+        'The short answer: most Americans on public water systems drink water that meets EPA legal limits. Meeting those limits is not the same as a lab test of your kitchen faucet, and it is not a medical judgment.'
       ),
       React.createElement('p', { style: pStyle },
-        'This guide breaks down what "safe" actually means under federal law, where the gaps are, and how to find out what is specifically in your water.'
+        'This guide breaks down what EPA legal limits actually cover, where the gaps are, and how to find out what is specifically in your water.'
       ),
 
-      React.createElement('h2', { style: h2Style }, 'What "Safe" Means Under US Law'),
+      React.createElement('h2', { style: h2Style }, 'What EPA Legal Limits Cover'),
       React.createElement('p', { style: pStyle },
-        'The EPA regulates tap water through the Safe Drinking Water Act (SDWA). It sets Maximum Contaminant Levels (MCLs) for about 90 contaminants. If your public water system\'s water meets all MCLs, it is legally considered safe.'
+        'The EPA regulates tap water through the Safe Drinking Water Act (SDWA). It sets Maximum Contaminant Levels (MCLs) for about 90 contaminants. If your public water system\'s water meets all MCLs, it is in legal compliance. That is not a test of your tap, and it is not a guarantee.'
       ),
       React.createElement('p', { style: pStyle },
         'The problem: there are ',
@@ -279,12 +277,12 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     title: "Fluoride in Tap Water: Is It Safe? What the Latest Research Shows",
     excerpt: "Fluoride has been added to US tap water since 1945. New research has reopened the safety debate. Here is what the science actually says.",
     seo: {
-      title: 'Is Fluoride in Tap Water Safe? The Real Answer (2026)',
+      title: 'What is in Fluoride in Tap Water? The Real Answer (2026)',
       description:
         'Fluoride in tap water is controversial but the science is clear. A 30-year water treatment expert breaks down the real risks, benefits, and whether you should filter it out.',
       canonical: 'https://watercheckup.com/blog/fluoride-in-tap-water-safe-or-not',
       openGraph: {
-        title: 'Is Fluoride in Tap Water Safe? The Real Answer (2026)',
+        title: 'What is in Fluoride in Tap Water? The Real Answer (2026)',
         description:
           'Fluoride in tap water is controversial but the science is clear. A 30-year water treatment expert breaks down the real risks, benefits, and whether you should filter it out.',
       },

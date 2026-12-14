@@ -33,12 +33,12 @@ test('city titles match the tap-water-safe report pattern and stay near 60 chara
   assert.equal(fairfaxName, 'Fairfax County');
   assert.equal(
     buildCitySeoTitle(fairfaxName),
-    'Is Fairfax County Tap Water Safe? 2026 Report',
+    'Fairfax County Tap Water Quality 2026',
   );
   assert.ok(buildCitySeoTitle(fairfaxName).length <= SERP_TITLE_MAX);
 
   const long = buildCitySeoTitle('Winston-Salem');
-  assert.match(long, /Is Winston-Salem Tap Water Safe/);
+  assert.match(long, /Winston-Salem Tap Water Quality/);
   assert.match(long, /2026/);
   assert.ok(long.length <= SERP_TITLE_MAX);
 
@@ -46,13 +46,13 @@ test('city titles match the tap-water-safe report pattern and stay near 60 chara
   assert.doesNotMatch(buildCitySeoTitle('Houston'), /WaterCheckup/);
   assert.equal(
     buildCitySeoTitle('Houston'),
-    'Is Houston Tap Water Safe? 2026 Report',
+    'Houston Tap Water Quality 2026',
   );
 });
 
 test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', () => {
   const fairfax = cityMeta('fairfax-county');
-  assert.equal(fairfax.title, 'Is Fairfax County Tap Water Safe? 2026 Report');
+  assert.equal(fairfax.title, 'Fairfax County Tap Water Quality 2026');
   assert.match(String(fairfax.description), /Fairfax County Water Authority/i);
   assert.match(String(fairfax.description), /PFOA|PFOS|PFAS/i);
   assert.match(String(fairfax.description), /filter/i);
@@ -67,7 +67,7 @@ test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', 
   assert.match(RANKINGS_SEO_DESCRIPTION, /ZIP/i);
   assert.ok(RANKINGS_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
 
-  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report');
+  assert.equal(HOME_SEO_TITLE, 'Tap Water Quality Report by ZIP Code');
   assert.ok(HOME_SEO_TITLE.length <= SERP_TITLE_MAX);
   assert.match(HOME_SEO_DESCRIPTION, /no signup/i);
   assert.match(HOME_SEO_DESCRIPTION, /ZIP code/i);
@@ -93,7 +93,7 @@ test('Fairfax, rankings, homepage, and Virginia SERP copy match search intent', 
 
 test('city descriptions use real supplier data and handle missing PFAS coverage', () => {
   const nyc = cityMeta('new-york');
-  assert.match(String(nyc.title), /Is New York City Tap Water Safe/);
+  assert.match(String(nyc.title), /New York City Tap Water Quality|NYC Tap Water Quality/);
   assert.match(String(nyc.description), /no PFAS compounds flagged in this snapshot/i);
   assert.match(String(nyc.description), /not a tap test/i);
   assert.doesNotMatch(String(nyc.description), /PFAS snapshot unavailable/i);
@@ -103,7 +103,7 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
   assert.equal(gaithersburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
   assert.equal(gaithersburg.openGraph?.title, gaithersburg.title);
   assert.equal(gaithersburg.openGraph?.description, gaithersburg.description);
-  assert.match(String(gaithersburg.description), /Is Gaithersburg tap water safe/);
+  assert.match(String(gaithersburg.description), /What is in Gaithersburg tap water/);
   assert.match(String(gaithersburg.description), /WSSC Water/);
   assert.match(String(gaithersburg.description), /PFAS, lead and hardness/);
   assert.match(String(gaithersburg.description), /city or well water/);
@@ -124,14 +124,14 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
   for (const slug of ['indianapolis', 'jersey-city']) {
     const meta = cityMeta(slug);
     const title = String(meta.title);
-    assert.match(title, /^Is .+ Tap Water Safe/);
+    assert.match(title, /Tap Water Quality|Water Quality Report|Tap Water 2026/);
     assert.ok(title.length <= SERP_TITLE_MAX, `${slug} title length ${title.length}: ${title}`);
   }
   for (const slug of ['stamford', 'tacoma', 'louisville', 'nashville']) {
     const meta = cityMeta(slug);
     const title = String(meta.title);
     const description = String(meta.description);
-    assert.match(title, /^Is .+ Tap Water Safe/);
+    assert.match(title, /Tap Water Quality|Water Quality Report|Tap Water 2026/);
     assert.match(title, /2026/);
     assert.ok(title.length <= SERP_TITLE_MAX, `${slug} title length ${title.length}: ${title}`);
     assert.ok(description.length <= SERP_DESCRIPTION_MAX, `${slug} desc length ${description.length}`);
@@ -151,7 +151,7 @@ test('city SERP copy never advertises an A-range grade', () => {
 });
 
 test('clipMeta and brand stripping keep SERP suffixes from doubling', () => {
-  assert.equal(withoutBrandSuffix('Is Houston Tap Water Safe? 2026 Report | WaterCheckup'), 'Is Houston Tap Water Safe? 2026 Report');
+  assert.equal(withoutBrandSuffix('Houston Tap Water Quality 2026 Report | WaterCheckup'), 'Houston Tap Water Quality 2026 Report');
   assert.equal(clipMeta('short', 155), 'short');
   const clipped = clipMeta('A'.repeat(200), 155);
   assert.ok(clipped.length <= 155);

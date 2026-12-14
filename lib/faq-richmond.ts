@@ -1,6 +1,6 @@
 export const richmondFAQs = [
   {
-    question: 'Is Richmond, VA tap water safe to drink?',
+    question: 'What is in Richmond, VA tap water?',
     answer:
       'Richmond Department of Public Utilities treats James River water to meet federal legal limits in most reporting periods. Surface water with industrial history still forms disinfection byproducts, and older Fan and Church Hill plumbing can add lead at the tap. Legal compliance and “what I would drink unfiltered with kids in the house” are not the same question.',
   },

@@ -84,7 +84,7 @@ export default function WorstPfasCitiesPage() {
 
         <RankingRelatedLinks
           links={[
-            { href: '/worst-cities', label: 'Worst overall cities', desc: 'Water Safety Score composite' },
+            { href: '/worst-cities', label: 'Worst overall cities', desc: 'Water Score composite' },
             { href: '/water/sugar-land', label: 'Sugar Land report', desc: '672 ppt 6:2 FTS peak case study' },
             { href: '/pfas', label: 'PFAS explainer', desc: 'What PFAS are and how to filter' },
           ]}

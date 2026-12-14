@@ -1,5 +1,6 @@
 import { looksLikeFacilityOrMailingLabel } from './zip-report-place';
 import {
+  formatPublicScore,
   isUngraded,
   NOT_ENOUGH_EPA_DATA_LABEL,
   numericSafetyScore,
@@ -35,8 +36,9 @@ export function buildZipResultsTitle(input: ZipReportSeoInput): string {
     const base = `${city} Tap Water 2026 — ${NOT_ENOUGH_EPA_DATA_LABEL}`;
     return base.length <= 62 ? base : `${city} Water Report — ${NOT_ENOUGH_EPA_DATA_LABEL}`;
   }
-  const base = `${city} Tap Water 2026 — Grade ${grade} (${score}/100)`;
-  return base.length <= 62 ? base : `${city} Water Report — ${grade} · ${score}/100`;
+  const shown = formatPublicScore(score, grade) ?? `${score}`;
+  const base = `${city} Tap Water 2026 — Grade ${grade} (${shown})`;
+  return base.length <= 62 ? base : `${city} Water Report — ${grade} · ${shown}`;
 }
 
 export function buildZipResultsDescription(input: ZipReportSeoInput): string {
@@ -53,7 +55,8 @@ export function buildZipResultsDescription(input: ZipReportSeoInput): string {
   } else if (isUngraded(grade) || score == null) {
     parts.push(NOT_ENOUGH_EPA_DATA_LABEL);
   } else {
-    parts.push(`${grade} · ${score}/100`);
+    const shown = formatPublicScore(score, grade);
+    parts.push(shown ? `${grade} · ${shown}` : grade);
   }
   if (open > 0) parts.push(`${open} open EPA violation${open === 1 ? '' : 's'}`);
   else parts.push('no open violations on record');

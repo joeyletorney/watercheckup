@@ -66,7 +66,7 @@ export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
   }> = [
     {
       '@type': 'PropertyValue',
-      name: 'Water Safety Grade',
+      name: 'WaterCheckup Grade',
       value: isUngraded(result.grade) ? NOT_ENOUGH_EPA_DATA_LABEL : result.grade,
       ...(ceilingNote ? { description: ceilingNote } : {}),
     },
@@ -74,7 +74,7 @@ export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
   if (!isUngraded(result.grade) && result.score != null) {
     nodes.push({
       '@type': 'PropertyValue',
-      name: 'Water Safety Score',
+      name: 'WaterCheckup Score',
       value: result.score,
     });
   }

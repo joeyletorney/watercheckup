@@ -1,7 +1,7 @@
 // lib/faq-rockville.ts
 export const rockvilleFAQs = [
   {
-    question: "Is Rockville, MD tap water safe to drink?",
+    question: "What is in Rockville, MD tap water?",
     answer:
       "Yes. Rockville is served by WSSC Water, the same utility serving most of Montgomery County, and its water meets all federal EPA legal standards. As with neighboring Gaithersburg, meeting legal compliance doesn't mean zero health concerns — EPA limits are set based on treatment feasibility, not always the lowest level independent researchers recommend.",
   },

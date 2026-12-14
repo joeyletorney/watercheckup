@@ -1,7 +1,7 @@
 // lib/faq-silver-spring.ts
 export const silverSpringFAQs = [
   {
-    question: "Is Silver Spring, MD tap water safe to drink?",
+    question: "What is in Silver Spring, MD tap water?",
     answer:
       "Yes. Silver Spring is served by WSSC Water, the same regional utility covering most of Montgomery County, and its water meets all federal EPA legal limits. As with other WSSC communities, legal compliance doesn't guarantee zero health concerns — EPA limits reflect treatment feasibility more than the lowest level independent researchers might recommend.",
   },

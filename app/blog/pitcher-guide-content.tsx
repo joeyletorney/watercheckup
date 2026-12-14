@@ -13,7 +13,7 @@ export function PitcherGuideArticle() {
     <p>For PFAS, check the named compounds and the exact cartridge’s current reduction claim. A lead claim alone does not establish PFAS reduction. We do not make a PFAS recommendation for Brita Elite from the sheet reviewed here.</p>
 
     <h2>What a low TDS reading tells you</h2>
-    <p>A TDS meter measures dissolved solids; it does not identify individual contaminants or prove that water is safe. ZeroWater’s published results discuss specific lead, chromium and PFOA/PFOS tests. Use the relevant performance evidence alongside the meter, rather than treating a zero reading as a test for every contaminant.</p>
+    <p>A TDS meter measures dissolved solids; it does not identify individual contaminants or prove that water meets health goals. ZeroWater’s published results discuss specific lead, chromium and PFOA/PFOS tests. Use the relevant performance evidence alongside the meter, rather than treating a zero reading as a test for every contaminant.</p>
 
     <h2>Compare replacement costs before buying</h2>
     <p>Write down the exact replacement cartridge, pack price, rated gallons and time limit. At an illustrative one gallon per day, divide 365 by the rated gallons to estimate annual cartridge use. If the time limit requires more frequent changes, use that schedule. Round up when budgeting whole packs, and subtract any included starter cartridge from first-year purchases.</p>

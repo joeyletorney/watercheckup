@@ -71,7 +71,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/water/gaithersburg': {
     title: 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead',
     description:
-      'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
+      'What is in Gaithersburg tap water? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   },
   '/water/san-antonio': {
     title: 'PFAS in San Antonio Water: Quality & Contamination',
@@ -79,9 +79,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'San Antonio water quality and contamination: 3 PFAS compounds in SAWS UCMR5, ~272 mg/L hardness. Free ZIP-code snapshot — PFAS guide, not a tap test.',
   },
   '/water/raleigh': {
-    title: 'Is Raleigh Tap Water Safe? 2026 PFAS Report',
+    title: 'Raleigh Tap Water Quality 2026 PFAS Report',
     description:
-      "Is Raleigh tap water safe? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
+      "What is in Raleigh tap water? City of Raleigh UCMR5 lists PFOS 5.6 ppt — a monitoring result above one of EPA's 2024 PFAS limits. Not a tap test.",
   },
   '/water/baltimore': {
     title: 'Baltimore Water Testing: Free & Certified Options (2026)',
@@ -89,14 +89,14 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'City water testing in Baltimore MD: certified lab or mail-in kit, Ashburton Lab, free ZIP snapshot. Not a lab; we do not sell tests.',
   },
   '/water/jersey-city': {
-    title: 'Is Jersey City Tap Water Safe to Drink? 2026',
+    title: 'Jersey City Tap Water Quality 2026',
     description:
-      'Is Jersey City tap water safe to drink? EPA snapshot, lead from older plumbing, and NSF filter picks. A CCR is not a test of your faucet.',
+      'What is in Jersey City tap water? EPA snapshot, lead from older plumbing, and NSF filter picks. A CCR is not a test of your faucet.',
   },
   '/water/indianapolis': {
-    title: 'Is Indianapolis Tap Water Safe to Drink? 2026',
+    title: 'Indianapolis Tap Water Quality 2026',
     description:
-      'Is Indianapolis water safe to drink? Citizens Water EPA snapshot, nitrates, DBPs, lead lines, and NSF filter picks — not a household tap test.',
+      'What is in Indianapolis tap water? Citizens Water EPA snapshot, nitrates, DBPs, lead lines, and NSF filter picks — not a household tap test.',
   },
   '/water/atlanta': {
     title: 'Atlanta Water Contamination: 2026 Tap Report',
@@ -129,9 +129,9 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'See which states and cities have the worst tap water in 2026, based on EPA records. The list starts with the worst. Then check your ZIP for your utility.',
   },
   '/water/stamford': {
-    title: 'Is Stamford Tap Water Safe? 2026 Report',
+    title: 'Stamford Tap Water Quality 2026 Report',
     description:
-      'Is Stamford tap water safe? 2026 Aquarion report: PFAS context, lead in older plumbing, and NSF filter picks. Free ZIP snapshot — not a tap test.',
+      'What is in Stamford tap water? 2026 Aquarion report: PFAS context, lead in older plumbing, and NSF filter picks. Free ZIP snapshot — not a tap test.',
   },
   '/pfas': {
     title: 'PFAS in Tap Water: EPA Limits & ZIP Check (2026)',
@@ -141,7 +141,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
   '/lead': {
     title: 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check',
     description:
-      'Lead has no safe level (EPA MCLG of 0). See how pipes add lead, EPA action levels, NSF 53/58 filters, and check your water by ZIP code — free.',
+      'Lead has an EPA health goal of zero. See how pipes add lead, EPA action levels, NSF 53/58 filters, and check your water by ZIP code. Free lookup.',
   },
   '/water/state/maryland': {
     title: 'Maryland Water Quality: PFAS, Lead & City Testing (2026)',
@@ -159,7 +159,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Yes. RO certified for PFOA/PFOS (NSF/ANSI 53 or 58) reduces PFAS. Many basic pitchers aren’t certified for PFAS — check the listing. Free ZIP report.',
   },
   '/blog/is-new-york-city-tap-water-safe-2026': {
-    title: 'Is NYC Tap Water Safe in 2026? Lead, PFAS & What to Know',
+    title: 'What is in NYC Tap Water in 2026? Lead, PFAS & What to Know',
     description:
       'Great source water — older buildings can still add lead at the tap. PFAS monitoring, DEP context, and filter picks for NYC renters & owners.',
   },
@@ -174,7 +174,7 @@ export const CTR_SERP_OVERRIDES: Record<string, CtrSerpCopy> = {
       'Historical UCMR5 peaks compared with compound benchmarks. Supplier identity and sampling context matter; peaks are not official compliance findings.',
   },
   '/utilities/nc/greensboro-townsend': {
-    title: 'Is Greensboro Townsend Water Safe? 2026 EPA Report',
+    title: 'What is in Greensboro Townsend Water? 2026 EPA Report',
     description:
       'Greensboro area public water system: violations snapshot, UCMR5 PFAS testing, population served & certified filter recommendations. Free report.',
   },

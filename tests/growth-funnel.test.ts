@@ -76,8 +76,8 @@ test('report page puts matching pick and 60-second quiz CTA above the tabs, with
   );
   assert.match(html, /YOUR MATCHING FILTER PICK/);
   assert.match(html, /Get my water report and weekly tips/);
-  assert.ok(html.indexOf('WATERCHECKUP SAFETY SCORE') < html.indexOf('CONTAMINANTS DETECTED'));
-  assert.ok(html.indexOf('WATERCHECKUP SAFETY SCORE') < html.indexOf('Get my water report and weekly tips'));
+  assert.ok(html.indexOf('WATERCHECKUP SCORE') < html.indexOf('CONTAMINANTS DETECTED'));
+  assert.ok(html.indexOf('WATERCHECKUP SCORE') < html.indexOf('Get my water report and weekly tips'));
   assert.ok(html.indexOf('Get my water report and weekly tips') < html.indexOf('Find the right filter in 60 seconds'));
   assert.ok(html.indexOf('Get my water report and weekly tips') < html.indexOf('YOUR MATCHING FILTER PICK'));
   assert.ok(html.indexOf('YOUR MATCHING FILTER PICK') < html.indexOf('CONTAMINANTS DETECTED'));

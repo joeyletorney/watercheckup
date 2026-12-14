@@ -1,5 +1,5 @@
 /**
- * Taste and hardness rating — 0 weight on the safety grade.
+ * Taste and hardness rating — 0 weight on the water grade.
  * USGS hardness breaks: 60 / 120 / 180 mg/L, plus iron, manganese, and TDS.
  */
 
@@ -31,14 +31,14 @@ export function rateTasteAndHardness(opts: {
   if (!parts.length) {
     return {
       label: 'Not rated',
-      detail: 'Taste and hardness are rated separately and never pull down a safety grade.',
+      detail: 'Taste and hardness are rated separately and never pull down a water grade.',
       hardnessMgL: opts.hardnessMgL ?? null,
       hardnessTier,
     };
   }
   return {
     label: parts[0]!,
-    detail: `${parts.join('; ')}. This rating does not change the safety grade.`,
+    detail: `${parts.join('; ')}. This rating does not change the water grade.`,
     hardnessMgL: opts.hardnessMgL ?? null,
     hardnessTier,
   };

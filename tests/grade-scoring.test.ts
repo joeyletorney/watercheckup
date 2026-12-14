@@ -1,0 +1,261 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  alignDisplayedScore,
+  capPublicWaterScore,
+  formatPublicScore,
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_SCORE_CEILING,
+  scoreToLetterGrade,
+} from '../lib/water-grade';
+import {
+  computeGradeFromInputs,
+  DIMINISHING_HIT_WEIGHTS,
+  diminishingHitWeight,
+  type GradeInputs,
+} from '../lib/grade-model';
+import { computeGrade } from '../lib/compute-grade';
+import { computeWaterScore, waterScoreResult } from '../lib/city-water-score';
+import {
+  ACUTE_NITRATE_INFANT_WARNING,
+  GRADE_EDUCATIONAL_DISCLAIMER,
+  LIMITED_DATA_TAG,
+  VERDICT_MEETS_EPA_LIMITS,
+  VERDICT_OPEN_HEALTH_VIOLATION,
+} from '../lib/grade-copy';
+import { explainGrade } from '../lib/grade-explanation';
+import { decodePfasMonitoring } from '../lib/pfas-monitoring';
+import { buildBestCitiesTieSummary } from '../lib/city-rankings';
+import type { ContaminantRow } from '../lib/water-contaminants';
+
+const root = join(process.cwd());
+
+function row(partial: Partial<ContaminantRow> & Pick<ContaminantRow, 'name'>): ContaminantRow {
+  return {
+    level: null,
+    limit: null,
+    unit: 'ppb',
+    severity: 'low',
+    note: '',
+    source: 'Test',
+    ...partial,
+  };
+}
+
+function base(partial: Partial<GradeInputs> = {}): GradeInputs {
+  return {
+    pwsid: 'TEST',
+    referenceIso: '2026-12-11',
+    contaminants: [],
+    leadPeriods: [{ endIso: '2026-06-30', ppb: 0.4, trusted: true }],
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 0, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+    violations: [],
+    violationsKnownEmpty: true,
+    pwsActive: true,
+    echoAsOfIso: '2026-12-01',
+    ...partial,
+  };
+}
+
+test('displayed scores never exceed 89 and public water never grades above B+', () => {
+  assert.equal(PUBLIC_WATER_SCORE_CEILING, 89);
+  assert.equal(PUBLIC_WATER_GRADE_CEILING, 'B+');
+  assert.equal(capPublicWaterScore(100), 89);
+  assert.equal(capPublicWaterScore(89), 89);
+  assert.equal(formatPublicScore(100, 'A+'), '89/89');
+  const top = waterScoreResult(100);
+  assert.equal(top.grade, 'B+');
+  assert.equal(top.score, 89);
+  assert.ok((top.score ?? 0) <= 89);
+  for (let s = 0; s <= 120; s++) {
+    assert.equal(scoreToLetterGrade(s).startsWith('A'), false, `score ${s} letter ${scoreToLetterGrade(s)}`);
+  }
+});
+
+test('C caps for MCL exceedance, lead over 15 ppb, and PFOA/PFOS over 4 ppt', () => {
+  const mcl = computeGradeFromInputs(base({
+    contaminants: [
+      { name: 'Arsenic', value: 12, unit: 'ppb', year: 2025, complianceType: false, source: 'CCR' },
+    ],
+  }));
+  assert.ok(mcl.caps.some((c) => c.grade === 'C' && /MCL exceeded/i.test(c.reason)));
+  assert.match(mcl.grade, /^C|^D|^F/);
+  assert.ok((mcl.score ?? 0) <= 76);
+
+  const lead = computeGradeFromInputs(base({
+    leadPeriods: [{ endIso: '2026-06-30', ppb: 16.2, trusted: true }],
+  }));
+  assert.ok(lead.caps.some((c) => c.grade === 'C' && /lead 90th percentile/i.test(c.reason)));
+  assert.match(lead.grade, /^C|^D|^F/);
+
+  const pfas = computeGradeFromInputs(base({
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  }));
+  assert.ok(pfas.caps.some((c) => c.grade.startsWith('C')));
+  assert.match(pfas.grade, /^C/);
+  assert.doesNotMatch(JSON.stringify(pfas.alerts), /PFAS.*violation/i);
+});
+
+test('diminishing deductions are 100%, 70%, then 50%', () => {
+  assert.deepEqual(DIMINISHING_HIT_WEIGHTS, [1, 0.7, 0.5]);
+  assert.equal(diminishingHitWeight(0), 1);
+  assert.equal(diminishingHitWeight(1), 0.7);
+  assert.equal(diminishingHitWeight(2), 0.5);
+  assert.equal(diminishingHitWeight(9), 0.5);
+});
+
+test('limited data tag when a core factor is missing', () => {
+  const missingLead = computeGradeFromInputs(base({ leadPeriods: null }));
+  const explained = explainGrade(missingLead);
+  assert.equal(explained.limitedData, true);
+  assert.equal(explained.limitedDataTag, LIMITED_DATA_TAG);
+  assert.match(missingLead.grade, /^B/);
+  assert.equal(explained.filterRecommendation.kinds.includes('ro'), false);
+});
+
+test('clean public water meets EPA limits and still caps at B+/89', () => {
+  const g = computeGradeFromInputs(base({}));
+  assert.equal(g.grade, 'B+');
+  assert.equal(g.score, 89);
+  assert.ok((g.score ?? 0) <= 89);
+  const explained = explainGrade(g);
+  assert.equal(explained.verdict, VERDICT_MEETS_EPA_LIMITS);
+  assert.ok(explained.topReasons.length >= 2 && explained.topReasons.length <= 4);
+  assert.ok(explained.topReasons.some((r) => /B\+|disinfectant|sediment/i.test(r)));
+});
+
+test('alignDisplayedScore never publishes above the letter band', () => {
+  assert.equal(alignDisplayedScore(100, 'B+'), 89);
+  assert.equal(alignDisplayedScore(88, 'C'), 76);
+  assert.equal(alignDisplayedScore(40, 'F'), 40);
+});
+
+test('Creve Coeur IL1790100 still caps at C without calling the state PFOS result a violation', () => {
+  const ws = computeGrade('IL1790100');
+  assert.match(ws.grade, /^C/);
+  assert.ok((ws.score ?? 0) <= 76);
+  assert.doesNotMatch(ws.label, /violation/i);
+  const explained = explainGrade(ws);
+  assert.match(explained.verdict, /Over the EPA limit/i);
+  assert.doesNotMatch(explained.verdict, /violation/i);
+});
+
+test('PFOA-only over 4 ppt does not name PFOS in the verdict', () => {
+  const g = computeGradeFromInputs(base({
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.verdict, 'Over the EPA limit for PFOA');
+  assert.doesNotMatch(explained.verdict, /PFOS/);
+  assert.ok(explained.topReasons.some((r) => /PFOA over 4 ppt/i.test(r)));
+  assert.equal(explained.topReasons.some((r) => /PFOS over 4 ppt/i.test(r)), false);
+});
+
+test('missing lead data still recommends RO when PFAS is over the EPA limit', () => {
+  const g = computeGradeFromInputs(base({
+    leadPeriods: null,
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.limitedData, true);
+  assert.equal(explained.filterRecommendation.kinds.includes('ro'), true);
+  assert.match(explained.verdict, /PFOA/);
+});
+
+test('open health-based MCL violation is not reported as meeting EPA limits', () => {
+  const g = computeGradeFromInputs(base({
+    contaminants: [],
+    violationsKnownEmpty: false,
+    violations: [{
+      id: 'open-mcl-1',
+      category: 'MCL',
+      beginIso: '2026-06-01',
+      status: 'Unaddressed',
+      publicNotificationTier: 2,
+      healthBased: true,
+    }],
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.verdict, VERDICT_OPEN_HEALTH_VIOLATION);
+  assert.notEqual(explained.verdict, VERDICT_MEETS_EPA_LIMITS);
+  assert.doesNotMatch(explained.verdict, /Meets all EPA limits/);
+});
+
+test('nitrate over the 10 mg/L MCL produces the infant formula warning', () => {
+  const g = computeGradeFromInputs(base({
+    contaminants: [
+      { name: 'Nitrate', value: 12, unit: 'mg/L', year: 2025, complianceType: true, source: 'SDWIS' },
+    ],
+  }));
+  const explained = explainGrade(g, {
+    contaminantNames: ['Nitrate'],
+    contaminants: [{ name: 'Nitrate', value: 12, unit: 'mg/L' }],
+  });
+  assert.ok(explained.acuteWarnings.includes(ACUTE_NITRATE_INFANT_WARNING));
+  assert.match(explained.verdict, /Nitrate/i);
+});
+
+test('best-cities displayed top score is never 100 and never above 89', () => {
+  const best = buildBestCitiesTieSummary(10);
+  assert.ok(best.topScore <= 89);
+  assert.notEqual(best.topScore, 100);
+  assert.equal(best.shown.every((row) => row.score <= 89), true);
+  assert.equal(best.shown.every((row) => !row.grade.startsWith('A')), true);
+});
+
+test('disclaimer text is the educational copy Joe asked for', () => {
+  const disclaimer = readFileSync(join(root, 'components/ScoreGradeDisclaimer.tsx'), 'utf8');
+  assert.match(disclaimer, /SCORE_GRADE_DISCLAIMER_TEXT = GRADE_EDUCATIONAL_DISCLAIMER/);
+  assert.match(GRADE_EDUCATIONAL_DISCLAIMER, /educational purposes only/);
+  assert.match(GRADE_EDUCATIONAL_DISCLAIMER, /water treatment professional/);
+  const how = readFileSync(join(root, 'app/how-we-grade/page.tsx'), 'utf8');
+  const terms = readFileSync(join(root, 'app/terms/page.tsx'), 'utf8');
+  assert.match(how, /ScoreGradeDisclaimer/);
+  assert.match(terms, /ScoreGradeDisclaimer/);
+});
+
+test('trace nitrate still stays in the B band before other caps', () => {
+  const pfas = decodePfasMonitoring([0, 0, []]);
+  const ws = computeWaterScore('low', [], pfas, {
+    contaminants: [row({ name: 'Nitrate', level: 0.4, limit: 10, unit: 'ppm', note: '1 EPA sample(s)' })],
+  });
+  assert.match(ws.grade, /^B/);
+  assert.ok((ws.score ?? 0) <= 89);
+});
+
+function walk(dir: string, acc: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    if (name === 'node_modules' || name === '.next' || name === 'data') continue;
+    const p = join(dir, name);
+    const st = statSync(p);
+    if (st.isDirectory()) walk(p, acc);
+    else if (/\.(ts|tsx|js|jsx)$/.test(name)) acc.push(p);
+  }
+  return acc;
+}
+
+test('user-facing copy does not advertise 100/100 or A-range public-water grades', () => {
+  const files = walk(join(root, 'app')).concat(walk(join(root, 'components')), walk(join(root, 'lib')));
+  const offenders: string[] = [];
+  for (const file of files) {
+    const text = readFileSync(file, 'utf8');
+    if (/100\/100/.test(text) && !/jg40-100|40\/100 micron|CFU\/100/i.test(text)) {
+      offenders.push(`${file}: 100/100`);
+    }
+  }
+  assert.deepEqual(offenders, []);
+});

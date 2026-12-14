@@ -1,9 +1,11 @@
-/** B+ is the best public-water letter. Numeric scores still run 0–100. */
+/** B+ is the best public-water letter. Displayed scores never exceed 89. */
 export const PUBLIC_WATER_SCORE_CEILING = 89;
 export const PUBLIC_WATER_GRADE_CEILING = 'B+';
 export const PUBLIC_WATER_GRADE_CEILING_LABEL =
   'Treated public water always carries residual disinfectant';
 export const NOT_ENOUGH_EPA_DATA_LABEL = 'Not enough recent EPA data';
+/** Mid-C on the 0–89 displayed scale. Used when an EPA limit cap applies. */
+export const EPA_LIMIT_GRADE_CAP_SCORE = 76;
 
 /** True when the model withheld a letter grade (missing core EPA factors). */
 export function isUngraded(grade: string | null | undefined): boolean {
@@ -12,7 +14,7 @@ export function isUngraded(grade: string | null | undefined): boolean {
 }
 
 /**
- * Numeric 0–100 score only when a letter grade exists.
+ * Displayed 0–89 score only when a letter grade exists.
  * Ungraded systems must not display or rank as 0 (that reads as worst water).
  */
 export function numericSafetyScore(score: unknown, grade?: string | null): number | null {
@@ -43,7 +45,34 @@ export function applyPublicWaterGradeCeiling(grade: string): string {
 
 export function capPublicWaterScore(score: number): number {
   if (!Number.isFinite(score)) return 0;
-  return Math.min(100, Math.max(0, Math.round(score)));
+  return Math.min(PUBLIC_WATER_SCORE_CEILING, Math.max(0, Math.round(score)));
+}
+
+/** Highest displayed number allowed for a letter after hard caps. */
+export function maxDisplayedScoreForGrade(grade: string): number {
+  const g = applyPublicWaterGradeCeiling((grade ?? '').trim());
+  if (!g || g === '—') return 0;
+  if (g === 'B+' || isARange(g)) return 89;
+  if (g === 'B') return 86;
+  if (g === 'B-') return 82;
+  if (g === 'C+') return 79;
+  if (g === 'C') return EPA_LIMIT_GRADE_CAP_SCORE;
+  if (g === 'C-') return 72;
+  if (g === 'D+') return 69;
+  if (g === 'D') return 66;
+  if (g === 'D-') return 62;
+  return 59;
+}
+
+/** Public number: never above 89, and never above the letter's band after caps. */
+export function alignDisplayedScore(internalScore: number, grade: string): number {
+  return Math.min(capPublicWaterScore(internalScore), maxDisplayedScoreForGrade(grade));
+}
+
+export function formatPublicScore(score: number | null | undefined, grade?: string | null): string | null {
+  const n = numericSafetyScore(score, grade);
+  if (n == null) return null;
+  return `${n}/${PUBLIC_WATER_SCORE_CEILING}`;
 }
 
 export type LetterGradeOptions = {

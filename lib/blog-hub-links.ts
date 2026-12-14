@@ -4,7 +4,7 @@ import { BLOG_POST_DATE_MODIFIED } from '@/lib/blog-post-dates';
 const BLOG_HUB_LABELS: Record<string, string> = {
   'drinking-water-alerts-november-2026': 'Drinking water alerts this week',
   'best-shower-filter-2026': 'Best shower filters 2026',
-  'is-new-york-city-tap-water-safe-2026': 'Is NYC tap water safe?',
+  'is-new-york-city-tap-water-safe-2026': 'What is in NYC tap water?',
   'lead-in-tap-water-signs-and-symptoms': 'Lead in tap water: signs',
   'best-water-filter-pitcher-2025': 'Best water filter pitchers',
   'best-under-sink-water-filter': 'Best under-sink filters',

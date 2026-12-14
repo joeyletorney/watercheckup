@@ -43,10 +43,9 @@ export function citySeoDisplayName(slug: string, cityName: string): string {
 
 export function buildCitySeoTitle(cityName: string): string {
   return pickFitting([
-    `Is ${cityName} Tap Water Safe? 2026 Report`,
-    `Is ${cityName} Tap Water Safe? 2026`,
-    `${cityName} Tap Water Safe? 2026 Report`,
+    `${cityName} Tap Water Quality 2026`,
     `${cityName} Water Quality Report (2026)`,
+    `${cityName} Tap Water 2026`,
   ]);
 }
 
@@ -163,7 +162,7 @@ export function buildStateSeoDescription(input: {
   return clipMeta(noChem, SERP_DESCRIPTION_MAX);
 }
 
-export const HOME_SEO_TITLE = 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report';
+export const HOME_SEO_TITLE = 'Tap Water Quality Report by ZIP Code';
 export const HOME_SEO_DESCRIPTION = SITE_HOME_META_DESCRIPTION;
 
 export const RANKINGS_SEO_TITLE = 'Worst Tap Water in the US by State & City (2026 EPA Data)';
@@ -180,7 +179,7 @@ export const PFAS_SEO_DESCRIPTION =
 
 export const LEAD_SEO_TITLE = 'Lead in Tap Water: EPA Limits, Pipes & ZIP Check';
 export const LEAD_SEO_DESCRIPTION =
-  'Lead has no safe level (EPA MCLG of 0). See how pipes add lead, EPA action levels, NSF 53/58 filters, and check your water by ZIP code — free.';
+  'Lead has an EPA health goal of zero. See how pipes add lead, EPA action levels, NSF 53/58 filters, and check your water by ZIP code. Free lookup.';
 
 export const MARYLAND_SEO_TITLE = 'Maryland Water Quality: PFAS, Lead & City Testing (2026)';
 export const MARYLAND_SEO_DESCRIPTION =

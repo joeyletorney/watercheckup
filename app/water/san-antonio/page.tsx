@@ -232,7 +232,7 @@ export default function SanAntonioWaterPage() {
                 body: 'San Antonio is one of the harder large-city water supplies because the Edwards Aquifer is mineral-rich limestone. A softener can protect appliances and reduce scale, but it does not remove PFAS, radium, arsenic, nitrate, or lead. For drinking water, pair whole-home softening with RO at the kitchen tap when health contaminants matter.',
               },
               {
-                heading: 'Is San Antonio water safe to drink?',
+                heading: 'What is in San Antonio tap water?',
                 body: 'Legal compliance is only one layer. This page combines EPA UCMR5, SAWS’s water quality report, and the local hardness profile so you can see the difference between “meets standards” and what to filter for your household. A CCR is not a tap test.',
               },
             ].map((section) => (
@@ -520,7 +520,7 @@ export default function SanAntonioWaterPage() {
               { href: '/pfas', label: 'PFAS in tap water — EPA limits & filters' },
               { href: '/worst-water', label: 'US water systems with the highest PFAS — ranked' },
               { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },
-              { href: '/best-cities', label: 'Best tap water cities (safety score)' },
+              { href: '/best-cities', label: 'Best tap water cities (water score)' },
               { href: '/worst-hardness', label: 'Hardest tap water in America' },
               { href: '/rankings', label: 'State water quality rankings' },
               { href: '/water', label: 'All city water quality reports' },

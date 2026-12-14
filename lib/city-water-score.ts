@@ -2,6 +2,7 @@ import type { ContaminantRow } from './water-contaminants';
 import {
   applyPublicWaterGradeCeiling,
   capPublicWaterScore,
+  formatPublicScore,
   NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
@@ -21,6 +22,8 @@ import {
 import type { GradeResult } from './grade-model';
 import { rateTasteAndHardness, type TasteHardnessRating } from './taste-hardness';
 import { GRADE_MODEL_VERSION } from './grade-model-version';
+import { applyEpaLimitGradeCap } from './epa-limit-grade-cap';
+import { explainGrade, type GradeExplanation } from './grade-explanation';
 
 /** UCMR5-shaped PFAS snapshot used for city score + SEO */
 export type CityPfasSnapshot = import('./pfas-monitoring').MonitoringSnapshot | null;
@@ -59,6 +62,13 @@ export type WaterScoreResult = {
   modelVersion?: string;
   unclampedGrade?: string;
   tasteHardness?: TasteHardnessRating;
+  verdict?: string;
+  topReasons?: string[];
+  lifetimeLine?: string;
+  acuteWarnings?: string[];
+  limitedData?: boolean;
+  limitedDataTag?: string | null;
+  filterRecommendation?: GradeExplanation['filterRecommendation'];
 };
 
 const EMPTY_SUB: SubScore = { score: null, grade: '—', label: 'Not tested', status: 'not-tested' };
@@ -100,10 +110,20 @@ function subFrom(layer: GradeResult['health']): SubScore {
   };
 }
 
-function fromGrade(g: GradeResult, pwsid?: string, profile?: ScoreWaterProfile): WaterScoreResult {
+function fromGrade(
+  g: GradeResult,
+  pwsid?: string,
+  profile?: ScoreWaterProfile,
+  contaminants?: ContaminantRow[],
+): WaterScoreResult {
   const lsl = getLslInventory(pwsid);
   const tasteHardness = rateTasteAndHardness({ hardnessMgL: profile?.hardness });
-  return {
+  const explanation = explainGrade(g, {
+    hardnessMgL: profile?.hardness,
+    contaminantNames: contaminants?.map((row) => row.name),
+    contaminants,
+  });
+  const base: WaterScoreResult = {
     score: g.score,
     rankingScore: g.rankingScore,
     grade: g.grade,
@@ -130,7 +150,15 @@ function fromGrade(g: GradeResult, pwsid?: string, profile?: ScoreWaterProfile):
     modelVersion: g.modelVersion,
     unclampedGrade: g.unclampedGrade,
     tasteHardness,
+    verdict: explanation.verdict,
+    topReasons: explanation.topReasons,
+    lifetimeLine: explanation.lifetimeLine,
+    acuteWarnings: explanation.acuteWarnings,
+    limitedData: explanation.limitedData,
+    limitedDataTag: explanation.limitedDataTag,
+    filterRecommendation: explanation.filterRecommendation,
   };
+  return applyEpaLimitGradeCap(base, { pwsid, contaminants });
 }
 
 export function waterScoreResult(score: number, label?: string): WaterScoreResult {
@@ -203,11 +231,12 @@ export function computeCityWaterScore(
 }
 
 /**
- * Water Safety Score: start at 100 and subtract. Public systems cap at B+.
+ * The only public scoring entry. Every page that shows a grade must call this
+ * (or computeCityWaterScore / computeUtilityWaterScore / computeZipWaterScore).
  *
- * 70% what's in the water (contaminants, health goals, lead, PFAS) and 30%
- * EPA-recorded violations over 5 years. Taste and hardness are rated
- * separately and never move the safety grade.
+ * Displayed scores start at 89 (B+) and never go higher. 70% what's in the
+ * water (EPA health goals and legal limits, lead, PFAS) and 30% EPA-recorded
+ * violations over 5 years. Taste and hardness are rated separately.
  */
 export function computeWaterScore(
   _urgency: 'high' | 'medium' | 'low',
@@ -226,6 +255,7 @@ export function computeWaterScore(
       }),
       pwsid,
       opts?.waterProfile,
+      opts?.contaminants,
     );
   }
 
@@ -242,7 +272,7 @@ export function computeWaterScore(
     sdwaViolationCount: opts?.sdwaViolationCount,
     autoLoadPackaged: false,
   });
-  return fromGrade(g, undefined, opts?.waterProfile);
+  return fromGrade(g, undefined, opts?.waterProfile, opts?.contaminants);
 }
 
 /** Public water system pages: city score + live SDWIS violation count */
@@ -282,8 +312,9 @@ export function getCityKeyFinding(
 /** Appends (grade · score) to priority titles when room allows — visible in SERPs on page 2–3. */
 export function formatPrioritySeoTitle(title: string, grade: string, score?: number): string {
   if (grade === '—') return title;
-  if (/grade\s*[A-F]/i.test(title) || /\d+\/(88|100)/.test(title)) return title;
-  const suffix = score != null ? ` (${grade} · ${score}/100)` : ` (${grade})`;
+  if (/grade\s*[A-F]/i.test(title) || /\d+\/(88|89|100)/.test(title)) return title;
+  const shown = formatPublicScore(score, grade);
+  const suffix = shown ? ` (${grade} · ${shown})` : ` (${grade})`;
   if (title.length + suffix.length <= 62) return title + suffix;
   const trimmed = title.slice(0, Math.max(20, 62 - suffix.length)).trim();
   return trimmed + suffix;
@@ -297,7 +328,8 @@ export function formatPrioritySeoDescription(
 ): string {
   if (grade === '—') return `${NOT_ENOUGH_EPA_DATA_LABEL}. Confirm the supplier and current utility report; missing records do not establish nondetection.`;
   const cleaned = description.replace(/^[A-F][+-]?\s+grade:\s*/i, '').trim();
-  const scoreBit = score != null ? ` (${grade} · ${score}/100)` : ` (${grade})`;
+  const shown = formatPublicScore(score, grade);
+  const scoreBit = shown ? ` (${grade} · ${shown})` : ` (${grade})`;
   const freeBit = /no signup|free report|free ·/i.test(cleaned) ? '' : ' Free EPA report · no signup.';
   return `${cleaned}${scoreBit}${freeBit}`;
 }

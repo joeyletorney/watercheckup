@@ -1,11 +1,11 @@
 export const jerseyCityFAQs = [
   {
-    question: 'Is Jersey City tap water safe to drink?',
+    question: 'Does Jersey City tap water meet EPA limits?',
     answer:
       'This historical report cannot verify current drinking-water compliance or conditions at your tap. Read Jersey City Municipal Utilities Authority’s current Consumer Confidence Report and active notices. Building plumbing in older Hudson County housing can add lead after water leaves the plant. Use a certified laboratory when you need an address-level answer.',
   },
   {
-    question: 'Is Jersey City tap water safe to drink in 2026?',
+    question: 'What is in Jersey City tap water in 2026?',
     answer:
       'Legal compliance is only one layer. Use this page for the EPA/UCMR5 snapshot, then check the current CCR. Older service lines and indoor plumbing can change what reaches the kitchen faucet. A ZIP report is not a household tap test.',
   },

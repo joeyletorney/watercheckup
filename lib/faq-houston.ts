@@ -1,7 +1,7 @@
 // lib/faq-houston.ts
 export const houstonFAQs = [
   {
-    question: "Is Houston, TX tap water safe to drink?",
+    question: "What is in Houston, TX tap water?",
     answer:
       "Houston's water meets EPA and Texas state drinking water standards. However, independent lab testing has detected trace amounts of arsenic, chromium-6, PFAS compounds, and disinfection byproducts like haloacetic acids and total trihalomethanes — all within legal limits, but worth knowing about if you want extra protection.",
   },

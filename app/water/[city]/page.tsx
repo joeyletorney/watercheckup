@@ -200,7 +200,7 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
           'San Antonio is one of the harder large-city water supplies because the Edwards Aquifer is mineral-rich limestone. A softener can protect appliances and reduce scale, but it does not remove PFAS, radium, arsenic, nitrate, or lead. For drinking water, pair whole-home softening with RO at the kitchen tap when health contaminants matter.',
       },
       {
-        heading: 'Is San Antonio water safe to drink?',
+        heading: 'What is in San Antonio tap water?',
         body:
           'Legal compliance is only one layer. This page combines EPA, UCMR5, and local water profile data so you can see the difference between "meets standards" and "what should I filter for my household."',
       },
@@ -214,9 +214,9 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
   },
   raleigh: {
     eyebrow: 'RALEIGH WATER QUALITY & PFAS',
-    title: 'Is Raleigh tap water safe? PFAS, THMs and how to test',
+    title: 'What is in Raleigh tap water? PFAS, THMs and how to test',
     intro:
-      'Is Raleigh tap water safe? City of Raleigh Public Utilities (NC0392010) treats Falls Lake and Lake Benson water. This UCMR5 snapshot lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits. That peak is not a current tap reading and is not labeled a violation here. Review Raleigh Water’s current annual report, then test your own tap if you need an address-level answer.',
+      'What is in Raleigh tap water? City of Raleigh Public Utilities (NC0392010) treats Falls Lake and Lake Benson water. This UCMR5 snapshot lists PFOS at 5.6 ppt — a monitoring result above one of EPA’s 2024 PFAS limits. That peak is not a current tap reading and is not labeled a violation here. Review Raleigh Water’s current annual report, then test your own tap if you need an address-level answer.',
     sections: [
       {
         heading: 'PFAS in Raleigh water',
@@ -508,9 +508,9 @@ const urgencyConfig = {
   low:    { color: '#22d3ee', bg: '#22d3ee15', border: '#22d3ee40', label: 'GENERALLY OK', icon: '✅' },
 };
 
-// Concern-level context copy shown in the problem banner (aligned to water safety score)
+// Concern-level context copy shown in the problem banner (aligned to water score)
 function getUrgencyContext(_concern: 'high' | 'medium' | 'low', _issues: string[], cityName: string): string {
-  return `This ${cityName} report summarizes available historical monitoring. A low concentration or missing record does not certify every tap as safe, and a peak above a benchmark is not an official compliance finding. Confirm your supplier, review its current report, and test your own tap if you need an address-level answer.`;
+  return `This ${cityName} report summarizes available historical monitoring. A low concentration or missing record does not mean every tap was tested, and a peak above a benchmark is not an official compliance finding. Confirm your supplier, review its current report, and test your own tap if you need an address-level answer.`;
 }
 
 export default async function CityPage(props: { params: Promise<{ city: string }> }) {
@@ -591,7 +591,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
     waterProfile: cd.waterProfile,
   });
   const faqSchema = buildFaqPageSchema([
-    { name: `Is ${cd.name} tap water safe to drink?`, text: tapWaterSafeAnswer },
+    { name: `What is in ${cd.name} tap water?`, text: tapWaterSafeAnswer },
     { name: `What does this ${cd.name} water report show?`, text: 'This report summarizes available historical supplier monitoring. It is not a household tap test or a determination of legal compliance. Confirm the supplier and review its current annual report.' },
     { name: `Does ${cd.name} water have PFAS?`, text: !pfas ? `There is no matching record for PWSID ${pwsidResolved} in this packaged snapshot; that gap does not establish detection or nondetection.` : `${pfas.compounds.length} compounds are listed in this historical snapshot for PWSID ${pwsidResolved}. Individual peaks do not determine compliance or describe current water at every tap.` },
     { name: 'How should I decide whether to test or filter?', text: 'Identify a documented concern. A certified laboratory can test your household tap or private well. For treatment, verify the exact model and cartridge’s certified reduction claims, capacity, and replacement interval.' },
@@ -647,7 +647,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             const circumference = 2 * Math.PI * 36;
             const dashOffset = ws.grade === '—' || ws.score == null
               ? circumference
-              : circumference - (ws.score / 100) * circumference;
+              : circumference - (ws.score / 89) * circumference;
             return (
               <div className="wc-city-score-row" style={{ margin: '8px 0 28px' }}>
                 <div className="wc-city-score-card" style={{ background: '#071828', border: `2px solid ${ws.scoreColor}30`, borderRadius: 16, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 20 }}>
@@ -670,13 +670,13 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
                     <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-                      WATERCHECKUP SAFETY SCORE
+                      WATERCHECKUP SCORE
                     </div>
                     <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>{ws.grade !== '—' ? `Grade: ${ws.grade}` : (ws.label || 'Not enough recent EPA data')}</div>
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
                     {ws.grade !== '—' ? (
                       <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
-                        Score {ws.score} on a 0–100 scale (public systems cap at B+)
+                        Score {ws.score} on a 0–89 scale (public systems cap at B+)
                       </div>
                     ) : null}
                     <GradeBreakdown result={ws} compact />
@@ -691,7 +691,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                   <span style={{ fontSize: 18 }}>{urg.icon}</span>
                   <div>
                     <div style={{ fontSize: 13, fontWeight: 800, color: urg.color, letterSpacing: 1 }}>{urg.label}</div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on water safety score</div>
+                    <div style={{ fontSize: 13, color: '#cbd5e1' }}>Based on WaterCheckup score</div>
                   </div>
                 </div>
               </div>
@@ -734,7 +734,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
             <>
               <AuthorByline />
               <ArticleSchema
-                headline={PRIORITY_CITY_H1.gaithersburg ?? 'Is Gaithersburg Tap Water Safe?'}
+                headline={PRIORITY_CITY_H1.gaithersburg ?? 'What is in Gaithersburg Tap Water?'}
                 slug="gaithersburg"
                 datePublished="2026-01-01"
                 dateModified={CITY_PAGE_LASTMOD}

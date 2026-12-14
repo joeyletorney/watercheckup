@@ -144,7 +144,7 @@ export async function POST(req: NextRequest) {
         to: [email],
         subject: ungraded
           ? `Your ${city} Water Quality Report — ${NOT_ENOUGH_EPA_DATA_LABEL}`
-          : `Your ${city} Water Quality Report — Score ${score}/100 (${gradeLabel})`,
+          : `Your ${city} Water Quality Report — Score ${score}/89 (${gradeLabel})`,
         html,
       }),
     });

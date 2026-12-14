@@ -1,7 +1,7 @@
 // lib/faq-bethesda.ts
 export const bethesdaFAQs = [
   {
-    question: "Is Bethesda, MD tap water safe to drink?",
+    question: "What is in Bethesda, MD tap water?",
     answer:
       "Yes. Bethesda is served by WSSC Water, the same utility covering most of Montgomery County, and its water meets all federal EPA legal limits. Meeting legal compliance isn't the same as being free of all health concerns — EPA limits reflect treatment feasibility more than the lowest levels independent researchers recommend.",
   },

@@ -133,7 +133,7 @@ test('approved SERP titles match owner copy; H1/body titles stay on the page', (
   assert.equal(gaithersburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
   assert.equal(
     gaithersburg.description,
-    'Is Gaithersburg tap water safe? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
+    'What is in Gaithersburg tap water? EPA data for WSSC Water: PFAS, lead and hardness, plus how to test city or well water. Free zip code report.',
   );
   assert.ok(gaithersburg.description.length <= SERP_DESCRIPTION_MAX);
 

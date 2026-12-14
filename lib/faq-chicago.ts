@@ -1,7 +1,7 @@
 // lib/faq-chicago.ts
 export const chicagoFAQs = [
   {
-    question: "Is Chicago, IL tap water safe to drink?",
+    question: "What is in Chicago, IL tap water?",
     answer:
       "Chicago's water leaves the treatment plant with no detectable lead and has one of the best source-water profiles of any major US city — Lake Michigan. This UCMR5 snapshot lists no reportable PFAS detections for Chicago’s PWSID. That does not prove every compound is absent or that a household tap was tested. Lead at the tap from service lines remains the primary documented concern.",
   },

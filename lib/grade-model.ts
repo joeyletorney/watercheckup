@@ -1,9 +1,9 @@
 /**
- * Unified WaterCheckup grade: start at 100 and subtract.
+ * Unified WaterCheckup grade: public display starts at 89 (B+) and never goes higher.
  *
  * 70% what's in the water (A contaminants, B MCLG, C lead, D PFAS)
  * 30% the utility's track record (E health-based violations, F other)
- * Taste and hardness are rated separately and never move the safety grade.
+ * Taste and hardness are rated separately and never move the grade.
  */
 
 import { npdwrSpec } from '@/lib/epa-npdwr';
@@ -22,6 +22,7 @@ import {
   normalizeAnalyteName,
 } from '@/lib/health-analyte';
 import {
+  alignDisplayedScore,
   applyPublicWaterGradeCeiling,
   NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
@@ -29,6 +30,15 @@ import {
   publicWaterGradeRank,
   scoreToLetterGrade,
 } from '@/lib/water-grade';
+
+/** Extra contaminant hits count less than the first: 100%, then 70%, then 50%. */
+export const DIMINISHING_HIT_WEIGHTS = [1, 0.7, 0.5] as const;
+
+export function diminishingHitWeight(index: number): number {
+  if (index <= 0) return DIMINISHING_HIT_WEIGHTS[0];
+  if (index === 1) return DIMINISHING_HIT_WEIGHTS[1];
+  return DIMINISHING_HIT_WEIGHTS[2];
+}
 
 export const GRADE_WEIGHTS = {
   health: 0.70,
@@ -306,12 +316,17 @@ function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], ca
   rows.sort((a, b) => b.points - a.points || b.ratio - a.ratio);
   let total = 0;
   for (let i = 0; i < rows.length; i++) {
-    const w = i === 0 ? 1 : i === 1 ? 0.5 : 0.25;
-    total += rows[i]!.points * w;
+    total += rows[i]!.points * diminishingHitWeight(i);
   }
-  const complianceOver = rows.find((r) => r.overMcl && r.compliance);
-  if (complianceOver) {
-    caps.push({ grade: 'C', reason: `EPA MCL exceeded for ${complianceOver.name} (compliance value)` });
+  const overMcl = rows.filter((r) => r.overMcl);
+  if (overMcl.length) {
+    const names = overMcl.map((r) => displayAnalyteName(r.name));
+    const joined = names.length === 1
+      ? names[0]
+      : names.length === 2
+        ? `${names[0]} and ${names[1]}`
+        : `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
+    caps.push({ grade: 'C', reason: `EPA MCL exceeded for ${joined}` });
   }
   const points = Math.min(FACTOR_MAX.A, total);
   const top = rows[0]!;
@@ -721,6 +736,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   let grade = letterFromScore100(rankingScore, true);
   grade = lowestCap(grade, caps);
   const twoCoresMissing = applyCore && missingCore.length >= 2;
+  let score: number | null = rankingScore == null ? null : alignDisplayedScore(rankingScore, grade);
 
   const healthScore = healthCombined.available ? healthCombined.score : null;
   // Health is scaled over A–D only (70 pts → 100). A clean 30% track record
@@ -783,7 +799,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   return {
     modelVersion: GRADE_MODEL_VERSION,
     pwsid: inputs.pwsid,
-    score: twoCoresMissing ? null : rankingScore,
+    score: twoCoresMissing ? null : score,
     rankingScore,
     grade,
     unclampedGrade,

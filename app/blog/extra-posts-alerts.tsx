@@ -250,7 +250,7 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
           use bottled water for drinking, ice, brushing teeth, washing dishes, and food preparation.{' '}
           <strong style={strongStyle}>Status as of November 12, 2026:</strong> California American Water’s{' '}
           <Ext href={SRC.sanMartinLift}>alerts page</Ext> states that, with the State Water Resources Control Board, the
-          West San Martin system has determined the water is safe to drink.
+          West San Martin system has determined the water meets its criteria to lift the notice.
         </p>
 
         <h3 style={h3Style}>Center Township, PA (Beaver County)</h3>
