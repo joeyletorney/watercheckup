@@ -1,7 +1,8 @@
-import { AMAZON_ASSOCIATE_TAG, amazonDpUrl, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
+import { AMAZON_ASSOCIATE_TAG, amazonDpUrl } from '@/lib/amazon-affiliate';
+import { commissionableUrl } from '@/lib/commissionable-url';
 import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
-import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL, tapScoreUrl } from '@/lib/simplelab-links';
+import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL } from '@/lib/simplelab-links';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
 export { EARLY_2027_ISSUE_OVERRIDES };
@@ -61,10 +62,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check if your ZIP has lead violations on record",
     products: [
-      { name: "Aquasana Under-Sink Filter System", tag: "NSF 42, 53 & 401 · solid carbon block", why: "Certified to remove lead, PFAS, chlorine, and pharmaceuticals. Solid carbon block design is highly effective for lead — more so than granular carbon.", search: "Aquasana under-sink water filter system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF 53 · removes lead 99.5%+", why: "One of the few pitcher filters independently certified to remove lead. Also removes PFAS, chlorine, and hundreds of other contaminants.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
-      { name: "ZeroWater 5-Stage Pitcher", tag: "NSF 53 · reduces lead & chromium", why: "5-stage ion exchange filtration brings TDS (total dissolved solids) to near zero. NSF 53 certified for lead and chromium reduction. Includes a free TDS meter.", search: "ZeroWater 5 stage pitcher filter" },
-      { name: "PUR PLUS Faucet Mount Filter", tag: "NSF 53 · easy installation", why: "Mounts directly to your faucet and is NSF 53 certified for lead reduction. One of the most affordable certified options — no pitcher needed.", search: "PUR PLUS faucet mount water filter" },
+      { name: "Aquasana Claryum 3-Stage Max Flow", tag: "WQA NSF/ANSI 53 · lead, PFOA, PFOS", why: "WQA lists Aquasana Claryum AQ-6300M to NSF/ANSI 53 for lead, PFOA, and PFOS, plus NSF/ANSI 42 and 401. Three-stage carbon under-sink; no RO waste.", search: "Aquasana Claryum 3-stage max flow", url: "https://www.amazon.com/dp/B0FN9Y9JSP?tag=watercheckup-20" },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
+      { name: "ZeroWater 10-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and PFOA/PFOS", why: "IAPMO R&T lists the 10-cup pitcher to NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.", search: "ZeroWater 10-Cup Pitcher", url: "https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20" },
+      { name: "PUR PLUS Vertical Faucet Filter", tag: "NSF/ANSI 53 · lead and mercury", why: "NSF/ANSI 53 faucet mount for lead, mercury, and VOC. One-click on/off; no permanent install.", search: "PUR PLUS faucet filter", url: "https://www.amazon.com/dp/B009V9K6BY?tag=watercheckup-20" },
     ],
   },
   {
@@ -78,10 +79,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "See if PFAS have been detected in your water system",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Tankless design · fast flow rate", why: "Modern tankless design with no bulky storage tank. NSF 58 certified, removes PFAS and lead, and has a 3:1 pure-to-drain ratio — much less water waste than traditional RO systems.", search: "Waterdrop G3 tankless reverse osmosis system" },
-      { name: "APEC Water ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes PFAS, lead, arsenic", why: "A top-rated under-sink RO system that removes PFAS, lead, arsenic, nitrates, and hundreds of other contaminants. RO is the gold standard for PFAS — no pitcher filter comes close.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "iSpring RCC7 Under-Sink RO System", tag: "NSF 58 · 5-stage filtration", why: "A reliable and widely reviewed 5-stage RO system at a lower price point. Removes PFAS, lead, nitrates, arsenic, and fluoride. Good value for comprehensive protection.", search: "iSpring RCC7 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF 244 · removes PFAS 99%+", why: "The most effective pitcher filter for PFAS removal, independently tested to remove PFOA, PFOS, and other PFAS compounds by 99%+. A no-installation option for renters.", search: "Clearly Filtered Water Pitcher PFAS", url: amazonDpUrl('B0DFC22BHT') },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 53 and 58", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
     ],
   },
   {
@@ -95,9 +96,9 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check your public water system's THM and HAA5 levels",
     products: [
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes DBPs completely", why: "For those who want the most thorough protection, RO removes virtually all disinfection byproducts. This is the most complete solution if DBPs are a concern in your area.", search: "APEC ROES-50 reverse osmosis system" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
       { name: "Aquasana Countertop Water Filter", tag: "NSF 42 & 53 · no installation needed", why: "Sits on your counter and connects to your faucet. Certified to reduce chlorine, chloramine, DBPs, lead, and PFAS. A strong mid-range option with no under-sink installation required.", search: "Aquasana countertop water filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Removes 99%+ chlorine & DBPs", why: "Independently tested to remove THMs and HAAs along with lead, PFAS, and fluoride. One of the most comprehensive pitcher filters on the market.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
       { name: "Brita Longlast+ Filter Pitcher", tag: "NSF 42 & 53 · reduces chlorine & DBPs", why: "The Longlast+ cartridge is NSF 53 certified and reduces chlorine, chloramine, and DBPs. Lasts 6 months vs. 2 for standard filters — better value and more effective.", search: "Brita Longlast+ pitcher filter" },
     ],
   },
@@ -112,10 +113,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "Run your local water report to check nitrate levels",
     products: [
-      { name: "Home Master TMAFC-ERP RO System", tag: "Remineralizes after filtering", why: "Removes nitrates and then adds beneficial minerals back in through a remineralization stage. Addresses the common complaint that RO water tastes flat.", search: "Home Master TMAFC-ERP reverse osmosis" },
-      { name: "APEC Water ROES-50 RO System", tag: "NSF 58 · 5-stage under-sink", why: "Another top-rated RO option with consistent reviews for nitrate removal. Easy DIY installation with detailed instructions included.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "iSpring RCC7 Under-Sink RO System", tag: "NSF 58 · removes nitrates, lead, PFAS", why: "RO is the only reliably effective method for removing nitrates. The RCC7 is a highly rated 5-stage system that handles nitrates, lead, arsenic, and PFAS. Do not use a carbon filter for nitrates — it won't work.", search: "iSpring RCC7 reverse osmosis system" },
-      { name: "Express Water RO5DX RO System", tag: "Budget-friendly · 5-stage RO", why: "A lower-cost entry point into reverse osmosis filtration. Removes nitrates, lead, and PFAS. Good option for renters who want RO protection without a large upfront investment.", search: "Express Water RO5DX reverse osmosis system" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 53 and 58", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
     ],
   },
   {
@@ -129,10 +130,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "See what contaminants are detected in your water system",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Sub-micron membrane · blocks microplastics", why: "RO membranes block particles down to 0.0001 microns — far smaller than microplastics. The G3's tankless design also means no stagnant water sitting in a storage tank.", search: "Waterdrop G3 tankless reverse osmosis system" },
-      { name: "Berkey Travel Water Filter", tag: "Gravity filter · removes microplastics & bacteria", why: "Berkey's black filter elements remove microplastics, bacteria, viruses, and heavy metals without electricity or water pressure. Works anywhere — no installation required.", search: "Berkey Travel Water Filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Tested for microplastic reduction", why: "Independently tested to reduce microplastics along with PFAS, lead, and fluoride. One of the most thoroughly tested pitcher filters available.", search: "Clearly Filtered Water Pitcher microplastics", url: amazonDpUrl('B0DFC22BHT') },
-      { name: "LifeStraw Home Pitcher", tag: "Hollow fiber + carbon · removes microplastics", why: "Uses hollow fiber membrane filtration to physically block microplastics and bacteria, plus activated carbon for chlorine and taste. A solid pitcher option that goes beyond standard carbon-only filters.", search: "LifeStraw Home water filter pitcher" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "ZeroWater 10-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and PFOA/PFOS", why: "IAPMO R&T lists the 10-cup pitcher to NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.", search: "ZeroWater 10-Cup Pitcher", url: "https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20" },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
     ],
   },
   {
@@ -146,10 +147,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check if arsenic has been detected in your area",
     products: [
-      { name: "Aquasana OptimH2O RO + Remineralization", tag: "NSF 58 & 177 · whole-system certified", why: "A premium RO system certified to remove arsenic, PFAS, lead, and chromium-6. The remineralization stage adds calcium, magnesium, and potassium back into the filtered water.", search: "Aquasana OptimH2O reverse osmosis remineralization" },
-      { name: "APEC Water ROES-PH75 RO + Alkaline System", tag: "NSF 58 · removes arsenic + remineralizes", why: "Removes arsenic, PFAS, lead, and nitrates through RO, then adds beneficial minerals back through a remineralization stage. Addresses the flat taste common with standard RO water.", search: "APEC ROES-PH75 reverse osmosis alkaline system" },
-      { name: "iSpring RCC7AK RO + Alkaline System", tag: "NSF 58 · 6-stage with remineralization", why: "6-stage RO system with an alkaline remineralization filter. Certified for arsenic, lead, and PFAS removal while restoring a balanced pH and mineral content.", search: "iSpring RCC7AK reverse osmosis alkaline system" },
-      { name: "APEC ROES-50 RO System", tag: "Budget-friendly arsenic removal", why: "If remineralization isn't a priority, the ROES-50 is a proven, affordable under-sink RO system that effectively removes arsenic along with lead, PFAS, and nitrates.", search: "APEC ROES-50 reverse osmosis system" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 53 and 58", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
+      { name: "APEC RO-90", tag: "WQA NSF/ANSI 58 · arsenic, lead, fluoride", why: "WQA lists APEC RO-90 to NSF/ANSI 58 for arsenic V, lead, fluoride, hexavalent chromium, and TDS.", search: "APEC RO-90 reverse osmosis", url: "https://www.amazon.com/dp/B00HRHHFPW?tag=watercheckup-20" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC RO-90", tag: "WQA NSF/ANSI 58 · arsenic, lead, fluoride", why: "WQA lists APEC RO-90 to NSF/ANSI 58 for arsenic V, lead, fluoride, hexavalent chromium, and TDS.", search: "APEC RO-90 reverse osmosis", url: "https://www.amazon.com/dp/B00HRHHFPW?tag=watercheckup-20" },
     ],
   },
   {
@@ -176,14 +177,14 @@ export const ISSUES: Issue[] = [
     sections: [
       { color: "#059669", title: "NSF certifications matter", body: "NSF/ANSI 42 covers aesthetic contaminants like chlorine taste and odor. NSF/ANSI 53 covers health-related contaminants like lead and VOCs. NSF/ANSI 58 covers reverse osmosis systems. Always verify the specific contaminants a filter is certified to reduce — not just the standard number." },
       { color: "#0891b2", title: "Pitcher filters: limited protection", body: "Standard Brita and PUR pitchers (without specific certified cartridges) reduce chlorine taste but do not remove lead, PFAS, nitrates, or arsenic. Brita's Longlast+ filter is NSF 53 certified for lead. Read the label carefully." },
-      { color: "#ea580c", title: "Reverse osmosis: the most comprehensive", body: "Under-sink RO systems with NSF 58 certification remove the widest range of contaminants including lead, PFAS, nitrates, arsenic, and microplastics. They waste 3-4 gallons of water per gallon filtered. Remineralization filters can add back beneficial minerals." },
+      { color: "#ea580c", title: "Reverse osmosis: the most comprehensive", body: "Under-sink RO systems with NSF 58 certification remove the widest range of contaminants including lead, PFAS, nitrates, arsenic, and microplastics. Modern systems waste about 1 to 3 gallons of water per gallon filtered." },
     ],
     action: "See what contaminants are in your water to choose the right filter",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Modern design · low water waste", why: "A premium tankless RO system with a 3:1 pure-to-drain ratio and fast flow rate. NSF certified and a good fit for households that want RO performance in a sleeker package.", search: "Waterdrop G3 tankless reverse osmosis system" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · most comprehensive filtration", why: "The highest level of protection available for home use. Removes virtually everything — lead, PFAS, nitrates, arsenic, microplastics, and DBPs. Best choice if your water has multiple concerns.", search: "APEC ROES-50 reverse osmosis system" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
       { name: "Aquasana 3-Stage Under-Sink Filter", tag: "NSF 42, 53 & 401 · broad-spectrum", why: "Certified for lead, PFAS, chlorine, and pharmaceuticals. A strong middle ground — more effective than a pitcher, easier than a full RO system, and doesn't waste water.", search: "Aquasana 3-stage under-sink water filter" },
-      { name: "Clearly Filtered Water Pitcher", tag: "Best pitcher for comprehensive protection", why: "Removes 270+ contaminants including lead, PFAS, fluoride, and DBPs. The most thorough pitcher filter if you want real protection without any installation.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
     ],
   },
   {
@@ -197,10 +198,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check your public water system's chromium levels in your local report",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Removes chromium-6 · tankless design", why: "NSF 58 certified RO system that removes chromium-6, PFAS, lead, and arsenic. Tankless design means no bulky storage tank and faster flow.", search: "Waterdrop G3 tankless reverse osmosis system" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · trusted chromium-6 removal", why: "A top-rated under-sink RO system consistently reviewed for effective chromium-6 removal along with lead, PFAS, nitrates, and arsenic.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Aquasana OptimH2O RO + Remineralization", tag: "NSF 58 & 177 · certified for chromium-6", why: "Specifically NSF certified for chromium-6 reduction along with PFAS and lead. The remineralization stage adds minerals back in after filtering.", search: "Aquasana OptimH2O reverse osmosis remineralization" },
-      { name: "iSpring RCC7 Under-Sink RO System", tag: "Budget-friendly · 5-stage RO", why: "An affordable entry into RO filtration. Effectively removes chromium-6, lead, PFAS, and nitrates at a lower price point than premium systems.", search: "iSpring RCC7 reverse osmosis system" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 53 and 58", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
     ],
   },
   {
@@ -216,7 +217,7 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Springwell Salt-Based Water Softener", tag: "Whole-home · eliminates scale buildup", why: "A highly rated whole-home salt-based water softener that removes hardness minerals throughout your entire plumbing system. Protects appliances, pipes, and fixtures from scale.", search: "Springwell salt based water softener system" },
       { name: "Aquasure Harmony Water Softener", tag: "Softens + filters in one system", why: "A popular DIY salt-based softener with metered regeneration — handles hardness throughout the home. Pair with an under-sink RO if you also need PFAS or lead removal at the tap.", search: "Aquasure Harmony water softener system" },
-      { name: "iSpring RCC7 Under-Sink RO System", tag: "RO removes hardness minerals", why: "Reverse osmosis removes calcium and magnesium along with contaminants — effective for drinking water even without a whole-home softener.", search: "iSpring RCC7 reverse osmosis system" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
       { name: "Varify 17-in-1 Water Test Strips", tag: "Tests water hardness instantly", why: "Before buying a softener, confirm your hardness level. These strips give instant results for hardness, pH, chlorine, and other parameters.", search: "Varify 17 in 1 water test strips hardness" },
     ],
   },
@@ -233,8 +234,8 @@ export const ISSUES: Issue[] = [
     products: [
       { name: "Tap Score Well Water Test — Advanced", tag: "Lab-certified · 100+ well contaminants", why: "A comprehensive lab test specifically designed for well water. Tests for bacteria, nitrates, arsenic, heavy metals, PFAS, and dozens of other common well contaminants. Results in about a week.", search: "Tap Score well water advanced test", url: SIMPLELAB_WELL_TESTS_URL, cta: "Compare Tap Score well tests →" },
       { name: "Safe Home WELL Water Quality Test Kit", tag: "200+ parameters · certified lab", why: "One of the most thorough well water test kits available. Covers bacteria, metals, pesticides, VOCs, and more. Good choice for a first-time comprehensive baseline test.", search: "Safe Home well water quality test kit" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "Broad-spectrum well water filtration", why: "RO handles the wide range of contaminants common in well water — arsenic, nitrates, bacteria byproducts, iron, and PFAS. A reliable under-sink solution for well households.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Berkey Travel Water Filter", tag: "Gravity filter · no electricity needed", why: "For well households without reliable power, Berkey filters work without electricity or water pressure. Removes bacteria, heavy metals, and many chemical contaminants.", search: "Berkey Travel Water Filter well water" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
+      { name: "ZeroWater 10-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and PFOA/PFOS", why: "IAPMO R&T lists the 10-cup pitcher to NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.", search: "ZeroWater 10-Cup Pitcher", url: "https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20" },
     ],
   },
   {
@@ -251,7 +252,7 @@ export const ISSUES: Issue[] = [
       { name: "Springwell Salt-Based Water Softener System", tag: "Whole-home · high-capacity softening", why: "A top-rated whole-home salt-based softener with a smart control valve and high grain capacity. Effective for moderate to very hard water. Lifetime warranty on the tank.", search: "Springwell salt based water softener" },
       { name: "Fleck 5600SXT Water Softener", tag: "Industry standard · 48,000 grain", why: "The most widely reviewed residential water softener on the market. Reliable, well-supported, and available in multiple grain capacities. A workhorse system trusted by plumbers.", search: "Fleck 5600SXT water softener 48000 grain" },
       { name: "Springwell Salt-Free Water Conditioner", tag: "Salt-free · no sodium added", why: "If you want scale prevention without adding sodium to your water, salt-free conditioners change how minerals behave without removing them. Best for moderate hardness or sodium-sensitive households.", search: "Springwell salt free water conditioner" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "Removes softener sodium from drinking water", why: "If you have a salt-based softener, pair it with an under-sink RO for drinking water to remove the added sodium along with any remaining contaminants.", search: "APEC ROES-50 reverse osmosis system" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
     ],
   },
   {
@@ -265,10 +266,9 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check your public water system's fluoride levels in your local report",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Removes fluoride · modern design", why: "RO effectively removes fluoride along with PFAS, lead, nitrates, and arsenic. The G3's tankless design is one of the most space-efficient RO systems available.", search: "Waterdrop G3 tankless reverse osmosis fluoride" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · removes fluoride", why: "A proven under-sink RO system that removes fluoride to near-undetectable levels. One of the most trusted RO systems for comprehensive contaminant removal.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "NSF certified · reduces fluoride 99%+", why: "One of the very few pitcher filters independently certified to remove fluoride. Most pitchers do not remove fluoride — this one does, along with PFAS, lead, and DBPs.", search: "Clearly Filtered Water Pitcher fluoride", url: amazonDpUrl('B0DFC22BHT') },
-      { name: "Home Master TMAFC-ERP RO System", tag: "RO + remineralization · removes fluoride", why: "Removes fluoride through RO then adds beneficial minerals back in. A good choice for those who want fluoride reduction without losing all the minerals in their water.", search: "Home Master TMAFC-ERP reverse osmosis remineralization" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 58 · fluoride", why: "IAPMO R&T lists G3P600 to NSF/ANSI 58 for reverse osmosis including fluoride (WC-13976) and NSF/ANSI 53 for PFOA/PFOS (WC-14805). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC RO-90", tag: "WQA NSF/ANSI 58 · fluoride", why: "WQA lists APEC RO-90 to NSF/ANSI 58 for arsenic V, lead, fluoride, hexavalent chromium, and TDS.", search: "APEC RO-90 reverse osmosis", url: "https://www.amazon.com/dp/B00HRHHFPW?tag=watercheckup-20" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 58 · fluoride", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
     ],
   },
   {
@@ -282,10 +282,10 @@ export const ISSUES: Issue[] = [
     ],
     action: "See what's in your tap water — it may be better than you think",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "Best tap water upgrade · replaces bottles", why: "The most complete replacement for bottled water. Produces clean, great-tasting water at a fraction of the cost — and without the plastic waste or microplastic contamination.", search: "Waterdrop G3 tankless reverse osmosis system" },
-      { name: "APEC ROES-50 Reverse Osmosis System", tag: "NSF 58 · cleaner than most bottled water", why: "Under-sink RO produces water cleaner than the vast majority of bottled water brands at about $0.01 per gallon vs. $1-2 per bottle.", search: "APEC ROES-50 reverse osmosis system" },
-      { name: "Clearly Filtered Water Pitcher", tag: "No installation · removes 270+ contaminants", why: "A highly effective pitcher filter that removes more contaminants than most bottled water. Easy entry point for switching away from single-use plastic bottles.", search: "Clearly Filtered Water Pitcher", url: amazonDpUrl('B0DFC22BHT') },
-      { name: "Berkey Travel Water Filter", tag: "Gravity filter · great for on the go", why: "For those who rely on bottled water when traveling or during emergencies, a Berkey provides clean water anywhere without plastic waste.", search: "Berkey Travel Water Filter" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
+      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
+      { name: "ZeroWater 10-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and PFOA/PFOS", why: "IAPMO R&T lists the 10-cup pitcher to NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.", search: "ZeroWater 10-Cup Pitcher", url: "https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20" },
     ],
   },
   {
@@ -312,11 +312,11 @@ export const ISSUES: Issue[] = [
     sections: [
       { color: "#059669", title: "Where household water really goes", body: "Toilets use about 27% of indoor water. Showers account for 17%. Faucets 15%. Washing machines 22%. Leaks — often invisible — waste an average of 10,000 gallons per household per year. Fixing a dripping faucet or running toilet is often the single highest-impact conservation action." },
       { color: "#0891b2", title: "The outdoor water reality", body: "In many western states, outdoor irrigation accounts for 50-70% of total household water use. Switching to drip irrigation, watering in the early morning, and choosing drought-tolerant plants can reduce outdoor use by 50% or more. Smart irrigation controllers adjust watering schedules based on weather data automatically." },
-      { color: "#ca8a04", title: "Water efficiency and quality together", body: "Reverse osmosis systems waste 3-4 gallons per gallon filtered — a real concern in drought regions. Newer tankless RO systems with permeate pumps achieve 1.5:1 or better ratios. If conservation is a priority alongside filtration, look for high-efficiency RO systems or consider a solid carbon block filter instead." },
+      { color: "#ca8a04", title: "Water efficiency and quality together", body: "Modern reverse osmosis systems waste about 1 to 3 gallons per gallon filtered. If conservation is a priority alongside filtration, look for tankless RO systems or consider a solid carbon block filter instead." },
     ],
     action: "Run your local water report to understand your water supply's health",
     products: [
-      { name: "Waterdrop G3 Tankless RO System", tag: "3:1 pure-to-drain ratio · water efficient", why: "One of the most water-efficient RO systems available at 3:1 pure-to-drain. Compared to traditional 1:4 RO systems, it wastes dramatically less water — important in drought-affected regions.", search: "Waterdrop G3 tankless reverse osmosis water efficient" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
       { name: "Rachio 3 Smart Sprinkler Controller", tag: "Cuts outdoor water use 30-50%", why: "Adjusts your irrigation schedule automatically based on local weather, soil type, and plant needs. EPA WaterSense certified. One of the most effective single investments for reducing household water use.", search: "Rachio 3 smart sprinkler controller" },
       { name: "Fluidmaster 400A Universal Toilet Fill Valve", tag: "Stops toilet leaks · easy DIY fix", why: "A running toilet can waste 200 gallons per day. The Fluidmaster 400A is the most widely used toilet fill valve replacement — a $15 fix that can save thousands of gallons per year.", search: "Fluidmaster 400A universal toilet fill valve" },
       { name: "Aquasana 3-Stage Under-Sink Filter", tag: "No water waste · high-efficiency filtration", why: "Unlike RO systems, carbon block filters waste no water during filtration. A good choice for households that want health protection without the water waste trade-off.", search: "Aquasana 3-stage under-sink water filter" },
@@ -351,7 +351,7 @@ Before you buy anything, take two minutes and check your ZIP at [watercheckup.co
     {
       color: '#059669',
       title: '2. Waterdrop G3P800 — same idea, more capacity',
-      body: 'If you’ve got a larger household, the G3P800 is the faster 800-gallon-a-day version, with a 3:1 pure-to-drain ratio and NSF/ANSI 42, 53, 58, and 372.',
+      body: 'If you’ve got a larger household, the G3P800 is the faster 800-gallon-a-day version, with NSF/ANSI 42, 53, 58, and 372.',
       price: '**Price I saw this morning:** $699, marked down from $999, labeled a limited-time deal on Waterdrop’s site. No end date was listed.',
       buttons: [
         { label: 'Waterdrop, with our referral link', url: 'https://www.waterdropfilter.com/products/tankless-reverse-osmosis-system-wd-g3p800-w-fc-1?ref=anbyjkqb' },
@@ -374,7 +374,7 @@ Before you buy anything, take two minutes and check your ZIP at [watercheckup.co
       price: '**Price I saw this morning on Aquasana’s site:** $799.20, marked down from $1,998, under a “60% off whole house systems — limited time” banner. No end date was shown. (The Max Flow version was $1,119.20, down from $2,798.)',
       buttons: [
         { label: 'Our whole-house guide', url: 'https://watercheckup.com/blog/best-whole-house-water-filter' },
-        { label: 'Aquasana’s whole-house page', url: 'https://www.aquasana.com/whole-house-water-filters/' },
+        { label: 'Aquasana’s whole-house page', url: 'https://www.amazon.com/dp/B0C4G2NNNK?tag=watercheckup-20' },
       ],
     },
     {
@@ -385,7 +385,7 @@ Before you buy anything, take two minutes and check your ZIP at [watercheckup.co
       buttons: [
         { label: 'Amazon, AquaTru Classic', url: 'https://www.amazon.com/dp/B0F2GRXV71?tag=watercheckup-20' },
         { label: 'Amazon, AquaTru Carafe', url: 'https://www.amazon.com/dp/B0BT4FYHFJ?tag=watercheckup-20' },
-        { label: 'AquaTru’s official Classic page', url: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier' },
+        { label: 'AquaTru’s official Classic page', url: 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20' },
         { label: 'Our countertop guide', url: 'https://watercheckup.com/blog/best-countertop-water-filter' },
       ],
     },
@@ -452,7 +452,7 @@ Start where I always start: two minutes at [watercheckup.com](https://watercheck
       price: '**Price I saw recently on Aquasana’s site:** $799.20, marked down from $1,998. (The Max Flow version was $1,119.20, down from $2,798.) Confirm both on their page.',
       buttons: [
         { label: 'Our whole-house guide', url: 'https://watercheckup.com/blog/best-whole-house-water-filter' },
-        { label: 'Aquasana’s whole-house page', url: 'https://www.aquasana.com/whole-house-water-filters/' },
+        { label: 'Aquasana’s whole-house page', url: 'https://www.amazon.com/dp/B0C4G2NNNK?tag=watercheckup-20' },
       ],
     },
     {
@@ -463,7 +463,7 @@ Start where I always start: two minutes at [watercheckup.com](https://watercheck
       buttons: [
         { label: 'Amazon, AquaTru Classic', url: 'https://www.amazon.com/dp/B0F2GRXV71?tag=watercheckup-20' },
         { label: 'Amazon, AquaTru Carafe', url: 'https://www.amazon.com/dp/B0BT4FYHFJ?tag=watercheckup-20' },
-        { label: 'AquaTru’s official Classic page', url: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier' },
+        { label: 'AquaTru’s official Classic page', url: 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20' },
         { label: 'Our countertop guide', url: 'https://watercheckup.com/blog/best-countertop-water-filter' },
       ],
     },
@@ -504,7 +504,7 @@ export function getCurrentIssue(now: Date = new Date()): Issue {
 }
 
 function outboundHref(href: string): string {
-  return tapScoreUrl(withAmazonAssociateTag(href));
+  return commissionableUrl(href);
 }
 
 function formatInline(text: string): string {

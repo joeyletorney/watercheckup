@@ -10,13 +10,9 @@ import {
   certClaimsForProductName,
   type FlaggedConcerns,
 } from '@/lib/filter-pick-clarity';
-import { merchantViewLabel } from '@/lib/product-buy-url';
+import { merchantViewLabel, resolveProductBuyLink } from '@/lib/product-buy-url';
 
 type Pick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge?: string; outOfStock?: boolean };
-
-function showBuyDirectBrand(brand: string) {
-  return brand === 'Waterdrop' || /frizzlife/i.test(brand);
-}
 
 function flagsFromLabel(label: string): FlaggedConcerns {
   return {
@@ -110,14 +106,17 @@ export default function TopPickBox({
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         {availablePicks.map((pick, i) => {
-          const showDirect = showBuyDirectBrand(pick.brand);
-          const amazonPrimary = !showDirect;
-          const directUrl = showDirect
-            ? pick.brand === 'Waterdrop'
-              ? buildWaterdropUrl(pick.link, pick.product, slug)
-              : pick.link
-            : pick.link;
-          const amazonUrl = buildAmazonUrl(pick.amazon, pick.product, slug);
+          const buy = resolveProductBuyLink({
+            name: pick.product,
+            brand: pick.brand,
+            amazon: pick.amazon,
+            directLink: pick.link,
+          });
+          const showDirect = buy.destination === 'direct';
+          const directUrl = /waterdrop/i.test(pick.brand)
+            ? buildWaterdropUrl(buy.href, pick.product, slug)
+            : buy.href;
+          const amazonUrl = showDirect ? buy.href : buildAmazonUrl(buy.href, pick.product, slug);
 
           return (
             <div key={i} style={{

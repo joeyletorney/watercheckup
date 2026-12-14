@@ -74,9 +74,9 @@ export async function POST(req: NextRequest) {
       : totalViolations > 0 ? `✅ ${totalViolations} resolved — no open issues` : `✅ No violations on record`;
 
     const products = [
-      { name: 'iSpring RCC7AK', price: 'Check current price', cert: 'NSF/ANSI 58', removes: 'Lead >98.9%, PFAS >96%, Fluoride >97%', asin: 'B005LJ8EXU', cta: 'Check current price →' },
-      { name: 'APEC ROES-50',   price: 'Check current price', cert: 'NSF/ANSI 372 & 58', removes: 'Lead >99%, Arsenic >99%, Fluoride >96%', asin: 'B00I0ZGOZM', cta: 'Check current price →' },
-      { name: 'Waterdrop G3P600', price: 'Check current price', cert: 'NSF/ANSI 42, 58, 372 per the manufacturer', removes: 'PFAS >99%, Lead >99%, 600 GPD Tankless', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
+      { name: 'APEC ROTL-A1000', price: 'Check current price', cert: 'IAPMO NSF/ANSI 58 (PFOA/PFOS, TDS)', removes: 'PFOA and PFOS (IAPMO WC-29791)', asin: 'B0FMCHS8TZ', cta: 'Check current price →' },
+      { name: 'APEC RO-90',   price: 'Check current price', cert: 'WQA NSF/ANSI 58', removes: 'Arsenic V, lead, fluoride, hexavalent chromium, TDS', asin: 'B00HRHHFPW', cta: 'Check current price →' },
+      { name: 'Waterdrop G3P600', price: 'Check current price', cert: 'IAPMO NSF/ANSI 53 (PFOA/PFOS) and 58', removes: 'PFOA and PFOS (WC-14805); NSF 58 reverse osmosis', href: WATERDROP_G3P600_URL, cta: 'Check price at Waterdrop →' },
     ];
 
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8">

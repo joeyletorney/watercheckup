@@ -24,3 +24,41 @@ export const KIND_WATER_E3000_URL = awinCreadUrl(KIND_WATER_CITY_COLLECTION_DEST
 export function isKindWaterBrand(brand: string): boolean {
   return /kind water/i.test(brand);
 }
+
+export function isKindWaterProductName(name: string): boolean {
+  return /kind water/i.test(name);
+}
+
+function canonicalKindWaterUrl(url: string): string | null {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)kindwater\.com$/i.test(u.hostname)) return null;
+    u.protocol = 'https:';
+    u.hash = '';
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+/** Wrap a kindwater.com URL in the Awin deep link. Leaves other hosts unchanged. */
+export function wrapKindWaterUrl(url: string): string {
+  const dest = canonicalKindWaterUrl(url);
+  if (!dest) return url;
+  return awinCreadUrl(dest);
+}
+
+export function kindWaterUrlForName(name: string, fallback?: string): string {
+  if (fallback) {
+    try {
+      const host = new URL(fallback).hostname.replace(/^www\./, '').toLowerCase();
+      if (host === 'awin1.com') return fallback;
+    } catch {
+      /* use collection landing */
+    }
+    const wrapped = wrapKindWaterUrl(fallback);
+    if (wrapped !== fallback) return wrapped;
+  }
+  if (isKindWaterProductName(name) || isKindWaterBrand(name)) return KIND_WATER_E3000_URL;
+  return KIND_WATER_E3000_URL;
+}

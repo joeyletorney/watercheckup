@@ -214,7 +214,7 @@ function reasonForProduct(
             : 'this city\'s measured dissolved-contaminant profile';
     return {
       badge: 'KITCHEN RO',
-      reason: `Waterdrop G3P600 is listed to NSF/ANSI 42, 58, and 372 per the manufacturer. For ${cityName} it is the under-sink pick because this system's measured profile includes ${summary || focus}. Confirm the exact G3P600 reduction claims for ${focus}.`,
+      reason: `Waterdrop G3P600 is listed by IAPMO R&T to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). For ${cityName} it is the under-sink pick because this system's measured profile includes ${summary || focus}. Confirm the live listing for ${focus}. Not a certified lead listing.`,
     };
   }
   if (id === PRODUCT_IDS.aquatruClassic) {
@@ -240,13 +240,13 @@ function reasonForProduct(
       return {
         badge: 'NO-INSTALL ALTERNATIVE',
         reason: concerns.hasHardness
-          ? `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is a no-install drinking-water alternative — not a softener. It does not treat hardness or protect showers, laundry, or the water heater.`
-          : `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis. It is not NSF/ANSI 58 and does not replace under-sink RO for this city's dissolved-contaminant profile.`,
+          ? `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is a no-install drinking-water alternative, not a softener. It does not treat hardness or protect showers, laundry, or the water heater.`
+          : `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis. It is not NSF/ANSI 58 and does not replace under-sink RO for this city's dissolved-contaminant profile.`,
       };
     }
     return {
       badge: 'PITCHER · NSF 53 LEAD',
-      reason: `ZeroWater's 10-cup pitcher is NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise.`,
+      reason: `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise. Arsenic is not an NSF 53 listing.`,
     };
   }
   if (id === PRODUCT_IDS.fleckSoftener) {
@@ -258,13 +258,13 @@ function reasonForProduct(
   if (id === PRODUCT_IDS.britaFaucet) {
     return {
       badge: 'FAUCET · NSF 53',
-      reason: `Brita's Elite faucet filter is NSF/ANSI 42 and 53 listed for chlorine, chloramine, and lead. For ${cityName} it is a tool-free budget option when this report includes ${summary || 'chlorine, chloramine, or lead at the tap'}. Confirm the exact Elite cartridge.`,
+      reason: `Brita's Elite faucet filter is WQA NSF/ANSI 53 listed for lead, VOC, and asbestos. For ${cityName} it is a tool-free budget option when this report includes ${summary || 'chlorine or lead at the tap'}. Confirm the exact Elite cartridge. Chloramine is not on the listing reviewed here.`,
     };
   }
   if (id === PRODUCT_IDS.pd1000) {
     return {
       badge: 'ALT UNDER-SINK RO',
-      reason: `Frizzlife PD1000-TAM4 is a tankless 1000 GPD under-sink RO with a TAM4 remineralization stage. NSF/ANSI 372 (lead-free materials); reduction claims are tested to NSF/ANSI 42/53/58 methods — not an NSF 58 listing. For ${cityName} it is an alternative to Waterdrop/AquaTru when this report includes ${summary || 'dissolved contaminants'}.`,
+      reason: `Frizzlife PD1000-TAM4 is a tankless 1000 GPD under-sink RO. NSF/ANSI 372 (lead-free materials); reduction claims are tested to NSF/ANSI 42/53/58 methods, not an NSF 58 listing. For ${cityName} it is an alternative to Waterdrop/AquaTru when this report includes ${summary || 'dissolved contaminants'}.`,
     };
   }
   return {
@@ -274,12 +274,12 @@ function reasonForProduct(
 }
 
 function productIdsForConcerns(concerns: FilterConcerns): number[] {
-  const noInstall = concerns.hasPfas ? PRODUCT_IDS.clearlyFiltered : PRODUCT_IDS.zeroWater;
+  const noInstall = PRODUCT_IDS.zeroWater;
   if (concerns.needsRo || concerns.hasFluoride) {
     if (concerns.hasHardness) {
       return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall, PRODUCT_IDS.fleckSoftener];
     }
-    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall, PRODUCT_IDS.pd1000];
+    return [PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall, PRODUCT_IDS.sk99];
   }
   if (concerns.hasHardness) {
     return [PRODUCT_IDS.fleckSoftener, PRODUCT_IDS.g3p600, PRODUCT_IDS.aquatruClassic, noInstall];

@@ -1,6 +1,7 @@
 import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability';
 import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
 import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
+import { commissionableUrl } from '@/lib/commissionable-url';
 import {
   clearlyFilteredAmazonUrl,
   isClearlyFilteredBrand,
@@ -13,6 +14,11 @@ import {
   isFrizzlifeBrand,
   isFrizzlifeProductName,
 } from '@/lib/frizzlife-links';
+import {
+  isKindWaterBrand,
+  isKindWaterProductName,
+  kindWaterUrlForName,
+} from '@/lib/kind-water-links';
 
 export type ProductBuyLink = { href: string; label: string; destination: 'direct' | 'amazon' };
 
@@ -22,6 +28,7 @@ export function merchantDisplayName(brand?: string): string {
   if (!raw) return '';
   if (/frizzlife/i.test(raw)) return 'FrizzLife';
   if (/waterdrop/i.test(raw)) return 'Waterdrop';
+  if (/kind water/i.test(raw)) return 'Kind Water';
   if (/clearly\s*filtered/i.test(raw)) return 'Amazon';
   return raw;
 }
@@ -50,6 +57,7 @@ export function merchantViewLabelForProduct(
   let brand = name;
   if (/waterdrop/i.test(name)) brand = 'Waterdrop';
   else if (/frizzlife/i.test(name)) brand = 'FrizzLife';
+  else if (/kind water/i.test(name)) brand = 'Kind Water';
   else if (/springwell/i.test(name)) brand = 'SpringWell';
   else if (/clearly\s*filtered/i.test(name)) brand = 'Clearly Filtered';
   return merchantViewLabel({ destination: dest, brand, href });
@@ -82,13 +90,28 @@ export function resolveProductBuyLink(input: {
     return { href, label: merchantViewLabel({ destination: 'direct', brand: 'FrizzLife' }), destination: 'direct' };
   }
 
+  if (isKindWaterBrand(brand ?? '') || isKindWaterProductName(name)) {
+    return {
+      href: kindWaterUrlForName(name, directLink),
+      label: merchantViewLabel({ destination: 'direct', brand: 'Kind Water' }),
+      destination: 'direct',
+    };
+  }
+
   const preferredAmazon = preferredAmazonPurchaseUrl(amazon);
   if (preferredAmazon) return { href: preferredAmazon, label: merchantViewLabel({ destination: 'amazon', href: preferredAmazon }), destination: 'amazon' };
 
-  if (directLink && !isAmazonSearch(directLink)) {
-    return { href: directLink, label: merchantViewLabel({ destination: 'direct', brand }), destination: 'direct' };
+  const taggedAmazon = normalizeAmazonUrl(amazon);
+  if (taggedAmazon && /amazon\.com/i.test(taggedAmazon) && !isAmazonSearch(taggedAmazon)) {
+    return { href: taggedAmazon, label: merchantViewLabel({ destination: 'amazon', href: taggedAmazon }), destination: 'amazon' };
   }
 
-  const href = normalizeAmazonUrl(amazon) ?? amazon ?? '#';
+  if (directLink && !isAmazonSearch(directLink)) {
+    const href = commissionableUrl(directLink);
+    const dest: 'amazon' | 'direct' = /amazon\.com/i.test(href) ? 'amazon' : 'direct';
+    return { href, label: merchantViewLabel({ destination: dest, brand, href }), destination: dest };
+  }
+
+  const href = taggedAmazon ?? amazon ?? '#';
   return { href, label: merchantViewLabel({ destination: 'amazon', href }), destination: 'amazon' };
 }

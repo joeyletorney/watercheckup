@@ -41,7 +41,7 @@ const AQUATRU_SHOWER_URL = amazonDpUrl('B0FLHFTGYD');
 const AQUABLISS_SF100_URL = amazonDpUrl('B01MUBU0YC');
 const CHESOON_THERMOMETER_URL = amazonDpUrl('B0B6N8CVB4');
 const HONEFOREST_TDS_URL = amazonDpUrl('B07CWDVJY9');
-const AQUATRU_CLASSIC_URL = amazonDpUrl('B0F2GRXV71');
+const AQUATRU_CLASSIC_URL = amazonDpUrl('B0CQS3HQ8F');
 const AQUASANA_CLARYUM_URL = amazonDpUrl('B0FN9Y9JSP');
 const ZEROWATER_PITCHER_URL = amazonDpUrl('B0DWTTYTQN');
 const AQUATABS_URL = amazonDpUrl('B09B8TT2V6');
@@ -201,7 +201,7 @@ You can buy great beans, a nice grinder, and a fancy machine, and still get a me
 
 Two things go wrong. Water with chlorine tastes like a swimming pool in your cup. And water with too many dissolved minerals can taste dull or bitter, and builds scale inside your machine.
 
-There's a number for it called TDS, or total dissolved solids. Specialty coffee folks aim for roughly 150 ppm, anywhere from about 75 to 250 is the usual range. Very hard tap water can be several times that. Pure reverse-osmosis water, on the other hand, is often too empty, and coffee made with it can taste sour and flat.
+There's a number for it called TDS, or total dissolved solids. Specialty coffee folks aim for roughly 150 ppm, anywhere from about 75 to 250 is the usual range. Very hard tap water can be several times that.
 
 **One takeaway:** measure instead of guess. A pocket TDS meter costs about as much as a bag of coffee. Test your tap water, test your filtered water, and you'll know why your cup tastes the way it does. Tea drinkers: same idea, and softer water usually brews a cleaner, brighter cup.
 
@@ -218,7 +218,7 @@ Not sure what your tap carries? Check your ZIP code at [watercheckup.com](https:
     {
       color: '#0891b2',
       title: 'Going further: Waterdrop G3P600',
-      body: `The [Waterdrop G3P600](${WATERDROP_G3P600_URL}) has a faucet that shows TDS live, so you can see what your water does before and after. RO strips minerals, so for coffee I'd mix it half-and-half with tap, or look at a remineralizing model.
+      body: `The [Waterdrop G3P600](${WATERDROP_G3P600_URL}) has a faucet that shows TDS live, so you can see what your water does before and after.
 
 Waterdrop publishes 30-day price protection. If the price drops within 30 days of your purchase, you can contact them for the difference under their policy. Confirm the terms.`,
       buttons: [
@@ -331,7 +331,7 @@ Check your ZIP code at [watercheckup.com](https://watercheckup.com) to see your 
       body: `Per Aquasana's performance data sheet, it's WQA-certified under NSF/ANSI 42 for chloramine reduction (reported 91%). Confirm on the current spec sheet before you buy. No verified sale. If Aquasana is running one, I'll tell you. Confirm the live price.`,
       buttons: [
         { label: 'Aquasana Claryum 3-Stage Max Flow, AQ-6300M (Amazon)', url: AQUASANA_CLARYUM_URL },
-        { label: "Aquasana's Claryum page", url: 'https://www.aquasana.com/under-sink-water-filters/claryum-3-stage-max-flow/chrome-100391705.html' },
+        { label: "Aquasana's Claryum page", url: 'https://www.amazon.com/dp/B0FN9Y9JSP?tag=watercheckup-20' },
         { label: 'Chloramine vs. chlorine in tap water: what it means for filters', url: 'https://watercheckup.com/blog/chloramine-vs-chlorine-in-tap-water' },
       ],
     },

@@ -143,10 +143,18 @@ export function certClaimsForProduct(
 
   for (const cert of listed) {
     if (cert.standard === '53') {
-      if (!filterToFlags || hasLead) add(cert, 'lead');
+      const namesPfas = /PFOA|PFOS|PFAS/i.test(cert.raw);
+      const namesLead = /\blead\b/i.test(cert.raw) || !namesPfas;
+      if (namesPfas && (!filterToFlags || hasPfas)) {
+        add(cert, /total pfas/i.test(cert.raw) ? 'Total PFAS' : 'PFOA and PFOS');
+      }
+      if (namesLead && (!filterToFlags || hasLead)) add(cert, 'lead');
     } else if (cert.standard === 'P473') {
-      if (!filterToFlags || hasPfas) add(cert, 'PFAS');
+      if (!filterToFlags || hasPfas) add(cert, 'PFOA and PFOS');
     } else if (cert.standard === '58') {
+      if (/PFOA|PFOS|PFAS/i.test(cert.raw) && (!filterToFlags || hasPfas)) {
+        add(cert, /total pfas/i.test(cert.raw) ? 'Total PFAS' : 'PFOA and PFOS');
+      }
       if (!filterToFlags || hasPfas || hasLead) add(cert, 'reverse osmosis');
     } else if (cert.standard === '401') {
       if (!filterToFlags || hasPfas) add(cert, 'emerging contaminants');
@@ -166,11 +174,18 @@ export function certClaimsForProductName(name: string, flags?: FlaggedConcerns):
 }
 
 function productHasLeadCert(product: CatalogProduct): boolean {
-  return listedCertsFromCatalog(product.cert).some((c) => c.standard === '53');
+  return listedCertsFromCatalog(product.cert).some((c) => {
+    if (c.standard !== '53' && c.standard !== '58') return false;
+    if (/\blead\b/i.test(c.raw)) return true;
+    // Generic NSF/ANSI 53 with no named contaminants still means the lead claim this catalog used historically.
+    return c.standard === '53' && !/PFOA|PFOS|PFAS/i.test(c.raw);
+  });
 }
 
 function productHasPfasCert(product: CatalogProduct): boolean {
-  return listedCertsFromCatalog(product.cert).some((c) => c.standard === 'P473' || c.standard === '58');
+  return listedCertsFromCatalog(product.cert).some(
+    (c) => c.standard === 'P473' || /PFOA|PFOS|PFAS/i.test(c.raw),
+  );
 }
 
 function productIsUnderSinkRo(product: CatalogProduct): boolean {

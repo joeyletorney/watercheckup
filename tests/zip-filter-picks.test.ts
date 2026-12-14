@@ -29,8 +29,9 @@ test('PFAS above an EPA 2024 limit maps to Waterdrop RO, not a scare-violation p
   assert.match(set.picks[0]!.reason, /monitoring results sit above one of EPA's 2024 PFAS limits/);
   assert.doesNotMatch(set.picks[0]!.reason, /violation/i);
   assert.deepEqual(set.picks[0]!.matchedOn, ["PFAS (monitoring results above one of EPA's 2024 PFAS limits)"]);
-  assert.ok(set.picks[0]!.certClaims.some((c) => c.label === 'NSF/ANSI 58 certified for reverse osmosis'));
-  assert.equal(set.picks[0]!.certClaims.some((c) => /certified for PFAS/i.test(c.label)), false);
+  assert.ok(set.picks[0]!.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 58 certified for reverse osmosis'));
+  assert.ok(set.picks[0]!.certClaims.some((c) => /PFOA and PFOS/i.test(c.label)));
+  assert.equal(set.picks[0]!.certClaims.some((c) => /certified for PFAS\b/i.test(c.label)), false);
   assert.ok(set.picks.some((p) => p.key === 'tapScore'));
   assert.equal(names(set.picks).includes('Clearly Filtered Pitcher'), false);
 });
@@ -49,7 +50,7 @@ test('lead and copper map to NSF 53 Amazon filters and Clearly Filtered Amazon-o
   assert.equal(lead.picks[0]!.name, 'ZeroWater 10-Cup Pitcher');
   assert.match(lead.picks[0]!.amazon, /tag=watercheckup-20/);
   assert.match(lead.picks[0]!.reason, /NSF\/ANSI 53 certified for lead/);
-  assert.ok(lead.picks[0]!.certClaims.some((c) => c.label === 'NSF/ANSI 53 certified for lead'));
+  assert.ok(lead.picks[0]!.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 53 certified for lead'));
 
   assert.deepEqual(lead.picks[0]!.matchedOn, ['lead']);
   const cf = lead.picks.find((p) => /Clearly Filtered/.test(p.name));

@@ -62,7 +62,7 @@ test('PFAS matching does not promote a pitcher that does not address PFAS', () =
 
 test('PFAS and shower conversion shortlists lead with a matching budget pick', () => {
   const pfas = conversionPicksFor('pfas');
-  assert.match(pfas[0]!.product, /Clearly Filtered/);
+  assert.match(pfas[0]!.product, /ZeroWater/);
   assert.match(pfas[0]!.href, /tag=watercheckup-20/);
   assert.doesNotMatch(pfas[0]!.href, /clearlyfiltered\.com/i);
   assert.ok(pfas.some((p) => /ZeroWater/.test(p.product)));
@@ -104,8 +104,8 @@ test('city profile picks: RO/PFAS lead with G3P600; lead-only still leads with Z
     [],
   );
   assert.match(pfas.picks[0]!.product, /G3P600/);
-  assert.ok(pfas.picks.some((p) => /Clearly Filtered/.test(p.product)));
-  assert.match(pfas.picks.find((p) => /Clearly Filtered/.test(p.product))!.badge, /NO-INSTALL ALTERNATIVE/);
+  assert.ok(pfas.picks.some((p) => /ZeroWater/.test(p.product)));
+  assert.match(pfas.picks.find((p) => /ZeroWater/.test(p.product))!.badge, /NO-INSTALL ALTERNATIVE/);
 
   const lead = picksForCityProfile('Chicago', [row({ name: 'Lead', level: 5, unit: 'ppb' })], ['lead']);
   assert.match(lead.picks[0]!.product, /ZeroWater/);
@@ -142,16 +142,16 @@ test('quiz results lead with a budget no-install pick that still matches the con
   assert.ok(lead.alts.some((p) => /G3P600/.test(p.product)));
 
   const pfas = getQuizRecommendation({ source: 'city', concern: 'pfas', situation: 'renter' });
-  assert.match(pfas.title, /Clearly Filtered/);
+  assert.match(pfas.title, /ZeroWater/);
   assert.equal(pfas.alts.some((p) => /G3P600|Under-Sink/.test(p.product)), false);
   assert.match(pfas.alts[0]!.amazon, /tag=watercheckup-20/);
   assert.doesNotMatch(pfas.alts[0]!.amazon, /clearlyfiltered\.com/i);
 });
 
-test('blog PFAS segment does not put ZeroWater first; pitcher segment does', () => {
+test('blog PFAS segment leads with a certified PFOA/PFOS budget pitcher', () => {
   const pfas = getTopPicksForSegment('pfas');
-  assert.match(pfas[0]!.product, /Clearly Filtered/);
-  assert.ok(pfas.some((p) => /ZeroWater/.test(p.product)));
+  assert.match(pfas[0]!.product, /ZeroWater/);
+  assert.ok(pfas.some((p) => /G3P600/.test(p.product)));
 
   const pitcher = resolveBlogTopPicks('best-water-filter-pitcher-2025');
   assert.match(pitcher[0]!.product, /ZeroWater/);

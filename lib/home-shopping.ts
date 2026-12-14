@@ -13,7 +13,13 @@ import {
  * Missing, search-only and known mismatched listings must not become primary Amazon buttons.
  * Waterdrop (B07P1XFYJP) and FrizzLife (B08NDYVZV5) are manufacturer/Awin, never Amazon.
  */
-const VERIFIED_ASINS = new Set(['B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B0DK2GNB3R', 'B0C4G2NNNK', 'B01LFMTYBM', 'B07CM1GFQ4', 'B07Q6JQH8Q', 'B00KFRXJ6A', 'B07CM1N2QK', 'B086Q7NS7S']);
+const VERIFIED_ASINS = new Set([
+  'B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B0DK2GNB3R',
+  'B0C4G2NNNK', 'B01LFMTYBM', 'B07CM1GFQ4', 'B07Q6JQH8Q', 'B00KFRXJ6A', 'B07CM1N2QK',
+  'B086Q7NS7S', 'B0FN9Y9JSP', 'B009V9K6BY', 'B00006IV0P', 'B01MUBU0YC', 'B0FLHFTGYD',
+  'B01BLO3FAU', 'B01N2YMU3O', 'B08TMZYYQY', 'B078GHJ921', 'B0FMCHS8TZ', 'B00HRHHFPW',
+  'B01N30IDMJ',
+]);
 export function preferredAmazonPurchaseUrl(href?: string): string | undefined {
   if (!href) return undefined;
   let url: URL;

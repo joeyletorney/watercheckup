@@ -30,8 +30,8 @@ function visibleBudgetWinners(picks: Array<{ name?: string; product?: string; ba
 test('listed certs skip NSF 372, tested-to-methods, and vague specs', () => {
   const g3 = liveCatalogProduct(47)!;
   const g3Listed = listedCertsFromCatalog(g3.cert);
-  assert.deepEqual(g3Listed.map((c) => c.standard), ['42', '58']);
-  assert.equal(g3Listed.some((c) => c.standard === '53'), false);
+  assert.deepEqual(g3Listed.map((c) => c.standard), ['42', '53', '58']);
+  assert.equal(g3Listed.some((c) => c.standard === '53'), true);
 
   const clearly = liveCatalogProduct(9)!;
   const clearlyListed = listedCertsFromCatalog(clearly.cert);
@@ -41,17 +41,18 @@ test('listed certs skip NSF 372, tested-to-methods, and vague specs', () => {
   assert.equal(listedCertsFromCatalog(pd1000.cert).length, 0);
 
   const epic = catalogProductByName('Epic Smart Shield')!;
-  assert.equal(listedCertsFromCatalog(epic.cert).length, 0);
+  assert.deepEqual(listedCertsFromCatalog(epic.cert).map((c) => c.standard), ['42', '53', '401']);
 });
 
 test('cert claims use catalog listings only and tie to flagged contaminants', () => {
   const g3LeadPfas = certClaimsForProduct('Waterdrop G3P600', { hasPfas: true, hasLead: true });
-  assert.ok(g3LeadPfas.some((c) => c.label === 'NSF/ANSI 58 certified for reverse osmosis'));
+  assert.ok(g3LeadPfas.some((c) => c.label === 'IAPMO NSF/ANSI 58 certified for reverse osmosis'));
   assert.equal(g3LeadPfas.some((c) => /certified for lead/i.test(c.label)), false);
-  assert.equal(g3LeadPfas.some((c) => /certified for PFAS/i.test(c.label)), false);
+  assert.equal(g3LeadPfas.some((c) => /certified for PFAS(?!.*PFOA)/i.test(c.label)), false);
+  assert.ok(g3LeadPfas.some((c) => /PFOA and PFOS/i.test(c.label)));
 
   const zero = certClaimsForProduct('ZeroWater 10-Cup Pitcher', { hasLead: true });
-  assert.ok(zero.some((c) => c.label === 'NSF/ANSI 53 certified for lead'));
+  assert.ok(zero.some((c) => c.label === 'IAPMO NSF/ANSI 53 certified for lead'));
 
   const clearly = certClaimsForProduct('Clearly Filtered Pitcher', { hasPfas: true, hasLead: true });
   assert.equal(clearly.some((c) => /53|P473|PFAS|lead/i.test(c.label)), false);
@@ -71,16 +72,17 @@ test('qualitative badges are unique, catalog-backed, and skip Clearly Filtered f
 
   const zipPfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
   assert.equal(zipPfas[0]!.name, 'Waterdrop G3P600 RO');
-  assert.equal(zipPfas[0]!.certClaims.some((c) => /53|P473|certified for PFAS/i.test(c.label)), false);
+  assert.ok(zipPfas[0]!.certClaims.some((c) => /PFOA and PFOS/i.test(c.label)));
+  assert.equal(zipPfas[0]!.certClaims.some((c) => /certified for PFAS\b/i.test(c.label)), false);
   const g3Zip = zipPfas.find((p) => /G3P600/.test(p.name))!;
   assert.equal(g3Zip.qualitativeBadge, QUALITATIVE_BADGES.pfas);
-  assert.ok(g3Zip.certClaims.some((c) => c.label === 'NSF/ANSI 58 certified for reverse osmosis'));
+  assert.ok(g3Zip.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 58 certified for reverse osmosis'));
   assert.match(g3Zip.directLink || '', /ref=anbyjkqb/);
 
   const zipLead = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
   assert.equal(zipLead[0]!.name, 'ZeroWater 10-Cup Pitcher');
   assert.equal(zipLead[0]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
-  assert.ok(zipLead[0]!.certClaims.some((c) => c.label === 'NSF/ANSI 53 certified for lead'));
+  assert.ok(zipLead[0]!.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 53 certified for lead'));
   assert.deepEqual(visibleBudgetWinners(zipLead), ['ZeroWater 10-Cup Pitcher']);
   assert.equal(zipLead.find((p) => /Frizzlife/i.test(p.name))?.qualitativeBadge, undefined);
 
@@ -121,8 +123,9 @@ test('merchant-named buttons keep Amazon tag, Waterdrop ref, and FrizzLife off A
   assert.doesNotMatch(sk99.href, /amazon\.com/i);
 
   const pfas = conversionPicksFor('pfas');
-  assert.ok(pfas.some((p) => p.qualitativeBadge === QUALITATIVE_BADGES.pfas && /G3P600/.test(p.product)));
-  assert.deepEqual(visibleBudgetWinners(pfas), ['Clearly Filtered 10-Cup Pitcher']);
+  assert.ok(pfas.some((p) => p.qualitativeBadge === QUALITATIVE_BADGES.pfas));
+  assert.ok(pfas.some((p) => /G3P600/.test(p.product)));
+  assert.deepEqual(visibleBudgetWinners(pfas), ['ZeroWater 10-Cup Pitcher']);
 });
 
 test('approved SERP titles match owner copy; H1/body titles stay on the page', () => {

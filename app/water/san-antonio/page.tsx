@@ -39,7 +39,7 @@ const FILTER_PICKS = [
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR SA WATER',
     price: 'Check current price',
-    why: 'Removes 99%+ PFAS, radium, arsenic, sodium, and hardness minerals. NSF 58 certified. Tankless design fits under most SA kitchen sinks. Handles the full SA contaminant profile.',
+    why: 'IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless design fits under most SA kitchen sinks. Pair with a softener for hardness. Not a certified lead or arsenic listing.',
     directLink: WATERDROP_G3P600_URL,
     best: true,
   },
@@ -52,11 +52,11 @@ const FILTER_PICKS = [
     best: false,
   },
   {
-    name: 'Clearly Filtered Pitcher',
+    name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST NO-INSTALL OPTION',
     price: 'Check current price',
-    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, radium, and arsenic figures are published lab tests, not NSF listings. Best no-install option for renters in San Antonio.',
-    dp: 'B0DFC22BHT',
+    why: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Best no-install option for renters in San Antonio. Arsenic is not an NSF 53 listing.',
+    dp: 'B0DWTTYTQN',
     best: false,
   },
 ] as const;

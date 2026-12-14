@@ -103,8 +103,8 @@ test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and di
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0HDPNZ65Y\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0F2GRXV71\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0BT4FYHFJ\?tag=watercheckup-20/);
-  assert.match(html, /https:\/\/www\.aquasana\.com\/whole-house-water-filters\//);
-  assert.match(html, /https:\/\/aquatru\.com\/products\/countertop-reverse-osmosis-water-purifier/);
+  assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0C4G2NNNK\?tag=watercheckup-20/);
+  assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0CQS3HQ8F\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/watercheckup\.com\/blog\/best-under-sink-water-filter/);
   assert.match(html, /Check your ZIP code/);
   assert.match(html, /I may earn a small commission/);
@@ -118,6 +118,17 @@ test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and di
   assert.match(dec7, /Confirm the live price on the checkout page/);
   assert.match(dec7, /https:\/\/www\.waterdropfilter\.com\/products\/tankless-reverse-osmosis-system-wd-g3p800-w-fc-1\?ref=anbyjkqb/);
   assert.match(dec7, /https:\/\/www\.waterdropfilter\.com\/products\/whole-house-water-filter-for-tap-water-wd-whf3t-pg\?ref=anbyjkqb/);
+});
+
+test('fluoride issue recommends only systems with a listed fluoride claim', () => {
+  const issue = ISSUES.find((item) => /fluoride in drinking water/i.test(item.subject));
+  assert.ok(issue);
+  const names = issue!.products.map((p) => p.name).join(' | ');
+  assert.doesNotMatch(names, /PUR PLUS|pitcher/i);
+  assert.ok(issue!.products.every((p) => /fluoride/i.test(`${p.tag} ${p.why}`)));
+  assert.ok(issue!.products.some((p) => /G3P600/.test(p.name)));
+  assert.ok(issue!.products.some((p) => /RO-90/.test(p.name)));
+  assert.ok(issue!.products.some((p) => /AquaTru/.test(p.name)));
 });
 
 test('existing issues still use Amazon keyword search unless a product has a direct url', () => {

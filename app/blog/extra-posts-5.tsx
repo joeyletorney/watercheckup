@@ -3,6 +3,7 @@ import React from 'react';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { tapScoreUrl } from '@/lib/simplelab-links';
+import { commissionableUrl, isCommissionableHref } from '@/lib/commissionable-url';
 import { FRIZZLIFE_JG40_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { KIND_WATER_E3000_URL, KIND_WATER_WQA_DIRECTORY_URL } from '@/lib/kind-water-links';
 import { WATERDROP_WHF3T_URL } from '@/lib/waterdrop-buy';
@@ -39,7 +40,7 @@ const TOP_3_WHOLE_HOUSE = [
 ];
 
 const TOP_3_UNDERSINK = [
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet — with strong NSF certification. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD, removes 99%+ PFAS and lead. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO. IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Not a certified lead listing.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: 'Frizzlife SK99-NEW Under-Sink Filter', brand: 'Frizzlife', price: 'Check current price', reason: 'IAPMO certified to NSF/ANSI 42 and 53. Quick-change carbon — not NSF 401 or 58. Best budget under-sink.', link: FRIZZLIFE_SK99_URL, amazon: '', badge: 'BEST BUDGET' },
   { product: 'Epic Smart Shield', brand: 'Epic Water Filters', price: 'Check current price', reason: 'Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.', link: 'https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system', amazon: 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20', badge: 'DIRECT-CONNECT CARBON' },
 ];
@@ -53,11 +54,13 @@ const warnStyle: React.CSSProperties = { margin: '40px 0', padding: '18px 22px',
 const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' };
 
 function whatsCertifiedLine(text: string, href: string, label: string) {
+  const dest = commissionableUrl(href);
+  const rel = isCommissionableHref(dest) ? 'noopener noreferrer sponsored' : 'noopener noreferrer';
   return React.createElement('p', { style: pStyle },
     React.createElement('strong', { style: strongStyle }, "What's certified: "),
     text,
     ' ',
-    React.createElement('a', { href, target: '_blank', rel: 'noopener noreferrer', style: linkStyle }, label),
+    React.createElement('a', { href: dest, target: '_blank', rel, style: linkStyle }, label),
     '.',
   );
 }
@@ -172,7 +175,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'If the problem is sand, rust flakes, or visible debris at the main line — not chlorine, PFAS, or dissolved salts — Frizzlife’s JG40-100 is a reusable 40/100 micron spin-down pre-filter with a built-in scraper, flush valve, and pressure gauge. The product page lists up to 20 GPM and 1-inch / 3/4-inch NPT adapters. It is not a whole-house carbon system and does not replace Aquasana, iSpring, or Waterdrop carbon filters for disinfectant or chemical reduction.'
       ),
-      whatsCertifiedLine(WHATS_CERTIFIED_FRIZZLIFE_JG40, 'https://www.frizzlife.com/products/jg40-100', 'FrizzLife JG40-100 product page'),
+      whatsCertifiedLine(WHATS_CERTIFIED_FRIZZLIFE_JG40, FRIZZLIFE_JG40_URL, 'FrizzLife JG40-100 product page'),
 
       React.createElement('h2', { style: h2Style }, 'Do You Need Whole-House or Just Under-Sink?'),
       React.createElement('p', { style: pStyle },
@@ -218,7 +221,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { q: 'What is the best under-sink water filter?', a: 'For comprehensive contaminant removal including PFAS and lead, the Waterdrop G3P600 RO is our top pick — NSF/ANSI 42, 58, 372 per the manufacturer, tankless, and 600 GPD. For the best budget option, the Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 (not NSF 401 or 58). Check current price.' },
       { q: 'Do I need reverse osmosis or will a carbon filter work?', a: 'It depends on your water. If you have PFAS, nitrates, arsenic, or high TDS, reverse osmosis is the only certified solution. If your main concerns are lead and chlorine, an IAPMO-certified carbon filter like the Frizzlife SK99-NEW (NSF/ANSI 42 and 53) works at much lower cost. Check your water at WaterCheckup first.' },
       { q: 'How hard is it to install an under-sink water filter?', a: 'Most under-sink filters require connecting to the cold water line under your sink and drilling a small hole for the dedicated faucet. Most homeowners can install in 30–60 minutes with basic tools. The Waterdrop G3P600 includes an installation kit and video guide. If you rent, ask your landlord — most allow it since it\'s reversible.' },
-      { q: 'Do under-sink RO systems waste a lot of water?', a: 'Traditional RO systems waste 3–4 gallons for every 1 gallon purified. Newer tankless systems like the Waterdrop G3P600 use a 2:1 ratio — 2 gallons purified per 1 wasted, which is significantly more efficient. Look for tankless RO systems for better water efficiency.' },
+      { q: 'Do under-sink RO systems waste a lot of water?', a: 'Modern RO systems waste about 1 to 3 gallons per gallon filtered. Tankless under-sink units are typically at the lower end of that range. Look for tankless RO if water conservation matters in your area.' },
       { q: 'How much does an under-sink water filter cost per year?', a: 'See the live listing for current replacement-filter cost on entry-level carbon (Frizzlife SK99-NEW) and premium RO (Waterdrop G3P600). Aquasana SmartFlow listings were unavailable at our November 2026 check — do not treat a retired listing as a live price. Over 5 years, certified carbon or RO is still dramatically cheaper than bottled water.' },
     ],
     content: React.createElement(React.Fragment, null,
@@ -237,7 +240,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The Waterdrop G3P600 — Best Overall Under-Sink RO'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 is the best-selling under-sink RO for a reason. Tankless design means no bulky storage tank under your sink. 600 GPD flow rate — you won\'t wait for water. NSF/ANSI 42, 58, 372 per the manufacturer. 2:1 pure-to-drain ratio. Smart LED faucet displays real-time TDS so you can see the system is working. Twist-off sealed cartridges make filter changes tool-free and mess-free.'
+        'The G3P600 is the best-selling under-sink RO for a reason. Tankless design means no bulky storage tank under your sink. 600 GPD flow rate. IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart LED faucet displays real-time TDS so you can see the system is working. Twist-off sealed cartridges make filter changes tool-free and mess-free.'
       ),
       React.createElement('p', { style: pStyle },
         'Installation takes about an hour and a basic understanding of plumbing. Waterdrop provides a detailed video guide. If you have PFAS in your city water, lead pipes in an older home, or you simply want the cleanest possible drinking and cooking water, this is the right system.'

@@ -32,7 +32,7 @@ const COMPARE_ROWS = [
   { label: 'Energy use', ro: 'Low — uses water pressure + small pump', distilled: 'High — continuous electricity to boil water' },
   { label: 'Wastewater', ro: 'Yes — concentrate/brine line (normal)', distilled: 'Minimal — mostly evaporation residue' },
   { label: 'PFAS / lead / nitrate', ro: 'NSF/ANSI 58 is a reduction standard; PFOA/PFOS and lead are separately listed claims', distilled: 'Strong for non-volatiles; check VOC handling — not an NSF 58 listing' },
-  { label: 'Taste', ro: 'Clean; often remineralized for flavor', distilled: 'Very “flat” until minerals added back' },
+  { label: 'Taste', ro: 'Clean', distilled: 'Very low mineral' },
   { label: 'Best for', ro: 'Family drinking & cooking at the kitchen sink', distilled: 'Ultra-low-TDS needs, CPAP, appliances, batch use' },
   { label: 'Home install', ro: 'Under-sink or countertop RO — common', distilled: 'Countertop distiller — rare whole-home' },
   { label: 'Maintenance', ro: 'Prefilters + membrane on a schedule', distilled: 'Descale/clean boiling chamber regularly' },
@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: 'Does distilled water leach minerals from your body?',
-    a: 'The “leaching minerals” claim is overstated for normal consumption. You get the vast majority of minerals from food. Ultra-pure water can taste flat; that is why many people remineralize RO or distilled water for palatability — not because the water is inherently unsafe.',
+    a: 'The "leaching minerals" claim is overstated for normal consumption. You get the vast majority of minerals from food. That is not a reason to skip RO or distillation when you need contaminant reduction.',
   },
   {
     q: 'Can I use RO water in my coffee maker or humidifier?',
@@ -247,11 +247,9 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
           </ul>
         </div>
 
-        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 14px' }}>Minerals, taste, and “dead water”</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 14px' }}>Minerals and “dead water”</h2>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 22px' }}>
-          Ultra-pure water tastes flat because it has little mineral content. That is a flavor issue, not proof that RO
-          or distilled water is dangerous. Many RO systems include a remineralization stage; others add a pinch of
-          mineral blend or mix with a small amount of tap water for taste.
+          RO and distilled water have little dissolved mineral content. That is not proof the water is dangerous.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.85, margin: '0 0 20px' }}>
           Your diet supplies the minerals that matter for health. Water quality decisions should be driven by{' '}

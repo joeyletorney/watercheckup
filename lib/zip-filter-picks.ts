@@ -252,7 +252,7 @@ const PRODUCTS = {
     amazon: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon' as const,
     reasonDefault:
-      'No-install pitcher. Confirm the live listing and the exact replacement cartridge’s listed reduction claims.',
+      'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Confirm the live listing and the exact replacement cartridge.',
   },
   kindWater: {
     key: 'kindWater',

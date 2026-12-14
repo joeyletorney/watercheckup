@@ -31,18 +31,18 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
-    name: 'Clearly Filtered 10-Cup Pitcher',
+    name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST BUDGET PICK',
     price: 'Check current price',
-    why: 'No-install pitcher option. Check the exact cartridge’s current independent certification, claimed compounds, and replacement capacity before purchasing.',
-    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    why: 'IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium. No-install pitcher. Confirm the exact replacement cartridge.',
+    link: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`,
     best: true,
   },
   {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'STRONGEST REMOVAL',
     price: 'Check current price',
-    why: 'Under-sink RO option to compare. Verify the exact model’s certified reduction claims for the compound of concern and its replacement-filter costs. Historical peaks do not establish household exposure.',
+    why: 'IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Confirm the live listing for the compound of concern. Historical peaks do not establish household exposure.',
     link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },

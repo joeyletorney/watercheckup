@@ -16,7 +16,7 @@ type Row = {
 const ROWS: Row[] = [
   {
     product: 'Waterdrop G3P600 (under-sink RO)',
-    nsf53: 'Not NSF/ANSI 53 for lead. IAPMO R&T NSF/ANSI 58 (WC-13976) lists lead; NSF/ANSI 53 (WC-14805) is PFOA/PFOS.',
+    nsf53: 'Not NSF/ANSI 53 for lead. IAPMO R&T NSF/ANSI 53 (WC-14805) is PFOA/PFOS. NSF/ANSI 58 (WC-13976) lists TDS, fluoride, cadmium, hexavalent chromium, and selenium.',
     pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805)',
     price: 'Check current price',
     yearly: 'See the live listing for current replacement-filter cost',
