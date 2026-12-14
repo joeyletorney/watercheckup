@@ -4,10 +4,12 @@ import {
   ACUTE_BOIL_WATER_WARNING,
   ACUTE_NITRATE_INFANT_WARNING,
   formatOverEpaLimitVerdict,
+  joinContaminantNames,
   LIFETIME_EXPOSURE_LINE,
   LIMITED_DATA_TAG,
   PUBLIC_WATER_CEILING_REASON,
   VERDICT_MEETS_EPA_LIMITS,
+  VERDICT_OPEN_HEALTH_VIOLATION,
 } from '@/lib/grade-copy';
 import {
   filterSignalsFromText,
@@ -66,23 +68,30 @@ export function isLimitedDataGrade(result: Pick<GradeResult, 'confidence' | 'mis
   return result.confidence === 'Low';
 }
 
+function pfasNamesFromAlerts(result: Pick<GradeResult, 'alerts'>): string[] {
+  const names: string[] = [];
+  for (const alert of result.alerts ?? []) {
+    if (/\bPFOA\s+[\d.]+/i.test(alert.text)) uniquePush(names, 'PFOA');
+    if (/\bPFOS\s+[\d.]+/i.test(alert.text)) uniquePush(names, 'PFOS');
+  }
+  return names;
+}
+
 export function epaLimitNamesFromGrade(result: Pick<GradeResult, 'caps' | 'alerts' | 'label'>): string[] {
   const names: string[] = [];
   for (const cap of result.caps ?? []) {
     if (LEAD_CAP_RE.test(cap.reason) && /over the .* action level/i.test(cap.reason)) {
       uniquePush(names, 'lead');
     }
-    if (PFAS_CAP_RE.test(cap.reason)) {
-      if (/PFOA/i.test(cap.reason)) uniquePush(names, 'PFOA');
-      if (/PFOS/i.test(cap.reason)) uniquePush(names, 'PFOS');
-      if (!/PFOA|PFOS/i.test(cap.reason)) uniquePush(names, 'PFAS');
-    }
     for (const n of capReasonNames(cap.reason)) uniquePush(names, n);
+  }
+  for (const n of pfasNamesFromAlerts(result)) uniquePush(names, n);
+  if (!names.some((n) => /pfoa|pfos|pfas/i.test(n))) {
+    const capBlob = (result.caps ?? []).map((c) => c.reason).join(' ');
+    if (PFAS_CAP_RE.test(capBlob)) uniquePush(names, 'PFAS');
   }
   for (const alert of result.alerts ?? []) {
     if (/Lead action level exceeded/i.test(alert.text)) uniquePush(names, 'lead');
-    const pfas = alert.text.match(/PFOA\s+[\d.]+|PFOS\s+[\d.]+/gi) ?? [];
-    for (const hit of pfas) uniquePush(names, hit.split(/\s+/)[0]);
   }
   if (/above MCL/i.test(result.label ?? '')) {
     uniquePush(names, result.label.replace(/ above MCL/i, '').trim());
@@ -90,12 +99,54 @@ export function epaLimitNamesFromGrade(result: Pick<GradeResult, 'caps' | 'alert
   return names;
 }
 
-function nitrateWarning(result: GradeResult): string | null {
-  const blob = `${result.label} ${result.notes?.join(' ') ?? ''} ${result.alerts?.map((a) => a.text).join(' ') ?? ''}`;
+function hasOpenHealthBasedRecord(result: Pick<GradeResult, 'caps' | 'alerts'>): boolean {
+  const blob = `${(result.caps ?? []).map((c) => c.reason).join(' ')} ${(result.alerts ?? []).map((a) => a.text).join(' ')}`;
+  return OPEN_HEALTH_RE.test(blob) || /unresolved health-based violation/i.test(blob);
+}
+
+function pickVerdict(result: Pick<GradeResult, 'caps' | 'alerts' | 'label'>, limitNames: string[]): string {
+  if (limitNames.length) return formatOverEpaLimitVerdict(limitNames);
+  if (hasOpenHealthBasedRecord(result)) return VERDICT_OPEN_HEALTH_VIOLATION;
+  return VERDICT_MEETS_EPA_LIMITS;
+}
+
+export type NitrateWarningInput = {
+  name: string;
+  value?: number | null;
+  level?: number | null;
+  unit?: string | null;
+};
+
+function nitrateAmount(row: NitrateWarningInput): number | null {
+  const n = row.value ?? row.level;
+  if (n == null || !Number.isFinite(n)) return null;
+  const unit = (row.unit ?? '').toLowerCase();
+  if (unit === 'ppb' || unit === 'ug/l' || unit === 'µg/l') return n / 1000;
+  return n;
+}
+
+function nitrateWarning(
+  result: GradeResult,
+  contaminants?: NitrateWarningInput[],
+): string | null {
+  for (const row of contaminants ?? []) {
+    if (!/nitrate/i.test(row.name)) continue;
+    const amount = nitrateAmount(row);
+    if (amount != null && amount > 10) return ACUTE_NITRATE_INFANT_WARNING;
+  }
+  const blob = [
+    result.label,
+    result.factors?.A?.label,
+    result.notes?.join(' ') ?? '',
+    (result.alerts ?? []).map((a) => a.text).join(' '),
+    (result.caps ?? []).map((c) => c.reason).join(' '),
+  ].join(' ');
   if (!/nitrate/i.test(blob)) return null;
-  if (/nitrate[^\d]{0,40}(1[1-9]|[2-9]\d)/i.test(blob) || /over 10/i.test(blob)) {
+  if (/above mcl|mcl exceeded|over the epa limit|over 10/i.test(blob)) {
     return ACUTE_NITRATE_INFANT_WARNING;
   }
+  const m = blob.match(/nitrate[^\d]{0,40}(\d+(?:\.\d+)?)/i);
+  if (m && Number(m[1]) > 10) return ACUTE_NITRATE_INFANT_WARNING;
   return null;
 }
 
@@ -117,8 +168,13 @@ function buildTopReasons(result: GradeResult, limitNames: string[]): string[] {
   if (limitNames.includes('lead') || result.caps?.some((c) => LEAD_CAP_RE.test(c.reason))) {
     uniquePush(reasons, 'Lead 90th percentile over the 15 ppb action level');
   }
-  if (limitNames.some((n) => /pfoa|pfos|pfas/i.test(n))) {
+  const pfasHits = limitNames.filter((n) => /pfoa|pfos|pfas/i.test(n));
+  if (pfasHits.length === 1 && /^pfas$/i.test(pfasHits[0]!)) {
     uniquePush(reasons, 'PFOA or PFOS over 4 ppt in testing');
+  } else if (pfasHits.length === 1) {
+    uniquePush(reasons, `${pfasHits[0]} over 4 ppt in testing`);
+  } else if (pfasHits.length > 1) {
+    uniquePush(reasons, `${joinContaminantNames(pfasHits)} over 4 ppt in testing`);
   }
 
   const aLabel = result.factors.A.label || '';
@@ -159,24 +215,24 @@ function buildTopReasons(result: GradeResult, limitNames: string[]): string[] {
   return reasons.slice(0, 4);
 }
 
-function acuteWarnings(result: GradeResult): string[] {
+function acuteWarnings(result: GradeResult, contaminants?: NitrateWarningInput[]): string[] {
   const out: string[] = [];
   const capBlob = (result.caps ?? []).map((c) => c.reason).join(' ');
   const alertBlob = (result.alerts ?? []).map((a) => a.text).join(' ');
   const blob = `${capBlob} ${alertBlob} ${result.notes?.join(' ') ?? ''}`;
   if (BOIL_RE.test(blob)) uniquePush(out, ACUTE_BOIL_WATER_WARNING);
   else if (BACTERIA_RE.test(blob)) uniquePush(out, ACUTE_BACTERIA_WARNING);
-  const nitrate = nitrateWarning(result);
+  const nitrate = nitrateWarning(result, contaminants);
   if (nitrate) uniquePush(out, nitrate);
   return out;
 }
 
 export function explainGrade(
   result: GradeResult,
-  opts?: { hardnessMgL?: number; contaminantNames?: string[] },
+  opts?: { hardnessMgL?: number; contaminantNames?: string[]; contaminants?: NitrateWarningInput[] },
 ): GradeExplanation {
   const limitNames = epaLimitNamesFromGrade(result);
-  const verdict = limitNames.length ? formatOverEpaLimitVerdict(limitNames) : VERDICT_MEETS_EPA_LIMITS;
+  const verdict = pickVerdict(result, limitNames);
   const limitedData = isLimitedDataGrade(result);
   const labels = [
     result.label,
@@ -200,7 +256,7 @@ export function explainGrade(
     verdict,
     topReasons: buildTopReasons(result, limitNames),
     lifetimeLine: LIFETIME_EXPOSURE_LINE,
-    acuteWarnings: acuteWarnings(result),
+    acuteWarnings: acuteWarnings(result, opts?.contaminants),
     limitedData,
     limitedDataTag: limitedData ? LIMITED_DATA_TAG : null,
     filterRecommendation,

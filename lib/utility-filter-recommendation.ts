@@ -66,15 +66,41 @@ function blobFrom(parts: Array<string | null | undefined>): string {
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
 
+function isMissingCoverageLabel(label: string): boolean {
+  const t = label.toLowerCase().trim();
+  if (!t) return true;
+  return (
+    /^not tested$/.test(t)
+    || /^no scored/.test(t)
+    || /not enough recent/.test(t)
+    || /no epa 90th/.test(t)
+    || /no results in the last/.test(t)
+    || /^core data missing/.test(t)
+  );
+}
+
+function isNegativeFindingLabel(label: string): boolean {
+  const t = label.toLowerCase().trim();
+  return (
+    /^no regulated pfas/.test(t)
+    || /^no mclg/.test(t)
+    || /^no epa violations/.test(t)
+    || /^no scored/.test(t)
+  );
+}
+
 export function filterSignalsFromText(opts: {
   labels?: Array<string | null | undefined>;
   contaminantNames?: string[];
   hardnessMgL?: number;
 }): FilterRecSignals {
-  const raw = blobFrom([...(opts.labels ?? []), ...(opts.contaminantNames ?? [])]);
-  // Missing results are Not tested, never a detection. Strip those clauses so
-  // "Lead not tested" does not trigger an RO recommendation.
-  const text = raw.replace(/[^.|]*(not tested|no scored|not enough recent)[^.|]*/gi, ' ');
+  // Drop whole missing-coverage labels only. Do not strip "not tested" out of a
+  // concatenated blob, or a lead-missing clause would also erase a PFAS hit.
+  const keptLabels = (opts.labels ?? []).filter((label): label is string => {
+    if (!label || !label.trim()) return false;
+    return !isMissingCoverageLabel(label) && !isNegativeFindingLabel(label);
+  });
+  const text = blobFrom([...keptLabels, ...(opts.contaminantNames ?? [])]);
   const names = (opts.contaminantNames ?? []).map((n) => n.toLowerCase());
   const has = (re: RegExp) => re.test(text) || names.some((n) => re.test(n));
   const hardnessMgL = opts.hardnessMgL;

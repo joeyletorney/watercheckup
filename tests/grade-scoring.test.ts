@@ -18,7 +18,13 @@ import {
 } from '../lib/grade-model';
 import { computeGrade } from '../lib/compute-grade';
 import { computeWaterScore, waterScoreResult } from '../lib/city-water-score';
-import { GRADE_EDUCATIONAL_DISCLAIMER, LIMITED_DATA_TAG, VERDICT_MEETS_EPA_LIMITS } from '../lib/grade-copy';
+import {
+  ACUTE_NITRATE_INFANT_WARNING,
+  GRADE_EDUCATIONAL_DISCLAIMER,
+  LIMITED_DATA_TAG,
+  VERDICT_MEETS_EPA_LIMITS,
+  VERDICT_OPEN_HEALTH_VIOLATION,
+} from '../lib/grade-copy';
 import { explainGrade } from '../lib/grade-explanation';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
 import { buildBestCitiesTieSummary } from '../lib/city-rankings';
@@ -140,6 +146,67 @@ test('Creve Coeur IL1790100 still caps at C without calling the state PFOS resul
   const explained = explainGrade(ws);
   assert.match(explained.verdict, /Over the EPA limit/i);
   assert.doesNotMatch(explained.verdict, /violation/i);
+});
+
+test('PFOA-only over 4 ppt does not name PFOS in the verdict', () => {
+  const g = computeGradeFromInputs(base({
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.verdict, 'Over the EPA limit for PFOA');
+  assert.doesNotMatch(explained.verdict, /PFOS/);
+  assert.ok(explained.topReasons.some((r) => /PFOA over 4 ppt/i.test(r)));
+  assert.equal(explained.topReasons.some((r) => /PFOS over 4 ppt/i.test(r)), false);
+});
+
+test('missing lead data still recommends RO when PFAS is over the EPA limit', () => {
+  const g = computeGradeFromInputs(base({
+    leadPeriods: null,
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.limitedData, true);
+  assert.equal(explained.filterRecommendation.kinds.includes('ro'), true);
+  assert.match(explained.verdict, /PFOA/);
+});
+
+test('open health-based MCL violation is not reported as meeting EPA limits', () => {
+  const g = computeGradeFromInputs(base({
+    contaminants: [],
+    violationsKnownEmpty: false,
+    violations: [{
+      id: 'open-mcl-1',
+      category: 'MCL',
+      beginIso: '2026-06-01',
+      status: 'Unaddressed',
+      publicNotificationTier: 2,
+      healthBased: true,
+    }],
+  }));
+  const explained = explainGrade(g);
+  assert.equal(explained.verdict, VERDICT_OPEN_HEALTH_VIOLATION);
+  assert.notEqual(explained.verdict, VERDICT_MEETS_EPA_LIMITS);
+  assert.doesNotMatch(explained.verdict, /Meets all EPA limits/);
+});
+
+test('nitrate over the 10 mg/L MCL produces the infant formula warning', () => {
+  const g = computeGradeFromInputs(base({
+    contaminants: [
+      { name: 'Nitrate', value: 12, unit: 'mg/L', year: 2025, complianceType: true, source: 'SDWIS' },
+    ],
+  }));
+  const explained = explainGrade(g, {
+    contaminantNames: ['Nitrate'],
+    contaminants: [{ name: 'Nitrate', value: 12, unit: 'mg/L' }],
+  });
+  assert.ok(explained.acuteWarnings.includes(ACUTE_NITRATE_INFANT_WARNING));
+  assert.match(explained.verdict, /Nitrate/i);
 });
 
 test('best-cities displayed top score is never 100 and never above 89', () => {

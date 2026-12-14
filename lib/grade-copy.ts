@@ -18,6 +18,9 @@ export const LIMITED_DATA_TAG = 'Limited data';
 
 export const VERDICT_MEETS_EPA_LIMITS = 'Meets all EPA limits';
 
+export const VERDICT_OPEN_HEALTH_VIOLATION =
+  'EPA records an open health-based violation';
+
 export const ACUTE_BOIL_WATER_WARNING =
   'There is a boil-water or do-not-drink notice on this system. Follow that notice. Bacteria and E. coli are acute issues, not a long-term grade.';
 

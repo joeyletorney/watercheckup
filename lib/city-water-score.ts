@@ -121,6 +121,7 @@ function fromGrade(
   const explanation = explainGrade(g, {
     hardnessMgL: profile?.hardness,
     contaminantNames: contaminants?.map((row) => row.name),
+    contaminants,
   });
   const base: WaterScoreResult = {
     score: g.score,
