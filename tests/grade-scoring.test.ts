@@ -22,6 +22,9 @@ import {
   ACUTE_NITRATE_INFANT_WARNING,
   GRADE_EDUCATIONAL_DISCLAIMER,
   LIMITED_DATA_TAG,
+  PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
+  PUBLIC_WATER_CAP_LINE,
+  PUBLIC_WATER_CAP_WHY_PARAGRAPHS,
   VERDICT_MEETS_EPA_LIMITS,
   VERDICT_OPEN_HEALTH_VIOLATION,
 } from '../lib/grade-copy';
@@ -226,6 +229,65 @@ test('disclaimer text is the educational copy Joe asked for', () => {
   const terms = readFileSync(join(root, 'app/terms/page.tsx'), 'utf8');
   assert.match(how, /ScoreGradeDisclaimer/);
   assert.match(terms, /ScoreGradeDisclaimer/);
+});
+
+test('public-water cap line is centralized and shown under score cards and GradeExplanationBlock', () => {
+  assert.equal(
+    PUBLIC_WATER_CAP_LINE,
+    'Public water tops out at 89 (B+). Even water that meets every EPA limit can carry small amounts of things like lead or PFAS. A good home filter takes it the rest of the way.',
+  );
+  const files = [
+    'components/GradeExplanationBlock.tsx',
+    'app/water/[city]/page.tsx',
+    'app/results/[zip]/ResultsClient.tsx',
+    'app/utilities/[state]/[slug]/page.tsx',
+    'components/CityDedicatedScoreHero.tsx',
+  ];
+  for (const rel of files) {
+    assert.match(readFileSync(join(root, rel), 'utf8'), /PUBLIC_WATER_CAP_LINE/, rel);
+  }
+});
+
+test('how-we-grade and methodology explain the 89 cap in Joe\'s voice, without safe or em dashes', () => {
+  const blob = [PUBLIC_WATER_CAP_LINE, PFOA_PFOS_LIMIT_EFFECTIVE_LINE, ...PUBLIC_WATER_CAP_WHY_PARAGRAPHS].join('\n');
+  assert.doesNotMatch(blob, /—/);
+  assert.doesNotMatch(blob, /\bsafe\b/i);
+  assert.match(blob, /MCLGs/);
+  assert.match(blob, /health goal is zero/);
+  assert.match(blob, /OK to drink/);
+  assert.match(blob, /A territory/);
+  const how = readFileSync(join(root, 'app/how-we-grade/page.tsx'), 'utf8');
+  const methodology = readFileSync(join(root, 'app/methodology/page.tsx'), 'utf8');
+  assert.match(how, /Why public water caps at 89/);
+  assert.match(how, /PUBLIC_WATER_CAP_WHY_PARAGRAPHS/);
+  assert.doesNotMatch(how, /\bsafe\b/i);
+  assert.match(methodology, /PUBLIC_WATER_CAP_WHY_PARAGRAPHS/);
+});
+
+test('PFOA/PFOS 4 ppt effective-date line is centralized and used once per methodology page', () => {
+  assert.equal(
+    PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
+    "EPA's 4 ppt limit for PFOA and PFOS takes effect April 26, 2029. EPA has proposed letting some utilities have until 2031.",
+  );
+  const how = readFileSync(join(root, 'app/how-we-grade/page.tsx'), 'utf8');
+  const methodology = readFileSync(join(root, 'app/methodology/page.tsx'), 'utf8');
+  const pfas = readFileSync(join(root, 'app/pfas/page.tsx'), 'utf8');
+  const block = readFileSync(join(root, 'components/GradeExplanationBlock.tsx'), 'utf8');
+  for (const [name, text] of [['how-we-grade', how], ['methodology', methodology], ['pfas', pfas], ['GradeExplanationBlock', block]] as const) {
+    const count = text.split('PFOA_PFOS_LIMIT_EFFECTIVE_LINE').length - 1;
+    assert.ok(count >= 1 && count <= 2, `${name} uses the PFOA/PFOS date line ${count} times`);
+  }
+  assert.doesNotMatch(how, /compliance is due in 2029/);
+  assert.doesNotMatch(pfas, /until April 2029/);
+  const over = explainGrade(computeGradeFromInputs(base({
+    pfas: {
+      method: 'sample-point-average',
+      pfoa: 4.2, pfos: 0, pfhxs: 0, pfna: 0, hfpoDa: 0, pfbs: 0, hazardIndex: 0,
+    },
+  })));
+  assert.equal(over.pfoaPfosLimitNote, PFOA_PFOS_LIMIT_EFFECTIVE_LINE);
+  const clean = explainGrade(computeGradeFromInputs(base({})));
+  assert.equal(clean.pfoaPfosLimitNote, null);
 });
 
 test('trace nitrate still stays in the B band before other caps', () => {

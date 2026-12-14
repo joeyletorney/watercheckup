@@ -7,6 +7,8 @@ import {
   joinContaminantNames,
   LIFETIME_EXPOSURE_LINE,
   LIMITED_DATA_TAG,
+  mentionsPfoaPfosLimit,
+  PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
   PUBLIC_WATER_CEILING_REASON,
   VERDICT_MEETS_EPA_LIMITS,
   VERDICT_OPEN_HEALTH_VIOLATION,
@@ -22,6 +24,7 @@ export type GradeExplanation = {
   verdict: string;
   topReasons: string[];
   lifetimeLine: string;
+  pfoaPfosLimitNote: string | null;
   acuteWarnings: string[];
   limitedData: boolean;
   limitedDataTag: string | null;
@@ -233,6 +236,7 @@ export function explainGrade(
 ): GradeExplanation {
   const limitNames = epaLimitNamesFromGrade(result);
   const verdict = pickVerdict(result, limitNames);
+  const topReasons = buildTopReasons(result, limitNames);
   const limitedData = isLimitedDataGrade(result);
   const labels = [
     result.label,
@@ -252,10 +256,17 @@ export function explainGrade(
       hardnessMgL: opts?.hardnessMgL,
     }),
   );
+  const pfoaTexts = [
+    verdict,
+    ...topReasons,
+    ...(result.alerts ?? []).map((a) => a.text),
+    ...(result.caps ?? []).map((c) => c.reason),
+  ];
   return {
     verdict,
-    topReasons: buildTopReasons(result, limitNames),
+    topReasons,
     lifetimeLine: LIFETIME_EXPOSURE_LINE,
+    pfoaPfosLimitNote: mentionsPfoaPfosLimit(...pfoaTexts) ? PFOA_PFOS_LIMIT_EFFECTIVE_LINE : null,
     acuteWarnings: acuteWarnings(result, opts?.contaminants),
     limitedData,
     limitedDataTag: limitedData ? LIMITED_DATA_TAG : null,

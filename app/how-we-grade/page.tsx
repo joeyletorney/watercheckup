@@ -6,7 +6,10 @@ import { GRADE_MODEL_VERSION } from '@/lib/grade-model-version';
 import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
-import { LIFETIME_EXPOSURE_LINE } from '@/lib/grade-copy';
+import {
+  PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
+  PUBLIC_WATER_CAP_WHY_PARAGRAPHS,
+} from '@/lib/grade-copy';
 
 export const metadata: Metadata = {
   title: 'How we grade tap water',
@@ -46,6 +49,11 @@ export default function HowWeGradePage() {
           No public water system gets an A from us. Utilities start at a ceiling of 89, which is a B+. Even water that meets every EPA limit still has chlorine or chloramine, and it can pick up sediment or rust in pipes on the way to your tap. A+ water only comes from a home filter. Displayed scores never go above 89, and you will never see a perfect score of 100 on a public system.
         </p>
 
+        <h2 style={h2}>Why public water caps at 89</h2>
+        {PUBLIC_WATER_CAP_WHY_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph} style={p}>{paragraph}</p>
+        ))}
+
         <h2 style={h2}>The split</h2>
         <ul style={{ paddingLeft: 22, margin: '0 0 16px' }}>
           <li style={li}>
@@ -61,8 +69,6 @@ export default function HowWeGradePage() {
         <p style={p}>
           If more than one contaminant shows up, the first hit counts fully, the next is 70%, and further hits are 50%. That keeps a long list of small findings from stacking like a pile of F&apos;s. If a factor has no recent data, I scale the score to the points I do have. Missing data is Not tested, never clean. There is a confidence label (High, Medium, or Low) on every report, and a Limited data tag when coverage is thin.
         </p>
-        <p style={p}>{LIFETIME_EXPOSURE_LINE}</p>
-
         <h2 style={h2}>Letter grades</h2>
         <p style={p}>
           On the displayed 0–89 scale, B is 80–89, C is 70–79, D is 60–69, F is under 60. Inside a band, 7–9 is plus and 0–2 is minus. B+ is 87–89, and that is as high as public water goes.
@@ -78,7 +84,7 @@ export default function HowWeGradePage() {
           <li style={li}>A core factor missing (contaminants, lead, or violations): no higher than B, and you will see Limited data. Two missing: no letter. I show “Not enough recent EPA data.”</li>
         </ul>
         <p style={p}>
-          I only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations. When a state agency publishes a PFAS result that is not in the UCMR5 snapshot, I layer that notice on top of UCMR5. If the state result is at or above a 2024 EPA PFOA or PFOS limit, the grade caps at C the same way a UCMR5 peak would. That cap is not an EPA-recorded violation, and federal PFOA/PFOS compliance is due in 2029.
+          I only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations. When a state agency publishes a PFAS result that is not in the UCMR5 snapshot, I layer that notice on top of UCMR5. If the state result is at or above a 2024 EPA PFOA or PFOS limit, the grade caps at C the same way a UCMR5 peak would. That cap is not an EPA-recorded violation. {PFOA_PFOS_LIMIT_EFFECTIVE_LINE}
         </p>
 
         <h2 style={h2}>What you see next to the grade</h2>

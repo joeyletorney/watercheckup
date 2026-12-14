@@ -14,6 +14,7 @@ import { RO_PFAS_ANSWER_PATH, RO_PFAS_DIRECT_ANSWER } from '@/lib/ro-pfas-answer
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
+import { PFOA_PFOS_LIMIT_EFFECTIVE_LINE } from '@/lib/grade-copy';
 
 export const metadata: Metadata = {
   title: PFAS_SEO_TITLE,
@@ -221,7 +222,7 @@ export default function PfasPage() {
               </div>
             ))}
           </div>
-          <p style={{ ...p, margin: 0 }}>Water systems have until 2027 to finish their first round of PFAS testing and until April 2029 to meet these limits. EPA has proposed letting systems that apply get two more years, to 2031. Many systems that currently exceed these limits are still legally operating. Enter your zip code to see if your system has PFAS detected above the new MCLs.</p>
+          <p style={{ ...p, margin: 0 }}>{PFOA_PFOS_LIMIT_EFFECTIVE_LINE} Water systems have until 2027 to finish their first round of PFAS testing. Many systems that currently exceed these limits are still legally operating. Enter your zip code to see if your system has PFAS detected above the new MCLs.</p>
         </div>
 
         <PfasCiteBlock />

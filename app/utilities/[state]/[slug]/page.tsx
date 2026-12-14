@@ -44,6 +44,7 @@ import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
 import { PageTapDisclaimer } from "@/components/PageTapDisclaimer";
 import { GradeBreakdown } from "@/components/GradeBreakdown";
 import { ScoreGradeDisclaimer } from "@/components/ScoreGradeDisclaimer";
+import { PUBLIC_WATER_CAP_LINE } from "@/lib/grade-copy";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -292,7 +293,12 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
                   ? 'Not enough recent EPA data to assign a 0–89 score. Missing coverage is not a failing grade.'
                   : `Model score ${grade.score}/89. 70/30 water vs track record, with a B+ ceiling because treated public water always carries residual disinfectant. Not a laboratory test of your faucet.`}
               </div>
-              <GradeBreakdown result={grade} compact />
+              {grade.grade !== '—' && grade.score != null ? (
+                <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '6px 0 0' }}>
+                  {PUBLIC_WATER_CAP_LINE}
+                </p>
+              ) : null}
+              <GradeBreakdown result={grade} compact showPublicWaterCapLine={false} />
               <ScoreGradeDisclaimer style={{ marginTop: 10 }} />
             </div>
           </div>

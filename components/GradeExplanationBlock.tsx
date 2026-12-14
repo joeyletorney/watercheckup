@@ -1,18 +1,25 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import type { WaterScoreResult } from '@/lib/city-water-score';
-import { LIFETIME_EXPOSURE_LINE } from '@/lib/grade-copy';
+import {
+  LIFETIME_EXPOSURE_LINE,
+  PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
+  PUBLIC_WATER_CAP_LINE,
+  mentionsPfoaPfosLimit,
+} from '@/lib/grade-copy';
 
 type Props = {
   result: WaterScoreResult;
   style?: CSSProperties;
+  /** False when the parent score card already printed PUBLIC_WATER_CAP_LINE. */
+  showPublicWaterCapLine?: boolean;
 };
 
 /**
  * Verdict, top reasons, lifetime line, acute warnings, and the filter call
  * for this utility. Disclaimer is ScoreGradeDisclaimer, shown separately.
  */
-export function GradeExplanationBlock({ result, style }: Props) {
+export function GradeExplanationBlock({ result, style, showPublicWaterCapLine = true }: Props) {
   if (result.grade === '—') {
     return (
       <div style={{ marginTop: 12, ...style }}>
@@ -26,9 +33,22 @@ export function GradeExplanationBlock({ result, style }: Props) {
   const reasons = result.topReasons ?? [];
   const warnings = result.acuteWarnings ?? [];
   const rec = result.filterRecommendation;
+  const showPfoaPfosLimit =
+    result.pfoaPfosLimitNote != null
+      ? Boolean(result.pfoaPfosLimitNote)
+      : mentionsPfoaPfosLimit(
+          result.verdict,
+          ...reasons,
+          ...(result.alerts ?? []).map((a) => a.text),
+        );
 
   return (
     <div style={{ marginTop: 12, ...style }}>
+      {showPublicWaterCapLine ? (
+        <p style={{ margin: '0 0 10px', fontSize: 13, color: '#94a3b8', lineHeight: 1.55 }}>
+          {PUBLIC_WATER_CAP_LINE}
+        </p>
+      ) : null}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginBottom: 8 }}>
         {result.verdict ? (
           <p style={{ margin: 0, fontSize: 15, color: '#e2e8f0', lineHeight: 1.5 }}>
@@ -70,6 +90,12 @@ export function GradeExplanationBlock({ result, style }: Props) {
             ))}
           </ul>
         </div>
+      ) : null}
+
+      {showPfoaPfosLimit ? (
+        <p style={{ margin: '0 0 12px', fontSize: 14, color: '#94a3b8', lineHeight: 1.55 }}>
+          {result.pfoaPfosLimitNote || PFOA_PFOS_LIMIT_EFFECTIVE_LINE}
+        </p>
       ) : null}
 
       <p style={{ margin: '0 0 12px', fontSize: 14, color: '#94a3b8', lineHeight: 1.55 }}>

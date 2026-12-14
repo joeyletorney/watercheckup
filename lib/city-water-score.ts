@@ -65,6 +65,7 @@ export type WaterScoreResult = {
   verdict?: string;
   topReasons?: string[];
   lifetimeLine?: string;
+  pfoaPfosLimitNote?: string | null;
   acuteWarnings?: string[];
   limitedData?: boolean;
   limitedDataTag?: string | null;
@@ -153,6 +154,7 @@ function fromGrade(
     verdict: explanation.verdict,
     topReasons: explanation.topReasons,
     lifetimeLine: explanation.lifetimeLine,
+    pfoaPfosLimitNote: explanation.pfoaPfosLimitNote,
     acuteWarnings: explanation.acuteWarnings,
     limitedData: explanation.limitedData,
     limitedDataTag: explanation.limitedDataTag,

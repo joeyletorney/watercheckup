@@ -1039,6 +1039,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       verdict: safety.verdict,
       topReasons: safety.topReasons,
       lifetimeLine: safety.lifetimeLine,
+      pfoaPfosLimitNote: safety.pfoaPfosLimitNote,
       acuteWarnings: safety.acuteWarnings,
       limitedData: safety.limitedData,
       limitedDataTag: safety.limitedDataTag,
