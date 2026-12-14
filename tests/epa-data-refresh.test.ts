@@ -114,6 +114,11 @@ test('LCR refresh keeps latest PB90 by SAR id and 0.01 mg/L resolution', () => {
     lead,
     copper,
   );
+  applyLcrSampleRow(
+    { PWSID: 'MA3035000', CONTAMINANT_CODE: '1040', SAMPLE_MEASURE: '12.9', UNIT_OF_MEASURE: 'mg/L', SAR_ID: '3', SUBMISSIONYEARQUARTER: '2025Q4', SAMPLING_END_DATE: '06/30/2026' },
+    lead,
+    copper,
+  );
   const file = lcrMapsToFile(lead, copper);
   assert.equal(file.MA3035000?.lead, 0.01);
   assert.equal(file.MA3035000?.copper, 0.21);

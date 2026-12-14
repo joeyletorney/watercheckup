@@ -99,12 +99,12 @@ test('0800 is the LT2 treatment-technique rule, not a contaminant', () => {
 
 test('an MCL with an unmapped chemical code is not swallowed by rule_code', () => {
   const labeled = labelSdwisViolationSubject({
-    contaminantCode: '2065',
+    contaminantCode: '9998',
     category: 'MCL',
     ruleCode: '320',
   });
   assert.equal(labeled?.kind, 'contaminant');
-  assert.match(String(labeled?.name), /EPA code 2065/);
+  assert.match(String(labeled?.name), /EPA code 9998/);
   assert.doesNotMatch(String(labeled?.name), /Synthetic Organic|Rule/i);
 });
 

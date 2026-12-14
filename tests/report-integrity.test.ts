@@ -100,6 +100,9 @@ test('a failed EPA violation request preserves historical records without claimi
     assert.equal(data.violationCoverage, 'unavailable');
     assert.equal(data.openViolations, null);
     assert.equal(data.totalViolations, null);
+    const nitrateBasics = data.waterBasics?.rows?.find((row: { id: string }) => row.id === 'nitrate');
+    assert.match(String(nitrateBasics?.valueLabel), /isn't available/i);
+    assert.doesNotMatch(String(nitrateBasics?.valueLabel), /No nitrate violation/);
     assert.ok(Array.isArray(data.contaminants));
     assert.equal(data.pwsid, 'NY7003493');
     assert.equal(typeof data.score, 'number');
@@ -128,8 +131,8 @@ test('a successful lookup normalizes sample units and does not invent PFAS cover
   globalThis.fetch = async (input) => {
     const url = String(input);
     const rows = url.includes('LCR_SAMPLE_RESULT') ? [
-      { contaminant_code: '1040', sample_measure: '0.005', unit_of_measure: 'mg/L' },
-      { contaminant_code: '1040', sample_measure: '2', unit_of_measure: 'ppb' },
+      { contaminant_code: 'PB90', sample_measure: '0.005', unit_of_measure: 'mg/L' },
+      { contaminant_code: 'PB90', sample_measure: '2', unit_of_measure: 'ppb' },
     ] : [];
     return new Response(JSON.stringify(rows), { headers: { 'Content-Type': 'application/json' } });
   };
@@ -145,6 +148,9 @@ test('a successful lookup normalizes sample units and does not invent PFAS cover
     assert.equal(data.nationalPercentile, null);
     assert.equal(data.contaminants.find((row: { name: string }) => row.name === 'Lead')?.level, getLcrLead('NY7003493')?.leadPpb);
     assert.equal(data.contaminants.some((row: { name: string }) => row.name === 'PFAS (Total)'), false);
+    assert.equal(data.waterBasics?.rows?.length, 6);
+    assert.equal(data.waterBasics.rows[2].id, 'nitrate');
+    assert.match(String(data.waterBasics.rows[2].valueLabel), /No nitrate violation on EPA's record/);
   } finally { globalThis.fetch = original; }
 });
 
@@ -157,7 +163,7 @@ test('an unnamed MCL keeps a contaminant-table row even when EPA also sends a ru
       pwsid: 'MA2348000',
       compliance_status_code: 'O',
       violation_category_code: 'MCL',
-      contaminant_code: '2065',
+      contaminant_code: '9998',
       rule_code: '320',
       compl_per_begin_date: '2024-06-01',
     }] : [];
@@ -167,10 +173,44 @@ test('an unnamed MCL keeps a contaminant-table row even when EPA also sends a ru
     const response = await lookupWaterReport('01608', true);
     const data = await response.json();
     assert.equal(response.status, 200);
-    const row = data.contaminants.find((c: { name: string; note?: string }) => /EPA code 2065/i.test(c.name));
+    const row = data.contaminants.find((c: { name: string; note?: string }) => /EPA code 9998/i.test(c.name));
     assert.ok(row, 'unmapped MCL codes must still appear as contaminants');
     assert.match(String(row?.note || ''), /OPEN/);
-    assert.equal(data.violations[0].contaminant, 'EPA code 2065');
+    assert.equal(data.violations[0].contaminant, 'EPA code 9998');
+  } finally { globalThis.fetch = original; }
+});
+
+test('a nitrate MCL (EPA code 1040) is labeled Nitrate and keeps the measured level', async () => {
+  const original = globalThis.fetch;
+  (globalThis as typeof globalThis & { __wcEpaCircuit?: unknown }).__wcEpaCircuit = { fails: 0, openUntil: 0 };
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    const rows = url.includes('/VIOLATION/') ? [{
+      pwsid: 'AZ0411017',
+      compliance_status_code: 'R',
+      violation_category_code: 'MCL',
+      contaminant_code: '1040',
+      viol_measure: '12.9',
+      unit_of_measure: 'MG/L',
+      compl_per_begin_date: '2025-01-01',
+    }] : [];
+    return new Response(JSON.stringify(rows), { headers: { 'Content-Type': 'application/json' } });
+  };
+  try {
+    const response = await lookupWaterReport('85132', true);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.pwsid, 'AZ0411017');
+    const row = data.contaminants.find((c: { name: string }) => c.name === 'Nitrate');
+    assert.ok(row, 'nitrate MCL must appear as Nitrate, not Lead');
+    assert.equal(row.level, 12.9);
+    assert.equal(data.violations[0].contaminant, 'Nitrate');
+    const basics = data.waterBasics.rows.find((r: { id: string }) => r.id === 'nitrate');
+    assert.match(String(basics?.valueLabel), /12\.9 mg\/L/);
+    assert.equal(
+      data.contaminants.some((c: { name: string; violationBased?: boolean }) => c.name === 'Lead' && c.violationBased),
+      false,
+    );
   } finally { globalThis.fetch = original; }
 });
 

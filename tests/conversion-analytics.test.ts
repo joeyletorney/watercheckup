@@ -26,6 +26,8 @@ test('GA4 only treats the apex production hostname as a live analytics host', ()
   assert.match(layout, /analyticsInitScript\(GA_ID\)/);
   assert.match(layout, /strategy="beforeInteractive"/);
   assert.doesNotMatch(layout, /strategy="afterInteractive"/);
+  assert.match(layout, /from '@vercel\/analytics\/next'/);
+  assert.match(layout, /<Analytics \/>/);
 
   const init = readFileSync(join(root, 'lib/skip-analytics.ts'), 'utf8');
   assert.match(init, /host !== 'watercheckup\.com'/);

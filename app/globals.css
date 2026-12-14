@@ -3682,3 +3682,10 @@ body:has(.wc-embed-page) #wc-main {
   color: #0369a1;
   text-decoration: underline;
 }
+
+@media (max-width: 560px) {
+  .wc-water-basics-row {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+}

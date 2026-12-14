@@ -12,8 +12,15 @@ import { LIVE_EPA_REVALIDATE_SEC, LIVE_EPA_S_MAXAGE_SEC, LIVE_EPA_SWR_SEC } from
 import { isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '@/lib/live-water-payload';
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
-import { getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
-import { envirofactsRowRange } from '@/lib/epa-data';
+import { getLcrCopper, getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
+import { EPA_CCR_FINDER_URL, envirofactsRowRange } from '@/lib/epa-data';
+import { ECHO_DFR_URL, parseEchoDfrEnforcement } from '@/lib/echo-enforcement';
+import {
+  buildWaterBasics,
+  extractLiveLcrNinetieths,
+  extractNitrateViolationRecords,
+  getCityWaterProfileForPwsid,
+} from '@/lib/water-basics';
 import {
   cachedBodyMatchesSupplierOverride,
   getZipSupplier,
@@ -421,10 +428,7 @@ const STATUS_META: Record<string, { label: string; color: string }> = {
   R: { label: 'Resolved', color: '#22d3ee' },
   A: { label: 'Addressed', color: '#f59e0b' },
 };
-const CONTAM_NAMES: Record<string, string> = {
-  ...CONTAM_CODE_NAMES,
-  '4100': 'Radium (combined)',
-};
+const CONTAM_NAMES: Record<string, string> = CONTAM_CODE_NAMES;
 
 function upsertCanonicalLeadRow(contaminants: ContaminantRow[], lcrLead: LcrLeadResult): void {
   const val = lcrLead.leadPpb;
@@ -492,9 +496,8 @@ function getPfasForPwsid(pwsid: string): any[] {
 // ─── EPA ECHO Enforcement & Compliance ───────────────────────────────────────
 async function getEchoEnforcement(pwsid: string): Promise<any> {
   try {
-    if (isEpaCircuitOpen()) return null;
-    // ECHO SDWA enforcement actions for this facility
-    const url = `https://echodata.epa.gov/echo/sdw_rest_services.get_facility_info?output=JSON&p_pwsid=${encodeURIComponent(pwsid)}`;
+    // DFR is a different host than Envirofacts; do not trip the shared EPA circuit.
+    const url = `${ECHO_DFR_URL}?output=JSON&p_id=${encodeURIComponent(pwsid)}`;
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), EPA_TIMEOUT_MS);
     let res: Response;
@@ -507,35 +510,9 @@ async function getEchoEnforcement(pwsid: string): Promise<any> {
     } finally {
       clearTimeout(timer);
     }
-    if (!res.ok) {
-      noteEpaFailure();
-      return null;
-    }
+    if (!res.ok) return null;
     const data = await res.json();
-
-    const fac = data?.Results?.Facilities?.[0];
-    if (!fac) return null;
-
-    // Pull key enforcement fields
-    const formalActions  = parseInt(fac.FORMAL_ACTION_COUNT  || '0') || 0;
-    const informalActions= parseInt(fac.INFORMAL_ACTION_COUNT|| '0') || 0;
-    const penalties      = parseFloat(fac.TOTAL_PENALTY_AMT  || '0') || 0;
-    const lastInspection = fac.LAST_INSPECTION_DATE || null;
-    const inspections    = parseInt(fac.INSPECTION_COUNT     || '0') || 0;
-    const compStatus     = fac.SDWA_COMPLIANCE_STATUS || null;
-
-    if (!formalActions && !informalActions && !penalties && !inspections) return null;
-
-    return {
-      formalActions,
-      informalActions,
-      totalPenalties: penalties,
-      penaltiesFormatted: penalties > 0 ? `$${penalties.toLocaleString()}` : null,
-      lastInspection,
-      inspections,
-      complianceStatus: compStatus,
-      echoUrl: `https://echo.epa.gov/detailed-facility-report?fid=${encodeURIComponent(pwsid)}&sys=SDWIS`,
-    };
+    return parseEchoDfrEnforcement(data, pwsid);
   } catch {
     return null;
   }
@@ -820,8 +797,17 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       const name = subject.name;
       if (!contaminants.find(c => c.name === name)) {
         const ctx = HEALTH_CONTEXT[name];
+        const measureRaw = f(v, 'viol_measure') ?? f(v, 'violation_measure');
+        const measure = measureRaw == null || measureRaw === '' ? null : Number(measureRaw);
+        const unitRaw = String(f(v, 'unit_of_measure') || f(v, 'unit_meas_code') || '').trim();
+        const unit = /mg/i.test(unitRaw)
+          ? (name === 'Nitrate' || name === 'Nitrite' ? 'ppm' : 'mg/L')
+          : unitRaw;
         contaminants.push({
-          name, level: null, limit: null, unit: '',
+          name,
+          level: measure != null && Number.isFinite(measure) ? measure : null,
+          limit: name === 'Nitrate' ? 10 : name === 'Nitrite' ? 1 : null,
+          unit,
           severity: isOpenViolationStatus(sc) ? 'high' : 'moderate',
           note: `${isOpenViolationStatus(sc) ? 'OPEN' : 'Resolved'} — ${VIOL_LABELS[cat] || ''}`,
           violationBased: true, source: 'EPA SDWIS',
@@ -945,6 +931,23 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const pfasAbove = combinedPfas.pfasAboveLimit;
     const ucmr5PfasCount = pfasContaminants.length;
     const ucmr5PfasAbove = pfasAboveMcl.length;
+    const liveLcr = extractLiveLcrNinetieths(Array.isArray(lcr) ? lcr : [], (row, key) => f(row, key));
+    const nitrateViolations = extractNitrateViolationRecords(
+      viols,
+      (row, key) => f(row, key),
+      (row) => violationStatusCode(row),
+      isOpenViolationStatus,
+      (row) => violationBeginDate(row),
+    );
+    const waterBasics = buildWaterBasics({
+      lcrLead: getLcrLead(pwsid),
+      lcrCopper: getLcrCopper(pwsid),
+      liveLcr,
+      nitrateViolations,
+      cityProfile: getCityWaterProfileForPwsid(pwsid)?.profile ?? null,
+      ccrHref: EPA_CCR_FINDER_URL,
+      violationCoverage,
+    });
     const uniqueCounts = uniqueViolationDisplayCounts(
       pwsid,
       violationCoverage === 'unavailable' ? null : viols,
@@ -1040,6 +1043,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       statePfas:        combinedPfas.stateResults,
       ucmr5:            ucmr5Summary,
       contaminants: sortedContaminants,
+      waterBasics,
       violations:       fmtViols,
       echo:             echoData,
       summary,
