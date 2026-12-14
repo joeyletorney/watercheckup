@@ -259,6 +259,16 @@ test('do-not-drink notice caps at F; boil-water stays D', () => {
   }));
   assert.equal(boil.grade, 'D');
   assert.ok(boil.caps.some((c) => c.grade === 'D' && /boil-water/i.test(c.reason)));
+
+  const boilThenDnd = computeGradeFromInputs(base({
+    notices: [
+      { pwsid: 'TEST', kind: 'boil-water', startIso: '2026-12-01', endIso: null, source: 'hand file' },
+      { pwsid: 'TEST', kind: 'do-not-drink', startIso: '2026-12-01', endIso: null, source: 'hand file' },
+    ],
+  }));
+  assert.equal(boilThenDnd.grade, 'F');
+  assert.ok(boilThenDnd.caps.some((c) => c.grade === 'F' && /do-not-drink/i.test(c.reason)));
+  assert.ok(boilThenDnd.alerts.some((a) => /do-not-drink/i.test(a.text) && a.cap === 'F'));
 });
 
 test('diminishing deductions are 100%, 70%, then 50%', () => {

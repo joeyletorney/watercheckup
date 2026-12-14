@@ -764,16 +764,25 @@ function factorEF(
   };
 }
 
-function activeNotice(notices: WaterNotice[] | undefined, pwsid: string, reference: Date): WaterNotice | null {
+function noticeIsActive(n: WaterNotice, pwsid: string, reference: Date): boolean {
+  if (n.pwsid.trim().toUpperCase() !== pwsid.trim().toUpperCase()) return false;
+  const start = parseIsoDay(n.startIso);
+  const end = n.endIso ? parseIsoDay(n.endIso) : null;
+  if (reference.getTime() < start.getTime()) return false;
+  if (end && reference.getTime() > end.getTime()) return false;
+  return true;
+}
+
+/** Active notices, do-not-drink before boil-water so the F cap is never skipped. */
+function activeNotices(notices: WaterNotice[] | undefined, pwsid: string, reference: Date): WaterNotice[] {
+  const chosen: Partial<Record<WaterNotice['kind'], WaterNotice>> = {};
   for (const n of notices ?? []) {
-    if (n.pwsid.trim().toUpperCase() !== pwsid.trim().toUpperCase()) continue;
-    const start = parseIsoDay(n.startIso);
-    const end = n.endIso ? parseIsoDay(n.endIso) : null;
-    if (reference.getTime() < start.getTime()) continue;
-    if (end && reference.getTime() > end.getTime()) continue;
-    return n;
+    if (!noticeIsActive(n, pwsid, reference)) continue;
+    if (!chosen[n.kind]) chosen[n.kind] = n;
   }
-  return null;
+  return (['do-not-drink', 'boil-water'] as const)
+    .map((kind) => chosen[kind])
+    .filter((n): n is WaterNotice => n != null);
 }
 
 function confidenceLabel(opts: {
@@ -831,8 +840,7 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
     caps.push({ grade: 'D', reason: 'EPA Serious Violator / enforcement priority' });
     alerts.push({ text: 'EPA lists this system as a Serious Violator', cap: 'D' });
   }
-  const notice = activeNotice(inputs.notices, inputs.pwsid, reference);
-  if (notice) {
+  for (const notice of activeNotices(inputs.notices, inputs.pwsid, reference)) {
     const dnd = notice.kind === 'do-not-drink';
     caps.push({
       grade: dnd ? 'F' : 'D',
