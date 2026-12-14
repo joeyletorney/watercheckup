@@ -221,7 +221,7 @@ export default function PfasPage() {
               </div>
             ))}
           </div>
-          <p style={{ ...p, margin: 0 }}>Water systems have until 2027 to comply. Many systems that currently exceed these limits are still legally operating. Enter your ZIP to see if your system has PFAS detected above the new MCLs.</p>
+          <p style={{ ...p, margin: 0 }}>Water systems have until 2027 to finish their first round of PFAS testing and until April 2029 to meet these limits. EPA has proposed letting systems that apply get two more years, to 2031. Many systems that currently exceed these limits are still legally operating. Enter your zip code to see if your system has PFAS detected above the new MCLs.</p>
         </div>
 
         <PfasCiteBlock />
