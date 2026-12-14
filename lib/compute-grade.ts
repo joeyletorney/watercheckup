@@ -84,12 +84,22 @@ function contaminantRowsToGrade(rows: ContaminantRow[]): ContaminantForGrade[] {
 export function leadPeriodsForPwsid(pwsid: string): LeadPeriod[] | null {
   const id = pwsid.trim().toUpperCase();
   const hist = LCR_HISTORY?.byPwsid?.[id]?.periods;
-  if (hist?.length) return hist;
   const overlay = getLcrLead(id);
-  if (!overlay) return null;
-  const year = yearFromNote(overlay.source, overlay.source);
-  if (!year) return null;
-  return [{ endIso: `${year}-12-31`, ppb: overlay.leadPpb, trusted: overlay.kind !== 'packaged' }];
+  let overlayPeriod: LeadPeriod | null = null;
+  if (overlay) {
+    const year = yearFromNote(overlay.source, overlay.source);
+    overlayPeriod = {
+      endIso: year ? `${year}-12-31` : '',
+      ppb: overlay.leadPpb,
+      trusted: overlay.kind !== 'packaged',
+    };
+  }
+  if (hist?.length) {
+    if (overlayPeriod && !overlayPeriod.endIso) return [...hist, overlayPeriod];
+    return hist;
+  }
+  if (overlayPeriod) return [overlayPeriod];
+  return null;
 }
 
 function applyStatePfasToAverages(id: string, base: PfasPointAverages | null): PfasPointAverages | null {

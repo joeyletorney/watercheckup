@@ -5,7 +5,7 @@ import { liveEpaCacheDaysLabel } from '@/lib/epa-cache-ttl';
 import { getUcmrVintageLine } from '@/lib/water-data-meta';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
-import { AUTHOR_WATER_EXPERT } from '@/lib/grade-copy';
+import { AUTHOR_WATER_EXPERT, OVER_AND_NEAR_LIMIT_PARAGRAPHS, PFOA_PFOS_LIMIT_EFFECTIVE_LINE, PUBLIC_WATER_CAP_WHY_PARAGRAPHS } from '@/lib/grade-copy';
 
 export const metadata: Metadata = {
   title: 'Data Sources & Methodology',
@@ -97,6 +97,9 @@ export default function MethodologyPage() {
         </p>
         <h3 >Starting point and B+ ceiling</h3>
         <p >Utilities start at a ceiling of 89 (B+). No public water system may receive an A-range grade (A+, A, or A−). Even water that meets every EPA limit still has chlorine or chloramine, and it can pick up sediment or rust in pipes. A+ water only comes from a home filter. Displayed scores never go above 89.</p>
+        {PUBLIC_WATER_CAP_WHY_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <h3 >Health deductions</h3>
         <p >
           Health analytes (primary standards and health-based contaminants: lead, copper, nitrate, PFAS, arsenic, TTHM/HAA5, radionuclides, VOCs/SOCs with MCLs, coliform, and similar) lower the Health score when they are detected above a reporting/detection level. Deductions are measured against EPA health goals (MCLGs) and EPA legal limits, not EWG guidelines. Extra contaminant hits after the first count 70%, then 50%. UCMR5 PFAS uses the historical peak per compound; Lead and Copper Rule figures are 90th-percentile tap samples; other packaged rows use SDWIS sample maxima or city CCR profile values. Fluoride is scored as health only above 2 mg/L. A trace nitrate detection alone does not drop a system below B before the B+ ceiling.
@@ -110,8 +113,11 @@ export default function MethodologyPage() {
           Track-record scoring uses EPA-marked violation records from the last five years only, counted once per violation ID — never enforcement rows. We never call a result a “violation” unless EPA data marks it as one. Recent and open health-based records count more than older resolved paperwork.
         </p>
         <h3 >Caps</h3>
+        {OVER_AND_NEAR_LIMIT_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
         <p >
-          If a valid EPA MCL or Lead/Copper Rule action level is exceeded, the overall grade is no better than C. Separately, any UCMR5 PFAS monitoring result above one of EPA’s 2024 PFAS limits (including Hazard Index 1) caps the grade at C with the label “PFAS above one of EPA’s 2024 limits.” Those caps are not SDWA compliance determinations.
+          If a valid EPA MCL or Lead/Copper Rule action level is exceeded, the overall grade is no better than C and the points keep working down from there. Separately, any UCMR5 PFAS monitoring result strictly above one of EPA’s 2024 PFAS limits (including Hazard Index 1) caps the grade at C with the label “PFAS over a 2024 EPA limit.” Sitting at 4.0 ppt PFOA or PFOS is a C+ near-limit cap, not an over-the-limit C. Those caps are not SDWA compliance determinations. {PFOA_PFOS_LIMIT_EFFECTIVE_LINE}
         </p>
         <h3 >Grade bands (0–89 scale, B+ ceiling)</h3>
         <div style={{ marginBottom: 20 }}>

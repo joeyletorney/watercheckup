@@ -8,6 +8,7 @@ import { GradeExplanationBlock } from '@/components/GradeExplanationBlock';
 type Props = {
   result: WaterScoreResult;
   compact?: boolean;
+  showPublicWaterCapLine?: boolean;
 };
 
 function Sub({ title, sub }: { title: string; sub: WaterScoreResult['health'] }) {
@@ -24,7 +25,7 @@ function Sub({ title, sub }: { title: string; sub: WaterScoreResult['health'] })
 }
 
 /** Overall grade plus Health / Track record / Taste, sources, alerts, and LSL line. */
-export function GradeBreakdown({ result, compact }: Props) {
+export function GradeBreakdown({ result, compact, showPublicWaterCapLine = true }: Props) {
   const ceilingTitle = result.grade === PUBLIC_WATER_GRADE_CEILING
     ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when results are under legal limits.'
     : undefined;
@@ -40,7 +41,7 @@ export function GradeBreakdown({ result, compact }: Props) {
           ))}
         </div>
       ) : null}
-      <GradeExplanationBlock result={result} />
+      <GradeExplanationBlock result={result} showPublicWaterCapLine={showPublicWaterCapLine} />
       {result.sourceLine ? (
         <p className="wc-grade-source">{result.sourceLine}</p>
       ) : null}

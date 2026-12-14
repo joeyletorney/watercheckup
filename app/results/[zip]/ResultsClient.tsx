@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsHero';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { PUBLIC_WATER_CAP_LINE } from '@/lib/grade-copy';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
 import { trackEvent } from '@/lib/track-event';
@@ -440,9 +441,14 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               </div>
             )}
             {letterGrade !== '—' ? (
-              <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
-                Score {cappedScore} on a 0–89 scale (public systems cap at B+)
-              </p>
+              <>
+                <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
+                  Score {cappedScore} on a 0–89 scale (public systems cap at B+)
+                </p>
+                <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '0 0 6px' }}>
+                  {PUBLIC_WATER_CAP_LINE}
+                </p>
+              </>
             ) : null}
             <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
               {wellArea
@@ -455,6 +461,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {(data.health || data.compliance || data.cosmetic) ? (
               <GradeBreakdown
                 compact
+                showPublicWaterCapLine={false}
                 result={{
                   score: letterGrade !== '—' ? cappedScore : null,
                   rankingScore: letterGrade !== '—' ? cappedScore : null,
@@ -476,6 +483,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                   verdict: data.verdict,
                   topReasons: data.topReasons,
                   lifetimeLine: data.lifetimeLine,
+                  pfoaPfosLimitNote: data.pfoaPfosLimitNote,
                   acuteWarnings: data.acuteWarnings,
                   limitedData: data.limitedData,
                   limitedDataTag: data.limitedDataTag,

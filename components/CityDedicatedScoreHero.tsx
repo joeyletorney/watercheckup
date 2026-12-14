@@ -3,6 +3,7 @@ import { computeCityWaterScore, type CityPfasSnapshot, type ScoreWaterProfile } 
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { GradeBreakdown } from '@/components/GradeBreakdown';
+import { PUBLIC_WATER_CAP_LINE } from '@/lib/grade-copy';
 
 type Stat = { label: string; value: string; color: string };
 
@@ -51,8 +52,13 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pw
           WATERCHECKUP SCORE
         </div>
         <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.label}</div>
+        {ws.grade !== '—' ? (
+          <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '0 0 8px' }}>
+            {PUBLIC_WATER_CAP_LINE}
+          </p>
+        ) : null}
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 6px' }}>{summary}</p>
-        <GradeBreakdown result={ws} compact />
+        <GradeBreakdown result={ws} compact showPublicWaterCapLine={false} />
         <ScoreGradeDisclaimer style={{ marginTop: 8 }} />
       </div>
       {evidenceStats.length > 0 && (

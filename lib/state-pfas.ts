@@ -90,7 +90,7 @@ export function formatStatePfasSentence(row: StatePfasResult): string {
 }
 
 export function formatStatePfasDisclaimer(): string {
-  return 'This is a state groundwater-standard exceedance reported in a Right-to-Know notice. It is not an EPA-recorded Safe Drinking Water Act violation. The federal PFOS maximum contaminant level is also 4.0 ppt, with compliance due in 2029.';
+  return 'This is a state groundwater-standard exceedance reported in a Right-to-Know notice. It is not an EPA-recorded Safe Drinking Water Act violation. The federal PFOS maximum contaminant level is also 4.0 ppt.';
 }
 
 export function statePfasContaminantRows(pwsid: string): Array<{

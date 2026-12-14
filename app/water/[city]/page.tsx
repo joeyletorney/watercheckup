@@ -41,6 +41,7 @@ import { resolveCityPwsid } from '@/lib/city-pwsid';
 import { buildCityContaminantDisplay } from '@/lib/city-contaminant-display';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { GradeBreakdown } from '@/components/GradeBreakdown';
+import { PUBLIC_WATER_CAP_LINE } from '@/lib/grade-copy';
 import { CityContaminantTable } from '@/components/CityContaminantTable';
 import { CityLegalVsSafeBanner } from '@/components/CityLegalVsSafeBanner';
 import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
@@ -675,11 +676,16 @@ export default async function CityPage(props: { params: Promise<{ city: string }
                     <div style={{ fontSize: 28, fontWeight: 900, color: ws.gradeColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts' : undefined}>{ws.grade !== '—' ? `Grade: ${ws.grade}` : (ws.label || 'Not enough recent EPA data')}</div>
                     <div style={{ fontSize: 13, color: ws.scoreColor, fontWeight: 600, marginTop: 4 }}>{ws.label}</div>
                     {ws.grade !== '—' ? (
-                      <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
-                        Score {ws.score} on a 0–89 scale (public systems cap at B+)
-                      </div>
+                      <>
+                        <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
+                          Score {ws.score} on a 0–89 scale (public systems cap at B+)
+                        </div>
+                        <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '6px 0 0' }}>
+                          {PUBLIC_WATER_CAP_LINE}
+                        </p>
+                      </>
                     ) : null}
-                    <GradeBreakdown result={ws} compact />
+                    <GradeBreakdown result={ws} compact showPublicWaterCapLine={false} />
                     <ScoreGradeDisclaimer style={{ marginTop: 10, maxWidth: '100%' }} />
                     <div style={{ fontSize: 13, color: '#a8b4c4', marginTop: 8 }}>
                       Same score for your ZIP —{' '}

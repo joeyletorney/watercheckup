@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { computeGrade } from '../lib/compute-grade';
+import { explainGrade } from '../lib/grade-explanation';
+import { PFOA_PFOS_LIMIT_EFFECTIVE_LINE } from '../lib/grade-copy';
 import { combinedPfasSignals } from '../lib/combined-pfas';
 import { getEnvirofactsViolationCount } from '../lib/epa-violation-counts';
 import {
@@ -44,7 +46,10 @@ test('Illinois EPA notice figures match the packaged state PFAS row', () => {
   );
   assert.doesNotMatch(formatStatePfasSentence(row), /violation/i);
   assert.match(formatStatePfasDisclaimer(), /not an EPA-recorded Safe Drinking Water Act violation/i);
-  assert.match(formatStatePfasDisclaimer(), /compliance due in 2029/);
+  assert.match(formatStatePfasDisclaimer(), /4\.0 ppt/);
+  assert.doesNotMatch(formatStatePfasDisclaimer(), /April 26, 2029/);
+  const explained = explainGrade(computeGrade(PWSID));
+  assert.equal(explained.pfoaPfosLimitNote, PFOA_PFOS_LIMIT_EFFECTIVE_LINE);
 });
 
 test('UCMR5 for Creve Coeur stays a non-detect and is not overwritten', () => {
