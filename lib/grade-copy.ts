@@ -24,6 +24,12 @@ export const PUBLIC_WATER_CAP_WHY_PARAGRAPHS = [
   'Water that meets EPA limits is OK to drink. If you want those contaminants as close to zero as possible, especially with a baby in the house, someone elderly, or anyone immunocompromised, a good home filter is how you get there. That is the only way into A territory. Public water stops at 89, which is a B+.',
 ] as const;
 
+export const OVER_AND_NEAR_LIMIT_PARAGRAPHS = [
+  'If lead or PFOA or PFOS is over the EPA limit, the grade starts at a C and the points keep working down from there. Sitting right at the limit is not the same as going over it.',
+  'Anything health-related that sits at half its EPA limit or more tops out at C+. That includes lead at 7.5 ppb or more, PFOA or PFOS at 2 ppt or more, and contaminants like nitrate, arsenic, TTHM, or HAA5 at half their MCL. Close to a limit still costs real points. It is not a B.',
+  'A do-not-drink notice is an F. A boil-water notice stays a D. Follow the notice either way.',
+] as const;
+
 export const PUBLIC_WATER_CEILING_REASON =
   'Every public system tops out at B+ because of disinfectant and pipe sediment';
 

@@ -7,6 +7,7 @@ import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import {
+  OVER_AND_NEAR_LIMIT_PARAGRAPHS,
   PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
   PUBLIC_WATER_CAP_WHY_PARAGRAPHS,
 } from '@/lib/grade-copy';
@@ -75,16 +76,14 @@ export default function HowWeGradePage() {
         </p>
 
         <h2 style={h2}>When the math is overridden</h2>
+        {OVER_AND_NEAR_LIMIT_PARAGRAPHS.map((paragraph) => (
+          <p key={paragraph} style={p}>{paragraph}</p>
+        ))}
         <p style={p}>
-          Some problems override the math. The grade is no better than a C when any of these is true: an EPA MCL is exceeded, the latest lead 90th percentile is over 15 ppb, or PFOA or PFOS is over 4 ppt each.
+          Open health-based violations, an EPA MCL that is exceeded, lead over 15 ppb, or PFOA or PFOS over 4 ppt also cap the grade at C. EPA Serious Violator stays a D. A core factor missing (contaminants, lead, or violations) is no higher than B, and you will see Limited data. Two missing: no letter. I show “Not enough recent EPA data.”
         </p>
-        <ul style={{ paddingLeft: 22, margin: '0 0 16px' }}>
-          <li style={li}>EPA Serious Violator or an active boil-water / do-not-drink notice: no higher than D.</li>
-          <li style={li}>Open health-based violation, latest lead 90th percentile over 15 ppb, PFOA or PFOS over 4 ppt, or any EPA MCL exceeded: no higher than C.</li>
-          <li style={li}>A core factor missing (contaminants, lead, or violations): no higher than B, and you will see Limited data. Two missing: no letter. I show “Not enough recent EPA data.”</li>
-        </ul>
         <p style={p}>
-          I only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations. When a state agency publishes a PFAS result that is not in the UCMR5 snapshot, I layer that notice on top of UCMR5. If the state result is at or above a 2024 EPA PFOA or PFOS limit, the grade caps at C the same way a UCMR5 peak would. That cap is not an EPA-recorded violation. {PFOA_PFOS_LIMIT_EFFECTIVE_LINE}
+          I only use the word “violation” where EPA records one. PFAS findings from UCMR 5 testing are labeled as testing, not as violations. When a state agency publishes a PFAS result that is not in the UCMR5 snapshot, I layer that notice on top of UCMR5. If the state result is over a 2024 EPA PFOA or PFOS limit, the grade caps at C the same way a UCMR5 peak would. If it sits at 4 ppt, that is a C+ near-limit cap, not an over-the-limit C. That cap is not an EPA-recorded violation. {PFOA_PFOS_LIMIT_EFFECTIVE_LINE}
         </p>
 
         <h2 style={h2}>What you see next to the grade</h2>

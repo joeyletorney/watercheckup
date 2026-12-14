@@ -233,6 +233,34 @@ function lowestCap(grade: string, caps: GradeCap[]): string {
   return g;
 }
 
+export function formatGradeMeasure(value: number): string {
+  if (!Number.isFinite(value)) return String(value);
+  const rounded = Math.round(value * 1000) / 1000;
+  if (Number.isInteger(rounded)) return String(rounded);
+  return String(rounded);
+}
+
+export function displayLimitUnit(unit: string): string {
+  if (unit.toLowerCase() === 'ppm') return 'mg/L';
+  return unit;
+}
+
+export function nearLimitCapReason(opts: {
+  name: string;
+  value: number;
+  valueUnit: string;
+  limit: number;
+  limitUnit: string;
+  kind: 'action-level' | 'epa-limit';
+}): string {
+  const valueText = `${formatGradeMeasure(opts.value)} ${displayLimitUnit(opts.valueUnit)}`;
+  const limitText = `${formatGradeMeasure(opts.limit)} ${displayLimitUnit(opts.limitUnit)}`;
+  if (opts.kind === 'action-level') {
+    return `${opts.name} 90th percentile ${valueText} is close to the ${limitText} action level`;
+  }
+  return `${opts.name} ${valueText} is close to the ${limitText} EPA limit`;
+}
+
 function convertToUnit(value: number, from: string, to: string): number | null {
   const a = from.toLowerCase().replace(/[^a-z/μµ]/g, '');
   const b = to.toLowerCase().replace(/[^a-z/μµ]/g, '');
@@ -284,7 +312,17 @@ function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], ca
   const window = scoringWindowRows(inputs.contaminants, referenceYear);
   if ('missing' in window) return { points: null, max: FACTOR_MAX.A, label: window.label };
   const recent = window.recent;
-  const byName = new Map<string, { points: number; name: string; ratio: number; overMcl: boolean; compliance: boolean }>();
+  const byName = new Map<string, {
+    points: number;
+    name: string;
+    ratio: number;
+    overMcl: boolean;
+    compliance: boolean;
+    value: number;
+    mcl: number;
+    mclUnit: string;
+    kind: string;
+  }>();
   for (const c of recent) {
     const canonical = normalizeAnalyteName(c.name);
     if (SKIP_A.has(canonical) || canonical === 'haa9') continue;
@@ -306,7 +344,17 @@ function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], ca
     }
     const prev = byName.get(canonical);
     if (!prev || points > prev.points || (points === prev.points && ratio > prev.ratio)) {
-      byName.set(canonical, { points, name: canonical, ratio, overMcl: over, compliance: c.complianceType });
+      byName.set(canonical, {
+        points,
+        name: canonical,
+        ratio,
+        overMcl: over,
+        compliance: c.complianceType,
+        value,
+        mcl: spec.mcl,
+        mclUnit: spec.mclUnit,
+        kind: spec.kind,
+      });
     }
   }
   const rows = Array.from(byName.values());
@@ -327,6 +375,22 @@ function factorA(inputs: GradeInputs, referenceYear: number, notes: string[], ca
         ? `${names[0]} and ${names[1]}`
         : `${names.slice(0, -1).join(', ')}, and ${names[names.length - 1]}`;
     caps.push({ grade: 'C', reason: `EPA MCL exceeded for ${joined}` });
+  }
+  const nearMcl = rows
+    .filter((r) => r.kind === 'mcl' && !r.overMcl && r.ratio >= 0.5 && r.ratio <= 1)
+    .sort((a, b) => b.ratio - a.ratio);
+  for (const row of nearMcl) {
+    caps.push({
+      grade: 'C+',
+      reason: nearLimitCapReason({
+        name: displayAnalyteName(row.name),
+        value: row.value,
+        valueUnit: row.mclUnit,
+        limit: row.mcl,
+        limitUnit: row.mclUnit,
+        kind: 'epa-limit',
+      }),
+    });
   }
   const points = Math.min(FACTOR_MAX.A, total);
   const top = rows[0]!;
@@ -453,11 +517,11 @@ export function selectLatestLead(periods: LeadPeriod[], reference: Date): {
   return { latest, held: heldDays.size > 0, aleInPastYear };
 }
 
-function leadBand(ppb: number): number {
+export function leadBand(ppb: number): number {
   if (ppb < 1) return 0;
-  if (ppb <= 5) return 3;
-  if (ppb <= 10) return 7;
-  if (ppb <= 15) return 11;
+  if (ppb <= 5) return 4;
+  if (ppb <= 10) return 9;
+  if (ppb <= 15) return 13;
   return 15;
 }
 
@@ -482,6 +546,21 @@ function factorC(
     caps.push({ grade: 'C', reason: `Latest lead 90th percentile ${latest.ppb} ppb is over the ${al} ppb action level` });
     alerts.push({ text: 'Lead action level exceeded', cap: 'C' });
     points = 15;
+  } else if (latest.ppb >= 7.5 && latest.ppb <= al) {
+    caps.push({
+      grade: 'C+',
+      reason: nearLimitCapReason({
+        name: 'Lead',
+        value: latest.ppb,
+        valueUnit: 'ppb',
+        limit: al,
+        limitUnit: 'ppb',
+        kind: 'action-level',
+      }),
+    });
+    if (latest.ppb > 10 && reference.getTime() < parseIsoDay('2027-11-01').getTime()) {
+      notes.push('Above the 10 ppb lead action level that takes effect Nov 1, 2027');
+    }
   } else if (latest.ppb > 10 && reference.getTime() < parseIsoDay('2027-11-01').getTime()) {
     notes.push('Above the 10 ppb lead action level that takes effect Nov 1, 2027');
   }
@@ -518,35 +597,50 @@ function factorD(
   const hi = cfg.scoreMixtureInFactorD ? u.hazardIndex : 0;
   const otherRegulated = cfg.scoreMixtureInFactorD
     && (u.pfhxs > 0 || u.pfna > 0 || u.hfpoDa > 0 || u.pfbs > 0);
+  const limit = cfg.pfoaPfosLimitPpt;
+  const pfoaOver = pfoa > limit;
+  const pfosOver = pfos > limit;
+  const pfoaAtLimit = pfoa >= limit && !pfoaOver;
+  const pfosAtLimit = pfos >= limit && !pfosOver;
+  const pfoaNear = pfoa >= 2 && pfoa <= limit;
+  const pfosNear = pfos >= 2 && pfos <= limit;
+  const hiOver = hi >= 1;
+  const atOrAbovePfoaPfos = pfoa >= limit || pfos >= limit;
   let points = 0;
   let label = 'No regulated PFAS detected';
-  if (pfoa >= cfg.pfoaPfosLimitPpt || pfos >= cfg.pfoaPfosLimitPpt || hi >= 1) {
+  if (atOrAbovePfoaPfos || hiOver) {
     points = 10;
-    const parts: string[] = [];
-    if (pfoa >= cfg.pfoaPfosLimitPpt) parts.push(`PFOA ${pfoa} ppt`);
-    if (pfos >= cfg.pfoaPfosLimitPpt) parts.push(`PFOS ${pfos} ppt`);
-    if (hi >= 1) parts.push(`Hazard Index ${hi}`);
-    const stateOnly =
-      (pfoa >= cfg.pfoaPfosLimitPpt ? u.pfoaSource === 'state' : true)
-      && (pfos >= cfg.pfoaPfosLimitPpt ? u.pfosSource === 'state' : true)
-      && hi < 1
-      && (u.pfoaSource === 'state' || u.pfosSource === 'state');
-    caps.push({
-      grade: 'C',
-      reason: stateOnly
-        ? 'State-reported PFAS at or above a 2024 EPA limit (not an EPA-recorded violation; federal PFOA/PFOS compliance due 2029)'
-        : 'PFAS at or above a 2024 EPA limit (UCMR 5 testing)',
-    });
-    if (Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt) {
-      caps.push({ grade: 'C-', reason: 'PFOA or PFOS average at or above 12 ppt (3× the limit)' });
+    if (pfoaOver || pfosOver || hiOver) {
+      const parts: string[] = [];
+      if (pfoaOver) parts.push(`PFOA ${pfoa} ppt`);
+      if (pfosOver) parts.push(`PFOS ${pfos} ppt`);
+      if (hiOver) parts.push(`Hazard Index ${hi}`);
+      const stateOnly =
+        (pfoaOver ? u.pfoaSource === 'state' : true)
+        && (pfosOver ? u.pfosSource === 'state' : true)
+        && !hiOver
+        && (u.pfoaSource === 'state' || u.pfosSource === 'state');
+      caps.push({
+        grade: 'C',
+        reason: stateOnly
+          ? 'State-reported PFAS over a 2024 EPA limit (not an EPA-recorded violation; federal PFOA/PFOS compliance due 2029)'
+          : 'PFAS over a 2024 EPA limit (UCMR 5 testing)',
+      });
+      if (Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt) {
+        caps.push({ grade: 'C-', reason: 'PFOA or PFOS average at or above 12 ppt (3× the limit)' });
+      }
+      alerts.push({
+        text: stateOnly
+          ? `State-reported PFAS above the 4 ppt EPA 2024 limit: ${parts.join(', ')}. This is not an EPA-recorded violation.`
+          : `PFAS above EPA limit in UCMR 5 testing: ${parts.join(', ')} (highest sample-point average)`,
+        cap: Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt ? 'C-' : 'C',
+      });
+      label = 'PFAS over a 2024 EPA limit';
+    } else {
+      label = pfoaAtLimit || pfosAtLimit
+        ? 'PFOA or PFOS at the 4 ppt EPA limit'
+        : 'PFOA or PFOS detected below 4 ppt';
     }
-    alerts.push({
-      text: stateOnly
-        ? `State-reported PFAS above the 4 ppt EPA 2024 limit: ${parts.join(', ')}. This is not an EPA-recorded violation.`
-        : `PFAS above EPA limit in UCMR 5 testing: ${parts.join(', ')} (highest sample-point average)`,
-      cap: Math.max(pfoa, pfos) >= cfg.pfoaPfosCMinusPpt ? 'C-' : 'C',
-    });
-    label = 'PFAS at or above a 2024 EPA limit';
   } else if (cfg.scoreMixtureInFactorD && hi >= 0.5) {
     points = 5;
     label = 'PFAS Hazard Index 0.5–1';
@@ -556,6 +650,32 @@ function factorD(
   } else if (otherRegulated) {
     points = 2;
     label = 'Other regulated PFAS detected';
+  }
+  if (pfoaNear) {
+    caps.push({
+      grade: 'C+',
+      reason: nearLimitCapReason({
+        name: 'PFOA',
+        value: pfoa,
+        valueUnit: 'ppt',
+        limit,
+        limitUnit: 'ppt',
+        kind: 'epa-limit',
+      }),
+    });
+  }
+  if (pfosNear) {
+    caps.push({
+      grade: 'C+',
+      reason: nearLimitCapReason({
+        name: 'PFOS',
+        value: pfos,
+        valueUnit: 'ppt',
+        limit,
+        limitUnit: 'ppt',
+        kind: 'epa-limit',
+      }),
+    });
   }
   return { points, max: FACTOR_MAX.D, label };
 }
@@ -713,15 +833,14 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
   }
   const notice = activeNotice(inputs.notices, inputs.pwsid, reference);
   if (notice) {
+    const dnd = notice.kind === 'do-not-drink';
     caps.push({
-      grade: 'D',
-      reason: notice.kind === 'do-not-drink'
-        ? 'Active do-not-drink notice'
-        : 'Active boil-water notice',
+      grade: dnd ? 'F' : 'D',
+      reason: dnd ? 'Active do-not-drink notice' : 'Active boil-water notice',
     });
     alerts.push({
-      text: notice.kind === 'do-not-drink' ? 'Active do-not-drink notice' : 'Active boil-water notice',
-      cap: 'D',
+      text: dnd ? 'Active do-not-drink notice' : 'Active boil-water notice',
+      cap: dnd ? 'F' : 'D',
     });
   }
 

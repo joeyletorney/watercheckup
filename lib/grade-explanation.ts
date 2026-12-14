@@ -33,7 +33,8 @@ export type GradeExplanation = {
 
 const MCL_CAP_RE = /EPA MCL exceeded for (.+?)(?:\s*\(|$)/i;
 const LEAD_CAP_RE = /lead 90th percentile/i;
-const PFAS_CAP_RE = /PFAS at or above|PFOA or PFOS/i;
+const PFAS_CAP_RE = /PFAS over a 2024|PFOA or PFOS average at or above/i;
+const NEAR_LIMIT_CAP_RE = /is close to the/i;
 const OPEN_HEALTH_RE = /Open health-based violation/i;
 const SERIOUS_RE = /Serious Violator/i;
 const BOIL_RE = /boil-water|do-not-drink/i;
@@ -168,8 +169,12 @@ function buildTopReasons(result: GradeResult, limitNames: string[]): string[] {
     uniquePush(reasons, 'An unresolved health-based violation is on the EPA record');
   }
 
-  if (limitNames.includes('lead') || result.caps?.some((c) => LEAD_CAP_RE.test(c.reason))) {
+  const leadOver = result.caps?.some((c) => LEAD_CAP_RE.test(c.reason) && /over the .* action level/i.test(c.reason));
+  const leadNear = result.caps?.some((c) => LEAD_CAP_RE.test(c.reason) && NEAR_LIMIT_CAP_RE.test(c.reason));
+  if (limitNames.includes('lead') || leadOver) {
     uniquePush(reasons, 'Lead 90th percentile over the 15 ppb action level');
+  } else if (leadNear) {
+    uniquePush(reasons, 'Lead 90th percentile close to the 15 ppb action level');
   }
   const pfasHits = limitNames.filter((n) => /pfoa|pfos|pfas/i.test(n));
   if (pfasHits.length === 1 && /^pfas$/i.test(pfasHits[0]!)) {
@@ -178,6 +183,13 @@ function buildTopReasons(result: GradeResult, limitNames: string[]): string[] {
     uniquePush(reasons, `${pfasHits[0]} over 4 ppt in testing`);
   } else if (pfasHits.length > 1) {
     uniquePush(reasons, `${joinContaminantNames(pfasHits)} over 4 ppt in testing`);
+  } else {
+    const pfasNear = (result.caps ?? []).filter((c) => /PFOA|PFOS/i.test(c.reason) && NEAR_LIMIT_CAP_RE.test(c.reason));
+    if (pfasNear.length === 1) {
+      uniquePush(reasons, pfasNear[0]!.reason);
+    } else if (pfasNear.length > 1) {
+      uniquePush(reasons, 'PFOA or PFOS close to the 4 ppt EPA limit');
+    }
   }
 
   const aLabel = result.factors.A.label || '';
@@ -190,6 +202,10 @@ function buildTopReasons(result: GradeResult, limitNames: string[]): string[] {
   } else if (aLabel && !/no scored|not tested/i.test(aLabel) && result.factors.A.points) {
     uniquePush(reasons, `${aLabel} compared with the EPA health goal`);
   }
+  const aNear = (result.caps ?? []).find((c) =>
+    NEAR_LIMIT_CAP_RE.test(c.reason) && !/PFOA|PFOS|Lead 90th/i.test(c.reason)
+  );
+  if (aNear) uniquePush(reasons, aNear.reason);
 
   if (result.factors.B.points && /health-goal/i.test(result.factors.B.label)) {
     uniquePush(reasons, 'Contaminants detected above EPA health goals (MCLGs), even when they are under the legal limit');
