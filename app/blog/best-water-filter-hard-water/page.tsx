@@ -7,7 +7,7 @@ import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
 import { withoutBrandSuffix } from '@/lib/serp-copy';
 import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
 import { PageFaq } from '@/components/PageFaq';
-import { AUTHOR_PAGE_URL } from '@/lib/site-stats';
+import { AFFILIATE_DISCLOSURE_TEXT, AUTHOR_PAGE_URL } from '@/lib/site-stats';
 
 const SLUG = 'best-water-filter-hard-water';
 const guide = COMMERCIAL_GUIDES[SLUG];
@@ -72,7 +72,7 @@ export default function BestFilterHardWaterPage() {
         scale conditioner: it reduces scale buildup but does NOT remove hardness and is not a softener. Pick by the job,
         not the search phrase.
       </p>
-      <p style={{ fontSize: 13 }}>Updated October 3, 2026 · Official source review · Some site links may be affiliate links. Softener kits are check-current-price; drinking-water RO (AquaTru Classic) does not soften showers.</p>
+      <p style={{ fontSize: 13 }}>Updated October 3, 2026 · Official source review. {AFFILIATE_DISCLOSURE_TEXT} Softener kits are check-current-price; drinking-water RO (AquaTru Classic) does not soften showers.</p>
       <BlogCommercialComparison slug={SLUG} />
       <CommercialGuideArticle slug={SLUG} />
       <PageFaq faqs={HARD_WATER_FAQS} pageUrl={`https://watercheckup.com/blog/${SLUG}`} />

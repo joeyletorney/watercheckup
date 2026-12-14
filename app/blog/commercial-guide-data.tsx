@@ -5,6 +5,7 @@ import { PitcherGuideArticle } from './pitcher-guide-content';
 import { LeadGuideArticle } from './lead-guide-content';
 import { clearlyFilteredAmazonUrl, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 export { GUIDE_SOURCES } from './commercial-guide-sources';
 
 type Choice = { costSummary?: string; merchant?: { href: string; label: string; brand: string; sponsored: boolean }; costSource?: string; option: string; fit: string; constraint: string; evidence: string; source: string; cost: string };
@@ -160,7 +161,7 @@ export function CommercialGuideArticle({ slug }: { slug: string }) {
     <h2>What this comparison establishes</h2>
     <p>These are comparisons of documented features and treatment categories. They are not hands-on tests, universal rankings or guarantees of water quality. Countertop RO is not a substitute for whole-house hardness treatment.</p>
     <p>For PFAS or another contaminant, check its explicit reduction claim on the model’s current performance sheet. Do not infer PFAS reduction solely from NSF/ANSI 58, or lead reduction from NSF/ANSI 372 (a materials lead-content standard).</p>
-    <p>Some site links may earn a commission. The official evidence links in this comparison are provided for checking claims; a purchase is not required to use them.</p>
+    <p>{AFFILIATE_DISCLOSURE_TEXT} The official evidence links in this comparison are provided for checking claims; a purchase is not required to use them.</p>
   </>;
 }
 

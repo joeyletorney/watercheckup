@@ -7,6 +7,7 @@ import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { AffiliateLink } from './AffiliateLink';
 import { BUDGET_PICK_BADGE, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import { TRUSTED_FILTER_CATEGORIES } from '@/lib/trusted-filter-categories';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import {
   clearlyFilteredAmazonUrl,
   isClearlyFilteredBrand,
@@ -353,7 +354,7 @@ export function TrustedFilterCategories({ productsById }: Props) {
           maxWidth: 720,
         }}
       >
-        * Affiliate links — we may earn a commission at no cost to you. Our recommendations are based on certifications and data, not paid placements.
+        * {AFFILIATE_DISCLOSURE_TEXT}
       </p>
     </div>
   );

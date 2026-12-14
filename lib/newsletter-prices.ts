@@ -1,4 +1,5 @@
 import type { Issue, IssueLink } from '@/lib/newsletter-weekly';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 const SIGNOFF = `Thanks for being here.
 
@@ -8,14 +9,10 @@ Water Expert | WaterCheckup
 
 const ZIP_CTA: IssueLink = { label: 'Check your zip code', url: 'https://watercheckup.com' };
 
-const DISCLOSURE =
-  "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 3, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.";
-
-const DISCLOSURE_DEC9 =
-  "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 8, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.";
+const DISCLOSURE = AFFILIATE_DISCLOSURE_TEXT;
 
 const DISCLOSURE_SHIPPING =
-  "WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. As an Amazon Associate, WaterCheckup earns from qualifying purchases. Prices were checked on Dec 3, 2026 and can change. Always confirm the live price, the shipping estimate, and the exact model on the product page before you order.";
+  `${AFFILIATE_DISCLOSURE_TEXT} Confirm the shipping estimate on the product page before you order.`;
 
 function letter(
   issue: Omit<Issue, 'action' | 'products' | 'signoff' | 'zipCta' | 'omitWeeklyCadence'>,
@@ -140,7 +137,7 @@ On Dec 8, Aquasana's site also listed free standard ground shipping on orders of
     },
   ],
   closing: `If you're unsure which of these fits the house, start at [watercheckup.com](https://watercheckup.com), enter your zip code, and read the report. Then reply to this email if you want a second set of eyes. I'm happy to help.`,
-  disclosure: DISCLOSURE_DEC9,
+  disclosure: DISCLOSURE,
 });
 
 /** Fri Dec 11, 2026 — gifts that don't need a plumber. */

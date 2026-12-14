@@ -1,3 +1,5 @@
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
+
 export function AffiliateDisclosure({
   style,
 }: {
@@ -14,10 +16,7 @@ export function AffiliateDisclosure({
         ...style,
       }}
     >
-      Affiliate disclosure: some filter links are affiliate links. If you buy through them,
-      WaterCheckup may earn a commission at no extra cost to you. As an Amazon Associate I
-      earn from qualifying purchases. Compare the exact model’s published reduction claims
-      before you buy.
+      Affiliate disclosure: {AFFILIATE_DISCLOSURE_TEXT}
     </p>
   );
 }

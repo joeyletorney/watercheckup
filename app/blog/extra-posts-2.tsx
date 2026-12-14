@@ -5,6 +5,7 @@ import { blogPostDateFields } from '@/lib/blog-post-dates';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 import { tapScoreUrl } from '@/lib/simplelab-links';
 import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
 const AMAZON_TAG = 'watercheckup-20';
@@ -330,7 +331,7 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h2 style={h2Style}>Tap Score mail-in panels</h2>
         <p style={pStyle}>
-          Tap Score (SimpleLab) city-water panels are a mail-in option this site links as an affiliate. Check the live listing for the current analyte list and sampling instructions. This is not a substitute for a state-certified chain of custody when a contract requires one.
+          Tap Score (SimpleLab) city-water panels are a mail-in option. {AFFILIATE_DISCLOSURE_TEXT} Check the live listing for the current analyte list and sampling instructions. This is not a substitute for a state-certified chain of custody when a contract requires one.
         </p>
         <p style={pStyle}>
           <a href={tapScoreUrl('https://mytapscore.com/collections/city-water-tests')} target="_blank" rel="noopener noreferrer sponsored" data-product="Tap Score City Water Test" style={linkStyle}>
@@ -406,7 +407,10 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h2 style={h2Style}>Certified replacements vs knockoff cartridges</h2>
         <p style={pStyle}>
-          “Fits Samsung / LG / GE” is a housing claim, not a reduction claim. Buy a replacement whose model number you can find in the NSF directory (or the manufacturer’s current performance sheet). Knockoff packs that omit a listing, reuse another model’s claims, or only say “comparable to” the OEM number are a fit-and-hope purchase. Waterdrop publishes NSF 42/53 (and on some Plus models 401) fridge replacements; match the OEM number on your old cartridge, then confirm the Waterdrop model in the directory. We may earn a commission if you buy through links on this page, at no extra cost to you.
+          “Fits Samsung / LG / GE” is a housing claim, not a reduction claim. Buy a replacement whose model number you can find in the NSF directory (or the manufacturer’s current performance sheet). Knockoff packs that omit a listing, reuse another model’s claims, or only say “comparable to” the OEM number are a fit-and-hope purchase. Waterdrop publishes NSF 42/53 (and on some Plus models 401) fridge replacements; match the OEM number on your old cartridge, then confirm the Waterdrop model in the directory.
+        </p>
+        <p style={pStyle}>
+          {AFFILIATE_DISCLOSURE_TEXT}
         </p>
         <p style={pStyle}>
           A faucet-mount filter (Brita Elite Advanced or PUR PLUS Vertical — both NSF 42/53 in the catalog; check current prices) is a fallback when the fridge has no dispenser or the ice line is not worth a certified cartridge. It is still not reverse osmosis.

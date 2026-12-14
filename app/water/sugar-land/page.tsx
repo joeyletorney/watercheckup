@@ -10,6 +10,7 @@ import { AuthorReviewBadge } from '@/components/AuthorReviewBadge';
 import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { CITIES } from '../[city]/cities-data';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
@@ -226,7 +227,7 @@ export default function SugarLandWaterPage() {
         <ConversionNextStep page="/water/sugar-land" headingId="wc-sugar-land-next-end" picks="pfas" showPicks={false} />
         <FounderCityAttribution />
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from EPA UCMR5 (TX0790005), EPA SDWIS, and public water system CCRs. Not affiliated with the City of Sugar Land. Some filter links are affiliate links.
+          Data sourced from EPA UCMR5 (TX0790005), EPA SDWIS, and public water system CCRs. Not affiliated with the City of Sugar Land. {AFFILIATE_DISCLOSURE_TEXT}
         </p>
       </div>
     </div>

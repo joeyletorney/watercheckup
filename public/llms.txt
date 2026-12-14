@@ -4,7 +4,7 @@
 
 WaterCheckup maps a US ZIP code to the public water system that serves it and summarizes that system's EPA drinking-water records. Results describe the public water system, not a test of water from a household tap. WaterCheckup is not affiliated with the U.S. EPA or any state agency.
 
-The site earns affiliate commissions on some product links. That does not affect the EPA data shown.
+WaterCheckup is free to use. Some of the filter links on this page are affiliate links, so if you buy through one I may earn a small commission at no extra cost to you. That money helps keep the site free and the EPA data up to date. As an Amazon Associate I earn from qualifying purchases. I only recommend products I'd put in my own home, and before you buy, check that the exact model is certified to reduce the contaminants in your water. That does not affect the EPA data shown.
 
 ## Core pages
 

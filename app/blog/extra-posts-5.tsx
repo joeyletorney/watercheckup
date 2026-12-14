@@ -6,6 +6,7 @@ import { tapScoreUrl } from '@/lib/simplelab-links';
 import { FRIZZLIFE_JG40_URL, FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
 import { KIND_WATER_E3000_URL, KIND_WATER_WQA_DIRECTORY_URL } from '@/lib/kind-water-links';
 import { WATERDROP_WHF3T_URL } from '@/lib/waterdrop-buy';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import {
   AQUASANA_RHINO_URL,
   EXPRESS_WATER_WH300_URL,
@@ -160,10 +161,8 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       whatsCertifiedLine(WHATS_CERTIFIED_EXPRESS_WH300, WQA_FIND_PRODUCTS_URL, 'WQA product directory'),
 
       React.createElement('h2', { style: h2Style }, 'Kind Water Systems E-3000 — Carbon Plus Salt-Free Scale Conditioner'),
-      React.createElement('p', { style: pStyle },
-        KIND_WATER_E3000_BLURB,
-        ' Some site links may be affiliate links.'
-      ),
+      React.createElement('p', { style: pStyle }, KIND_WATER_E3000_BLURB),
+      React.createElement('p', { style: pStyle }, AFFILIATE_DISCLOSURE_TEXT),
       whatsCertifiedLine(WHATS_CERTIFIED_KIND_E3000, KIND_WATER_WQA_DIRECTORY_URL, 'WQA product directory'),
       React.createElement('p', { style: pStyle },
         React.createElement('a', { href: KIND_WATER_E3000_URL, target: '_blank', rel: 'noopener noreferrer sponsored', style: linkStyle }, 'Check price at Kind Water →')

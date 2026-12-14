@@ -61,8 +61,11 @@ export const SITE_FOOTER_DISCLAIMER =
 export const SITE_FOOTER_SCORE_DISCLAIMER =
   'Letter grades and the 0–100 WaterCheckup Safety Score are our independent index (EPA limits, health goals, lead, PFAS, and recorded violations) — not your water system’s official rating or an EPA grade for your town.';
 
-export const SITE_FOOTER_AFFILIATE =
-  'Amazon Associates participant — some filter links are affiliate (no extra cost). Recommendations follow NSF certifications, not paid placements.';
+/** Sitewide FTC/Amazon affiliate disclosure. Amazon sentence must stay verbatim. */
+export const AFFILIATE_DISCLOSURE_TEXT =
+  "WaterCheckup is free to use. Some of the filter links on this page are affiliate links, so if you buy through one I may earn a small commission at no extra cost to you. That money helps keep the site free and the EPA data up to date. As an Amazon Associate I earn from qualifying purchases. I only recommend products I'd put in my own home, and before you buy, check that the exact model is certified to reduce the contaminants in your water.";
+
+export const SITE_FOOTER_AFFILIATE = AFFILIATE_DISCLOSURE_TEXT;
 
 export const SITE_HERO_TRUST_BANNER = [
   `${SITE_ZIP_LOOKUP_COUNT} ZIP codes`,

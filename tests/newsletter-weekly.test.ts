@@ -107,8 +107,8 @@ test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and di
   assert.match(html, /https:\/\/aquatru\.com\/products\/countertop-reverse-osmosis-water-purifier/);
   assert.match(html, /https:\/\/watercheckup\.com\/blog\/best-under-sink-water-filter/);
   assert.match(html, /Check your ZIP code/);
-  assert.match(html, /WaterCheckup may earn a commission/);
-  assert.match(html, /Prices were checked on Nov 28, 2026/);
+  assert.match(html, /I may earn a small commission/);
+  assert.match(html, /As an Amazon Associate I earn from qualifying purchases/);
   assert.doesNotMatch(html, /amazon\.com\/s\?k=/);
   assert.doesNotMatch(html, /This week's top picks/);
 
@@ -309,7 +309,8 @@ test('early 2027 issues use the holiday letter layout and omit stale price lines
     const html = buildWeeklyHtml(issue, 'reader@example.com');
     assert.match(html, /mso-hide:all/, date);
     assert.match(html, /Check your ZIP code/, date);
-    assert.match(html, /WaterCheckup may earn a commission/, date);
+    assert.match(html, /I may earn a small commission/, date);
+    assert.match(html, /As an Amazon Associate I earn from qualifying purchases/, date);
     assert.match(html, /Joe Letorney/, date);
     assert.doesNotMatch(html, /This week's top picks/, date);
     assert.doesNotMatch(html, /Price I saw/i, date);

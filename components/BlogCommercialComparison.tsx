@@ -3,6 +3,7 @@ import { COMMERCIAL_GUIDES } from '@/app/blog/commercial-guide-data';
 import { AffiliateLink } from '@/components/AffiliateLink';
 import { JourneyLink } from '@/components/JourneyLink';
 import { GUIDE_STARTING_POINTS, guideQuizHref } from '@/lib/guide-journey';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export function BlogCommercialComparison({ slug }: { slug: string }) {
   const guide = COMMERCIAL_GUIDES[slug];
@@ -10,7 +11,7 @@ export function BlogCommercialComparison({ slug }: { slug: string }) {
   return <section aria-labelledby="commercial-comparison-heading" style={{ margin: '28px 0 40px', color: 'inherit' }}>
     <h2 id="commercial-comparison-heading" style={{ fontSize: 23, marginBottom: 12 }}>Quick comparison: choose by need</h2>
     <p style={{ lineHeight: 1.7 }}>{guide.verdict}</p>
-    <p style={{ fontSize: 13, lineHeight: 1.6 }}>Official sources checked {guide.checkedDate ?? 'November 11, 2026'}. Document review, not hands-on testing. Prices and availability can change. Some purchase links may earn us a commission.</p>
+    <p style={{ fontSize: 13, lineHeight: 1.6 }}>Official sources checked {guide.checkedDate ?? 'November 11, 2026'}. Document review, not hands-on testing. {AFFILIATE_DISCLOSURE_TEXT}</p>
     {slug === 'best-countertop-water-filter' && <FilterComparisonTool products={guide.choices.slice(0, 2).map((choice, i) => ({
       id: i === 0 ? 'brita' : 'aquatru', name: choice.option, fit: choice.fit, constraint: choice.constraint,
       source: choice.source, costSource: choice.costSource ?? choice.source, merchant: choice.merchant!,

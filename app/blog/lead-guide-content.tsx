@@ -1,6 +1,7 @@
 import { GUIDE_SOURCES } from './commercial-guide-sources';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 const ZERO_WATER_AMAZON = 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20';
 
@@ -215,7 +216,7 @@ export function LeadGuideArticle() {
         does not prove lead removal.
       </p>
       <p>
-        Some site links may earn a commission, at no extra cost to you. Official
+        {AFFILIATE_DISCLOSURE_TEXT} Official
         evidence links are for checking claims; a purchase is not required to use them.
       </p>
     </>

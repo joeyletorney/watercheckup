@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { liveEpaCacheDaysLabel } from '@/lib/epa-cache-ttl';
 import { getUcmrVintageLine } from '@/lib/water-data-meta';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export const metadata: Metadata = {
   title: 'Data Sources & Methodology',
@@ -159,7 +160,7 @@ export default function MethodologyPage() {
 
         <h2 >Who we are</h2>
         <p >
-          WaterCheckup is an independent water quality information service. We are not affiliated with the EPA or any public water system. We do not use EWG data. We earn revenue through affiliate links to water filters. Our recommendations are based on certifications and third-party test data, not paid placements. The affiliate relationship does not influence which data we surface or how we calculate scores.
+          WaterCheckup is an independent water quality information service. We are not affiliated with the EPA or any public water system. We do not use EWG data. {AFFILIATE_DISCLOSURE_TEXT} The affiliate relationship does not influence which data we surface or how we calculate scores.
         </p>
 
         <h2>Legal notice</h2>

@@ -6,6 +6,7 @@ import {
 } from '@/lib/waterdrop-buy';
 import type { Issue, IssueLink } from '@/lib/newsletter-weekly';
 import { tapScoreUrl } from '@/lib/simplelab-links';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 const TAP_SCORE_CITY_URL = tapScoreUrl('https://mytapscore.com/collections/city-water-tests');
 const TAP_SCORE_WELL_URL = tapScoreUrl('https://mytapscore.com/collections/well-water-tests');
@@ -74,7 +75,7 @@ Before you buy anything, check your ZIP code at [watercheckup.com](https://water
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop link above, at no extra cost to you. Offers change. Always confirm the live price and the exact filter model for your fridge on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #2 — Monday 2026-12-21 */
@@ -110,7 +111,7 @@ Hit reply with your ZIP code and "PIPES", and I'll take a look at what your wate
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. Prices change. Always confirm the live price and exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #3 — Monday 2026-12-28 */
@@ -150,7 +151,7 @@ Check your ZIP code at [watercheckup.com](https://watercheckup.com) to see what'
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon links above, at no extra cost to you. Prices change. Always confirm the live price and exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #4 — Monday 2027-01-04 */
@@ -186,7 +187,7 @@ Reply with your water heater's age and your ZIP code and I'll tell you what I'd 
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. This is general information, not medical or plumbing advice. Talk to a licensed plumber before changing your water heater setting. Prices change; confirm on the product page.',
+  disclosure: `${AFFILIATE_DISCLOSURE_TEXT} This is general information, not medical or plumbing advice. Talk to a licensed plumber before changing your water heater setting.`,
 });
 
 /** #5 — Monday 2027-01-11 */
@@ -225,7 +226,7 @@ Waterdrop publishes 30-day price protection. If the price drops within 30 days o
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon or Waterdrop links above, at no extra cost to you. Prices change. Always confirm the live price and exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #6 — Monday 2027-01-18 */
@@ -266,7 +267,7 @@ Reply with your ZIP code and I'll personally tell you what I'd look at in your r
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon or Tap Score links above, at no extra cost to you. This is general information, not medical advice. Ask your pediatrician about water, fluoride, and formula. Prices change; confirm on the product page.',
+  disclosure: `${AFFILIATE_DISCLOSURE_TEXT} This is general information, not medical advice. Ask your pediatrician about water, fluoride, and formula.`,
 });
 
 /** #7 — Monday 2027-01-25 */
@@ -302,7 +303,7 @@ Reply with your ZIP code and what pets you have, and I'll tell you what I'd watc
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. General information only, not veterinary advice. Prices change; confirm on the product page.',
+  disclosure: `${AFFILIATE_DISCLOSURE_TEXT} General information only, not veterinary advice.`,
 });
 
 /** #8 — Monday 2027-02-01 */
@@ -335,7 +336,7 @@ Check your ZIP code at [watercheckup.com](https://watercheckup.com) to see your 
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. Certifications can change by model. Always confirm the live price and exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #9 — Monday 2027-02-08 */
@@ -375,7 +376,7 @@ Reply with what you smell or see and I'll tell you where I'd start.`,
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Tap Score links above, at no extra cost to you. Prices change. Always confirm the live price and the exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #10 — Monday 2027-02-15 */
@@ -424,7 +425,7 @@ No sale to promote. The quiz is free, and so is the ZIP code report.`,
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. Certifications vary by model. Always confirm the live price and exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 });
 
 /** #11 — Monday 2027-02-22. Rankings figures match lib/water-rankings.ts (21/47 states flagged; TX 8/16, CA 9/15, FL 6/11; F grades WV, SC, PA, NH, NJ, CT, AK, OH). */
@@ -461,7 +462,7 @@ If PFAS shows up for you, reverse osmosis is the technology I'd look at first.`,
       ],
     },
   ],
-  disclosure: "WaterCheckup may earn a commission if you buy through the Waterdrop link above, at no extra cost to you. State grades are WaterCheckup's own and are not EPA grades. Prices change. Always confirm the live price and exact model on the product page before you order.",
+  disclosure: `${AFFILIATE_DISCLOSURE_TEXT} State grades are WaterCheckup's own and are not EPA grades.`,
 });
 
 /** #12 — Monday 2027-03-01 */
@@ -500,7 +501,7 @@ Reply with your ZIP code and household size, and I'll tell you how much water I'
       ],
     },
   ],
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Amazon link above, at no extra cost to you. General information, not emergency-management advice. Follow your local officials and the product label. Prices change; confirm on the product page.',
+  disclosure: `${AFFILIATE_DISCLOSURE_TEXT} General information, not emergency-management advice. Follow your local officials and the product label.`,
 });
 
 /** Dated send schedule after the two holiday editions. The 16-issue rotation resumes after 2027-03-01. */

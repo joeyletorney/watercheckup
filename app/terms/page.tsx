@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
@@ -72,9 +73,9 @@ export default function TermsPage() {
 
         <h2 style={h2}>Filter and product recommendations</h2>
         <p style={p}>
-          Filter picks are based on NSF/WQA certifications and contaminant profiles in public data. Some links are
-          affiliate links — we may earn a commission if you purchase through them, at no extra cost to you. Product
-          availability, pricing, and certification labels can change; verify the current listing before you buy.
+          Filter picks are based on NSF/WQA certifications and contaminant profiles in public data.{' '}
+          {AFFILIATE_DISCLOSURE_TEXT} Product availability and certification labels can change; verify the
+          current listing before you buy.
         </p>
 
         <h2 style={h2}>Accuracy of data</h2>
