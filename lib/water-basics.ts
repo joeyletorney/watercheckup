@@ -259,13 +259,14 @@ export function buildWaterBasics(input: {
   nitrateViolations: NitrateViolationRecord[];
   cityProfile: CityProfileBasics | null;
   ccrHref?: string;
+  ccrLabel?: string;
   now?: Date;
   violationCoverage?: 'available' | 'cached' | 'unavailable';
 }): WaterBasicsCardData {
   const ccrHref = input.ccrHref || EPA_CCR_FINDER_URL;
   const now = input.now ?? new Date();
   const profile = input.cityProfile;
-  const ccrLabel = "Open your utility's report on EPA.gov";
+  const ccrLabel = input.ccrLabel || "Open your utility's report on EPA.gov";
   const violationCoverage = input.violationCoverage ?? 'available';
 
   const canonicalLead = input.lcrLead;

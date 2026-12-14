@@ -24,6 +24,8 @@ import { StatePfasNotice } from '@/components/StatePfasNotice';
 import type { StatePfasResult } from '@/lib/state-pfas';
 import { WaterBasicsCard } from '@/components/WaterBasicsCard';
 import type { WaterBasicsCardData } from '@/lib/water-basics';
+import { CcrReportNumbers } from '@/components/CcrReportNumbers';
+import type { CcrRecord } from '@/lib/ccr-data';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -519,6 +521,8 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             neighboringSystemName={wellArea ? wellArea.nearestSystemDisplayName : undefined}
           />
         ) : null}
+
+        <CcrReportNumbers record={data.ccrReport as CcrRecord | undefined} />
 
         <PageTapDisclaimer />
 
