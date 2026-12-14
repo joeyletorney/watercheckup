@@ -1,6 +1,8 @@
 import { cityEvidenceStats } from '@/lib/city-report-evidence';
 import { computeCityWaterScore, type CityPfasSnapshot, type ScoreWaterProfile } from '@/lib/city-water-score';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { GradeBreakdown } from '@/components/GradeBreakdown';
 
 type Stat = { label: string; value: string; color: string };
 
@@ -9,16 +11,18 @@ type Props = {
   issues: string[];
   pfas: CityPfasSnapshot;
   waterProfile?: ScoreWaterProfile;
+  pwsid?: string;
   summary: string;
   stats?: Stat[];
 };
 
 /** Score + grade block for dedicated `/water/{city}` routes */
-export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, summary, stats }: Props) {
+export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pwsid, summary, stats }: Props) {
   const evidenceStats = cityEvidenceStats(pfas, stats);
-  const ws = computeCityWaterScore({ urgency, issues, waterProfile }, pfas);
+  const ws = computeCityWaterScore({ urgency, issues, waterProfile, pwsid }, pfas);
 
   return (
+    <>
     <div
       style={{
         display: 'flex',
@@ -28,22 +32,27 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, su
         background: '#071828',
         border: `2px solid ${ws.scoreColor}30`,
         borderRadius: 16,
-        marginBottom: 24,
+        marginBottom: 12,
         flexWrap: 'wrap',
       }}
     >
-      <div style={{ textAlign: 'center', flexShrink: 0 }}>
-        <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }}>{ws.grade === '—' ? '—' : ws.score}</div>
-        <div style={{ fontSize: 13, color: '#a8b4c4' }}>/ 88</div>
-        <div style={{ fontSize: 16, fontWeight: 800, color: ws.gradeColor }}>{ws.grade}</div>
+      <div style={{ textAlign: 'center', flexShrink: 0, maxWidth: 160 }}>
+        {ws.grade !== '—' ? (
+          <>
+            <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade}</div>
+            <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>Score {ws.score} (0–100 scale)</div>
+          </>
+        ) : (
+          <div style={{ fontSize: 16, fontWeight: 800, color: ws.scoreColor, lineHeight: 1.3 }}>{ws.label || 'Not enough recent EPA data'}</div>
+        )}
       </div>
       <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
           WATERCHECKUP SAFETY SCORE
         </div>
-        <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }}>{ws.label}</div>
+        <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.label}</div>
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 6px' }}>{summary}</p>
-        <p style={{ color: '#cbd5e1', fontSize: 13 }}>Based on historical measurements; current compliance is not verified on this page.</p>
+        <GradeBreakdown result={ws} compact />
         <ScoreGradeDisclaimer style={{ marginTop: 8 }} />
       </div>
       {evidenceStats.length > 0 && (
@@ -57,5 +66,7 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, su
         </div>
       )}
     </div>
+    <PageTapDisclaimer />
+    </>
   );
 }

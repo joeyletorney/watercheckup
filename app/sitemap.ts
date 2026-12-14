@@ -58,6 +58,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/privacy',      priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/terms',        priority: 0.35, changeFreq: 'yearly'  as const },
     { path: '/water',        priority: 0.82, changeFreq: 'weekly'  as const },
+    { path: '/how-we-grade', priority: 0.86, changeFreq: 'monthly' as const },
     { path: '/methodology',  priority: 0.8, changeFreq: 'monthly' as const },
     { path: '/corrections',  priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/faq',          priority: 0.8, changeFreq: 'weekly'  as const },
@@ -65,8 +66,6 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/blog',         priority: 0.85, changeFreq: 'weekly' as const },
     { path: '/quiz',         priority: 0.75, changeFreq: 'weekly' as const },
     { path: '/worst',            priority: 0.96, changeFreq: 'weekly'  as const },
-    { path: '/worst-pfas',       priority: 0.96, changeFreq: 'monthly' as const },
-    { path: '/worst-thm',        priority: 0.94, changeFreq: 'monthly' as const },
     { path: '/worst-water',      priority: 0.95, changeFreq: 'monthly' as const },
     { path: '/worst-lead',       priority: 0.9,  changeFreq: 'monthly' as const },
     { path: '/worst-violations', priority: 0.9,  changeFreq: 'monthly' as const },
@@ -84,6 +83,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/water-hardness', priority: 0.7, changeFreq: 'monthly' as const },
     { path: '/best-water-filter', priority: 0.86, changeFreq: 'weekly' as const },
     { path: '/utilities',     priority: 0.7,  changeFreq: 'monthly' as const },
+    { path: '/utilities/claim', priority: 0.6, changeFreq: 'monthly' as const },
   ].map(p => ({
     url: `${base}${p.path}`,
     lastModified: staticPathLastmod(p.path),
@@ -98,7 +98,9 @@ function buildSitemap(): MetadataRoute.Sitemap {
     priority: HIGH_PRIORITY_BLOG_SLUGS.has(slug) ? 0.9 : 0.75,
   }))
 
-  const cityEntries = WATER_CITY_SLUGS.map(slug => ({
+  // `/water/washington-dc` is rewritten to the DC state hub; canonical is
+  // `/water/state/washington-dc`. Listing the rewrite URL duplicates that page.
+  const cityEntries = WATER_CITY_SLUGS.filter((slug) => slug !== 'washington-dc').map((slug) => ({
     url: `${base}/water/${slug}`,
     lastModified: CITY_PAGE_LASTMOD,
     changeFrequency: 'monthly' as const,
@@ -168,7 +170,6 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { url: `${base}/water/fairfax-county`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.85 },
     { url: `${base}/water/miami`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/water/honolulu`, lastModified: CITY_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.86 },
-    { url: `${base}/blog/top-10-most-pfas-contaminated-cities`, lastModified: BLOG_POST_DATE_MODIFIED['top-10-most-pfas-contaminated-cities'], changeFrequency: 'weekly', priority: 0.92 },
     { url: `${base}/blog/san-antonio-water-quality`, lastModified: BLOG_POST_DATE_MODIFIED['san-antonio-water-quality'], changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/blog/pfas-in-san-antonio-water`, lastModified: BLOG_POST_DATE_MODIFIED['pfas-in-san-antonio-water'], changeFrequency: 'weekly', priority: 0.89 },
     { url: `${base}/utilities/md/annapolis`, lastModified: TESTING_PAGE_LASTMOD, changeFrequency: 'weekly', priority: 0.8 },

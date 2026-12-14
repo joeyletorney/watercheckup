@@ -1,8 +1,10 @@
 import type { WaterProfile } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
 import type { CityPfasSnapshot } from '@/lib/city-water-score';
+import { EPA_COPPER_ACTION_LEVEL_UGL, EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
+import { isPfasName } from '@/lib/health-analyte';
+import { getLcrCopper, getLcrLead } from '@/lib/lcr-lead';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
-import { getPwsidCcrContaminants } from '@/lib/pwsid-ccr-contaminants';
 import { enrichContaminantRows } from '@/lib/contaminant-benchmarks';
 import { sortContaminants, type ContaminantRow } from '@/lib/water-contaminants';
 
@@ -37,26 +39,126 @@ function pfasRows(pfas: CityPfasSnapshot): ContaminantRow[] {
     });
 }
 
+function lcrLeadRow(pwsid: string): ContaminantRow | null {
+  const lead = getLcrLead(pwsid);
+  if (!lead) return null;
+  const val = lead.leadPpb;
+  return {
+    name: 'Lead',
+    level: val,
+    limit: EPA_LEAD_ACTION_LEVEL_UGL,
+    unit: 'ppb',
+    severity: val > EPA_LEAD_ACTION_LEVEL_UGL ? 'high' : val > 5 ? 'moderate' : 'low',
+    note: `Lead 90th percentile — ${lead.source}`,
+    source: lead.kind === 'packaged' ? 'EPA SDWA LCR' : lead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
+  };
+}
+
+function lcrCopperRow(pwsid: string): ContaminantRow | null {
+  const copper = getLcrCopper(pwsid);
+  if (!copper) return null;
+  const val = copper.copperPpb;
+  return {
+    name: 'Copper',
+    level: val,
+    limit: EPA_COPPER_ACTION_LEVEL_UGL,
+    unit: 'ppb',
+    severity: val > EPA_COPPER_ACTION_LEVEL_UGL ? 'high' : val > EPA_COPPER_ACTION_LEVEL_UGL / 2 ? 'moderate' : 'low',
+    note: `EPA LCR 90th percentile — ${copper.source}`,
+    source: 'EPA SDWA LCR',
+  };
+}
+
+function profileSource(profile?: WaterProfile): string {
+  return profile?.source ? `Utility CCR · ${profile.source}` : 'Utility CCR (city profile)';
+}
+
 function hardnessRow(profile?: WaterProfile): ContaminantRow | null {
   const h = profile?.hardness;
   if (h == null || !Number.isFinite(h)) return null;
-  const severity = h > 250 ? 'moderate' as const : h > 150 ? 'low' as const : 'low' as const;
+  const severity = h > 250 ? 'moderate' as const : 'low' as const;
+  const source = profileSource(profile);
   return {
     name: 'Water Hardness',
     level: h,
     limit: 150,
     unit: 'mg/L',
     severity,
-    note: profile?.source ? `Latest utility report · ${profile.source}` : 'Latest utility report',
-    source: 'Latest utility report',
+    note: source,
+    source,
   };
+}
+
+function profileChemistryRows(profile?: WaterProfile): ContaminantRow[] {
+  if (!profile) return [];
+  const source = profileSource(profile);
+  const rows: ContaminantRow[] = [];
+  if (profile.nitrate != null && Number.isFinite(profile.nitrate) && profile.nitrate > 0) {
+    rows.push({
+      name: 'Nitrate',
+      level: profile.nitrate,
+      limit: 10,
+      unit: 'ppm',
+      severity: profile.nitrate > 10 ? 'high' : profile.nitrate > 5 ? 'moderate' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.arsenicPpb != null && Number.isFinite(profile.arsenicPpb) && profile.arsenicPpb > 0) {
+    rows.push({
+      name: 'Arsenic',
+      level: profile.arsenicPpb,
+      limit: 10,
+      unit: 'ppb',
+      severity: profile.arsenicPpb > 10 ? 'high' : profile.arsenicPpb > 5 ? 'moderate' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.radiumPciL != null && Number.isFinite(profile.radiumPciL) && profile.radiumPciL > 0) {
+    rows.push({
+      name: 'Radium',
+      level: profile.radiumPciL,
+      limit: 5,
+      unit: 'pCi/L',
+      severity: profile.radiumPciL > 5 ? 'high' : 'low',
+      note: source,
+      source,
+    });
+  }
+  if (profile.fluoride != null && Number.isFinite(profile.fluoride) && profile.fluoride > 0) {
+    rows.push({
+      name: 'Fluoride',
+      level: profile.fluoride,
+      limit: 4,
+      unit: 'ppm',
+      severity: profile.fluoride > 4 ? 'high' : 'low',
+      note: source,
+      source,
+    });
+  }
+  return rows;
+}
+
+function isLcrNinetieth(row: ContaminantRow): boolean {
+  return /90th percentile/i.test(row.note);
 }
 
 function mergeByName(rows: ContaminantRow[]): ContaminantRow[] {
   const byName = new Map<string, ContaminantRow>();
   for (const row of rows) {
     const prev = byName.get(row.name);
-    if (!prev || (row.level ?? 0) > (prev.level ?? 0)) byName.set(row.name, row);
+    if (!prev) {
+      byName.set(row.name, row);
+      continue;
+    }
+    // Keep a 90th-percentile LCR row over an average of the same analyte.
+    if (isLcrNinetieth(row) && !isLcrNinetieth(prev)) {
+      byName.set(row.name, row);
+      continue;
+    }
+    if (isLcrNinetieth(prev) && !isLcrNinetieth(row)) continue;
+    if ((row.level ?? 0) > (prev.level ?? 0)) byName.set(row.name, row);
   }
   return sortContaminants(Array.from(byName.values()));
 }
@@ -64,7 +166,7 @@ function mergeByName(rows: ContaminantRow[]): ContaminantRow[] {
 /** City-page table cap. Filter-guide analysis must use the uncapped set. */
 export const CITY_PAGE_CONTAMINANT_LIMIT = 18;
 
-/** City-page contaminant table: UCMR5 PFAS + packaged EWG/CCR + optional CCR hardness. */
+/** City-page contaminant table: UCMR5 PFAS + EPA LCR + city CCR profile chemistry. */
 export function buildCityContaminantDisplay(
   slug: string,
   fallbackPwsid: string,
@@ -75,9 +177,14 @@ export function buildCityContaminantDisplay(
 ): ContaminantRow[] {
   const pwsid = resolveCityPwsid(slug, fallbackPwsid, zip);
   const pfas = getCityPfasData(pwsid);
+  const profileRows = profileChemistryRows(waterProfile).filter((row) =>
+    pfas ? !isPfasName(row.name) : true,
+  );
   const rows = mergeByName([
     ...pfasRows(pfas),
-    ...getPwsidCcrContaminants(pwsid),
+    ...(lcrLeadRow(pwsid) ? [lcrLeadRow(pwsid)!] : []),
+    ...(lcrCopperRow(pwsid) ? [lcrCopperRow(pwsid)!] : []),
+    ...profileRows,
     ...(hardnessRow(waterProfile) ? [hardnessRow(waterProfile)!] : []),
   ]);
   const enriched = enrichContaminantRows(rows, stateCode ?? '');

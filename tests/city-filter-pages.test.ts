@@ -6,6 +6,7 @@ import { CITIES } from '../app/water/[city]/cities-data';
 import sitemap from '../app/sitemap';
 import {
   CITY_FILTER_HUB_PATH,
+  cityFilterFallbackRedirects,
   cityFilterPagePath,
   cityHasMeasuredFilterData,
   filterPageSafeSummary,
@@ -14,6 +15,8 @@ import {
   listCityFilterPageSlugs,
   MAX_CITY_FILTER_PAGES,
 } from '../lib/city-filter-pages';
+import { CITY_FILTER_FALLBACK_SLUGS } from '../lib/city-filter-fallback-slugs';
+import nextConfig from '../next.config';
 import {
   CITY_PAGE_CONTAMINANT_LIMIT,
   buildCityContaminantDisplay,
@@ -91,9 +94,9 @@ test('Chicago lead and Houston PFAS drive NSF 53 / 58 recommendations from real 
   assert.ok(chicago.leadFacts.some((fact) => /400,000 lead service lines/i.test(fact)));
   assert.match(chicago.h1, /Chicago/);
   const chicagoSummary = filterPageSafeSummary(chicago);
-  assert.doesNotMatch(chicagoSummary, /\(0\/88\)/);
+  assert.doesNotMatch(chicagoSummary, /\(0\/(88|100)\)/);
   if (chicago.grade === '—') {
-    assert.match(chicagoSummary, /incomplete|does not assign a 0–88 grade/i);
+    assert.match(chicagoSummary, /Not enough recent EPA data|does not assign a 0–100 grade|incomplete/i);
   }
 
   const houston = getCityFilterPage('houston');
@@ -162,7 +165,7 @@ test('filter-page breadcrumbs keep named items; city and state hubs link in', ()
   assert.match(waterHub, /href="\/best-water-filter"/);
 });
 
-test('San Diego filter analysis keeps PFAS that the 18-row city table drops', () => {
+test('San Diego does not treat PFAS as detections when UCMR5 is zero', () => {
   const city = CITIES['san-diego'];
   assert.ok(city);
   const isPfas = (row: { isPFAS?: boolean; name: string }) =>
@@ -184,19 +187,10 @@ test('San Diego filter analysis keeps PFAS that the 18-row city table drops', ()
     city.zip,
     city.state,
   );
-  assert.ok(full.length > capped.length);
+  assert.ok(full.length >= capped.length);
   assert.equal(capped.some(isPfas), false);
-  assert.ok(full.some(isPfas));
-
-  const page = getCityFilterPage('san-diego');
-  assert.ok(page);
-  assert.equal(page.concerns.hasPfas, true);
-  assert.ok(page.certs.some((c) => c.code === 'NSF P473'));
-  assert.ok(page.certs.some((c) => c.code === 'NSF/ANSI 58'));
-  assert.match(page.picks[0]!.product, /G3P600/);
-  assert.ok(page.picks.some((p) => /Clearly Filtered/.test(p.product)));
-  const noInstall = page.picks.find((p) => /Clearly Filtered/.test(p.product));
-  assert.match(noInstall!.badge, /NO-INSTALL ALTERNATIVE/);
+  assert.equal(full.some(isPfas), false);
+  assert.equal(hasCityFilterPage('san-diego'), false);
 });
 
 test('Phoenix hardness + dissolved contaminants rank RO first, not a pitcher', () => {
@@ -216,4 +210,40 @@ test('unknown or data-less slugs do not mint a filter page', () => {
   assert.equal(getCityFilterPage('not-a-city'), null);
   assert.equal(hasCityFilterPage('not-a-city'), false);
   assert.equal(cityFilterPagePath('chicago'), '/best-water-filter/chicago');
+});
+
+test('cities without a filter guide permanently redirect to the matching city report', async () => {
+  const generated = cityFilterFallbackRedirects();
+  assert.deepEqual(
+    generated.map((row) => row.source.replace(`${CITY_FILTER_HUB_PATH}/`, '')),
+    [...CITY_FILTER_FALLBACK_SLUGS],
+  );
+
+  const redirects = await nextConfig.redirects!();
+  const map = sitemap();
+
+  for (const slug of CITY_FILTER_FALLBACK_SLUGS) {
+    assert.ok(CITIES[slug], slug);
+    assert.equal(hasCityFilterPage(slug), false, slug);
+    const rule = redirects.find((row) => row.source === `/best-water-filter/${slug}`);
+    assert.equal(rule?.destination, `/water/${slug}`, slug);
+    assert.equal(rule?.permanent, true, slug);
+    assert.ok(
+      map.some((row) => row.url === `https://watercheckup.com/water/${slug}`),
+      `sitemap missing /water/${slug}`,
+    );
+    assert.equal(
+      map.some((row) => row.url === `https://watercheckup.com/best-water-filter/${slug}`),
+      false,
+      slug,
+    );
+  }
+
+  for (const slug of listCityFilterPageSlugs()) {
+    assert.equal(
+      redirects.some((row) => row.source === `/best-water-filter/${slug}`),
+      false,
+      `redirect must not shadow live guide ${slug}`,
+    );
+  }
 });

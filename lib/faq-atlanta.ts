@@ -7,7 +7,7 @@ export const atlantaFAQs = [
   {
     question: 'Is Atlanta tap water safe to drink?',
     answer:
-      'This historical report cannot verify current compliance. Legal limits and independent health guidelines are different questions. Use the ZIP report for the supplier snapshot, then a certified lab if you need an address-level result.',
+      'This historical report cannot verify current compliance. EPA legal limits and EPA health goals are different questions. Use the zip code report for the supplier snapshot, then a certified lab if you need an address-level result.',
   },
   {
     question: 'Does Atlanta tap water have PFAS?',

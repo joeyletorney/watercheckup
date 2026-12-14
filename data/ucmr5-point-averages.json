@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-11",
+  "method": "EPA UCMR 5: average results at each sample point, then take the max point. Non-detects are 0. Units ppt.",
+  "byPwsid": {
+    "CA3410020": { "pfoa": 16.45, "pfos": 38.85, "pfhxs": 18.8, "pfna": 0, "hfpoDa": 0, "pfbs": 6.15, "hazardIndex": 1.883, "singleSamplePoints": true },
+    "HI0000331": { "pfoa": 0, "pfos": 0, "pfhxs": 1.5, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0.15, "singleSamplePoints": true },
+    "MA3035000": { "pfoa": 0, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": false },
+    "MI0002310": { "pfoa": 0, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": false },
+    "MS0250008": { "pfoa": 0, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": false },
+    "NJ0714001": { "pfoa": 4.8, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": false },
+    "NV0000090": { "pfoa": 0, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": true },
+    "OH5703512": { "pfoa": 0, "pfos": 7.5, "pfhxs": 8.45, "pfna": 0, "hfpoDa": 0, "pfbs": 0.75, "hazardIndex": 0.845, "singleSamplePoints": false },
+    "TX1010013": { "pfoa": 0, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 0, "hazardIndex": 0, "singleSamplePoints": false },
+    "WV3305407": { "pfoa": 29.1, "pfos": 0, "pfhxs": 0, "pfna": 0, "hfpoDa": 0, "pfbs": 1.7, "hazardIndex": 0.001, "singleSamplePoints": false }
+  }
+}

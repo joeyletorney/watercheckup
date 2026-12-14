@@ -59,6 +59,11 @@ export function getLcrLead(pwsid: string): LcrLeadResult | null {
   const leadMg = LCR[id]?.lead;
   if (leadMg == null || !Number.isFinite(leadMg) || leadMg < 0) return null;
   const leadPpb = Math.round(leadMg * 1000 * 100) / 100;
+  // Packaged file is stored at 0.01 mg/L (10 ppb) steps. Values at or above
+  // that step can be rounded-up household maxima, not the true 90th percentile
+  // — they produced false "Action level exceeded" warnings (e.g. 90210 20 ppb
+  // vs EPA 0–0.6). Prefer overlays; skip coarse packaged rows.
+  if (leadPpb >= LCR_LEAD_RESOLUTION_PPB) return null;
   return {
     leadPpb,
     source: PACKAGED_LCR_SOURCE,
@@ -69,4 +74,46 @@ export function getLcrLead(pwsid: string): LcrLeadResult | null {
 
 export function lcrLeadPpb(pwsid: string): number | null {
   return getLcrLead(pwsid)?.leadPpb ?? null;
+}
+
+/** Replace a max-of-households Lead row with the official 90th-percentile figure. */
+export function replaceLeadWithLcrNinetieth<T extends { name: string; level: number | null; note?: string; source?: string; severity?: string }>(
+  rows: T[],
+  pwsid: string,
+): T[] {
+  const lead = getLcrLead(pwsid);
+  if (!lead) return rows;
+  const patch = {
+    name: 'Lead' as const,
+    level: lead.leadPpb,
+    limit: 15,
+    unit: 'ppb',
+    severity: lead.leadPpb > 15 ? 'high' : lead.leadPpb > 5 ? 'moderate' : 'low',
+    note: `Lead 90th percentile — ${lead.source}`,
+    source: lead.kind === 'packaged' ? 'EPA SDWA LCR' : lead.kind === 'ccr' ? 'Utility CCR' : 'EPA Envirofacts LCR',
+  };
+  const out = rows.map((row) => ({ ...row }));
+  const idx = out.findIndex((c) => c.name === 'Lead');
+  if (idx >= 0) out[idx] = { ...out[idx], ...patch };
+  else out.push({ ...patch } as unknown as T);
+  return out;
+}
+
+export type LcrCopperResult = {
+  copperPpb: number;
+  source: string;
+  kind: 'packaged';
+};
+
+/** Packaged LCR file stores copper in mg/L — the 90th-percentile CU90 figure. */
+export function getLcrCopper(pwsid: string): LcrCopperResult | null {
+  const id = pwsid.trim().toUpperCase();
+  const copperMg = LCR[id]?.copper;
+  if (copperMg == null || !Number.isFinite(copperMg) || copperMg < 0) return null;
+  const copperPpb = Math.round(copperMg * 1000 * 100) / 100;
+  return {
+    copperPpb,
+    source: PACKAGED_LCR_SOURCE,
+    kind: 'packaged',
+  };
 }

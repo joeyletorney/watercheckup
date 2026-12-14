@@ -200,13 +200,16 @@ test('city and utility templates add the Tap Score home-pipes CTA with the exist
 
 test('corrections page is seeded, linked, and in the sitemap', () => {
   assert.equal(CORRECTIONS_CONTACT_EMAIL, 'hello@watercheckup.com');
-  assert.equal(CORRECTIONS_ENTRIES.length, 4);
+  assert.equal(CORRECTIONS_ENTRIES.length, 5);
   assert.ok(CORRECTIONS_ENTRIES.every((e) => e.dateDisplay === 'December 2026'));
-  assert.match(CORRECTIONS_ENTRIES[0]!.body, /\$129\.83\/year annualized filter allowance/);
-  assert.match(CORRECTIONS_ENTRIES[0]!.body, /See the live listing for current replacement-filter cost/);
-  assert.match(CORRECTIONS_ENTRIES[1]!.body, /Music City/);
-  assert.match(CORRECTIONS_ENTRIES[2]!.body, /NSF\/ANSI 58 is the reverse-osmosis standard/);
-  assert.match(CORRECTIONS_ENTRIES[3]!.body, /WC-14805/);
+  assert.match(CORRECTIONS_ENTRIES[0]!.body, /Illinois EPA/);
+  assert.match(CORRECTIONS_ENTRIES[0]!.body, /5\.47 ppt/);
+  assert.match(CORRECTIONS_ENTRIES[0]!.body, /not an EPA-recorded violation/);
+  assert.match(CORRECTIONS_ENTRIES[1]!.body, /\$129\.83\/year annualized filter allowance/);
+  assert.match(CORRECTIONS_ENTRIES[1]!.body, /See the live listing for current replacement-filter cost/);
+  assert.match(CORRECTIONS_ENTRIES[2]!.body, /Music City/);
+  assert.match(CORRECTIONS_ENTRIES[3]!.body, /NSF\/ANSI 58 is the reverse-osmosis standard/);
+  assert.match(CORRECTIONS_ENTRIES[4]!.body, /WC-14805/);
   const page = source('app/corrections/page.tsx');
   assert.match(page, /How data is refreshed/);
   assert.match(page, /ECHO/);
@@ -220,7 +223,7 @@ test('corrections page is seeded, linked, and in the sitemap', () => {
   assert.ok(footerHrefs.includes('/corrections'));
   assert.match(source('app/methodology/page.tsx'), /href="\/corrections"/);
   assert.match(source('app/methodology/page.tsx'), /hello@watercheckup\.com/);
-  assert.equal(STATIC_PATH_LASTMOD['/corrections'], '2026-12-04');
+  assert.equal(STATIC_PATH_LASTMOD['/corrections'], '2026-12-12');
   const urls = sitemap().map((entry) => entry.url);
   assert.ok(urls.includes('https://watercheckup.com/corrections'));
 });

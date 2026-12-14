@@ -9,11 +9,13 @@ import {
 } from '@/lib/site-stats';
 
 const linkStyle: CSSProperties = {
-  fontSize: 14,
-  color: '#94a3b8',
+  fontSize: 16,
+  color: '#e2e8f0',
   textDecoration: 'none',
   lineHeight: 1.5,
-  display: 'inline-block',
+  display: 'inline-flex',
+  alignItems: 'center',
+  minHeight: 44,
 };
 
 const viewAllStyle: CSSProperties = {
@@ -156,20 +158,20 @@ export function SiteFooter() {
             margin: '20px auto 0',
           }}
         >
-          <p style={{ margin: 0, fontSize: 12, color: 'var(--wc-text-faint)', textAlign: 'center', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: 15, color: '#cbd5e1', textAlign: 'center', lineHeight: 1.65 }}>
             {SITE_FOOTER_DISCLAIMER}
           </p>
-          <p style={{ margin: 0, fontSize: 12, color: 'var(--wc-text-faint)', textAlign: 'center', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: 15, color: '#cbd5e1', textAlign: 'center', lineHeight: 1.65 }}>
             {SITE_FOOTER_SCORE_DISCLAIMER}{' '}
-            <Link prefetch={false} href="/methodology" style={{ color: '#94a3b8', textDecoration: 'underline' }}>
+            <Link prefetch={false} href="/methodology" style={{ color: '#e2e8f0', textDecoration: 'underline', display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
               Methodology
             </Link>
             .
           </p>
-          <p style={{ margin: 0, fontSize: 12, color: 'var(--wc-text-faint)', textAlign: 'center', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: 15, color: '#cbd5e1', textAlign: 'center', lineHeight: 1.65 }}>
             Confirm with your utility’s Consumer Confidence Report or a certified lab test before major decisions.
           </p>
-          <p style={{ margin: 0, fontSize: 12, color: 'var(--wc-text-faint)', textAlign: 'center', lineHeight: 1.55 }}>
+          <p style={{ margin: 0, fontSize: 15, color: '#cbd5e1', textAlign: 'center', lineHeight: 1.65 }}>
             {SITE_FOOTER_AFFILIATE}
           </p>
         </div>

@@ -38,7 +38,6 @@ export const BLOG_POST_SLUGS = [
   'san-antonio-water-quality',
   'tap-water-safety-during-pregnancy',
   'top-10-cities-hardest-tap-water',
-  'top-10-most-pfas-contaminated-cities',
   'water-testing-annapolis-anne-arundel-chestertown-md',
   'waterdrop-g3p600-vs-aquasana-smartflow',
   'waterdrop-k19s-vs-aquatru-classic',
@@ -51,7 +50,6 @@ export const BLOG_POST_SLUGS = [
 ] as const;
 
 export const HIGH_PRIORITY_BLOG_SLUGS = new Set([
-  'top-10-most-pfas-contaminated-cities',
   'san-antonio-water-quality',
   'pfas-in-san-antonio-water',
 ]);

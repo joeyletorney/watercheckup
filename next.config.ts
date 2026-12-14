@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { CITY_FILTER_FALLBACK_SLUGS } from './lib/city-filter-fallback-slugs';
 
 const STATE_SLUGS = [
   'alabama', 'alaska', 'arizona', 'arkansas', 'california',
@@ -41,6 +42,21 @@ const nextConfig: NextConfig = {
   // cacheComponents: true,
   poweredByHeader: false,
   enablePrerenderSourceMaps: true,
+  // ZIP + live-water functions must not trace the 80MB SDWIS catalog.
+  outputFileTracingExcludes: {
+    '/results/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+    '/api/water/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+    '/api/cron/**': [
+      './data/utilities.json',
+      './data/utilities-index/**',
+    ],
+  },
   turbopack: {},
   experimental: {
     cssChunking: true,
@@ -103,6 +119,36 @@ const nextConfig: NextConfig = {
         destination: '/state-of-tap-water-2026',
         permanent: true,
       },
+      {
+        source: '/worst-thm',
+        destination: '/blog/disinfection-byproducts-tthm-haa5-explained',
+        permanent: true,
+      },
+      {
+        source: '/blog/top-10-most-pfas-contaminated-cities',
+        destination: '/worst-pfas-cities',
+        permanent: true,
+      },
+      {
+        source: '/worst-pfas',
+        destination: '/worst-water',
+        permanent: true,
+      },
+      {
+        source: '/does-reverse-osmosis-remove-pfas',
+        destination: '/blog/best-ro-system-for-pfas-removal',
+        permanent: true,
+      },
+      {
+        source: '/watercheckup-vs-ewg',
+        destination: '/how-we-grade',
+        permanent: true,
+      },
+      ...CITY_FILTER_FALLBACK_SLUGS.map((slug) => ({
+        source: `/best-water-filter/${slug}`,
+        destination: `/water/${slug}`,
+        permanent: true,
+      })),
       ...Object.entries(STATE_ABBR_TO_SLUG).map(([abbr, slug]) => ({
         source: `/water/${abbr}`,
         // DE/MT/VT/WY have no city reports, so `/water/state/<slug>` 404s.

@@ -68,8 +68,8 @@ export default function WorstStatesPage() {
               state rankings table
             </Link>
             : each state is ordered by the <strong style={{ color: '#e2e8f0' }}>% of tracked cities</strong> with UCMR5 PFAS
-            over an EPA limit or an MCL violation flag. Letter grades use that percentage (A = 0–10% at risk, … F = 75%+).
-            &quot;Worst city&quot; links use the lowest Water Safety Score in that state.
+            over an EPA limit or an MCL violation flag. Letter grades use that percentage (B+ = 0–10% at risk, … F = 75%+).
+            Public systems never receive an A-range grade. &quot;Worst city&quot; links use the lowest Water Safety Score in that state.
           </p>
           <div style={{ padding: '14px 18px', background: '#071828', border: '1px solid #f59e0b30', borderRadius: 10 }}>
             <p style={{ fontSize: 13, color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
@@ -184,7 +184,7 @@ export default function WorstStatesPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(180px,1fr))', gap: 10 }}>
           {[
             { href: '/rankings',         label: 'Full state table',         desc: 'Sortable 50-state comparison' },
-            { href: '/worst-cities',     label: 'Worst cities (safety score)', desc: 'Lowest 0–88 composite scores' },
+            { href: '/worst-cities',     label: 'Worst cities (safety score)', desc: 'Lowest 0–100 composite scores' },
             { href: '/worst-pfas-cities', label: 'Worst PFAS cities',       desc: 'MCL violations + peak readings' },
             { href: '/worst-lead',       label: 'Lead pipe risk cities',    desc: 'Lead / LSL flags by safety score' },
             { href: '/worst-hardness',   label: 'Hardest water',            desc: 'States and cities by hardness' },

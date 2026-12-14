@@ -28,6 +28,8 @@ export const EPA_LEAD_MCLG_UGL = 0;
 export const EPA_LEAD_ACTION_LEVEL_UGL = 15;
 /** Lead and Copper Rule Improvements (Oct 2024) action level (µg/L / ppb). */
 export const EPA_LCRI_ACTION_LEVEL_UGL = 10;
+/** Lead and Copper Rule 90th-percentile copper action level (µg/L / ppb). */
+export const EPA_COPPER_ACTION_LEVEL_UGL = 1300;
 
 /** EPA Find Your Local CCR tool (cannot be iframed; EPA sends X-Frame-Options: DENY). */
 export const EPA_CCR_FINDER_URL = 'https://sdwis.epa.gov/fylccr';
@@ -46,4 +48,15 @@ export function echoFacilityUrl(pwsid: string): string {
 /** Internal shortcut page that sends readers to EPA.gov (EPA blocks iframes). */
 export function internalSdwisPath(pwsid: string): string {
   return `/epa/sdwis/${encodeURIComponent(pwsid.trim())}`;
+}
+
+/**
+ * EPA Envirofacts `/rows/{start}:{end}` is 0-indexed and inclusive on both ends.
+ * `rows/1:50` skips the first record. `rows/1:1` returns nothing when a table
+ * has only one row (for example a single WATER_SYSTEM match).
+ */
+export function envirofactsRowRange(firstIndexZeroBased: number, lastIndexZeroBased: number): string {
+  const start = Math.max(0, Math.floor(firstIndexZeroBased));
+  const end = Math.max(start, Math.floor(lastIndexZeroBased));
+  return `rows/${start}:${end}`;
 }

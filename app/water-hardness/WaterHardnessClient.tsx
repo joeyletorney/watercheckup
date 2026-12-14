@@ -14,8 +14,9 @@ import {
 } from "@/lib/water-hardness-shared";
 import { findCitySlugByZip } from "@/lib/find-city-by-zip";
 
-const AMAZON = (query: string) =>
-  `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=watercheckup-20`;
+const AMAZON_SOFTENER = 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20';
+const AMAZON_CONDITIONER = 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20';
+const AMAZON_UNDER_SINK = 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20';
 
 const cardStyle: CSSProperties = {
   padding: "14px 16px",
@@ -62,21 +63,21 @@ function SolutionPicks({ tier }: { tier: HardnessTier | null }) {
       ? {
           title: "Recommended: whole-home water softener",
           body: "Ion-exchange softeners remove the calcium and magnesium that cause scale. For very hard water this is usually the most reliable fix for plumbing and appliances.",
-          href: AMAZON("salt based water softener whole house"),
-          linkLabel: "Browse water softeners on Amazon →",
+          href: AMAZON_SOFTENER,
+          linkLabel: "View a whole-home water softener on Amazon →",
         }
       : t === "hard"
         ? {
             title: "Recommended: scale prevention / conditioning",
             body: "Before full softening, some households use salt-free conditioners or cartridge systems that reduce scale on fixtures. Pair with RO at the tap if you also want pristine drinking water.",
-            href: AMAZON("salt free water conditioner scale prevention"),
-            linkLabel: "Browse descaling / conditioner options →",
+            href: AMAZON_CONDITIONER,
+            linkLabel: "View a salt-free conditioner on Amazon →",
           }
         : {
             title: "Recommended: maintenance or simple filtration",
             body: "Soft to moderately hard water often needs no softener. A certified carbon or multistage under-sink filter can still improve taste and reduce chlorine without removing all minerals.",
-            href: AMAZON("nsf certified under sink water filter"),
-            linkLabel: "Browse certified filters on Amazon →",
+            href: AMAZON_UNDER_SINK,
+            linkLabel: "View a certified under-sink filter on Amazon →",
           };
 
   return (

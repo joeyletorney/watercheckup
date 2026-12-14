@@ -13,25 +13,25 @@ export type CommercialGuide = {
 };
 
 const pitcher: Choice = {
-  costSummary: '$65.98 buys four cartridges (480 rated gallons): conservative annual supply at 1 gallon/day; pitcher extra.',
+  costSummary: 'See Brita’s current Elite cartridge packs for replacement cost; pitcher extra.',
   merchant: { href: GUIDE_SOURCES.brita, label: 'Shop Brita Elite OB06 cartridges →', brand: 'Brita', sponsored: false },
   option: 'Brita Elite OB06 in a compatible pitcher',
   fit: 'Compare for drinking-water lead reduction without plumbing.',
   constraint: 'Manual filling; cold water only. Buy the Elite cartridge, not an Original cartridge.',
   evidence: 'Brita identifies OB06, reports 99% lead reduction and lists Class I particulate reduction. Its product page links the performance data sheet; confirm your pitcher/cartridge pairing there.',
   source: GUIDE_SOURCES.brita,
-  cost: 'Official replacement price: $19.99 single or $32.99 two-pack, checked Nov. 11, 2026. At an assumed 1 gallon/day, 365 ÷ 120 = 3.04 cartridge lives/year: four cartridges cover that volume (two two-packs, $65.98). This is a conservative full-cartridge supply allowance; subtract the included cartridge when budgeting first-year purchases. Pitcher, tax and shipping extra. Replace at 120 gallons or about six months; hard water may shorten life.',
+  cost: 'See Brita’s current Elite cartridge packs for replacement cost. Replace at the rated gallon or month interval; hard water may shorten life. Pitcher, tax and shipping extra.',
 };
 const aqua: Choice = {
   merchant: { href: 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20', label: 'Check AquaTru Classic price on Amazon →', brand: 'AquaTru', sponsored: true },
   costSource: GUIDE_SOURCES.aquaPrices,
-  costSummary: '$129.83/year annualized replacement-filter allowance at 1 gallon/day; unit, water, power and maintenance extra.',
+  costSummary: 'See the live listing for current replacement-filter cost; unit, water, power and maintenance extra.',
   option: 'AquaTru Classic countertop RO',
   fit: 'Compare when several listed contaminants or dissolved solids matter.',
   constraint: 'Needs outlet, counter space, tank refilling and reject-water disposal. PDS: 120 V/60 Hz, cold feed, maximum hardness 10 gpg (171 mg/L); soften above that limit.',
   evidence: 'Official PDS revision 10.24.R4, pp. 1–2: models AT2000/2010/2020/2030/2040/2050, IAPMO R&T certification to NSF/ANSI 42/53/58/372/401 for specified claims. Lead row: 97.5% minimum, 99.1% average laboratory reduction; household results vary.',
   source: GUIDE_SOURCES.aquaPds,
-  cost: 'Official Classic filter prices checked Nov. 11, 2026: pre/carbon $29.95, VOC $39.95, RO $59.95. At an assumed 1 gallon/day (365/year), the full-year recurring filter allowance is 2 × $29.95 + $39.95 + 0.5 × $59.95 = $129.83/year (rounded). This spreads membrane cost across two years; it is not first-year cash spending. Unit price is not verified here. Add the purchase price, tax/shipping, water/sewer, electricity, cleaning and any pretreatment. Check that the merchant listing matches the model and included filters.',
+  cost: 'See the live listing for current replacement-filter cost. Confirm the model, included filters, tax/shipping, water/sewer, electricity, cleaning and any pretreatment on the merchant page. This spreads membrane replacement across its rated life; it is not a first-year cash figure.',
 };
 
 export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
@@ -81,13 +81,13 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
     verdict: 'Top-rated under-sink RO pick: Waterdrop G3P600 (IAPMO NSF/ANSI 53 for PFOA/PFOS; NSF/ANSI 58 for reverse osmosis). Affordable NSF 53 lead-only starting points are ZeroWater 10-cup and Brita Elite OB06. Check current prices. RO is not required for every lead concern.',
     choices: [{
       merchant: { href: WATERDROP_G3P600_URL, label: 'Check price at Waterdrop →', brand: 'Waterdrop', sponsored: true },
-      costSummary: 'Check current price; catalog filter allowance about $150/year.',
+      costSummary: 'Check current price. See the live listing for replacement-filter cost.',
       option: 'Waterdrop G3P600 under-sink RO',
       fit: 'Top-rated NSF/ANSI 58 reverse osmosis pick for a dedicated drinking tap.',
       constraint: 'Needs under-sink space, a drain connection, and an outlet for the tankless pump. Get landlord approval for plumbing changes.',
       evidence: 'IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis including lead (WC-13976). NSF/ANSI 42 (WC-14301) covers chlorine. Confirm the live model in a certification directory before buying.',
       source: WATERDROP_G3P600_URL,
-      cost: 'Check current unit price. Catalog filter allowance about $150/year as used on WaterCheckup. Check the live Waterdrop and Amazon listings.',
+      cost: 'Check current unit price. See the live listing for replacement-filter cost.',
     }, pitcher, aqua, {
       option: 'Installed point-of-use filter: select an exact certified model',
       fit: 'For a dedicated drinking/cooking tap and fewer manual refills.',
@@ -105,9 +105,9 @@ export const COMMERCIAL_GUIDES: Record<string, CommercialGuide> = {
       option: 'Waterdrop K19-S: existing-owner reference',
       fit: 'For checking support before keeping an existing unit; not a current new-unit recommendation.',
       constraint: 'Official page marks K19-S discontinued. Other K19 variants are different models; do not transfer certification claims between them.',
-      evidence: 'Waterdrop K19 official product page, checked Nov. 11, 2026: discontinued notice; K19RF replacement listed at $68.99, up to 12 months or 1,100 gallons. This is replacement/availability evidence, not verification of lead or PFAS certification.',
+      evidence: 'Waterdrop K19 official product page, checked Nov. 11, 2026: discontinued notice; K19RF replacement listed for up to 12 months or 1,100 gallons. This is replacement/availability evidence, not verification of lead or PFAS certification.',
       source: GUIDE_SOURCES.k19,
-      cost: 'For an existing compatible K19-S at 1 gallon/day, one K19RF per year gives a $68.99 recurring filter allowance at the observed price. Add water, electricity and maintenance; shorter life increases cost. Confirm cartridge compatibility before purchase.',
+      cost: 'For an existing compatible K19-S, see the live K19RF listing for replacement-filter cost. Add water, electricity and maintenance. Confirm cartridge compatibility before purchase.',
     }],
   },
   'best-water-filter-hard-water': {
@@ -178,7 +178,7 @@ export function commercialPost(slug: string, date: string, badge: string, badgeC
       { q: 'Did WaterCheckup test these pitchers?', a: 'No hands-on or laboratory testing is claimed. This comparison reviews linked official documents, distinguishes certification from additional testing, and states its cost assumptions.' },
     ] : slug === 'best-water-filter-for-lead-removal' ? [
       { q: 'What is the best water filter for lead removal?', a: 'The current top pick on this page is Waterdrop G3P600 under-sink reverse osmosis when you want IAPMO-listed PFOA/PFOS reduction (NSF/ANSI 53, WC-14805) plus NSF/ANSI 58 reverse osmosis including lead (WC-13976). Budget lead-only options include ZeroWater 10-cup (IAPMO NSF/ANSI 53 for lead) and Brita Elite OB06 in a compatible pitcher. Match the exact model and cartridge in a certification directory.' },
-      { q: 'What is the best affordable lead water filter?', a: 'The lowest-cost pitcher here is ZeroWater’s 10-cup with NSF/ANSI 42 and 53 listings for lead. Check current price. Brita Elite’s yearly filter allowance is $65.98 at one gallon per day on Brita’s published pack prices. Cheap fridge filters are not assumed to be NSF 53 for lead.' },
+      { q: 'What is the best affordable lead water filter?', a: 'The lowest-cost pitcher here is ZeroWater’s 10-cup with NSF/ANSI 42 and 53 listings for lead. Check current price. See Brita’s current Elite packs for replacement cost. Cheap fridge filters are not assumed to be NSF 53 for lead.' },
       { q: 'What is the best water filter certified to remove lead and PFAS?', a: 'Look for NSF/ANSI 53 (or IAPMO equivalent) for lead plus a listed PFOA/PFOS claim under NSF/ANSI 53 or 58. Waterdrop G3P600 has IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). AquaTru Classic is the current countertop RO pick with NSF 53/58 listings. NSF/ANSI 372 is a materials lead-content mark, not lead or PFAS removal.' },
       { q: 'What is the best water filter for lead and chlorine?', a: 'Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. AquaTru Classic, Frizzlife SK99-NEW, Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name both 42 and 53 cover that pair. G3P600 is IAPMO R&T NSF/ANSI 42 for chlorine and NSF/ANSI 58 for lead. A 42-only fridge filter is not a lead filter.' },
       { q: 'Did WaterCheckup test these systems?', a: 'No hands-on or laboratory testing is claimed here. This comparison uses NSF/IAPMO/WQA-style listings or the manufacturer’s current sheet as cited, plus catalog prices.' },

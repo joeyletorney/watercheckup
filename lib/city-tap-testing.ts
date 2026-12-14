@@ -1,9 +1,10 @@
 /**
- * Short (80–150 word) tap-testing sections for the four top city pages.
+ * Short (80–150 word) tap-testing sections for city and utility pages.
  * Official local programs are linked only where confirmed. No invented numbers.
  */
 
 import {
+  ANNAPOLIS_CCR_URL,
   MDE_CERTIFIED_LABS_PAGE_URL,
   MARYLAND_TESTING_GUIDE_PATH,
   MLGW_LEAD_TEST_KIT_URL,
@@ -16,13 +17,21 @@ import {
 } from '@/lib/city-water-testing';
 import { EPA_CERTIFIED_LAB_CONTACTS_URL } from '@/lib/certified-labs';
 
-export const TOP_CITY_TESTING_SLUGS = ['gaithersburg', 'san-antonio', 'raleigh', 'memphis'] as const;
+export const TOP_CITY_TESTING_SLUGS = [
+  'gaithersburg',
+  'annapolis',
+  'san-antonio',
+  'raleigh',
+  'memphis',
+] as const;
 export type TopCityTestingSlug = (typeof TOP_CITY_TESTING_SLUGS)[number];
 
 export type CityTapTestingSource = { href: string; label: string; external?: boolean };
 
 export type CityTapTestingGuide = {
   slug: TopCityTestingSlug;
+  /** Affiliate tracking `page` value for the Tap Score click. */
+  page: string;
   eyebrow: string;
   title: string;
   body: string;
@@ -32,6 +41,7 @@ export type CityTapTestingGuide = {
 export const CITY_TAP_TESTING: Record<TopCityTestingSlug, CityTapTestingGuide> = {
   gaithersburg: {
     slug: 'gaithersburg',
+    page: 'water-gaithersburg-testing',
     eyebrow: 'HOW TO TEST YOUR TAP',
     title: 'How to test your tap water in Gaithersburg',
     body:
@@ -44,8 +54,23 @@ export const CITY_TAP_TESTING: Record<TopCityTestingSlug, CityTapTestingGuide> =
       { href: UMD_EXTENSION_WATER_TESTING_URL, label: 'University of Maryland Extension: water testing', external: true },
     ],
   },
+  annapolis: {
+    slug: 'annapolis',
+    page: 'utilities-md-annapolis-testing',
+    eyebrow: 'HOW TO TEST YOUR TAP',
+    title: 'How to test your tap water in Annapolis',
+    body:
+      'Most Annapolis city addresses are on the City of Annapolis public water system. The 2025 Water Quality Report says that supply is drawn from eight wells in confined aquifers — that is still municipal water, not a backyard well. Test your own tap if you are on a private well, which is more common in parts of Anne Arundel County outside city service, if the home is older and pipe material is unknown, or after a city notice. A consumer confidence report cannot see what your plumbing adds. The city’s 2025 report points lead questions to the Water Plant Superintendent at 410-260-3433. For a broader panel, use a Maryland-certified lab from the Maryland testing guide, or a Tap Score city-water mail-in kit. WaterCheckup does not sell tests.',
+    sources: [
+      { href: ANNAPOLIS_CCR_URL, label: 'City of Annapolis 2025 Water Quality Report', external: true },
+      { href: MARYLAND_TESTING_GUIDE_PATH, label: 'Maryland testing guide' },
+      { href: MDE_CERTIFIED_LABS_PAGE_URL, label: 'Maryland certified lab list (MDE)', external: true },
+      { href: UMD_EXTENSION_WATER_TESTING_URL, label: 'University of Maryland Extension: water testing', external: true },
+    ],
+  },
   'san-antonio': {
     slug: 'san-antonio',
+    page: 'water-san-antonio-testing',
     eyebrow: 'HOW TO TEST YOUR TAP',
     title: 'How to test your tap water in San Antonio',
     body:
@@ -57,6 +82,7 @@ export const CITY_TAP_TESTING: Record<TopCityTestingSlug, CityTapTestingGuide> =
   },
   raleigh: {
     slug: 'raleigh',
+    page: 'water-raleigh-testing',
     eyebrow: 'HOW TO TEST YOUR TAP',
     title: 'How to test your tap water in Raleigh',
     body:
@@ -69,6 +95,7 @@ export const CITY_TAP_TESTING: Record<TopCityTestingSlug, CityTapTestingGuide> =
   },
   memphis: {
     slug: 'memphis',
+    page: 'water-memphis-testing',
     eyebrow: 'HOW TO TEST YOUR TAP',
     title: 'How to test your tap water in Memphis',
     body:

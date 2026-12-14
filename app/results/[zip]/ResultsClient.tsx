@@ -5,7 +5,7 @@ import { FilterRecommendationsBanner } from '@/components/FilterRecommendationsH
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { quizHrefFromReport, shouldEmphasizeLabTest } from '@/lib/results-quiz-link';
 import { TestVsFilterCta } from '@/components/TestVsFilterCta';
-import { trackEvent, trackReportEmailSignup } from '@/lib/track-event';
+import { trackEvent } from '@/lib/track-event';
 import { getPfasCoverageNotice } from '@/lib/pfas-monitoring';
 import { ReportNextSteps } from '@/components/ReportNextSteps';
 import { MatchedFilterPicks } from '@/components/MatchedFilterPicks';
@@ -15,7 +15,13 @@ import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/Priv
 import type { ReportCityLink } from '@/lib/report-city-link.server';
 import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
-import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
+import { getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
+import { GradeBreakdown } from '@/components/GradeBreakdown';
+import type { WaterScoreResult } from '@/lib/city-water-score';
+import { NOT_ENOUGH_EPA_DATA_LABEL, presentPublicWaterGrade, presentPublicWaterLabel } from '@/lib/water-grade';
+import { StatePfasNotice } from '@/components/StatePfasNotice';
+import type { StatePfasResult } from '@/lib/state-pfas';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -32,15 +38,15 @@ function zipFilterSignalsFromReport(data: {
 }
 
 const SCORE_COLOR = (s: number) =>
-  s >= 80 ? '#22d3ee' : s >= 62 ? '#86efac' : s >= 50 ? '#f59e0b' : s >= 35 ? '#f97316' : '#ef4444';
+  s >= 80 ? '#86efac' : s >= 70 ? '#f59e0b' : s >= 60 ? '#f97316' : '#ef4444';
 
 const SCORE_LABEL = (s: number) =>
-  s >= 80 ? 'Excellent' : s >= 62 ? 'Fair' : s >= 50 ? 'Concerning' : s >= 35 ? 'Poor' : 'High Risk';
+  s >= 87 ? 'B+ ceiling' : s >= 80 ? 'Fair' : s >= 70 ? 'Concerning' : s >= 60 ? 'Poor' : 'High Risk';
 
 const CAP_SCORE = (s: unknown) => {
   const n = typeof s === 'number' ? s : Number(s);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 88);
+  return Math.min(Math.max(0, n), 100);
 };
 
 function hasRenderableScore(data: { score?: unknown; grade?: unknown } | null | undefined): boolean {
@@ -82,7 +88,7 @@ function ContaminantBar({ c }: { c: any }) {
         : null;
 
   const hasExpand =
-    !!(c.healthEffects || c.healthSources || c.epaAction || c.ewgGuidelineLabel);
+    !!(c.healthEffects || c.healthSources || c.epaAction);
 
   const statusLabel =
     c.status ||
@@ -102,13 +108,8 @@ function ContaminantBar({ c }: { c: any }) {
         onClick={() => hasExpand && setOpen((o) => !o)}
         aria-expanded={hasExpand ? open : undefined}
         aria-disabled={!hasExpand}
+        className="wc-contam-row-head"
         style={{
-          width: '100%',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexWrap: 'wrap',
           padding: '12px 0',
           background: 'none',
           border: 'none',
@@ -117,43 +118,45 @@ function ContaminantBar({ c }: { c: any }) {
           opacity: hasExpand ? 1 : 0.95,
         }}
       >
-        <span style={{ fontSize: 14, fontWeight: 600, color: '#e2e8f0', flex: 1, minWidth: 0 }}>{name}</span>
-        <span style={{ fontSize: 13, color: '#cbd5e1', whiteSpace: 'nowrap', textAlign: 'right' }}>
-          {levelPart ? (
-            <>
-              {levelPart}
-              {limitPart ? (
-                <span style={{ color: '#a8b4c4' }}>
-                  {' '}
-                  / limit {limitPart}
-                </span>
-              ) : null}
-            </>
+        <span className="wc-contam-row-name">{name}</span>
+        <span className="wc-contam-row-meta">
+          <span className="wc-contam-row-value">
+            {levelPart ? (
+              <>
+                {levelPart}
+                {limitPart ? (
+                  <span style={{ color: '#a8b4c4' }}>
+                    {' '}
+                    / limit {limitPart}
+                  </span>
+                ) : null}
+              </>
+            ) : (
+              <span style={{ color: '#a8b4c4' }}>—</span>
+            )}
+          </span>
+          <span
+            style={{
+              fontSize: 13,
+              fontWeight: 700,
+              padding: '3px 8px',
+              borderRadius: 6,
+              background: `${accent}20`,
+              color: accent,
+              whiteSpace: 'nowrap',
+              flexShrink: 0,
+            }}
+          >
+            {statusLabel}
+          </span>
+          {hasExpand ? (
+            <span style={{ color: '#a8b4c4', fontSize: 13, flexShrink: 0, width: 18 }} aria-hidden>
+              {open ? '▾' : '▸'}
+            </span>
           ) : (
-            <span style={{ color: '#a8b4c4' }}>—</span>
+            <span style={{ width: 18, flexShrink: 0 }} />
           )}
         </span>
-        <span
-          style={{
-            fontSize: 13,
-            fontWeight: 700,
-            padding: '3px 8px',
-            borderRadius: 6,
-            background: `${accent}20`,
-            color: accent,
-            whiteSpace: 'nowrap',
-            flexShrink: 0,
-          }}
-        >
-          {statusLabel}
-        </span>
-        {hasExpand ? (
-          <span style={{ color: '#a8b4c4', fontSize: 13, flexShrink: 0, width: 18 }} aria-hidden>
-            {open ? '▾' : '▸'}
-          </span>
-        ) : (
-          <span style={{ width: 18, flexShrink: 0 }} />
-        )}
       </button>
       {c.note && (!levelPart || c.violationBased) ? (
         <p style={{ fontSize: 13, color: '#a8b4c4', margin: '-4px 0 8px', lineHeight: 1.5, paddingRight: 8 }}>{c.note}</p>
@@ -188,12 +191,6 @@ function ContaminantBar({ c }: { c: any }) {
               <p style={{ margin: 0 }}>{c.epaAction}</p>
             </div>
           ) : null}
-          {c.ewgGuidelineLabel ? (
-            <div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1, marginBottom: 4 }}>EWG HEALTH GUIDELINE</div>
-              <p style={{ margin: 0 }}>{c.ewgGuidelineLabel}</p>
-            </div>
-          ) : null}
         </div>
       ) : null}
     </div>
@@ -205,7 +202,7 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
   const gradeStr = grade || '—';
   const r = 52;
   const circ = 2 * Math.PI * r;
-  const offset = circ - (capped / 88) * circ;
+  const offset = circ - (capped / 100) * circ;
   const sc = gradeStr === '—' ? '#94a3b8' : SCORE_COLOR(capped);
   return (
     <div style={{ position: 'relative', width: 120, height: 120, flexShrink: 0 }}>
@@ -214,10 +211,16 @@ function ScoreDial({ score, grade }: { score: number; grade: string }) {
         <circle cx="60" cy="60" r={r} fill="none" stroke={sc} strokeWidth="10"
           strokeDasharray={circ} strokeDashoffset={offset} strokeLinecap="round" />
       </svg>
-      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-        <span style={{ fontSize: 28, fontWeight: 900, color: sc, lineHeight: 1 }}>{gradeStr === '—' ? '—' : capped}</span>
-        <span style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 1 }}>/ 88</span>
-        <span style={{ fontSize: 14, fontWeight: 800, color: sc, marginTop: 2 }}>{gradeStr}</span>
+      <div
+        style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}
+        title={gradeStr === 'B+' ? 'Treated public water always carries residual disinfectant (chlorine or chloramine) and disinfection byproducts, which affect taste and purity even when results are under legal limits.' : undefined}
+      >
+        {gradeStr !== '—' ? (
+          <>
+            <span style={{ fontSize: 28, fontWeight: 900, color: sc, lineHeight: 1 }}>{gradeStr}</span>
+            <span style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>{capped}</span>
+          </>
+        ) : null}
       </div>
     </div>
   );
@@ -229,10 +232,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const [retrying, setRetrying] = useState(false);
   const [retryMessage, setRetryMessage] = useState('');
   const [tab, setTab] = useState<'report' | 'pfas' | 'violations' | 'filters'>('report');
-  const [alertEmail, setAlertEmail] = useState('');
-  const [alertSent, setAlertSent] = useState(false);
-  const [alertSending, setAlertSending] = useState(false);
-  const [alertError, setAlertError] = useState('');
 
   useEffect(() => {
     let pending: { zip?: string; startedAt?: number } | null = null;
@@ -282,29 +281,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
     }
   };
 
-  const sendAlert = async () => {
-    if (!alertEmail.includes('@') || alertSending) return;
-    setAlertSending(true);
-    setAlertError('');
-    try {
-      const response = await fetch('/api/newsletter/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: alertEmail,
-          zip,
-          city: typeof data?.city === 'string' ? data.city : undefined,
-          source: 'zip-report',
-        }),
-      });
-      const result = await response.json();
-      if (!response.ok || !result.success) throw new Error(result.error || 'Subscription failed. Please try again.');
-      setAlertSent(true);
-      trackReportEmailSignup('zip-report');
-    } catch (error) { setAlertError(error instanceof Error ? error.message : 'Could not subscribe. Please try again.'); }
-    finally { setAlertSending(false); }
-  };
-
   const epaTemporarilyDown =
     data?.lookupStatus === 503 || /temporarily unavailable/i.test(String(data?.lookupError || ''));
 
@@ -334,9 +310,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const blankScoreFromEpaGap = liveViolationsDown && !scoreReady;
   const cappedScore = CAP_SCORE(data.score);
   const sc = blankScoreFromEpaGap ? '#94a3b8' : (data.scoreColor || SCORE_COLOR(cappedScore));
-  const letterGrade = blankScoreFromEpaGap ? '—' : (data.grade || '—');
+  const letterGrade = blankScoreFromEpaGap ? '—' : presentPublicWaterGrade(data.grade);
   const pfasNotice = getPfasCoverageNotice(data.pfasCoverage);
-  const scoreLabel = data.scoreLabel || SCORE_LABEL(cappedScore);
+  const scoreLabel = blankScoreFromEpaGap
+    ? (data.scoreLabel || SCORE_LABEL(cappedScore))
+    : presentPublicWaterLabel(letterGrade, data.scoreLabel) || SCORE_LABEL(cappedScore);
   const quizHref = quizHrefFromReport({
     zip,
     pfasAboveMcl: data.pfasAboveMcl,
@@ -352,7 +330,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   ] as const;
 
   return (
-    <div style={{ maxWidth: 720, margin: '0 auto', padding: '32px 24px 80px' }}>
+    <div style={{ maxWidth: 920, margin: '0 auto', padding: '32px 24px 80px' }}>
 
       {/* ── HEADER ── */}
       <div style={{ marginBottom: 56 }}>
@@ -380,17 +358,31 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             This zip code has no municipal public water system in EPA records.
           </p>
         ) : (
-          <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
-            {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
-            {data.population ? ` · ${data.population} served` : ''}
-          </p>
+          <>
+            <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 10px' }}>
+              {data.systemName} · PWSID {data.pwsid} · {data.sourceType}
+              {data.population ? ` · ${data.population} served` : ''}
+            </p>
+            {Array.isArray(data.otherSystems) && data.otherSystems.length > 0 ? (
+              <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 10px', lineHeight: 1.55 }}>
+                This zip code may also be served by:{' '}
+                {data.otherSystems.map((sys: { pwsid: string; name: string }, i: number) => (
+                  <span key={sys.pwsid}>
+                    {i > 0 ? '; ' : ''}
+                    {sys.name} ({sys.pwsid})
+                  </span>
+                ))}
+                . Each system has its own grade.
+              </p>
+            ) : null}
+          </>
         )}
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 12px', lineHeight: 1.5 }}>
           {getUtilityDataAsOfLine()}
         </p>
         {wellArea ? <PrivateWellZipNotice zip={zip} well={wellArea} /> : (
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 20px' }}>
-          Available EPA records and historical measurements for the listed supplier. Check source dates; these are not readings from your tap.
+          Available EPA records and historical measurements for the listed supplier. Check source dates.
           {cityReportLink ? (
             <>
               {' '}
@@ -433,7 +425,21 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
               {wellArea ? 'NEIGHBORING SYSTEM SCORE' : 'WATERCHECKUP SAFETY SCORE'}
             </div>
-            <div style={{ fontSize: 20, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
+            <div style={{ fontSize: 28, fontWeight: 900, color: sc, marginBottom: 4 }}>
+              {letterGrade !== '—' ? `Grade: ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL}
+            </div>
+            {letterGrade !== '—' ? (
+              <div style={{ fontSize: 16, fontWeight: 800, color: sc, marginBottom: 6 }}>{scoreLabel}</div>
+            ) : (
+              <div style={{ fontSize: 16, fontWeight: 800, color: sc, marginBottom: 6 }}>
+                Missing coverage is not a failing score. This system is not ranked as 0.
+              </div>
+            )}
+            {letterGrade !== '—' ? (
+              <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 6px' }}>
+                Score {cappedScore} on a 0–100 scale (public systems cap at B+)
+              </p>
+            ) : null}
             <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
               {wellArea
                 ? `These EPA figures are for ${wellArea.nearestSystemDisplayName}, a neighboring system — not ${wellArea.town}. ${data.summary || ''}`
@@ -442,15 +448,36 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             {data.pfasSummary && (
               <p style={{ fontSize: 13, color: '#f59e0b', lineHeight: 1.6, margin: '6px 0 0' }}>{data.pfasSummary}</p>
             )}
+            {(data.health || data.compliance || data.cosmetic) ? (
+              <GradeBreakdown
+                compact
+                result={{
+                  score: letterGrade !== '—' ? cappedScore : null,
+                  rankingScore: letterGrade !== '—' ? cappedScore : null,
+                  grade: letterGrade,
+                  gradeColor: sc,
+                  label: scoreLabel,
+                  scoreColor: sc,
+                  health: data.health,
+                  compliance: data.compliance,
+                  cosmetic: data.cosmetic,
+                  sourceLine: data.sourceLine || '',
+                  sampleYearRange: data.sampleYearRange || '',
+                  lslSummary: data.lslSummary || 'Not reported',
+                  lslHighShare: !!data.lslHighShare,
+                  confidence: data.confidence,
+                  alerts: data.alerts,
+                  notes: data.notes,
+                  modelVersion: data.modelVersion,
+                } as WaterScoreResult}
+              />
+            ) : null}
             <ScoreGradeDisclaimer style={{ marginTop: 10 }} />
-            <p style={{ fontSize: 12, color: '#64748b', margin: '8px 0 0', lineHeight: 1.5 }}>
-              Scores cap at 88/88 — even clean supplies have chlorine and disinfection byproducts federal records do not fully capture.
-            </p>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
             {[
-              { label: 'Open Violations', value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations, color: data.openViolations > 0 ? '#ef4444' : '#22d3ee' },
-              { label: 'Total Violations', value: data.violationCoverage === 'unavailable' ? '—' : data.totalViolations, color: '#cbd5e1' },
+              { label: 'Open EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations, color: data.openViolations > 0 ? '#ef4444' : '#22d3ee' },
+              { label: 'Total unique EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.totalViolations, color: '#cbd5e1' },
               { label: 'PFAS Detected', value: data.pfasCoverage === 'available' ? data.pfasCount : '—', color: data.pfasCoverage !== 'available' ? '#94a3b8' : data.pfasCount > 0 ? '#f59e0b' : '#22d3ee' },
             ].map(({ label, value, color }) => (
               <div key={label} style={{ textAlign: 'center', padding: '8px 16px', background: '#0d2240', borderRadius: 8 }}>
@@ -458,6 +485,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 <div style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 0.5 }}>{label}</div>
               </div>
             ))}
+            {data.violationCoverage !== 'unavailable' && data.violationAsOf ? (
+              <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', maxWidth: 180 }}>
+                Unique EPA violation IDs as of {data.violationAsOf}
+              </div>
+            ) : null}
           </div>
         </div>
         )}
@@ -471,13 +503,15 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </h2>
             <p style={{ margin: 0, color: '#cbd5e1', lineHeight: 1.6 }}>
               {data.violationCoverage === 'cached'
-                ? 'A live EPA refresh was unavailable, so this grade uses the last successful violation pull plus packaged UCMR5 and sample data. Confirm current compliance with your supplier. This is not a tap test.'
-                : 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance. This report describes the listed supplier, not a test of your tap.'}
+                ? 'A live EPA refresh was unavailable, so this grade uses the last successful violation pull plus packaged UCMR5 and sample data. Confirm current compliance with your supplier.'
+                : 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'}
             </p>
             <button type="button" disabled={retrying} onClick={retryCurrentRecords} style={{ marginTop: 16, cursor: retrying ? 'wait' : 'pointer', opacity: retrying ? 0.7 : 1, padding: '10px 16px', background: '#155e75', color: '#fff', borderRadius: 8, border: 0 }}>{retrying ? 'Checking EPA records…' : 'Retry current records'}</button>
             {retryMessage && <p role="status" style={{ marginTop: 12, color: '#fbbf24' }}>{retryMessage}</p>}
           </section>
         )}
+
+        <PageTapDisclaimer />
 
         <SupplierUpdatesSignup
           zip={zip}
@@ -493,13 +527,43 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </Link>
         )}
 
+        {wellArea ? null : (
+          <MatchedFilterPicks
+            data={zipFilterSignalsFromReport(data)}
+            cappedScore={letterGrade !== '—' ? cappedScore : null}
+            zip={zip}
+            city={typeof data.city === 'string' ? data.city : undefined}
+            page="results"
+            quizHref={quizHref}
+          />
+        )}
+
+        {liveViolationsDown && (
+          <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px' }}>Available measurements</h2>
+        )}
+        {data.contaminants?.length > 0 && (
+          <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
+              {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
+            </div>
+            <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
+              {data.dataSources?.length
+                ? `Sources: ${data.dataSources.join(' · ')}`
+                : 'Sources: EPA SDWIS, UCMR5 PFAS, public water system CCR where available'}
+            </p>
+            {data.contaminants.map((c: any, i: number) => (
+              <ContaminantBar key={`${c.name || c.contaminant || 'c'}-${i}`} c={c} />
+            ))}
+          </div>
+        )}
+
         <ReportNextSteps zip={zip} historicalOnly={liveViolationsDown} supplierReportHref={data.dataFreshness?.links?.ccr} />
 
         {/* Quick share */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
           {wellArea ? null : (
           <a
-            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`My ${data.city} tap water scored ${cappedScore}/88 (Grade: ${letterGrade}) on EPA data. Check yours free 💧 watercheckup.com/results/${zip}`)}`}
+            href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(letterGrade !== '—' ? `My ${data.city} tap water grade is ${letterGrade} (score ${cappedScore} on a 0–100 scale) on EPA data. Check yours free watercheckup.com/results/${zip}` : `${data.city} tap water: ${NOT_ENOUGH_EPA_DATA_LABEL}. Check yours free watercheckup.com/results/${zip}`)}`}
             target="_blank" rel="noopener noreferrer"
             style={{ fontSize: 13, padding: '6px 12px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 8, color: '#cbd5e1', textDecoration: 'none', fontWeight: 600 }}
           >
@@ -602,23 +666,34 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 12 }}>WHAT THIS MEANS FOR YOU</div>
             {wellArea ? (
               <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 12px' }}>
-                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}. They are not a test of a private well.
+                The findings below are EPA records for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
               </p>
             ) : null}
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {Array.isArray(data.statePfas) && data.statePfas.length > 0 ? (
+                <>
+                  <StatePfasNotice results={data.statePfas as StatePfasResult[]} compact />
+                  {data.pfasCoverage === 'available' && Number(data.ucmr5PfasCount ?? 0) === 0 ? (
+                    <p style={{ fontSize: 14, color: '#cbd5e1', margin: 0, lineHeight: 1.6 }}>
+                      The {getUcmrSnapshotLabel()} UCMR5 snapshot lists no reportable PFAS detections for this system.
+                      {' '}{getUcmrVintageLine()}. That federal monitoring result is separate from the state notice above.
+                    </p>
+                  ) : null}
+                </>
+              ) : null}
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>🚨</span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong> — listed in the available EPA records. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
+                    <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
                   </p>
                 </div>
               )}
-              {data.pfasAboveMcl > 0 && (
+              {Number(data.ucmr5PfasAboveMcl ?? (!data.statePfas?.length && data.pfasAboveMcl)) > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>⚠️</span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    <strong>{data.pfasAboveMcl} historical PFAS compound{data.pfasAboveMcl !== 1 ? 's' : ''} above comparison benchmarks</strong> — these measurements do not establish current compliance or the concentration at your tap. Check the exact filter model’s listed reduction claims before choosing treatment.
+                    <strong>{data.ucmr5PfasAboveMcl ?? data.pfasAboveMcl} historical UCMR5 PFAS compound{(data.ucmr5PfasAboveMcl ?? data.pfasAboveMcl) !== 1 ? 's' : ''} above comparison benchmarks</strong>. These measurements do not establish current compliance or the concentration at your tap. Check the exact filter model’s listed reduction claims before choosing treatment.
                   </p>
                 </div>
               )}
@@ -641,37 +716,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
             </div>
           </div>
 
-          {/* Contaminants */}
-          {liveViolationsDown && (
-            <h2 style={{ fontSize: 18, fontWeight: 700, margin: '0 0 12px' }}>Available measurements</h2>
-          )}
-          {data.contaminants?.length > 0 && (
-            <div style={{ padding: '20px 22px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12, marginBottom: 20 }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
-                {wellArea ? 'CONTAMINANTS DETECTED — NEIGHBORING SYSTEM' : 'CONTAMINANTS DETECTED'}
-              </div>
-              <p style={{ fontSize: 13, color: '#a8b4c4', margin: '0 0 14px' }}>
-                {data.dataSources?.length
-                  ? `Sources: ${data.dataSources.join(' · ')}`
-                  : 'Sources: EPA SDWIS, UCMR5 PFAS, public water system CCR where available'}
-              </p>
-              {data.contaminants.map((c: any, i: number) => (
-                <ContaminantBar key={`${c.name || c.contaminant || 'c'}-${i}`} c={c} />
-              ))}
-            </div>
-          )}
-
-          {wellArea ? null : (
-            <MatchedFilterPicks
-              data={zipFilterSignalsFromReport(data)}
-              cappedScore={cappedScore}
-              zip={zip}
-              city={typeof data.city === 'string' ? data.city : undefined}
-              page="results"
-              quizHref={quizHref}
-            />
-          )}
-
           {wellArea ? null : (
           <TestVsFilterCta
             contextLabel={`ZIP ${zip}${data.city ? ` (${data.city.split(',')[0]})` : ''}`}
@@ -680,7 +724,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               pfasCount: data.pfasCount,
               pfasAboveMcl: data.pfasAboveMcl,
               openViolations: data.openViolations,
-              score: cappedScore,
+              score: letterGrade !== '—' ? cappedScore : undefined,
               hasLeadSignal: data.contaminants?.some((c: any) =>
                 /lead/i.test(String(c.name || c.contaminant || '')),
               ),
@@ -743,11 +787,18 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 These PFAS records are for {wellArea.nearestSystemDisplayName}, a neighboring system — not {wellArea.town}.
               </p>
             ) : null}
-            {data.pfasCoverage !== 'available' || data.pfasCount === 0 ? (
+            {Array.isArray(data.statePfas) && data.statePfas.length > 0 ? (
+              <StatePfasNotice results={data.statePfas as StatePfasResult[]} compact />
+            ) : null}
+            {data.pfasCoverage !== 'available' || Number(data.ucmr5PfasCount ?? data.pfasCount) === 0 ? (
               <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
                 <div>
                   <div style={{ fontSize: 15, fontWeight: 700, color: '#cbd5e1' }}>{pfasNotice.title}</div>
-                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>{pfasNotice.detail}</div>
+                  <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>
+                    {data.pfasCoverage === 'available'
+                      ? `The ${getUcmrSnapshotLabel()} UCMR5 snapshot lists no reportable PFAS detections. ${getUcmrVintageLine()}. Missing a later state result is not a contradiction: UCMR5 and state notices are separate records.`
+                      : pfasNotice.detail}
+                  </div>
                 </div>
               </div>
             ) : (
@@ -829,11 +880,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
-            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}score {cappedScore}/88 — here are the right filters for your home.
+            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}{letterGrade !== '—' ? `grade ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL} — here are the right filters for your home.
           </p>
           <MatchedFilterPicks
             data={zipFilterSignalsFromReport(data)}
-            cappedScore={cappedScore}
+            cappedScore={letterGrade !== '—' ? cappedScore : null}
             zip={zip}
             city={typeof data.city === 'string' ? data.city : undefined}
             page="results"
@@ -848,50 +899,6 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
         </div>
       )}
-
-      {/* ── EMAIL MY REPORT ── */}
-      <div style={{ marginTop: 72, padding: '24px 24px', background: 'linear-gradient(135deg, #071828, #040d14)', border: '1px solid rgba(251,191,36,0.25)', borderRadius: 14 }}>
-        <div style={{ fontSize: 13, fontWeight: 800, color: '#fbbf24', letterSpacing: 1.4, marginBottom: 8 }}>EMAIL ME MY REPORT</div>
-        <div style={{ fontSize: 17, fontWeight: 900, color: '#f8fafc', marginBottom: 8 }}>Email me my report</div>
-        <p style={{ fontSize: 13, color: '#cbd5e1', margin: '0 0 14px', lineHeight: 1.55 }}>
-          We&apos;ll email a summary of this ZIP ({zip}{data.city ? ` · ${String(data.city).split(',')[0]}` : ''}) — key findings{wellArea ? ' and well-testing next steps' : ', the matching filter pick'}, and a link back to the full report. You also join the weekly newsletter list.
-        </p>
-        {alertError && <p role="alert" style={{ color: '#fca5a5' }}>{alertError}</p>}
-        {alertSent ? (
-          <div style={{ fontSize: 14, color: '#4ade80', fontWeight: 700 }}>Check your inbox — we emailed your report summary for ZIP {zip}.</div>
-        ) : (
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <input
-              aria-label="Email address to save this ZIP report"
-              value={alertEmail}
-              onChange={e => setAlertEmail(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && sendAlert()}
-              placeholder="your@email.com"
-              type="email"
-              style={{
-                flex: '1 1 220px', minHeight: 46, padding: '11px 14px',
-                background: 'rgba(4,22,48,0.95)', border: '1px solid rgba(251,191,36,0.35)',
-                borderRadius: 10, color: '#f1f5f9', fontSize: 15, outline: 'none',
-              }}
-            />
-            <button
-              onClick={sendAlert}
-              disabled={alertSending || !alertEmail.includes('@')}
-              style={{
-                padding: '12px 22px', minHeight: 46, borderRadius: 10, border: 'none',
-                fontSize: 14, fontWeight: 800, color: '#0f172a',
-                background: 'linear-gradient(135deg,#fbbf24,#f59e0b)',
-                boxShadow: '0 6px 20px rgba(245,158,11,0.35)',
-                cursor: alertSending || !alertEmail.includes('@') ? 'not-allowed' : 'pointer',
-                opacity: alertSending || !alertEmail.includes('@') ? 0.55 : 1,
-              }}
-            >
-              {alertSending ? '…' : 'Email me my report'}
-            </button>
-          </div>
-        )}
-        <p style={{ fontSize: 13, color: '#a8b4c4', margin: '10px 0 0' }}>No spam. Unsubscribe anytime. Same list as the weekly newsletter.</p>
-      </div>
 
       {/* ── CHECK ANOTHER ZIP ── */}
       <div style={{ marginTop: 32, textAlign: 'center' }}>

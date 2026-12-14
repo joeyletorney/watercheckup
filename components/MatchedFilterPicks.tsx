@@ -69,7 +69,7 @@ export function MatchedFilterPicks({
   headingId = 'wc-matching-picks-heading',
 }: {
   data: ZipFilterSignals;
-  cappedScore: number;
+  cappedScore: number | null | undefined;
   zip?: string;
   city?: string;
   page: string;

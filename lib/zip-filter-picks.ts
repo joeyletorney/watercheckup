@@ -314,18 +314,23 @@ export function zipFilterSignalsFromUtility(opts: {
   pfasAboveMcl?: number;
   pfasCompounds?: Array<[string, number, ...unknown[]]>;
   score?: number;
+  contaminants?: ZipFilterSignals['contaminants'];
 }): ZipFilterSignals {
   const compounds = opts.pfasCompounds ?? [];
+  const fromCompounds = compounds.map(([name, level]) => ({ name, level }));
   return {
     pfasCount: opts.pfasCount ?? compounds.length,
     pfasAboveMcl: opts.pfasAboveMcl ?? 0,
     score: opts.score,
-    contaminants: compounds.map(([name, level]) => ({ name, level })),
+    contaminants: [...fromCompounds, ...(opts.contaminants ?? [])],
   };
 }
 
-export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: number): MatchedFilterPickSet {
-  const flags = reportFilterFlags({ ...data, score: cappedScore });
+export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: number | null | undefined): MatchedFilterPickSet {
+  const flags = reportFilterFlags({
+    ...data,
+    score: typeof cappedScore === 'number' ? cappedScore : data.score,
+  });
   const concernFlags = zipConcernFlags(flags);
   const withMeta = (
     prod: (typeof PRODUCTS)[keyof typeof PRODUCTS],
@@ -492,6 +497,6 @@ export function buildMatchedFilterPicks(data: ZipFilterSignals, cappedScore: num
   };
 }
 
-export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number): ZipFilterPick[] {
+export function buildZipFilterPicks(data: ZipFilterSignals, cappedScore: number | null | undefined): ZipFilterPick[] {
   return buildMatchedFilterPicks(data, cappedScore).picks;
 }

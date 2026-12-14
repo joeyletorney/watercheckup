@@ -3,8 +3,15 @@ import {
   computeCityWaterScore,
   type CityPfasSnapshot,
   type ScoreWaterProfile,
+  type WaterScoreResult,
 } from './city-water-score';
 import { getCtrSerpOverride } from './ctr-serp-seo';
+import {
+  isUngraded,
+  NOT_ENOUGH_EPA_DATA_LABEL,
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_GRADE_CEILING_LABEL,
+} from './water-grade';
 import {
   buildCitySeoDescription,
   buildCitySeoTitle,
@@ -41,6 +48,56 @@ export function buildDefaultCitySeoDescription(cityName: string): string {
   });
 }
 
+/** WebPage additionalProperty nodes for the city grade (never A-range). */
+export function buildCityWaterScoreJsonLd(result: WaterScoreResult): Array<{
+  '@type': 'PropertyValue';
+  name: string;
+  value: string | number;
+  description?: string;
+}> {
+  const ceilingNote = result.grade === PUBLIC_WATER_GRADE_CEILING
+    ? PUBLIC_WATER_GRADE_CEILING_LABEL
+    : undefined;
+  const nodes: Array<{
+    '@type': 'PropertyValue';
+    name: string;
+    value: string | number;
+    description?: string;
+  }> = [
+    {
+      '@type': 'PropertyValue',
+      name: 'Water Safety Grade',
+      value: isUngraded(result.grade) ? NOT_ENOUGH_EPA_DATA_LABEL : result.grade,
+      ...(ceilingNote ? { description: ceilingNote } : {}),
+    },
+  ];
+  if (!isUngraded(result.grade) && result.score != null) {
+    nodes.push({
+      '@type': 'PropertyValue',
+      name: 'Water Safety Score',
+      value: result.score,
+    });
+  }
+  nodes.push(
+    {
+      '@type': 'PropertyValue',
+      name: 'Health grade',
+      value: result.health.grade,
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Compliance grade',
+      value: result.compliance.grade,
+    },
+    {
+      '@type': 'PropertyValue',
+      name: 'Cosmetic grade',
+      value: result.cosmetic.grade,
+    },
+  );
+  return nodes;
+}
+
 export function buildCityPageMetadata(
   slug: string,
   city: CityRecord,
@@ -63,7 +120,9 @@ export function buildCityPageMetadata(
   const ctr = getCtrSerpOverride(`/water/${slug}`);
   const title = ctr?.title ?? generatedTitle;
   const description = ctr?.description ?? generatedDescription;
-  const ogQuery = `city=${encodeURIComponent(city.name + ', ' + city.state)}&score=${ws.score}&grade=${encodeURIComponent(ws.grade)}&violations=${pfas?.violations ?? 0}`;
+  const ogScore = isUngraded(ws.grade) || ws.score == null ? '' : String(ws.score);
+  const ogGrade = isUngraded(ws.grade) ? '—' : ws.grade;
+  const ogQuery = `city=${encodeURIComponent(city.name + ', ' + city.state)}&score=${ogScore}&grade=${encodeURIComponent(ogGrade)}&violations=${pfas?.violations ?? 0}`;
 
   return {
     title,
@@ -83,6 +142,7 @@ export function buildCityPageMetadata(
     twitter: {
       title,
       description,
+      card: 'summary_large_image',
     },
   };
 }

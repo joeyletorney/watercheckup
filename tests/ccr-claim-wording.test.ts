@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import sitemap from '../app/sitemap';
+import { STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
 
 const root = process.cwd();
 
@@ -47,6 +49,17 @@ test('claim page uses accurate 2027 CCR Rule copy and keeps publishing free', ()
   assert.match(text, /Free Forever/);
   assert.match(text, /free forever/);
   assert.match(text, /ClaimUtilitiesForm/);
+});
+
+test('claim page is in the sitemap; thank-you is not', () => {
+  const map = sitemap();
+  const claim = map.find((row) => row.url === 'https://watercheckup.com/utilities/claim');
+  assert.ok(claim);
+  assert.equal(String(claim?.lastModified ?? ''), STATIC_PATH_LASTMOD['/utilities/claim']);
+  assert.equal(STATIC_PATH_LASTMOD['/utilities/claim'], '2026-12-04');
+  assert.equal(map.some((row) => row.url.includes('/utilities/claim/thank-you')), false);
+  assert.match(source('app/sitemap.ts'), /path: '\/utilities\/claim'/);
+  assert.doesNotMatch(source('app/sitemap.ts'), /claim\/thank-you/);
 });
 
 test('countdown and utility banners label the Jan 1, 2027 effective date', () => {

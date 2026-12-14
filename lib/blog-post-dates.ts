@@ -43,7 +43,6 @@ export const BLOG_POST_DATE_MODIFIED: Record<string, string> = {
   'private-well-water-testing-101': '2026-10-03',
   'hard-water-explained-scale-softeners-and-your-taps': '2026-10-03',
 
-  'top-10-most-pfas-contaminated-cities': '2026-11-01',
   'pfas-in-new-york-city-water': '2026-11-01',
   'waterdrop-k19s-vs-aquatru-classic': '2026-11-01',
   'best-whole-house-water-filter': '2026-11-01',

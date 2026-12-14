@@ -17,51 +17,62 @@ export function cityHeroAlt(cityLabel: string) {
   return `Tap water and drinking water quality in ${cityLabel}`;
 }
 
-/** Blog featured images — topic-tagged pool (deterministic fallback by slug) */
-const BLOG_BY_BADGE: Record<string, string> = {
-  PFAS: 'photo-1521208910042-0b6be2146e5f',
-  Lead: 'photo-1563453392214-2f3273af6298',
-  Filters: 'photo-1614027683568-74cbf27a2abf',
-  EPA: 'photo-1473771396169-704ce5480010',
-  Health: 'photo-1558618666-fcd25c85cd64',
-  Well: 'photo-1507666664345-c49223375aca',
-  THM: 'photo-1602143407151-7111542de6e8',
-  Hardness: 'photo-1432404009762-c54dab2e995e',
-  RO: 'photo-1614027683568-74cbf27a2abf',
-  Pitcher: 'photo-1559592413-7c0e743b3e0e',
-  Fluoride: 'photo-1548839140-29a749e1cf4d',
-  Nitrate: 'photo-1567788833790-966eccf2fb13',
-  Microplastics: 'photo-1473771396169-704ce5480010',
-  Bottled: 'photo-1558618666-fcd25c85cd64',
-  Moving: 'photo-1521208910042-0b6be2146e5f',
-  Science: 'photo-1567788833790-966eccf2fb13',
-  Cities: 'photo-1507666664345-c49223375aca',
+/** First-party photographs in /public — blog heroes never hotlink remote stock. */
+export const BLOG_HERO_DEFAULT = '/girldrinkingwater.jpg';
+export const BLOG_HERO_FILTERS = '/watersplashingintoglass.jpg';
+export const BLOG_HERO_WELL = '/lookingdownwell.jpg';
+export const BLOG_HERO_TAP = '/faucetdripping.jpg';
+export const BLOG_HERO_SPLASH = '/watersplash.jpg';
+export const BLOG_HERO_HANDS = '/washinghands.jpg';
+
+const FILTER_GUIDE_SLUGS = new Set([
+  'best-water-filter-for-lead-removal',
+  'best-countertop-water-filter',
+  'best-water-filter-hard-water',
+]);
+
+/** Topic badges → existing on-site photos used on similar pages. */
+const BLOG_HERO_BY_BADGE: Record<string, string> = {
+  pfas: BLOG_HERO_FILTERS,
+  lead: BLOG_HERO_TAP,
+  filters: BLOG_HERO_FILTERS,
+  epa: BLOG_HERO_DEFAULT,
+  health: BLOG_HERO_DEFAULT,
+  well: BLOG_HERO_WELL,
+  wells: BLOG_HERO_WELL,
+  thm: BLOG_HERO_TAP,
+  hardness: BLOG_HERO_TAP,
+  home: BLOG_HERO_TAP,
+  ro: BLOG_HERO_FILTERS,
+  pitcher: BLOG_HERO_FILTERS,
+  fluoride: BLOG_HERO_DEFAULT,
+  nitrate: BLOG_HERO_WELL,
+  microplastics: BLOG_HERO_SPLASH,
+  bottled: BLOG_HERO_DEFAULT,
+  lifestyle: BLOG_HERO_DEFAULT,
+  moving: BLOG_HERO_DEFAULT,
+  science: BLOG_HERO_SPLASH,
+  cities: BLOG_HERO_DEFAULT,
+  nyc: BLOG_HERO_DEFAULT,
+  safety: BLOG_HERO_HANDS,
+  guides: BLOG_HERO_DEFAULT,
+  testing: BLOG_HERO_HANDS,
+  treatment: BLOG_HERO_FILTERS,
+  contaminants: BLOG_HERO_TAP,
+  purity: BLOG_HERO_FILTERS,
+  comparison: BLOG_HERO_FILTERS,
+  local: BLOG_HERO_DEFAULT,
+  pregnancy: BLOG_HERO_DEFAULT,
+  'buying guide': BLOG_HERO_FILTERS,
+  education: BLOG_HERO_DEFAULT,
+  'san antonio': BLOG_HERO_DEFAULT,
 };
 
-const BLOG_IMAGE_POOL = [
-  'photo-1548839140-29a749e1cf4d',
-  'photo-1521208910042-0b6be2146e5f',
-  'photo-1559827260-f84ed364b977',
-  'photo-1567788833790-966eccf2fb13',
-  'photo-1432404009762-c54dab2e995e',
-  'photo-1614027683568-74cbf27a2abf',
-  'photo-1602143407151-7111542de6e8',
-  'photo-1473771396169-704ce5480010',
-  'photo-1507666664345-c49223375aca',
-  'photo-1558618666-fcd25c85cd64',
-];
-
-function hashSlug(slug: string): number {
-  let h = 0;
-  for (let i = 0; i < slug.length; i++) h = (Math.imul(31, h) + slug.charCodeAt(i)) | 0;
-  return Math.abs(h);
-}
-
 export function getBlogFeaturedImageUrl(slug: string, badge?: string): string {
-  if (['best-water-filter-for-lead-removal', 'best-countertop-water-filter', 'best-water-filter-hard-water'].includes(slug)) return '/watersplashingintoglass.jpg';
-  const path = (badge && BLOG_BY_BADGE[badge]) || BLOG_IMAGE_POOL[hashSlug(slug) % BLOG_IMAGE_POOL.length];
-  // Retired remote images returned 404; keep article visuals available from local photographs.
-  if (path === 'photo-1507666664345-c49223375aca') return '/lookingdownwell.jpg';
-  if (['photo-1614027683568-74cbf27a2abf', 'photo-1473771396169-704ce5480010'].includes(path)) return '/watersplashingintoglass.jpg';
-  return unsplash(path, 800, 400);
+  if (FILTER_GUIDE_SLUGS.has(slug)) return BLOG_HERO_FILTERS;
+  if (/(?:^|-)well(?:-|$)/.test(slug)) return BLOG_HERO_WELL;
+  const key = (badge || '').trim().toLowerCase();
+  if (key && BLOG_HERO_BY_BADGE[key]) return BLOG_HERO_BY_BADGE[key];
+  if (/pfas|filter|reverse-osmosis|ro-system|pitcher|shower/.test(slug)) return BLOG_HERO_FILTERS;
+  return BLOG_HERO_DEFAULT;
 }

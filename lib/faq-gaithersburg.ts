@@ -5,7 +5,7 @@ export const gaithersburgFAQs = [
   {
     question: "Is Gaithersburg, MD tap water safe to drink?",
     answer:
-      "Gaithersburg's water, supplied by WSSC Water, meets all federal EPA legal limits. However, meeting legal compliance is not the same as being free of all health concerns — EPA limits are set based on treatment feasibility, not always the lowest level independent researchers recommend. Gaithersburg currently holds a Grade B (74/88) on our safety score.",
+      "Gaithersburg's water, supplied by WSSC Water, meets all federal EPA legal limits. However, meeting legal compliance is not the same as being free of all health concerns — EPA limits are set based on treatment feasibility, not always the lowest level independent researchers recommend. Check the Gaithersburg city report for the current WaterCheckup letter grade.",
   },
   {
     question: "Does Gaithersburg have hard water?",

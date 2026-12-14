@@ -14,11 +14,18 @@ import sitemap from '../app/sitemap';
 const SLUG = 'drinking-water-alerts-november-2026';
 const PATH = `/blog/${SLUG}`;
 
+const TITLE =
+  'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do';
+
 test('November 2026 alerts article is wired into posts, index, sitemap, and FAQ schema fields', () => {
   const post = POSTS[SLUG];
   assert.ok(post, 'POSTS is missing the November 2026 alerts article');
+  assert.equal(post.title, TITLE);
+  assert.equal(post.seo?.title, TITLE);
+  assert.equal(post.seo?.openGraph?.title, TITLE);
   assert.equal(post.seo?.canonical, `https://watercheckup.com${PATH}`);
-  assert.ok((post.seo?.title?.length ?? 99) <= SERP_TITLE_MAX, post.seo?.title);
+  // Owner-approved H1/OG title is longer than the usual SERP cap.
+  assert.ok(TITLE.length > SERP_TITLE_MAX);
   assert.ok((post.seo?.description?.length ?? 999) <= SERP_DESCRIPTION_MAX, post.seo?.description);
   assert.ok((post.faq?.length ?? 0) >= 4);
   assert.ok((BLOG_POST_SLUGS as readonly string[]).includes(SLUG));
@@ -31,6 +38,8 @@ test('November 2026 alerts article is wired into posts, index, sitemap, and FAQ 
 
   const blogIndex = readFileSync(join(process.cwd(), 'app/blog/page.tsx'), 'utf8');
   assert.match(blogIndex, new RegExp(`'${SLUG}'`));
+  assert.match(blogIndex, new RegExp(TITLE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(blogIndex, /Spartanburg, South Carolina, and Watertown and Marshfield, Wisconsin/);
   assert.match(blogIndex, /Safety & Health/);
 });
 
@@ -38,7 +47,16 @@ test('alerts article cites sources, current status, and does not invent Brita PF
   const post = POSTS[SLUG];
   const html = renderToStaticMarkup(createElement('div', null, post.content));
   assert.match(html, /Last updated November 21, 2026/);
+  assert.match(html, /this is a November 2026 roundup/);
+  assert.match(html, /check with your local water utility/i);
+  assert.match(post.excerpt, /Spartanburg, South Carolina/);
+  assert.match(post.excerpt, /Watertown and Marshfield, Wisconsin/);
+  assert.match(post.seo?.description ?? '', /Spartanburg, South Carolina/);
+  assert.match(post.seo?.description ?? '', /Watertown and Marshfield, Wisconsin/);
   assert.match(html, /Affiliate disclosure/);
+  assert.match(html, /Spartanburg, South Carolina/);
+  assert.match(html, /Watertown, Wisconsin/);
+  assert.match(html, /Marshfield, Wisconsin/);
   assert.match(html, /spartanburgwater\.org/);
   assert.match(html, /still in effect/i);
   assert.match(html, /fox47\.com/);

@@ -108,15 +108,15 @@ test('affiliate_click includes destination URL, product id, and source page', ()
   }
 });
 
-test('EPA outage without a local ZIP map returns a retryable 503 instead of a missing-system 404', async () => {
+test('unmapped ZIP codes return 404 even when the EPA circuit is open', async () => {
   const g = globalThis as typeof globalThis & { __wcEpaCircuit?: { fails: number; openUntil: number } };
   const previous = g.__wcEpaCircuit;
   g.__wcEpaCircuit = { fails: 0, openUntil: Date.now() + 60_000 };
   try {
     const response = await lookupWaterReport('00001');
     const data = await response.json();
-    assert.equal(response.status, 503);
-    assert.match(String(data.error), /temporarily unavailable/i);
+    assert.equal(response.status, 404);
+    assert.match(String(data.error || ''), /not a valid|no public water system/i);
   } finally {
     g.__wcEpaCircuit = previous;
   }

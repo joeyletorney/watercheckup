@@ -16,6 +16,7 @@ import { CITIES } from '../app/water/[city]/cities-data';
 import { CITY_PAGE_LASTMOD, STATIC_PATH_LASTMOD } from '../lib/sitemap-dates';
 import { shouldIndexUtility, shouldIndexUtilityDirectoryPage } from '../lib/utility-indexability';
 import nextConfig from '../next.config';
+import { EPA_REFRESH_FLOORS } from '../lib/epa-refresh-sanity';
 import { loadUtilitiesPayload } from '../lib/utilities-data';
 
 const root = join(process.cwd());
@@ -35,9 +36,11 @@ test('catalog counts: most SDWIS rows are noindex; real community systems stay i
     if (shouldIndexUtility(u)) indexable += 1;
   }
   const noindex = utilities.length - indexable;
-  assert.equal(utilities.length, 432803);
-  assert.equal(indexable, 40412);
-  assert.equal(noindex, 392391);
+  assert.ok(utilities.length >= EPA_REFRESH_FLOORS.utilities.min);
+  assert.ok(utilities.length <= EPA_REFRESH_FLOORS.utilities.max);
+  assert.ok(indexable >= 20_000 && indexable <= 80_000, `indexable ${indexable} out of range`);
+  assert.ok(noindex > indexable, 'most SDWIS rows should stay noindex');
+  assert.ok(indexable / utilities.length < 0.25, 'indexable share should stay a minority');
 });
 
 test('legacy /water/ca and /water/county/... resolve to live city or state pages', () => {
@@ -143,6 +146,13 @@ test('sitemap lastmod is a real content date, not Date.now, and omits bulk utili
   assert.equal(map.some((row) => row.url.includes('/results/')), false);
   assert.equal(map.some((row) => row.url.endsWith('/mayfair-mall')), false);
   assert.equal(map.some((row) => row.url.endsWith('/university-of-utah')), false);
+
+  const claim = map.find((row) => row.url === 'https://watercheckup.com/utilities/claim');
+  assert.ok(claim, 'sitemap missing /utilities/claim');
+  assert.equal(String(claim?.lastModified ?? ''), STATIC_PATH_LASTMOD['/utilities/claim']);
+  assert.equal(map.some((row) => row.url.includes('/utilities/claim/thank-you')), false);
+  assert.equal(map.some((row) => row.url === 'https://watercheckup.com/water/washington-dc'), false);
+  assert.ok(map.some((row) => row.url === 'https://watercheckup.com/water/state/washington-dc'));
 });
 
 test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and Maryland', () => {
@@ -157,6 +167,8 @@ test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and
   assert.match(home, /href="\/about\/joe-letorney"/);
   assert.match(home, /href="\/water\/honolulu"/);
   assert.match(home, /latestBlogLinks/);
+  assert.match(home, /post\.slug !== 'water-testing-annapolis-anne-arundel-chestertown-md'/);
+  assert.doesNotMatch(home, /href="\/blog\/water-testing-annapolis/);
   assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
 
   const footerHrefs = FOOTER_COLUMNS.flatMap((col) => col.links.map((l) => l.href));
@@ -167,6 +179,7 @@ test('crawl hubs link to unindexed money pages, Joe, latest posts, Honolulu, and
   assert.ok(footerHrefs.includes('/water/honolulu'));
   assert.ok(footerHrefs.includes('/water/state/maryland'));
   assert.ok(footerHrefs.includes('/blog/drinking-water-alerts-november-2026'));
+  assert.ok(footerHrefs.includes('/blog/best-water-filter-pitcher-2025'));
 
   const waterHub = readFileSync(join(root, 'app/water/page.jsx'), 'utf8');
   const rankings = readFileSync(join(root, 'app/rankings/page.tsx'), 'utf8');

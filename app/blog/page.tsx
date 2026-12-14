@@ -29,21 +29,12 @@ const POST_BY_SLUG: Record<
   { title: string; excerpt: string; date: string; readTime: string; badge: string; badgeColor: string }
 > = {
   'drinking-water-alerts-november-2026': {
-    title: 'Drinking Water Alerts This Week (Nov 2026): Spartanburg, Watertown, Marshfield & What to Do',
+    title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
     excerpt:
-      'A calm weekly roundup of current drinking-water notices: Spartanburg’s boil advisory, Watertown lead, Marshfield PFAS, and what actually helps at the tap.',
+      'A calm weekly roundup of current drinking-water notices: Spartanburg, South Carolina, and Watertown and Marshfield, Wisconsin, and what actually helps at the tap.',
     date: 'November 21, 2026',
     readTime: '11 min read',
     badge: 'Safety',
-    badgeColor: '#ef4444',
-  },
-  'top-10-most-pfas-contaminated-cities': {
-    title: 'Top 10 Most PFAS-Contaminated Cities in America (2026 EPA Data)',
-    excerpt:
-      'Sugar Land TX leads Texas at 672 ppt 6:2 FTS in EPA UCMR5 data. Ranked list of the worst PFAS in US tap water — MCL violations and peak readings — with links to every city report.',
-    date: 'June 1, 2026',
-    readTime: '10 min read',
-    badge: 'PFAS',
     badgeColor: '#ef4444',
   },
   'san-antonio-water-quality': {
@@ -436,7 +427,6 @@ const POST_BY_SLUG: Record<
  */
 const BLOG_INDEX_ORDER = [
   'drinking-water-alerts-november-2026',
-  'top-10-most-pfas-contaminated-cities',
   'san-antonio-water-quality',
   'pfas-in-san-antonio-water',
   'is-new-york-city-tap-water-safe-2026',

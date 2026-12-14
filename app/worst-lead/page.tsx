@@ -104,7 +104,7 @@ export default function WorstLeadPage() {
                 subtitle: `${issue} · ${c.population} residents`,
                 badge: `Grade ${c.grade}`,
                 badgeColor: c.gradeColor,
-                rightLabel: `${c.score}/88`,
+                rightLabel: `${c.score}/100`,
                 rightColor: c.gradeColor,
               };
             })}
@@ -135,7 +135,7 @@ export default function WorstLeadPage() {
                         {c.name}, {c.state}
                       </span>
                     </div>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: c.gradeColor }}>{c.score}/88</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: c.gradeColor }}>{c.score}/100</span>
                   </div>
                 </Link>
               ))}

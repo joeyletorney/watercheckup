@@ -188,7 +188,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
           'Check ',
           React.createElement(
             'a',
-            { href: 'https://www.nyc.gov/site/dep/environment/lead-service-lines.page', style: linkStyle },
+            { href: 'https://www.nyc.gov/site/dep/water/drinking-water.page', style: linkStyle },
             'NYCDEP lead guidance',
           ),
           ' and consider a home lead test if you have young children',
@@ -201,12 +201,12 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
         { style: pStyle },
         'NYC water is chlorinated for disinfection — necessary and effective, but it creates ',
         React.createElement('strong', { style: strongStyle }, 'trihalomethanes (TTHMs) and haloacetic acids (HAA5)'),
-        ' when chlorine reacts with natural organic matter. These are regulated and typically below EPA limits, but EWG health guidelines are far stricter than federal law.',
+        ' when chlorine reacts with natural organic matter. These are regulated and typically below EPA limits. The EPA health goal for TTHM components is still lower than the legal group limit.',
       ),
       React.createElement(
         'p',
         { style: pStyle },
-        'PFAS (“forever chemicals”) have also been detected in NYC water at low levels in EPA monitoring and third-party databases. The EPA set enforceable limits for PFOA and PFOS in 2024. NYC public water systems are working to meet them — but many health advocates argue even tiny amounts carry long-term risk.',
+        'This UCMR5 snapshot lists no reportable PFAS detections for NYCDEP (NY7003493). That does not prove every compound is absent or that a household tap was tested. The EPA set enforceable limits for PFOA and PFOS in 2024, and the health goal for both is zero.',
       ),
       React.createElement(
         'p',
@@ -307,7 +307,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
     content: React.createElement('div', null,
       React.createElement('h2', null, 'What do we know about NYCDEP water?'),
       React.createElement('p', null, 'New York City System is PWSID NY7003493. Our packaged UCMR5 snapshot has no matching record for that supplier. We cannot infer either a detection or a nondetection from that gap, and we do not substitute another New York supplier’s measurements. UCMR5 ran 2023–2025; the April 2024 PFAS MCLs still have a 2029 compliance deadline, so a missing snapshot is not a 2026 treated-water result.'),
-      React.createElement('p', null, React.createElement('a', { href: 'https://www.nyc.gov/site/dep/water/drinking-water-quality-report.page' }, 'Read NYCDEP’s current drinking-water quality report'), ' for supplier monitoring and sampling dates. A historical individual peak is not an official compliance finding; regulatory determinations use the applicable monitoring and averaging rules.'),
+      React.createElement('p', null, React.createElement('a', { href: 'https://www.nyc.gov/site/dep/water/drinking-water.page' }, 'Read NYCDEP’s current drinking-water quality report'), ' for supplier monitoring and sampling dates. A historical individual peak is not an official compliance finding; regulatory determinations use the applicable monitoring and averaging rules.'),
       React.createElement('h2', null, 'What should you do at home?'),
       React.createElement('p', null, 'Confirm the supplier on your water bill. For lead questions, check your building’s service-line and plumbing information. A certified laboratory test is the appropriate next step when you need an address-level answer.'),
       React.createElement('h2', null, 'Do you need a filter?'),

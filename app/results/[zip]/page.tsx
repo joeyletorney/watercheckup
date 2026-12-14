@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { SiteHeader } from '../../components/SiteHeader';
 import ResultsClient from './ResultsClient';
 import { buildZipResultsDescription, buildZipResultsTitle } from '@/lib/zip-results-seo';
+import { isUngraded, numericSafetyScore, presentPublicWaterGrade } from '@/lib/water-grade';
 import { cache } from 'react';
 import { lookupWaterReport } from '@/lib/server-water-report';
 import { notFound } from 'next/navigation';
@@ -50,11 +51,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       robots: { index: false, follow: true },
     };
   }
-  const displayScore = Math.min(typeof data.score === 'number' ? data.score : 0, 88);
+  const displayScore = numericSafetyScore(data.score, data.grade);
   const seoIn = {
     zip: params.zip,
     city: data.city,
-    score: displayScore,
+    score: displayScore ?? undefined,
     grade: data.grade,
     openViolations: data.openViolations,
     pfasCount: data.pfasCount,
@@ -70,7 +71,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     openGraph: {
       title,
       description,
-      images: [{ url: `https://watercheckup.com/api/og?city=${encodeURIComponent(data.city)}&score=${displayScore}&grade=${data.grade}&violations=${data.openViolations}`, width: 1200, height: 630 }],
+      images: [{ url: `https://watercheckup.com/api/og?city=${encodeURIComponent(data.city)}&score=${displayScore ?? ''}&grade=${encodeURIComponent(isUngraded(data.grade) ? '—' : presentPublicWaterGrade(data.grade))}&violations=${data.openViolations}`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      title,
+      description,
+      card: 'summary_large_image',
     },
   };
 }

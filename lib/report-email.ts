@@ -4,6 +4,7 @@
  */
 
 import { EPA_LEAD_ACTION_LEVEL_UGL } from '@/lib/epa-data';
+import { capPublicWaterScore, isUngraded, NOT_ENOUGH_EPA_DATA_LABEL } from '@/lib/water-grade';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import { quizHrefFromReport } from '@/lib/results-quiz-link';
 import { tapScoreUrl } from '@/lib/simplelab-links';
@@ -122,7 +123,7 @@ export function formatLevelVal(level: number | string | null | undefined): strin
 export function capScore(score: unknown): number {
   const n = typeof score === 'number' ? score : Number(score);
   if (!Number.isFinite(n)) return 0;
-  return Math.min(Math.max(0, n), 88);
+  return capPublicWaterScore(n);
 }
 
 export function displayCityName(city: string | null | undefined): string {
@@ -342,8 +343,10 @@ export function buildReportEmail(input: {
   const subject = buildReportEmailSubject(city || input.cityHint, zip);
   const findings = loaded ? selectFlaggedFindings(report) : [];
   const pick = loaded ? matchedFilterPick(report) : null;
-  const score = report.score != null && Number.isFinite(Number(report.score)) ? capScore(report.score) : null;
-  const grade = report.grade && report.grade !== '—' ? String(report.grade) : null;
+  const score = isUngraded(report.grade) || report.score == null || !Number.isFinite(Number(report.score))
+    ? null
+    : capScore(report.score);
+  const grade = report.grade && !isUngraded(report.grade) ? String(report.grade) : null;
   const reportUrl = reportPageUrl(zip);
   const quizUrl = quizPageUrl(zip);
   const unsubUrl = unsubscribeUrl(input.email);
@@ -404,9 +407,9 @@ function scoreHeadline(
   availability: { kind: 'cached' | 'unavailable' } | null,
   html: boolean,
 ): string {
-  if (score == null) return 'Open the full report for the current safety score.';
+  if (score == null) return NOT_ENOUGH_EPA_DATA_LABEL;
   const gradeBit = grade ? ` · Grade ${html ? escapeHtml(grade) : grade}` : '';
-  const base = `Safety score ${score}/88${gradeBit}`;
+  const base = `Safety score ${score}/100${gradeBit}`;
   if (!availability) return base;
   if (availability.kind === 'cached') return `${base} (using last successful EPA records; not a live compliance check)`;
   return `${base} (historical monitoring; current EPA violation records could not be verified)`;

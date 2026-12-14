@@ -113,7 +113,7 @@ export const CITY_PWSID_OVERRIDES: Record<string, string> = {
   knoxville: 'TN0000366',
   providence: 'RI1592024',
   'grand-rapids': 'MI0002790',
-  dayton: 'OH5700722',
+  dayton: 'OH5703512',
   jackson: 'MS0250008',
   savannah: 'GA0510003',
   'columbia-sc': 'SC4010001',

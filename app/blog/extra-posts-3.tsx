@@ -403,7 +403,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('h3', { style: h3Style }, 'Long-term cost savings vs. bottled water'),
       React.createElement('p', { style: pStyle },
-        'An under-sink RO system like the Waterdrop G3P600 typically needs roughly $170/year in replacement filters. AquaTru Classic is the current countertop RO we list. Check current unit prices. At $1-2 per bottle, a household drinking 2 gallons/day spends $730-1,460/year on bottled water. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why NSF 58 still matters more than taste-only carbon.'
+        'An under-sink RO system like the Waterdrop G3P600 needs scheduled replacement filters; see the live listing for current cost. AquaTru Classic is the current countertop RO we list. Check current unit prices. Bottled water at typical household use is far more expensive over a year. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why NSF 58 still matters more than taste-only carbon.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Cons'),
@@ -607,6 +607,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
         'Does reverse osmosis remove PFAS? Yes — RO systems certified for PFOA/PFOS reduction (under NSF/ANSI 58 or 53) reduce PFAS. Many basic pitchers aren’t certified for PFAS, so check the listing. This guide names which filter types actually work, and which ones don\'t.'
+      ),
+      React.createElement('p', { style: pStyle },
+        'For certification, maintenance, and what to look for, see ',
+        React.createElement('a', { href: '/blog/best-ro-system-for-pfas-removal', style: linkStyle }, 'Does reverse osmosis remove PFAS?'),
+        '.'
       ),
 
       React.createElement('p', { style: pStyle },

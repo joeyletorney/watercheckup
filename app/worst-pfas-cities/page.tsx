@@ -36,8 +36,7 @@ export default function WorstPfasCitiesPage() {
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: 0 }}>
             Two lists: cities with <strong style={{ color: '#e2e8f0' }}>regulated PFAS over EPA MCLs</strong> (PFOA, PFOS,
             PFHxS, etc.), and cities with the highest <strong style={{ color: '#e2e8f0' }}>unregulated peaks</strong> where
-            MCL violation counts are still zero (e.g. high 6:2 FTS). For raw PWSID leaderboards see{' '}
-            <Link prefetch href="/worst-pfas" style={{ color: '#22d3ee' }}>top 10 systems over MCL</Link> and{' '}
+            MCL violation counts are still zero (e.g. high 6:2 FTS). For a raw PWSID leaderboard see{' '}
             <Link prefetch href="/worst-water" style={{ color: '#22d3ee' }}>top 50 peak readings</Link>.
           </p>
         </div>

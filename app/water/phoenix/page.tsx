@@ -50,7 +50,7 @@ const FILTERS = [
     badge: 'BEST FOR HARD WATER',
     price: 'Check current price',
     why: "Essential for Phoenix's extreme hardness (288 mg/L). Protects pipes, appliances, and water heater from scale. Pair with RO for drinking water.",
-    link: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
+    link: 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20',
     best: false,
   },
 ];
@@ -91,11 +91,12 @@ export default function PhoenixWaterPage() {
         />
         <AuthorReviewBadge style={{ marginBottom: 12 }} />
         <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 8px' }}>Phoenix Water Services · Colorado River / Salt River Project · 2024–2026 data</p>
-        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database</p>
+        <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>Source: Phoenix Water CCR 2024 · EPA SDWIS · EPA UCMR5</p>
         <CityDedicatedScoreHero
           urgency={CITIES.phoenix.urgency}
           issues={CITIES.phoenix.issues}
           waterProfile={CITIES.phoenix.waterProfile}
+          pwsid={resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip)}
           pfas={getCityPfasData(resolveCityPwsid('phoenix', CITIES.phoenix.pwsid, CITIES.phoenix.zip))}
           summary="This report combines historical monitoring for the listed Phoenix supplier with separately sourced water-profile information. These records do not establish current compliance or the condition of water at your tap. Check your supplier’s current report."
           stats={[
@@ -199,13 +200,12 @@ export default function PhoenixWaterPage() {
             </div>
           ))}
         </div>
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-mid" picks="pfas" />
         <CityFAQ slug="phoenix" faqs={phoenixFAQs} />
-        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" />
+        <ConversionNextStep page="/water/phoenix" headingId="wc-phoenix-next-end" picks="pfas" showPicks={false} />
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, EPA UCMR5, and EWG Tap Water Database. Some filter links are affiliate links.
+          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, and EPA UCMR5. Some filter links are affiliate links.
         </p>
       </div>
     </div>

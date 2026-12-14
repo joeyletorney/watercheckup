@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CITIES } from '../app/water/[city]/cities-data';
 import { buildCityPageMetadata } from '../lib/city-seo-metadata';
+import { isARangeGrade } from '../lib/water-grade';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
 import { resolveCityPwsid } from '../lib/city-pwsid';
 import {
@@ -136,6 +137,16 @@ test('city descriptions use real supplier data and handle missing PFAS coverage'
     assert.ok(description.length <= SERP_DESCRIPTION_MAX, `${slug} desc length ${description.length}`);
     assert.match(description, /filter/i);
     assert.doesNotMatch(title, /WaterCheckup/);
+  }
+});
+
+test('city SERP copy never advertises an A-range grade', () => {
+  for (const slug of Object.keys(CITIES)) {
+    const meta = cityMeta(slug);
+    const blob = `${meta.title ?? ''} ${meta.description ?? ''}`;
+    assert.equal(/\bGrade A(\+|-)?\b|\bA\+/.test(blob), false, slug);
+    const gradeMatch = blob.match(/Grade ([A-F][+-]?)/);
+    if (gradeMatch) assert.equal(isARangeGrade(gradeMatch[1]!), false, slug);
   }
 });
 

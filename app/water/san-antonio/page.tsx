@@ -47,7 +47,7 @@ const FILTER_PICKS = [
     badge: 'BEST FOR HARD WATER',
     price: 'Check current price',
     why: "Whole-home solution for SA's extreme hardness. Removes calcium and magnesium throughout the house — protects pipes, appliances, and water heater. Pair with an RO for drinking.",
-    directLink: 'https://www.springwellwater.com/product/water-softeners/salt-water-softeners/',
+    directLink: 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20',
     best: false,
   },
   {
@@ -124,7 +124,7 @@ export default function SanAntonioWaterPage() {
           San Antonio Water System (SAWS) · Edwards Aquifer · 2024–2026 data
         </p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 8px' }}>
-          Source: SAWS 2026 Water Quality Report (2024 data) · EPA SDWIS · EPA UCMR5 · EWG Tap Water Database
+          Source: SAWS 2026 Water Quality Report (2024 data) · EPA SDWIS · EPA UCMR5
         </p>
         <p style={{ fontSize: 13, color: '#94a3b8', margin: '0 0 28px' }}>
           Updated May 2026 · 2024 SAWS data
@@ -134,6 +134,7 @@ export default function SanAntonioWaterPage() {
           urgency={CITIES['san-antonio'].urgency}
           issues={CITIES['san-antonio'].issues}
           waterProfile={CITIES['san-antonio'].waterProfile}
+          pwsid={resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip)}
           pfas={getCityPfasData(resolveCityPwsid('san-antonio', CITIES['san-antonio'].pwsid, CITIES['san-antonio'].zip))}
           summary="San Antonio’s Edwards Aquifer supply is mineral-rich. This report shows historical monitoring and separately sourced hardness information. Check SAWS’s current report and notices for current compliance and household-specific guidance."
           stats={[
@@ -187,16 +188,17 @@ export default function SanAntonioWaterPage() {
           page="/water/san-antonio"
           headingId="wc-san-antonio-next-top"
           heading="Check your ZIP, then a hardness/PFAS filter"
-          intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter. A ZIP report is not a tap test."
+          intro="San Antonio water quality: 3 PFAS compounds in UCMR5 and about 272 mg/L hardness. Enter your ZIP for a free SAWS snapshot, then compare a hardness or PFAS filter."
           zipSearch={<WaterSearch variant="compact" idPrefix="wc-san-antonio" />}
           picks="pfas"
+          showPicks={false}
         />
 
         <PriorityCityEditorial slug="san-antonio" />
 
         <CityFilterGuideLinks slug="san-antonio" name="San Antonio" />
 
-        <PriorityCityLiveDataBlock slug="san-antonio" />
+        <PriorityCityLiveDataBlock slug="san-antonio" showTapScore={false} />
 
         <CityTapTestingSection slug="san-antonio" />
 
@@ -412,7 +414,7 @@ export default function SanAntonioWaterPage() {
             },
             {
               theme: '"SAWS meets legal limits — but that\'s not the same as clean"',
-              detail: 'A recurring theme in r/sanantonio water threads: residents understanding the difference between EPA compliance and independent health guidelines. Many reference EWG data showing contaminants above health-advisory levels even when legal limits are met.',
+              detail: 'A recurring theme in r/sanantonio water threads: residents understanding the difference between EPA legal limits and EPA health goals. A result can sit below the MCL and still sit above the health goal, which is zero for arsenic, PFOA, and PFOS.',
               tag: 'EPA Compliance',
               tagColor: '#cbd5e1',
             },
@@ -450,8 +452,6 @@ export default function SanAntonioWaterPage() {
             </a>
           </div>
         </div>
-
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-mid" picks="pfas" />
 
         <div id="faq">
           <CityFAQ slug="san-antonio" faqs={sanAntonioFAQs} />
@@ -517,7 +517,7 @@ export default function SanAntonioWaterPage() {
               { href: '/blog/best-water-filter-hard-water', label: 'Best filters for hard water — San Antonio & more' },
               { href: '/blog/how-to-test-your-tap-water-mail-in-labs-explained', label: 'Water testing near me — certified lab or mail-in kit' },
               { href: '/pfas', label: 'PFAS in tap water — EPA limits & filters' },
-              { href: '/worst-pfas', label: 'US water systems with the highest PFAS — ranked' },
+              { href: '/worst-water', label: 'US water systems with the highest PFAS — ranked' },
               { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },
               { href: '/best-cities', label: 'Best tap water cities (safety score)' },
               { href: '/worst-hardness', label: 'Hardest tap water in America' },
@@ -548,12 +548,10 @@ export default function SanAntonioWaterPage() {
           </div>
         </div>
 
-        <ConversionNextStep page="/water/san-antonio" headingId="wc-san-antonio-next-end" picks="pfas" />
-
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from SAWS 2026 Water Quality Report (2024 data), EPA SDWIS, EPA UCMR5, and EWG Tap Water Database. WaterCheckup is not affiliated with SAWS or the EPA. Some filter links are affiliate links — we may earn a commission at no cost to you.
+          Data sourced from SAWS 2026 Water Quality Report (2024 data), EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with SAWS or the EPA. Some filter links are affiliate links. We may earn a commission at no cost to you.
         </p>
       </div>
     </div>

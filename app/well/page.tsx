@@ -158,7 +158,7 @@ const PRODUCTS = [
     removes: ['Low pH', 'Corrosive water', 'Copper leaching', 'Lead leaching from pipes'],
     why: 'If your water is acidic (pH below 7) it is actively corroding your copper pipes and leaching lead and copper into your drinking water. Calcite media raises pH naturally — no chemicals, no electricity.',
     cert: 'NSF/ANSI 61',
-    amazon: 'https://www.amazon.com/s?k=AFWFilters+calcite+acid+neutralizer+whole+house&tag=watercheckup-20',
+    amazon: 'https://www.amazon.com/dp/B00KFRXJ6A?tag=watercheckup-20',
   },
   {
     rank: 5,
@@ -170,7 +170,7 @@ const PRODUCTS = [
     removes: ['Hardness >99%', 'Scale', 'Calcium', 'Magnesium'],
     why: 'Salt-based ion exchange is the standard when you need full hardness removal for every tap, shower, and appliance. The Fleck 5600SXT is a widely trusted metered valve platform — size grain capacity to your household and lab hardness.',
     cert: 'NSF/ANSI 44 (typical for softener systems)',
-    amazon: 'https://www.amazon.com/s?k=Fleck+5600SXT+48000+grain+water+softener&tag=watercheckup-20',
+    amazon: 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20',
   },
 ] as const;
 
@@ -333,7 +333,7 @@ export default function WellWaterPage() {
           <p style={s.p}>
             Buying a filter without knowing what&apos;s in your water is guesswork. A UV sterilizer does nothing for arsenic.
             An RO system won&apos;t fix iron staining. A water softener doesn&apos;t remove bacteria.
-            A certified lab test costs $99–$200 and tells you exactly what you&apos;re dealing with.
+            A certified lab test tells you exactly what you&apos;re dealing with.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
             {TESTING_STEPS.map(step => (
@@ -349,7 +349,7 @@ export default function WellWaterPage() {
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
             <AffiliateLink href={SIMPLELAB_WELL_TESTS_URL} product="SimpleLab Well Water Test" destination="simplelab" page="well" brand="Tap Score" target="_blank" rel="noopener noreferrer sponsored"
               style={{ padding: '12px 20px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 8, color: '#fff', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
-              SimpleLab Well Water Test — from $99 →
+              SimpleLab Well Water Test →
             </AffiliateLink>
             <a href="https://www.epa.gov/dwlabcert/contact-information-certification-programs-and-certified-laboratories-drinking-water" target="_blank" rel="noopener noreferrer"
               style={{ padding: '12px 20px', background: '#0d2240', border: '1px solid #2d4a6c', borderRadius: 8, color: '#e2e8f0', fontSize: 13, fontWeight: 700, textDecoration: 'none' }}>
@@ -444,7 +444,7 @@ export default function WellWaterPage() {
               { q: 'What is the best filter for well water?', a: 'There is no single best filter — it depends on what is in your water. Bacteria requires a UV sterilizer. Arsenic, nitrates, and PFAS require reverse osmosis. Iron and manganese require an oxidizing whole-house filter. Acidic water requires a calcite acid neutralizer. Get a lab test first, then match the filter to the result.' },
               { q: 'Can I drink well water without filtering?', a: 'Possibly — but you cannot know without testing. Many wells are perfectly safe. Many others have elevated arsenic, bacteria, or nitrates that are invisible and tasteless. The EPA recommends all private well owners test annually. If you have not tested recently, do not assume your water is safe.' },
               { q: 'Does boiling well water make it safe?', a: 'Boiling kills bacteria and viruses effectively. However, it does not remove arsenic, nitrates, heavy metals, PFAS, or minerals. Boiling actually concentrates nitrates, making them more dangerous. For most well water contaminants, a certified filter is far more effective than boiling.' },
-              { q: 'How much does well water treatment cost?', a: 'A UV sterilizer for bacteria runs $149-$400. A quality under-sink RO for arsenic, nitrates, and PFAS runs $300-$500. A whole-house iron filter runs $500-$2,500. A water softener runs $500-$1,500. Most well owners with serious contamination need a combination — typically a whole-house pre-filter plus a point-of-use RO at the kitchen sink.' },
+              { q: 'How much does well water treatment cost?', a: 'Check current listings for a UV sterilizer for bacteria, under-sink RO for arsenic, nitrates, and PFAS, a whole-house iron filter, and a water softener. Most well owners with serious contamination need a combination — typically a whole-house pre-filter plus a point-of-use RO at the kitchen sink.' },
               { q: 'Is my well water regulated by the EPA?', a: 'No. The EPA regulates public water systems serving 25 or more people. Private wells are entirely the responsibility of the homeowner. There are no mandatory testing requirements, no violations, and no enforcement for private wells at the federal level. Some states have additional requirements but most do not.' },
             ].map(({ q, a }) => (
               <div key={q} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>

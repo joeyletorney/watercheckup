@@ -53,8 +53,8 @@ export default function PfoaAtEpaLimitPage() {
               worst PFAS cities
             </Link>
             , and{' '}
-            <Link prefetch href="/worst-pfas" style={{ color: '#22d3ee' }}>
-              top systems over MCL
+            <Link prefetch href="/worst-water" style={{ color: '#22d3ee' }}>
+              highest UCMR5 PFAS systems
             </Link>
             .
           </p>

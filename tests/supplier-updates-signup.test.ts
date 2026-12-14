@@ -293,7 +293,7 @@ test('retired results_updates list env is gone; leftover posts are rejected with
   const vercel = JSON.parse(source('vercel.json')) as { crons?: { path: string }[] };
   assert.deepEqual(
     (vercel.crons || []).map((c) => c.path),
-    ['/api/newsletter/weekly', '/api/newsletter/prices'],
+    ['/api/newsletter/weekly', '/api/newsletter/prices', '/api/cron/epa-cache-refresh'],
   );
   assert.equal(
     (vercel.crons || []).some((c) => /results_updates|supplier/i.test(c.path)),

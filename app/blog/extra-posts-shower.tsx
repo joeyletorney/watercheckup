@@ -61,7 +61,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
       },
       {
         q: 'How often should I replace a shower filter?',
-        a: 'Follow the manufacturer’s gallon or month rating. AquaTru’s cartridge is about 90 days (replacement about $39.95). Sonaki vitamin C (SUF-100v) is 4–6 weeks. An expired cartridge can stop reducing chlorine. Replace sooner if flow drops or the chlorine smell returns.',
+        a: 'Follow the manufacturer’s gallon or month rating. AquaTru’s cartridge is about 90 days. Sonaki vitamin C (SUF-100v) is 4–6 weeks. An expired cartridge can stop reducing chlorine. Replace sooner if flow drops or the chlorine smell returns.',
       },
     ],
     content: (
@@ -137,8 +137,7 @@ export const EXTRA_POSTS_SHOWER: Record<string, Post> = {
           shower conditions, not drinking-water health claims. AquaTru’s shower filter uses a copper-zinc alloy
           (comparable to KDF), calcium sulfite, and catalytic carbon. IAPMO R&T
           certified to NSF/ANSI 177 for free chlorine (confirm exact model; chloramine reduction is a maker claim).
-          Check current price. Cartridge life is about 90 days; the replacement is about
-          $39.95. It is not a softener.
+          Check current price. Cartridge life is about 90 days. It is not a softener.
         </p>
         <h3 style={h3Style}>Vitamin C for chloramine: Sonaki SUF-100v</h3>
         <p style={pStyle}>

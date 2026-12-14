@@ -13,6 +13,7 @@ import {
   readIndexNowKey,
   takeIndexNowUrls,
 } from '../lib/indexnow';
+import { BLOG_POST_SLUGS } from '../lib/blog-post-slugs';
 import { stateOfTapWaterJsonLd, getStateOfTapWater2026 } from '../lib/state-of-tap-water-2026';
 
 const root = process.cwd();
@@ -26,7 +27,9 @@ function pageExists(pathname: string): boolean {
     return existsSync(join(root, 'app/page.tsx')) || existsSync(join(root, 'app/page.jsx'));
   }
   const dir = join(root, 'app', pathname.replace(/^\//, ''));
-  return existsSync(join(dir, 'page.tsx')) || existsSync(join(dir, 'page.jsx'));
+  if (existsSync(join(dir, 'page.tsx')) || existsSync(join(dir, 'page.jsx'))) return true;
+  const blogSlug = pathname.match(/^\/blog\/([^/]+)$/)?.[1];
+  return Boolean(blogSlug && (BLOG_POST_SLUGS as readonly string[]).includes(blogSlug));
 }
 
 test('Organization and Article JSON-LD use the served logo, not /icon.png', () => {

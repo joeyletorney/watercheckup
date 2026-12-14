@@ -99,7 +99,7 @@ export function stateHasCityAboveGuidelines(stateAbbr: string): boolean {
 
 export function letterGradeFromPctAtRisk(pct: number, totalCities: number): { grade: string; gradeColor: string } {
   if (totalCities <= 0) return { grade: '—', gradeColor: '#64748b' };
-  if (pct <= 10) return { grade: 'A', gradeColor: '#22d3ee' };
+  if (pct <= 10) return { grade: 'B+', gradeColor: '#86efac' };
   if (pct <= 25) return { grade: 'B', gradeColor: '#86efac' };
   if (pct <= 50) return { grade: 'C', gradeColor: '#fbbf24' };
   if (pct < 75) return { grade: 'D', gradeColor: '#f97316' };

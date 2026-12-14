@@ -69,7 +69,7 @@ export function CityTapTestingSection({ slug }: Props) {
           href={SIMPLELAB_CITY_TESTS_URL}
           product="Tap Score City Water Test"
           destination="simplelab"
-          page={`water-${slug}-testing`}
+          page={guide.page}
           brand="Tap Score"
           city={slug}
           target="_blank"

@@ -19,7 +19,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
     items: [
       {
         q: 'Is my tap water safe to drink?',
-        a: 'Most U.S. tap water meets EPA legal standards — but "meeting standards" is not the same as being free of contaminants. EPA limits are set based on what\'s technically and economically feasible to achieve, not always what\'s safest for health. The EPA\'s own Maximum Contaminant Level Goals (MCLGs), which represent the health-ideal level, are often zero for the same contaminants that have a non-zero legal limit. Independent organizations like the Environmental Working Group (EWG) regularly find contaminants in compliant tap water at levels above what independent health scientists consider safe. Enter your ZIP code on our home page to see exactly what EPA data shows for your water system.',
+        a: 'Most U.S. tap water meets EPA legal standards, but meeting standards is not the same as being free of contaminants. EPA limits are set based on what is technically and economically feasible to achieve, not always what is safest for health. The EPA\'s own Maximum Contaminant Level Goals (MCLGs) are often zero for the same contaminants that have a non-zero legal limit. Enter your zip code on our home page to see exactly what EPA data shows for your water system.',
       },
       {
         q: 'What is TDS and does it matter?',
@@ -50,6 +50,11 @@ export const FAQ_SECTIONS: FaqSection[] = [
   {
     category: 'Choosing a Filter',
     items: [
+      {
+        q: 'Does reverse osmosis remove PFAS?',
+        a: 'Yes. Reverse osmosis systems with a listed PFOA/PFOS reduction claim under NSF/ANSI 58 or NSF/ANSI 53 reduce PFAS at the drinking tap. NSF/ANSI 58 alone is the reverse-osmosis standard; it does not automatically certify PFAS reduction. Check the listing and replace prefilters and the membrane on schedule.',
+        links: [{ href: '/blog/best-ro-system-for-pfas-removal', label: 'Does reverse osmosis remove PFAS?' }],
+      },
       {
         q: 'What is the difference between a carbon filter and a reverse osmosis (RO) system?',
         a: 'Carbon filters (activated carbon or carbon block) work by adsorption — contaminants stick to the surface of the carbon as water flows through. They are excellent at removing chlorine, chloramine, VOCs, taste, odor, and some heavy metals. However, they cannot remove nitrates, fluoride, most PFAS, TDS, or dissolved minerals. Reverse Osmosis (RO) forces water through a semi-permeable membrane with pores so small (0.0001 microns) that only water molecules pass through. RO removes 95–99%+ of virtually all dissolved contaminants including lead, arsenic, nitrates, fluoride, PFAS, TDS, bacteria, and more. RO systems are the gold standard for comprehensive drinking water purification.',
@@ -117,17 +122,22 @@ export const FAQ_SECTIONS: FaqSection[] = [
     category: 'Our Data & Methodology',
     items: [
       {
+        q: 'Why can tap water meet EPA legal limits and still have contaminants?',
+        a: 'EPA legal limits (MCLs) are set with treatment cost and technology in mind. EPA health goals (MCLGs) are often lower, and for lead, arsenic, PFOA, and PFOS the health goal is zero. WaterCheckup reports EPA legal limits and monitoring records. A result can sit below the legal limit and still sit above the health goal. That is not a test of your kitchen tap.',
+        links: [{ href: '/how-we-grade', label: 'How we grade' }],
+      },
+      {
         q: 'Where does WaterCheckup\'s data come from?',
-        a: `WaterCheckup pulls from six authoritative data sources — five from the EPA and one from the Environmental Working Group (EWG). (1) EPA Violation Records — live violation history and system data for 150,000+ community water systems via the EPA Envirofacts API. (2) EPA PFAS Testing Data — federal PFAS monitoring results from 2023–2025 covering ${SITE_UCMR5_PFAS_SYSTEM_COUNT} water systems, the most comprehensive PFAS dataset ever collected. (3) EPA Enforcement History — inspection records, formal actions, and penalty data from the EPA enforcement database. (4) EPA Lead Tap Sampling — actual measured lead levels at the tap from EPA Lead & Copper Rule testing. (5) EPA Lead Pipe Inventory — federal lead service line inventory data, which all US public water systems were required to publish as of October 2024. (6) EWG Health Guidelines — the Environmental Working Group\'s independent health benchmarks, which are stricter than EPA legal limits and used to flag contaminants that are legal but still a concern. Your ZIP code is matched to your specific water system and all available data is combined into a single free report.`,
+        a: `WaterCheckup pulls from EPA public records. (1) EPA SDWIS / Envirofacts violation records, counted once per unique violation ID. (2) EPA UCMR5 PFAS monitoring covering ${SITE_UCMR5_PFAS_SYSTEM_COUNT} water systems (2023–2025). (3) EPA ECHO enforcement history. (4) EPA Lead and Copper Rule tap sampling (90th percentile). Missing chemistry is labeled Not tested, never treated as clean. We do not use a third-party tap-water atlas. Lead service line inventories are not loaded in this app; grade cards show Not reported. Your ZIP code is matched to your public water system and available EPA data is combined into a single free report.`,
       },
       {
         q: 'How is the Water Safety Score calculated?',
-        a: 'The Water Safety Score (0–88) blends EPA violation history, PFAS UCMR5 detections, hardness, and contaminants above health guidelines — not legal compliance alone. City and ZIP lookups use the same formula, so you see one grade everywhere. Scores in the A range (~80+) reflect relatively clean profiles; the B–C range flags hardness, PFAS, or metals worth filtering; D and below indicate stacked risks or MCL violations. A higher score still does not mean you should skip filtration — it means fewer documented concerns in the federal data we show, not contaminant-free water at your tap.',
-        links: [{ href: '/methodology', label: 'Full data sources & scoring methodology' }],
+        a: 'The Water Safety Score (0–100) starts at 100 and subtracts. 70% is what’s in the water (EPA legal limits, health goals, lead, and PFAS). 30% is EPA-recorded violations over five years. Taste and hardness are rated separately and never pull down a safety grade. Missing monitoring is labeled Not tested, never treated as clean. No public system can score A-range — the ceiling is B+. City and zip code lookups use the same formula. A higher score still does not mean you should skip filtration or a home lead test.',
+        links: [{ href: '/how-we-grade', label: 'How we grade' }, { href: '/methodology', label: 'Full data sources' }],
       },
       {
-        q: 'Why is the highest score 88, not 100?',
-        a: 'We cap the scale at 88 because no public water system is "perfect" in real-world use. Even excellent utilities add chlorine or chloramine, form disinfection byproducts, and may show trace detections in federal monitoring. The score also reflects your public water system — not what happens inside your home. Water can pick up lead, copper, or sediment from service lines and building plumbing on the way to your faucet, which annual utility reports cannot fully predict. Reserving the top of the scale avoids implying that an 88/88 report means you never need a filter or home testing.',
+        q: 'Why is B+ the highest grade?',
+        a: 'No public water system gets an A from us. Even water that meets every EPA limit still contains trace contaminants, disinfectant and its byproducts, and it travels through miles of pipes — and your home’s plumbing — before it reaches your glass. EPA also only regulates about 90 contaminants. A B+ means your utility is among the cleanest in the country, not that your tap water is pure.',
       },
       {
         q: 'What is the UCMR, and why does it show up in my report?',

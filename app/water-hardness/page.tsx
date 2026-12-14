@@ -41,7 +41,9 @@ const sectionTitle: CSSProperties = {
 
 const pStyle: CSSProperties = { fontSize: 15, color: "#cbd5e1", lineHeight: 1.75, margin: "0 0 14px" };
 
-const AMAZON = (q: string) => `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=watercheckup-20`;
+const AMAZON_SOFTENER = 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20';
+const AMAZON_CONDITIONER = 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20';
+const AMAZON_UNDER_SINK = 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20';
 
 export default function WaterHardnessPage() {
   const stateRows = buildStateHardnessTable();
@@ -245,7 +247,7 @@ export default function WaterHardnessPage() {
         </h2>
         <p style={pStyle}>
           Match treatment to severity. The calculator above highlights one affiliate starting point based on your reading; the
-          three categories below cover the same ground with static Amazon search links (tag <code>watercheckup-20</code>).
+          three categories below cover the same ground with Amazon product links (tag <code>watercheckup-20</code>).
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 56 }}>
           <div style={{ padding: "16px 18px", background: "#0d2240", border: "1px solid #ef444440", borderRadius: 12 }}>
@@ -254,8 +256,8 @@ export default function WaterHardnessPage() {
               Prioritize a whole-home <strong style={{ color: "#e2e8f0" }}>ion-exchange water softener</strong> sized to
               your grains-per-day load.
             </p>
-            <a href={AMAZON("whole house water softener system")} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
-              Search water softeners on Amazon →
+            <a href={AMAZON_SOFTENER} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
+              View a whole-home water softener on Amazon →
             </a>
           </div>
           <div style={{ padding: "16px 18px", background: "#0d2240", border: "1px solid #f59e0b44", borderRadius: 12 }}>
@@ -264,8 +266,8 @@ export default function WaterHardnessPage() {
               Consider <strong style={{ color: "#e2e8f0" }}>scale-prevention cartridges, template-assisted crystallization,
               or hybrid conditioners</strong> before jumping to salt if your hardness is borderline.
             </p>
-            <a href={AMAZON("water descaler filter scale prevention whole house")} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
-              Search descaling / anti-scale options on Amazon →
+            <a href={AMAZON_CONDITIONER} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
+              View a salt-free conditioner on Amazon →
             </a>
           </div>
           <div style={{ padding: "16px 18px", background: "#0d2240", border: "1px solid #22d3ee33", borderRadius: 12 }}>
@@ -274,8 +276,8 @@ export default function WaterHardnessPage() {
               You may need <strong style={{ color: "#e2e8f0" }}>no softener at all</strong>; a simple NSF-certified carbon or
               multistage filter can polish taste and chlorine.
             </p>
-            <a href={AMAZON("nsf certified under sink water filter")} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
-              Search certified drinking-water filters on Amazon →
+            <a href={AMAZON_UNDER_SINK} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
+              View a certified under-sink filter on Amazon →
             </a>
           </div>
         </div>

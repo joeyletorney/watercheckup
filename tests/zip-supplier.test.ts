@@ -47,6 +47,18 @@ test('ambiguous SE MA neighbor maps are not remapped', () => {
   assert.equal(getZipSupplier('02702')?.p, 'MA4102035');
 });
 
+test('48502 maps to City of Flint, not Genesee County', () => {
+  const packaged = packagedZipSupplier('48502');
+  if (packaged) {
+    assert.notEqual(packaged.p, 'MI0002310');
+  }
+  const row = getZipSupplier('48502');
+  assert.ok(row);
+  assert.equal(row.p, 'MI0002310');
+  assert.match(row.n, /FLINT/i);
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['48502']?.p, 'MI0002310');
+});
+
 test('90210 prefers Beverly Hills over Los Angeles city water', () => {
   const row = getZipSupplier('90210');
   assert.ok(row);

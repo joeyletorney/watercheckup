@@ -284,7 +284,7 @@ export default function StateOfTapWater2026Page() {
           Highest single regulated-compound reading among {formatCount(study.ucmr5.systemCount)} sampled
           UCMR5 systems. The citable identifier is the EPA PWSID. ZIP-map names can attach a system to a
           nearby ZIP; they are a convenience label, not a legal name. Compound-by-compound cards:{' '}
-          <Link prefetch href="/worst-pfas" style={link}>
+          <Link prefetch href="/worst-water" style={link}>
             highest PFAS systems
           </Link>
           .

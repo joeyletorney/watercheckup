@@ -15,5 +15,5 @@ export const GUIDE_SOURCES = {
   aquaLife: 'https://support.aquatruwater.com/hc/en-us/articles/360041787193-How-often-do-I-need-to-change-my-filters',
   softener: 'https://www.epa.gov/watersense/cation-exchange-water-softeners',
   selection: 'https://www.epa.gov/system/files/documents/2025-01/ws-products-home-water-treatment-guide_v2_508.pdf',
-  k19: 'https://www.waterdropfilter.com/products/countertop-ro-water-filter-system-wd-k19-s',
+  k19: 'https://www.waterdropfilter.com/products/countertop-ro-water-filter-system-wd-k19-s?ref=anbyjkqb',
 };

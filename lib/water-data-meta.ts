@@ -1,19 +1,24 @@
-import { UTILITIES_DATA_LASTMOD } from './sitemap-dates';
+import { LIVE_EPA_CACHE_DAYS, liveEpaCacheDaysLabel } from './epa-cache-ttl';
+import {
+  EPA_DATA_AS_OF,
+  UCMR5_SNAPSHOT_LABEL_DEFAULT,
+  UTILITIES_DATA_LASTMOD,
+} from './epa-data-as-of';
+
+export { UCMR5_SNAPSHOT_LABEL_DEFAULT, UTILITIES_DATA_LASTMOD };
 
 /**
- * Update the label (and optionally env) when you replace `lib/ucmr5.json`.
  * Override in production: WATERCHECKUP_UCMR_SNAPSHOT_LABEL="June 2025"
  *
- * Current packaged file is EPA's final UCMR5 occurrence dataset (released
- * August 2026; sample collection dates through 17 June 2026).
+ * The packaged file vintage lives in data/epa-data-as-of.json and is rewritten
+ * when `npm run refresh-epa-data` replaces lib/ucmr5.json.
  */
-export const UCMR5_SNAPSHOT_LABEL_DEFAULT = 'August 2026';
 
 /** Editorial date for this copy pass — not a dataset vintage. */
 export const PAGE_UPDATED_LABEL = 'Page updated Dec 2026';
 
 export const SDWIS_LIVE_NOTE =
-  'Violations and lead/copper samples are loaded live from EPA Envirofacts (refreshed on EPA’s publishing schedule).';
+  `Violations and lead/copper samples are loaded live from EPA Envirofacts (cached up to ${liveEpaCacheDaysLabel()}).`;
 
 export const OFFICIAL_LINKS = {
   ccr: 'https://www.epa.gov/ccr',
@@ -37,6 +42,11 @@ export function isoToLongDate(iso: string): string {
   const [year, month, day] = iso.split('-').map((part) => Number(part));
   if (!year || !month || month < 1 || month > 12 || !day || day < 1 || day > 31) return iso;
   return `${MONTH_NAMES[month - 1]} ${day}, ${year}`;
+}
+
+function ucmrCollectionEndMonthYear(): string {
+  const end = EPA_DATA_AS_OF.ucmr5.collectionEnd;
+  return end ? isoToMonthYear(end) : 'June 2026';
 }
 
 /**
@@ -63,7 +73,7 @@ export function getSdwisCatalogMonthYear(): string {
 
 /** Real packaged UCMR5 vintage — do not retitle this to a later month without replacing lib/ucmr5.json. */
 export function getUcmrVintageLine(): string {
-  return `EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, ${getUcmrSnapshotLabel()}; results through June 2026)`;
+  return `EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, ${getUcmrSnapshotLabel()}; results through ${ucmrCollectionEndMonthYear()})`;
 }
 
 export function getPageUpdatedLine(): string {
@@ -80,11 +90,23 @@ export function getDataUpdatedLine(): string {
   return `${getPageUpdatedLine()} · ${getUcmrVintageLine()}`;
 }
 
+export function getLiveSdwisCacheLine(): string {
+  return `Successful live SDWIS lookups are cached for up to ${liveEpaCacheDaysLabel()}`;
+}
+
 export function getDataFreshness() {
   return {
     ucmr5SnapshotLabel: getUcmrSnapshotLabel(),
     sdwisLiveNote: SDWIS_LIVE_NOTE,
     sdwisCatalogMonthYear: getSdwisCatalogMonthYear(),
+    liveCacheDays: LIVE_EPA_CACHE_DAYS,
+    datasets: {
+      utilities: EPA_DATA_AS_OF.utilities.asOf,
+      ucmr5: EPA_DATA_AS_OF.ucmr5.asOf,
+      lcr: EPA_DATA_AS_OF.lcr.asOf,
+      envirofactsViolationCounts: EPA_DATA_AS_OF.envirofactsViolationCounts.asOf,
+      lcrLeadOverlays: EPA_DATA_AS_OF.lcrLeadOverlays.asOf,
+    },
     links: OFFICIAL_LINKS,
   };
 }

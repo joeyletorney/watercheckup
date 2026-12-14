@@ -7,6 +7,7 @@ import * as path from "path";
 
 import type { UtilityJsonRecord } from "../lib/utilities-data";
 import { shouldIndexUtility } from "../lib/utility-indexability";
+import { writeCityCommunitySystems } from "./build-city-community-systems";
 
 const ROOT = process.cwd();
 const SRC = path.join(ROOT, "data", "utilities.json");
@@ -113,6 +114,7 @@ function main() {
   console.log(
     `build-utility-indexes: ${allMerged.length} utilities → ${stateMeta.length} state files, sitemap top ${sitemapTop.length}`,
   );
+  writeCityCommunitySystems(allMerged);
 }
 
 main();

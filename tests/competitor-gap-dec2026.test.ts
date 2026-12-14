@@ -20,9 +20,9 @@ import {
   MDE_CERTIFIED_LABS_PAGE_URL,
   USGS_HARDNESS_URL,
 } from '../lib/certified-labs';
-import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
+import { EPA_DATA_AS_OF, UTILITIES_DATA_LASTMOD } from '../lib/epa-data-as-of';
 import { EPA_REFERENCE_LINKS } from '../lib/epa-data';
-import { UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
+import { getUcmrSnapshotLabel, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
 import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL } from '../lib/simplelab-links';
 import { shouldIndexUtility } from '../lib/utility-indexability';
 
@@ -82,7 +82,7 @@ test('first-screen testing block cites verified EPA/MDE labs and existing Tap Sc
 test('contaminant data pages are a small set backed by repo files, not invented counts', () => {
   assert.deepEqual([...CONTAMINANT_PAGE_SLUGS].sort(), ['lead', 'pfhxs', 'pfna', 'pfoa', 'pfos'].sort());
   assert.equal(CONTAMINANT_HUB_LINKS.length, 5);
-  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'August 2026');
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, EPA_DATA_AS_OF.ucmr5.snapshotLabel);
   for (const slug of CONTAMINANT_PAGE_SLUGS) {
     const page = getContaminantPage(slug)!;
     const rows = getContaminantOccurrences(slug);
@@ -90,8 +90,9 @@ test('contaminant data pages are a small set backed by repo files, not invented 
     assert.ok(rows.length <= 15, slug);
     assert.doesNotMatch(`${page.snapshotLabel} ${page.snapshotNote}`, /Nov(ember)? 2026/);
     if (page.kind === 'pfas') {
-      assert.match(page.snapshotLabel, /August 2026/);
-      assert.match(page.snapshotNote, /August 2026/);
+      const vintage = new RegExp(getUcmrSnapshotLabel().replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      assert.match(page.snapshotLabel, vintage);
+      assert.match(page.snapshotNote, vintage);
       assert.ok(page.epaSources.some((s) => s.href === EPA_REFERENCE_LINKS.pfasNpdwr));
     } else {
       assert.match(page.snapshotLabel, /LCR/);
@@ -157,7 +158,7 @@ test('hardness coverage uses city CCR sample only and says No record found', () 
 });
 
 test('sitemap includes the utilities hub, state indexes, and not every tiny system', () => {
-  assert.equal(UTILITIES_DATA_LASTMOD, '2026-05-16');
+  assert.equal(UTILITIES_DATA_LASTMOD, EPA_DATA_AS_OF.utilities.asOf);
   const map = sitemap();
   assert.ok(map.some((row) => row.url === 'https://watercheckup.com/utilities'));
   assert.ok(map.some((row) => row.url === 'https://watercheckup.com/utilities/md'));

@@ -14,7 +14,6 @@ const BLOG_HUB_LABELS: Record<string, string> = {
   'waterdrop-g3p600-vs-aquasana-smartflow': 'Aquasana vs Waterdrop',
   'best-water-filter-for-lead-removal': 'Best filters for lead',
   'best-water-filter-hard-water': 'Hard water filter guide',
-  'top-10-most-pfas-contaminated-cities': 'Top PFAS-contaminated cities',
   'what-water-filter-removes-pfas': 'Filters that remove PFAS',
 };
 

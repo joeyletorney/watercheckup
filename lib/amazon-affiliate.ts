@@ -11,6 +11,8 @@ export const AMAZON_ASIN_REMAP: Record<string, string> = {
   B083DFW1QS: 'B0BK8ZRY2K', // PD600 listing → verified PD1000-TAM4 listing for legacy PD1000 cards
   B01JSJFBNE: 'B07C3P2RZP', // Waterdrop 10-cup pitcher (was PT-04C / wrong product)
   B00CX8R5Q8: 'B0FN9Y9JSP', // Aquasana Claryum 3-stage → AQ-6300M Max Flow
+  B00XAJJVHQ: 'B0C4G2NNNK', // Aquasana WH-1000 (no featured offers) → current WH-1000 listing
+  B008GNRMYK: 'B0DK2GNB3R', // iSpring WGB32B unavailable → current WGB32B-CPB 3-stage
 };
 
 export function extractAmazonAsin(url: string): string | null {

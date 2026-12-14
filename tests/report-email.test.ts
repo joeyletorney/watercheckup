@@ -184,7 +184,7 @@ test('historical and cached EPA fallbacks disclose in HTML and text and do not p
   assert.match(html, /Current EPA violation records could not be loaded/);
   assert.match(
     html,
-    /Safety score 55\/88 · Grade C \(historical monitoring; current EPA violation records could not be verified\)/,
+    /Safety score 55\/100 · Grade C \(historical monitoring; current EPA violation records could not be verified\)/,
   );
   assert.match(text, /current EPA violation records could not be verified/);
   assert.match(text, /Current EPA violation records could not be loaded/);
@@ -209,7 +209,7 @@ test('historical and cached EPA fallbacks disclose in HTML and text and do not p
   });
   assert.doesNotMatch(live.html, /current compliance unverified/);
   assert.doesNotMatch(live.html, /last successful EPA/);
-  assert.match(live.html, /Safety score 55\/88 · Grade C/);
+  assert.match(live.html, /Safety score 55\/100 · Grade C/);
   assert.equal(reportEmailAvailabilityWarning({ violationCoverage: 'available' }), null);
 });
 
@@ -508,7 +508,10 @@ test('zip-report subscribe still succeeds when the ZIP lookup hangs past the tim
 test('report page copy is honest and subscribe no longer has the report-email TODO', () => {
   const results = readFileSync(join(root, 'app/results/[zip]/ResultsClient.tsx'), 'utf8');
   const subscribeSrc = readFileSync(join(root, 'app/api/newsletter/subscribe/route.ts'), 'utf8');
-  assert.match(results, /Email me my report/);
+  assert.match(results, /SupplierUpdatesSignup/);
+  assert.doesNotMatch(results, /Email me my report/);
+  const signupUi = readFileSync(join(root, 'components/SupplierUpdatesSignup.tsx'), 'utf8');
+  assert.match(signupUi, /Get my water report and weekly tips/);
   assert.doesNotMatch(results, /Get my report \+ filter tips by email/);
   assert.doesNotMatch(results, /do not email a copy of the full report yet/);
   assert.doesNotMatch(results, /TODO\(report-email\)/);

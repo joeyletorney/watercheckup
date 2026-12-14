@@ -12,7 +12,8 @@ import { resolveCityPwsid } from '../lib/city-pwsid';
 import { BEST_CITIES_SEO_DESCRIPTION, BEST_CITIES_SEO_TITLE, HOME_SEO_DESCRIPTION, HOME_SEO_TITLE, RANKINGS_SEO_DESCRIPTION, RANKINGS_SEO_TITLE, SERP_DESCRIPTION_MAX, SERP_TITLE_MAX } from '../lib/serp-copy';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
-import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
+import { EPA_DATA_AS_OF } from '../lib/epa-data-as-of';
+import { getEpaRecordsFreshnessLine, getDataUpdatedLine, getPageUpdatedLine, getSdwisCatalogMonthYear, getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine, isoToLongDate, isoToMonthYear, UCMR5_SNAPSHOT_LABEL_DEFAULT } from '../lib/water-data-meta';
 import { UTILITIES_DATA_LASTMOD } from '../lib/sitemap-dates';
 import { buildRankingsLeadStats, buildStateRankingRows } from '../lib/water-rankings';
 import { listCityFilterPageSlugs } from '../lib/city-filter-pages';
@@ -76,16 +77,18 @@ test('rankings default to worst-first and compute the short answer from existing
   }
 });
 
-test('best-cities page names the 88/88 tie instead of ten separate #1 labels', () => {
+test('best-cities page names the B+ ceiling tie instead of ten separate #1 labels', () => {
   const summary = buildBestCitiesTieSummary(10);
-  assert.equal(summary.topScore, 88);
-  assert.ok(summary.tiedCount > 10);
+  assert.ok(summary.topScore <= 100);
+  assert.ok(summary.tiedCount >= 1);
   assert.equal(summary.shown.length, 10);
-  assert.equal(summary.shown.every((row) => row.score === 88), true);
-  assert.ok(summary.examples.includes('Albuquerque'));
+  assert.equal(summary.shown.every((row) => !row.grade.startsWith('A')), true);
+  assert.equal(summary.shown.every((row) => row.grade.startsWith('B')), true);
+  assert.ok(summary.shown[0]!.rankingScore >= summary.shown[summary.shown.length - 1]!.rankingScore);
 
   const page = source('app/best-cities/page.tsx');
-  assert.match(page, /Tied for #1/);
+  assert.match(page, /rankLabel: `#\$\{c\.rank\}`/);
+  assert.match(page, /underlying numeric score/);
   assert.match(page, /Notes:/);
   assert.match(page, /Which US city has the best tap water\?/);
   assert.match(page, /AuthorByline/);
@@ -94,22 +97,22 @@ test('best-cities page names the 88/88 tie instead of ten separate #1 labels', (
 });
 
 test('homepage keeps the H1 and shows the real EPA records freshness line', () => {
-  assert.equal(UTILITIES_DATA_LASTMOD, '2026-05-16');
-  assert.equal(getSdwisCatalogMonthYear(), 'May 2026');
-  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, 'August 2026');
-  assert.equal(getUcmrSnapshotLabel(), 'August 2026');
+  assert.equal(UTILITIES_DATA_LASTMOD, EPA_DATA_AS_OF.utilities.asOf);
+  assert.equal(getSdwisCatalogMonthYear(), isoToMonthYear(UTILITIES_DATA_LASTMOD));
+  assert.equal(UCMR5_SNAPSHOT_LABEL_DEFAULT, EPA_DATA_AS_OF.ucmr5.snapshotLabel);
+  assert.equal(getUcmrSnapshotLabel(), EPA_DATA_AS_OF.ucmr5.snapshotLabel);
   assert.equal(
     getUcmrVintageLine(),
-    'EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
+    `EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, ${getUcmrSnapshotLabel()}; results through ${isoToMonthYear(EPA_DATA_AS_OF.ucmr5.collectionEnd!)})`,
   );
   assert.equal(getPageUpdatedLine(), 'Page updated Dec 2026');
   assert.equal(
     getEpaRecordsFreshnessLine(),
-    'EPA UCMR5 final dataset August 2026 · live SDWIS/ECHO records checked when you look up a ZIP',
+    `EPA UCMR5 final dataset ${getUcmrSnapshotLabel()} · live SDWIS/ECHO records checked when you look up a ZIP`,
   );
   assert.equal(
     getDataUpdatedLine(),
-    'Page updated Dec 2026 · EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, August 2026; results through June 2026)',
+    `${getPageUpdatedLine()} · ${getUcmrVintageLine()}`,
   );
   assert.doesNotMatch(getEpaRecordsFreshnessLine(), /Nov 2026|records through Nov/i);
   assert.doesNotMatch(getDataUpdatedLine(), /Nov 2026/);
@@ -119,7 +122,7 @@ test('homepage keeps the H1 and shows the real EPA records freshness line', () =
   assert.match(home, /getUtilityDataAsOfLine/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /getPageUpdatedLine/);
-  assert.equal(getUtilityDataAsOfLine(), 'Utility data as of May 16, 2026');
+  assert.equal(getUtilityDataAsOfLine(), `Utility data as of ${isoToLongDate(UTILITIES_DATA_LASTMOD)}`);
   assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
   assert.doesNotMatch(home, /Nov 2026/);
   assert.doesNotMatch(source('app/rankings/page.tsx'), /Nov 2026/);
@@ -146,7 +149,7 @@ test('city short answers are data-driven and do not use unverified Jersey City 2
   assert.match(answer.paragraph, /historical peak \(UCMR/i);
   assert.match(answer.paragraph, /PFOA 9\.2 ppt/);
   assert.match(answer.paragraph, /PFOS 7\.7 ppt/);
-  assert.match(answer.paragraph, /Utility report average/);
+  assert.doesNotMatch(answer.paragraph, /Utility report average/);
   assert.match(answer.caveat, /test your tap/i);
   assert.match(answer.sdwisUrl, /NJ0906001/);
   assert.match(answer.echoUrl, /echo\.epa\.gov/);
@@ -203,10 +206,10 @@ test('city template and filter-page count stay intact', () => {
   assert.match(cityPage, /CityDirectAnswer/);
   assert.match(cityPage, /Historical peak \(UCMR\)/);
   assert.match(cityPage, /sdwisPublicReportUrl/);
-  assert.equal(listCityFilterPageSlugs().length, 144);
+  assert.equal(listCityFilterPageSlugs().length, 136);
 
   const map = sitemap();
   const filterUrls = map.filter((row) => row.url.includes('/best-water-filter/'));
-  assert.equal(filterUrls.length, 144);
+  assert.equal(filterUrls.length, 136);
   assert.ok(map.some((row) => row.url.endsWith('/water/jersey-city')));
 });

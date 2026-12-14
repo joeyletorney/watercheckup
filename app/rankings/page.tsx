@@ -191,7 +191,7 @@ export default function RankingsPage() {
             WORST DRINKING WATER BY CITY (LOWEST SAFETY SCORES)
           </div>
           <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 18px', lineHeight: 1.6 }}>
-            Composite 0–88 exposure profile (PFAS MCL, monitoring, lead/DBP flags).{' '}
+            Composite 0–100 exposure profile (EPA limits, health goals, lead, PFAS, violations).{' '}
             <Link prefetch href="/worst-cities" style={{ color: '#22d3ee', fontWeight: 700 }}>
               Full ranking →
             </Link>
@@ -216,7 +216,7 @@ export default function RankingsPage() {
                     <span style={{ color: '#a8b4c4', marginLeft: 8, fontSize: 13 }}>{c.state}</span>
                   </div>
                   <span style={{ fontWeight: 800, color: c.gradeColor, fontSize: 14 }}>
-                    {c.score}/88 · {c.grade}
+                    {c.score}/100 · {c.grade}
                   </span>
                 </div>
               </Link>
@@ -284,8 +284,8 @@ export default function RankingsPage() {
           }}
         >
           <strong style={{ color: '#cbd5e1' }}>Methodology:</strong> State letter grades are not EPA grades — they reflect the
-          percent of WaterCheckup city pages in that state with UCMR5 exceedance flags (A = 0–10% of those cities, B = 11–25%,
-          C = 26–50%, D = 51–74%, F = 75% or more of those cities at risk). &quot;Worst contaminant&quot; is the analyte with
+          percent of WaterCheckup city pages in that state with UCMR5 exceedance flags (B+ = 0–10% of those cities, B = 11–25%,
+          C = 26–50%, D = 51–74%, F = 75% or more of those cities at risk). Public systems never receive an A-range grade. &quot;Worst contaminant&quot; is the analyte with
           the highest reported detection (ppt) among tracked cities in that state.
         </div>
 

@@ -7,6 +7,7 @@ import { CityFilterTechMatrix } from '@/components/CityFilterTechMatrix';
 import { CityFilterPagePicks } from '@/components/CityFilterPagePicks';
 import { ConversionNextStep } from '@/components/ConversionNextStep';
 import { PageFaq } from '@/components/PageFaq';
+import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import {
@@ -115,10 +116,11 @@ export default async function CityBestWaterFilterPage({
           {page.h1}
         </h1>
         <AuthorReviewBadge />
-        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 18px' }}>
+        <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 8px' }}>
           NSF-certified picks matched to measured contaminants for {page.system} (PWSID {page.pwsid}),
-          serving {page.population} residents. This is not a household tap test.
+          serving {page.population} residents.
         </p>
+        <PageTapDisclaimer />
         <p style={{ fontSize: 14, margin: '0 0 28px' }}>
           <Link prefetch href={cityHref} style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
             Full {page.displayName} water quality report →
@@ -171,7 +173,7 @@ export default async function CityBestWaterFilterPage({
             Contaminants detected in {page.displayName} water
           </h2>
           <p style={{ fontSize: 14, color: '#94a3b8', lineHeight: 1.65, margin: '0 0 16px' }}>
-            Figures below come from this city&apos;s packaged UCMR5 PFAS snapshot, CCR/EWG averages, and
+            Figures below come from this city&apos;s packaged UCMR5 PFAS snapshot, EPA LCR samples, and
             utility hardness profile. Levels are historical peaks or averages — not a reading at your faucet.
           </p>
           <div style={{ border: '1px solid #1a3a5c', borderRadius: 12, overflow: 'hidden', marginBottom: 16 }}>
@@ -321,14 +323,7 @@ export default async function CityBestWaterFilterPage({
         <ConversionNextStep
           page={path}
           headingId="wc-filter-city-next"
-          picks={page.picks.map((pick) => ({
-            product: pick.product,
-            brand: pick.brand,
-            reason: pick.reason,
-            href: pick.href,
-            destination: pick.destination,
-            badge: pick.badge,
-          }))}
+          showPicks={false}
         />
 
         <PageFaq faqs={page.faqs} pageUrl={`${SITE_ORIGIN}${path}`} heading="Frequently asked questions" />

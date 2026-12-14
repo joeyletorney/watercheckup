@@ -1,0 +1,106 @@
+name: Refresh EPA data
+
+on:
+  schedule:
+    # Mondays 15:00 UTC — after the newsletter cron at 14:00.
+    - cron: '0 15 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-epa-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Cache EPA bulk downloads
+        uses: actions/cache@v4
+        with:
+          path: data/.sdwa-cache
+          key: epa-sdwa-${{ github.run_id }}
+          restore-keys: |
+            epa-sdwa-
+
+      - name: Refresh packaged EPA snapshots
+        run: npm run refresh-epa-data -- --refresh
+
+      - name: Test
+        # Catalog/UCMR tests use floors and packaged-file counts, not frozen row totals,
+        # so a real EPA refresh can still open the data PR.
+        run: npm test
+
+      - name: Open or update data PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/epa-data-refresh
+          delete-branch: false
+          title: Weekly EPA data refresh
+          commit-message: |
+            Refresh packaged EPA snapshots
+
+            Re-pulled ECHO SDWA (utilities + LCR), UCMR5 PFAS, and Envirofacts
+            city-guide overlays. Last-good files were kept when EPA returned
+            empty or out-of-range data. Grading rules were not changed.
+          body: |
+            ## What this is
+
+            A **data** update, not a grading change. WaterCheckup grades US drinking water from EPA public records. This weekly job re-pulls those records and opens this PR so you can review the diff before it goes live.
+
+            **Nothing here merges itself.** Please skim the file list, check that row counts look sane, then merge when you are satisfied.
+
+            ## What refreshed
+
+            | Dataset | File | Source |
+            | --- | --- | --- |
+            | Public water systems, population, ECHO violation counts | `data/utilities.json` | EPA ECHO quarterly SDWA ZIP |
+            | Packaged LCR 90th-percentile lead/copper | `lib/lcr-data.json` | Same ECHO ZIP (`SDWA_LCR_SAMPLES`) |
+            | UCMR5 PFAS (+ lithium) | `lib/ucmr5.json` | EPA UCMR5 occurrence zip |
+            | City-guide Envirofacts violation counts | `data/epa-violation-counts.json` | Envirofacts `VIOLATION/.../count` |
+            | City-guide LCR PB90 overlays (not CCR rows) | `data/lcr-lead-overlays.json` | Envirofacts `LCR_SAMPLE_RESULT` |
+            | Data-as-of dates | `data/epa-data-as-of.json` | Written from the files above |
+
+            **Not rewritten:** `lib/zip-lookup.json` (nearest-system map; one-off remaps stay in `lib/zip-supplier.ts`).
+
+            Live ZIP lookups (violations, LCR samples, ECHO facility info) are **not** in this PR. They refresh from EPA Envirofacts when someone looks up a ZIP, with a ~7 day cache and a last-good fallback if EPA is down.
+
+            ## How often
+
+            Mondays at 15:00 UTC, or whenever this workflow is run by hand. If EPA is down or a file comes back empty, the job keeps the previous packaged file and may open no PR.
+
+            ## What you need to approve
+
+            1. Confirm `data/epa-data-as-of.json` dates moved forward (or stayed put if EPA had nothing new).
+            2. Glance at the utilities / UCMR5 / LCR diffs — large catalog churn is normal; a near-empty file is not.
+            3. Merge this PR to ship the new snapshots. The site will show the new “data as of” dates on pages that already have a source line.
+
+            Tests ran in this workflow before the PR was opened.
+          add-paths: |
+            data/utilities.json
+            data/epa-data-as-of.json
+            data/epa-violation-counts.json
+            data/lcr-lead-overlays.json
+            lib/ucmr5.json
+            lib/lcr-data.json

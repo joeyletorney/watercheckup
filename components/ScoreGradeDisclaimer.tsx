@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 
 export const SCORE_GRADE_DISCLAIMER_TEXT =
-  'WaterCheckup Safety Score — an independent index from EPA public data and our formula. Historical peaks do not determine compliance. Hardness and editorial wording do not affect this index. Missing coverage is not a clean test result.';
+  'Independent 0–100 index from EPA public data (70% what’s in the water, 30% EPA-recorded track record). Taste and hardness are rated separately. Missing coverage is Not tested, not clean. Public systems cap at B+.';
 
 type Props = {
   className?: string;
@@ -31,8 +31,8 @@ export function ScoreGradeDisclaimer({
       {showMethodologyLink ? (
         <>
           {' '}
-          <Link prefetch href="/methodology" style={{ color: '#67e8f9', textDecoration: 'none', fontWeight: 600 }}>
-            How we score →
+          <Link prefetch href="/how-we-grade" style={{ color: '#67e8f9', textDecoration: 'none', fontWeight: 600 }}>
+            How we grade →
           </Link>
         </>
       ) : null}

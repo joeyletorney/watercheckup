@@ -123,7 +123,7 @@ export function SupplierUpdatesSignup({ zip, supplierName, city, state, pwsid }:
             </button>
           </div>
           <p id={hintId} className="wc-supplier-updates-hint">
-            Public EPA data, not a test of your tap.
+            Public EPA data for this ZIP.
           </p>
           <p id={consentId} className="wc-supplier-updates-consent">
             By signing up you&apos;ll get this ZIP report and the weekly WaterCheckup newsletter.{' '}

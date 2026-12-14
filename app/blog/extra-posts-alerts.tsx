@@ -59,18 +59,18 @@ function Guide({ href, children }: { href: string; children: React.ReactNode }) 
 
 export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
   'drinking-water-alerts-november-2026': {
-    title: 'Drinking Water Alerts This Week (Nov 2026): Spartanburg, Watertown, Marshfield & What to Do',
+    title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
     excerpt:
-      'A calm weekly roundup of current drinking-water notices: Spartanburg’s boil advisory, Watertown lead, Marshfield PFAS, and what actually helps at the tap.',
+      'A calm weekly roundup of current drinking-water notices: Spartanburg, South Carolina, and Watertown and Marshfield, Wisconsin, and what actually helps at the tap.',
     seo: {
-      title: 'Drinking Water Alerts This Week (Nov 2026)',
+      title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
       description:
-        'Spartanburg boil advisory still in effect as of Nov 20. Watertown lead, Marshfield PFAS, plus OK, CA, and PA alerts — what to do.',
+        'Spartanburg, South Carolina boil advisory still in effect as of Nov 20. Watertown and Marshfield, Wisconsin: lead and PFAS, plus OK, CA, and PA alerts.',
       canonical: 'https://watercheckup.com/blog/drinking-water-alerts-november-2026',
       openGraph: {
-        title: 'Drinking Water Alerts This Week (Nov 2026)',
+        title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
         description:
-          'Spartanburg boil advisory still in effect as of Nov 20. Watertown lead, Marshfield PFAS, plus OK, CA, and PA alerts — what to do.',
+          'Spartanburg, South Carolina boil advisory still in effect as of Nov 20. Watertown and Marshfield, Wisconsin: lead and PFAS, plus OK, CA, and PA alerts.',
       },
     },
     ...blogPostDateFields('drinking-water-alerts-november-2026', '2026-11-21'),
@@ -100,9 +100,9 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
       <>
         <p style={metaStyle}>Published November 21, 2026 · Last updated November 21, 2026</p>
         <div style={warnStyle}>
-          <strong style={strongStyle}>Status as of November 21, 2026:</strong> this roundup is a snapshot of
-          notices we re-checked that day. Alerts may have been lifted or added since then — confirm with your
-          water utility before you act.
+          <strong style={strongStyle}>Status as of November 21, 2026:</strong> this is a November 2026 roundup.
+          Some alerts may have changed since then, so check with your local water utility for the current
+          status.
         </div>
         <AffiliateDisclosure />
 
@@ -132,9 +132,10 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
           </ul>
         </div>
 
-        <h2 style={h2Style}>Spartanburg, SC: systemwide boil water advisory</h2>
+        <h2 style={h2Style}>Spartanburg, South Carolina: systemwide boil water advisory</h2>
         <p style={pStyle}>
-          <strong style={strongStyle}>Status as of November 20, 2026:</strong> still in effect. Spartanburg Water’s{' '}
+          <strong style={strongStyle}>Status as of November 20, 2026:</strong> still in effect in Spartanburg,
+          South Carolina. Spartanburg Water’s{' '}
           <Ext href={SRC.spartanburg}>5 p.m. and 9 p.m. November 20 updates</Ext> say service and pressure are returning,
           storage is being refilled, and sampling has begun. The advisory lasts until samples are analyzed by an
           SCDES-certified lab and the results meet state and federal drinking-water standards — a period the utility had
@@ -168,9 +169,9 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
           <li>Run the water heater if the utility directs it, so the tank volume is replaced.</li>
         </ul>
 
-        <h2 style={h2Style}>Watertown, WI: elevated lead in tap samples</h2>
+        <h2 style={h2Style}>Watertown, Wisconsin: elevated lead in tap samples</h2>
         <p style={pStyle}>
-          On November 20, 2026, Watertown Waterworks said more than 10% of 33 tap samples collected from June through
+          On November 20, 2026, Watertown Waterworks in Watertown, Wisconsin, said more than 10% of 33 tap samples collected from June through
           September 2026 were above the federal and state lead action level, according to{' '}
           <Ext href={SRC.watertown}>FOX 47</Ext>. The city said it is continuing lead and copper monitoring and plans to
           remove all lead service lines by November 2027.
@@ -199,14 +200,14 @@ export const EXTRA_POSTS_ALERTS: Record<string, Post> = {
           <Guide href="/blog/how-to-test-your-tap-water-mail-in-labs-explained">how to test tap water</Guide>.
         </p>
 
-        <h2 style={h2Style}>Marshfield, WI: PFAS and a permanent treatment plant</h2>
+        <h2 style={h2Style}>Marshfield, Wisconsin: PFAS and a permanent treatment plant</h2>
         <p style={pStyle}>
           PFAS (per- and polyfluoroalkyl substances) are a large family of industrial chemicals that persist in water and
           in the body. They are not killed by boiling.
         </p>
         <p style={pStyle}>
           The <Ext href={SRC.marshfield}>Marshfield News-Herald (November 18, 2026)</Ext> reports that PFAS was found in
-          May 2022 at the city’s south-side wells. Four wells were offline for more than 20 months. A temporary
+          May 2022 at south-side wells in Marshfield, Wisconsin. Four wells were offline for more than 20 months. A temporary
           trailer-mounted anion-exchange resin system has been in use since early 2024. Recent tests showed PFOS at 29.7
           parts per trillion, compared with the Wisconsin DNR limit of 4 ppt. Marshfield Utilities was awarded
           $11,199,760 from the Safe Drinking Water Loan Program — $7 million in principal forgiveness and $4,199,760 in

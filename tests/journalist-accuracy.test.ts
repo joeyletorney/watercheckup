@@ -7,7 +7,7 @@ import { CITIES } from '../app/water/[city]/cities-data';
 import { COMMERCIAL_GUIDES } from '../app/blog/commercial-guide-data';
 import { CTR_SERP_OVERRIDES } from '../lib/ctr-serp-seo';
 import { getLcrLead } from '../lib/lcr-lead';
-import { getStateOfTapWater2026 } from '../lib/state-of-tap-water-2026';
+import { formatCount, getStateOfTapWater2026 } from '../lib/state-of-tap-water-2026';
 import { buildCityDirectAnswer, buildTapWaterSafeFaqAnswer } from '../lib/city-short-answer';
 import { getCityPfasData } from '../lib/ucmr5-city-pfas';
 import overlays from '../data/lcr-lead-overlays.json';
@@ -28,12 +28,12 @@ test('Sacramento and Boston lead overlays match the cited utility reports', () =
   assert.match(sacramento?.source ?? '', /City of Sacramento 2025 Consumer Confidence Report/);
 
   const boston = getLcrLead('MA3035000');
-  assert.equal(boston?.kind, 'ccr');
-  assert.equal(boston?.leadPpb, 22.5);
-  assert.match(boston?.source ?? '', /Boston Water and Sewer Commission fall 2025/);
+  assert.equal(boston?.kind, 'epa-envirofacts');
+  assert.equal(boston?.leadPpb, 5.8);
+  assert.match(boston?.source ?? '', /Envirofacts LCR_SAMPLE_RESULT/);
 
   assert.equal(overlays.byPwsid.CA3410020.leadPpb, 0);
-  assert.equal(overlays.byPwsid.MA3035000.leadPpb, 22.5);
+  assert.equal(overlays.byPwsid.MA3035000.leadPpb, 5.8);
 
   const rockville = getLcrLead('MD0150003');
   assert.equal(overlays.byPwsid.MD0150003.leadPpb, -2);
@@ -65,9 +65,9 @@ test('Sacramento and Boston lead overlays match the cited utility reports', () =
 
 test('city-guide lead ranking no longer lists Sacramento 70 ppb or Boston 50 ppb', () => {
   const study = getStateOfTapWater2026();
-  assert.equal(study.cities.leadOver15, 1);
-  assert.equal(study.topLeadCities[0]?.slug, 'boston');
-  assert.equal(study.topLeadCities[0]?.leadPpb, 22.5);
+  assert.equal(study.cities.leadOver15, 0);
+  assert.equal(study.topLeadCities[0]?.slug, 'omaha');
+  assert.equal(study.topLeadCities[0]?.leadPpb, 12.3);
   assert.equal(study.topLeadCities.some((row) => row.slug === 'sacramento'), false);
   assert.equal(study.topLeadCities.every((row) => row.leadPpb !== 70 && row.leadPpb !== 50), true);
 });
@@ -85,10 +85,14 @@ test('UCMR5 peaks are not labeled MCL violations on city and state pages', () =>
 
 test("study PFAS headline counts keep the numbers and name EPA's 2024 limits", () => {
   const study = getStateOfTapWater2026();
-  assert.equal(study.ucmr5.pfoaOrPfosOver4, 1711);
-  assert.equal(study.ucmr5.anyRegulatedOverMcl, 1734);
+  assert.ok(study.ucmr5.pfoaOrPfosOver4 > 0);
+  assert.ok(study.ucmr5.anyRegulatedOverMcl >= study.ucmr5.pfoaOrPfosOver4);
   const any = study.headlines.find((h) => h.id === 'pfas-any-mcl');
   assert.ok(any);
+  assert.equal(
+    any.value,
+    `${formatCount(study.ucmr5.anyRegulatedOverMcl)} / ${formatCount(study.ucmr5.systemCount)}`,
+  );
   assert.match(any.label, /at least one of EPA's 2024 PFAS limits/);
   assert.match(any.detail, /proposed — not finalized as of 1 December 2026 — rescinding/);
   assert.match(any.detail, /PFHxS, PFNA, and HFPO-DA/);

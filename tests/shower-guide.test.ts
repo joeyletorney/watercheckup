@@ -94,7 +94,7 @@ test('shower filter SERP copy and affiliate picks keep tracking fields', () => {
   assert.match(aquaTru.reason, /comparable to KDF/);
   assert.doesNotMatch(aquaTru.reason, /\bKDF filter\b/i);
   assert.match(aquaTru.reason, /90 days/);
-  assert.match(aquaTru.reason, /\$39\.95/);
+  assert.doesNotMatch(aquaTru.reason, /\$39\.95/);
   assert.match(aquaTru.reason, /Not a softener/);
   assert.equal(new URL(aquaTru.amazon).pathname, '/dp/B0FLHFTGYD');
 

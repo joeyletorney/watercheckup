@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
 import { CONTAMINANT_HUB_LINKS } from '@/lib/contaminant-hub-links';
-import { getUtilityDataAsOfLine } from '@/lib/water-data-meta';
+import { getUcmrSnapshotLabel, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
 const HERO_IMAGE = '/watersplashingintoglass.jpg';
 const HERO_ALT = 'Water splashing into a glass — drinking water contaminants guide';
@@ -296,7 +296,7 @@ export default function ContaminantsPage() {
             Nationwide monitoring data
           </h2>
           <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 14px' }}>
-            These pages use packaged EPA files — UCMR5 (August 2026 EPA final dataset) and Lead and Copper
+            These pages use packaged EPA files — UCMR5 ({getUcmrSnapshotLabel()} EPA final dataset) and Lead and Copper
             Rule 90th percentiles. We skip chemicals we cannot back with that data. {getUtilityDataAsOfLine()}.
             Page updated Dec 2026.
           </p>

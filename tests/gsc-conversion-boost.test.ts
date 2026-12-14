@@ -45,7 +45,8 @@ test('Gaithersburg and San Antonio city pages put a ZIP box and next step near t
   const city = source('app/water/[city]/page.tsx');
   assert.match(city, /idPrefix="wc-gaithersburg"/);
   assert.match(city, /Get your Gaithersburg ZIP report or matching filter/);
-  assert.ok(city.indexOf('idPrefix="wc-gaithersburg"') < city.indexOf('headingId="wc-city-next-mid"'));
+  assert.ok(city.indexOf('idPrefix="wc-gaithersburg"') < city.indexOf('headingId="wc-city-next-end"'));
+  assert.doesNotMatch(city, /headingId="wc-city-next-mid"/);
 
   const sa = source('app/water/san-antonio/page.tsx');
   assert.match(sa, /idPrefix="wc-san-antonio"/);
@@ -54,7 +55,9 @@ test('Gaithersburg and San Antonio city pages put a ZIP box and next step near t
   assert.match(sa, /hardness\/PFAS filter/);
   assert.match(sa, /272 mg\/L/);
   assert.match(sa, /3 PFAS compounds/);
-  assert.ok(sa.indexOf('idPrefix="wc-san-antonio"') < sa.indexOf('headingId="wc-san-antonio-next-mid"'));
+  assert.match(sa, /headingId="wc-san-antonio-next-top"/);
+  assert.doesNotMatch(sa, /headingId="wc-san-antonio-next-mid"/);
+  assert.doesNotMatch(sa, /headingId="wc-san-antonio-next-end"/);
 });
 
 test('worst-states and worst-cities retitle around worst drinking water and include a ZIP box', () => {
@@ -69,18 +72,45 @@ test('worst-states and worst-cities retitle around worst drinking water and incl
   assert.match(cities, /idPrefix="wc-worst-cities"/);
 });
 
+test('city contaminant table keeps all rows in HTML and collapses past the top 5', () => {
+  const table = source('components/CityContaminantTable.tsx');
+  assert.match(table, /CITY_CONTAMINANT_PREVIEW = 5/);
+  assert.match(table, /Show all \{rows\.length\} contaminants/);
+  assert.match(table, /<details className="wc-contam-more">/);
+  assert.match(table, /wc-contam-row-head/);
+  const css = source('app/globals.css');
+  assert.match(css, /@media \(max-width: 480px\) \{/);
+  assert.match(css, /\.wc-contam-row-head \{[\s\S]*flex-direction: column/);
+});
+
 test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   const home = source('app/HomeLanding.tsx');
   assert.match(home, /id="wc-home-popular-heading">Popular guides</);
+  const popular = home.slice(
+    home.indexOf('id="wc-home-popular-heading"'),
+    home.indexOf('id="wc-home-expert-heading"'),
+  );
   for (const href of [
-    '/water/gaithersburg',
-    '/water/san-antonio',
-    '/blog/best-water-filter-for-lead-removal',
     '/worst-states',
     '/worst-cities',
+    '/blog/best-water-filter-for-lead-removal',
+    '/blog/best-ro-system-for-pfas-removal',
+    '/worst-lead',
+    '/worst-pfas-cities',
+    '/water-hardness',
+    '/well',
   ]) {
-    assert.match(home, new RegExp(`href="${href}"`));
+    assert.match(popular, new RegExp(`href="${href}"`));
   }
+  assert.match(popular, /Worst lead in drinking water\{'\\u00A0→'\}/);
+  assert.match(popular, /Worst PFAS by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Water hardness by city\{'\\u00A0→'\}/);
+  assert.match(popular, /Private well water guide\{'\\u00A0→'\}/);
+  const css = source('app/globals.css');
+  assert.match(css, /\.wc-home-popular \.wc-home-guide-links,[\s\S]*\.wc-home-decide \.wc-home-guide-links \{[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.doesNotMatch(popular, /\/water\/gaithersburg/);
+  assert.doesNotMatch(popular, /\/utilities\/md\/annapolis/);
+  assert.doesNotMatch(popular, /\/water\/san-antonio/);
 
   const results = source('app/results/[zip]/ResultsClient.tsx');
   assert.match(results, /MatchedFilterPicks/);
@@ -92,6 +122,21 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(source('components/MatchedFilterPicks.tsx'), /MatchedFilterPicks/);
   assert.match(source('lib/waterdrop-buy.ts'), /ref=anbyjkqb|WATERDROP_REF/);
   assert.match(source('lib/amazon-affiliate.ts'), /watercheckup-20/);
+
+  const decide = home.slice(
+    home.indexOf('id="wc-home-guides-heading"'),
+    home.indexOf('wc-home-resources'),
+  );
+  assert.match(decide, /Need help deciding\?/);
+  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water']) {
+    assert.match(decide, new RegExp(`href="${href}"`));
+  }
+  assert.doesNotMatch(decide, /href="\/does-reverse-osmosis-remove-pfas"/);
+  assert.doesNotMatch(decide, /href="\/worst-cities"/);
+  assert.doesNotMatch(decide, /href="\/blog\/best-water-filter-for-lead-removal"/);
+  assert.doesNotMatch(decide, /watercheckup-vs-ewg/);
+  assert.match(home, /latestBlogLinks\(8\)/);
+  assert.match(home, /\.slice\(0, 3\)/);
 });
 
 test('water hub and Maryland state page link Gaithersburg testing', () => {

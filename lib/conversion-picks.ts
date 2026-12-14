@@ -95,14 +95,14 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
     product: 'iSpring WGB32B 3-Stage',
     brand: 'iSpring',
     reason: 'DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58).',
-    href: amazonDpUrl('B008GNRMYK'),
+    href: amazonDpUrl('B0DK2GNB3R'),
     destination: 'amazon',
   },
   {
     product: 'Aquasana Whole House WH-1000-B',
     brand: 'Aquasana',
     reason: 'Whole-house carbon for chlorine at every tap. Confirm the current WH-1000-B package.',
-    href: amazonDpUrl('B00XAJJVHQ'),
+    href: amazonDpUrl('B0C4G2NNNK'),
     destination: 'amazon',
   },
 ];

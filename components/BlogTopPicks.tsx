@@ -30,7 +30,6 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
   const visible = preserveOrder
     ? available.slice(0, 3)
     : Array.from(new Set([budget, renter, homeowner, ...budgetOrdered].filter((p): p is TopPickRow => !!p))).slice(0, 3);
-  const skipped = picks.filter(p => p.outOfStock || unavailablePurchase(p.product, p.amazon)).length;
   const tabLabel = getBlogTopPicksHeading(visible.length);
 
   if (visible.length === 0) {
@@ -49,13 +48,6 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
     <div className="wc-blog-top-picks" role="region" aria-label="Product recommendations">
       <div className="wc-blog-top-picks__tab">{tabLabel}</div>
       {subtitle ? <p className="wc-blog-top-picks__subtitle">{subtitle}</p> : null}
-      {skipped > 0 ? (
-        <p className="wc-blog-top-picks__oos-note">
-          {skipped === 1
-            ? 'One listed option is unavailable — showing other options to compare.'
-            : `${skipped} listed options are unavailable — showing other options to compare.`}
-        </p>
-      ) : null}
       <p className="wc-blog-top-picks__subtitle">A filter may not be necessary. First confirm your supplier and a documented concern. These are options to compare, not a guarantee of every household result.</p>
       <div className="wc-blog-top-picks__list">
         {visible.map((pick, i) => {

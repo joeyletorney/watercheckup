@@ -206,7 +206,7 @@ export const EXTRA_POSTS: Record<string, Post> = {
             Tap Score mail-in well panels cover bacteria, nitrates, metals, PFAS, and other well-specific contaminants — results in about a week with guidance on what to treat.
           </p>
           <a href={tapScoreUrl('https://mytapscore.com/collections/well-water-tests')} target="_blank" rel="noopener noreferrer sponsored" data-product="Tap Score Well Water Test" style={{ display: 'inline-block', padding: '9px 18px', background: 'linear-gradient(135deg,#7c3aed,#6d28d9)', borderRadius: 7, color: '#fff', fontSize: 13, fontWeight: 800, textDecoration: 'none' }}>
-            Tap Score Well Water Test — from $99 →
+            Tap Score Well Water Test →
           </a>
         </div>
 
