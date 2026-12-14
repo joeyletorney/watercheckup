@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 
 import { SiteHeader } from "@/app/components/SiteHeader";
 import { UtilityCcrSection } from "@/components/UtilityCcrSection";
+import { CcrReportNumbers } from "@/components/CcrReportNumbers";
+import { getCcrRecord } from "@/lib/ccr-data";
 import { Ccr2027UrgencyBanner } from "@/components/Ccr2027UrgencyBanner";
 import { UtilityClaimTopBanner } from "@/components/UtilityClaimTopBanner";
 import { UtilityOperatorCcrCta } from "@/components/UtilityOperatorCcrCta";
@@ -461,6 +463,8 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
           page={`utilities/${params.state.toLowerCase()}/${params.slug}`}
           quizHref="/quiz"
         />
+
+        <CcrReportNumbers record={getCcrRecord(u.pwsid)} />
 
         <UtilityCcrSection
           utilityName={u.name}

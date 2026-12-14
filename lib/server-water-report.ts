@@ -20,7 +20,9 @@ import {
   extractLiveLcrNinetieths,
   extractNitrateViolationRecords,
   getCityWaterProfileForPwsid,
+  type CityProfileBasics,
 } from '@/lib/water-basics';
+import { ccrHardnessMgL, ccrPhValue, ccrSourceLabel, getCcrRecord } from '@/lib/ccr-data';
 import {
   cachedBodyMatchesSupplierOverride,
   getZipSupplier,
@@ -939,13 +941,30 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       isOpenViolationStatus,
       (row) => violationBeginDate(row),
     );
+    const ccrRecord = getCcrRecord(pwsid);
+    const cityProfile = getCityWaterProfileForPwsid(pwsid)?.profile ?? null;
+    const ccrHardness = ccrHardnessMgL(pwsid);
+    const ccrPh = ccrPhValue(pwsid);
+    const mergedProfile: CityProfileBasics = {
+      hardness: ccrHardness ?? cityProfile?.hardness,
+      pH: ccrPh ?? cityProfile?.pH,
+      source:
+        ccrHardness != null || ccrPh != null
+          ? ccrRecord
+            ? ccrSourceLabel(ccrRecord)
+            : cityProfile?.source
+          : cityProfile?.source,
+    };
+    const hasProfile =
+      mergedProfile.hardness != null || mergedProfile.pH != null || !!mergedProfile.source;
     const waterBasics = buildWaterBasics({
       lcrLead: getLcrLead(pwsid),
       lcrCopper: getLcrCopper(pwsid),
       liveLcr,
       nitrateViolations,
-      cityProfile: getCityWaterProfileForPwsid(pwsid)?.profile ?? null,
-      ccrHref: EPA_CCR_FINDER_URL,
+      cityProfile: hasProfile ? mergedProfile : null,
+      ccrHref: ccrRecord?.sourceUrl || EPA_CCR_FINDER_URL,
+      ccrLabel: ccrRecord ? `Read the ${ccrRecord.reportYear} report` : undefined,
       violationCoverage,
     });
     const uniqueCounts = uniqueViolationDisplayCounts(
@@ -1044,6 +1063,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       ucmr5:            ucmr5Summary,
       contaminants: sortedContaminants,
       waterBasics,
+      ccrReport: ccrRecord,
       violations:       fmtViols,
       echo:             echoData,
       summary,
