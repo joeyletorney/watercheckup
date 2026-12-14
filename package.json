@@ -23,6 +23,7 @@
     "indexnow": "npm run build-utility-indexes && tsx scripts/indexnow.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "3.11.1",
     "babel-plugin-react-compiler": "^1.0.0",
     "critters": "^0.0.23",

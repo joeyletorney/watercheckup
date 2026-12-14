@@ -12,6 +12,8 @@ import { AUTHOR_PAGE_URL, AUTHOR_TIKTOK_URL, SITE_HOME_META_DESCRIPTION } from '
 import { HOME_SEO_TITLE } from '@/lib/serp-copy'
 import { SITE_LOGO_URL } from '@/lib/site-url'
 import { analyticsInitScript } from '@/lib/skip-analytics'
+import { Analytics } from '@vercel/analytics/next'
+
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
@@ -156,6 +158,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WaterCanvas />
         <AffiliateClickFallback />
         {GA_ID ? <WebVitals /> : null}
+        <Analytics />
         {GA_ID ? (
           <Suspense fallback={null}>
             <GaPageView measurementId={GA_ID} />

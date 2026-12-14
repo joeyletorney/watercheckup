@@ -22,6 +22,8 @@ import type { WaterScoreResult } from '@/lib/city-water-score';
 import { NOT_ENOUGH_EPA_DATA_LABEL, presentPublicWaterGrade, presentPublicWaterLabel } from '@/lib/water-grade';
 import { StatePfasNotice } from '@/components/StatePfasNotice';
 import type { StatePfasResult } from '@/lib/state-pfas';
+import { WaterBasicsCard } from '@/components/WaterBasicsCard';
+import type { WaterBasicsCardData } from '@/lib/water-basics';
 
 function zipFilterSignalsFromReport(data: {
   pfasCount?: number;
@@ -511,6 +513,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </section>
         )}
 
+        {data.waterBasics?.rows?.length ? (
+          <WaterBasicsCard
+            data={data.waterBasics as WaterBasicsCardData}
+            neighboringSystemName={wellArea ? wellArea.nearestSystemDisplayName : undefined}
+          />
+        ) : null}
+
         <PageTapDisclaimer />
 
         <SupplierUpdatesSignup
@@ -865,6 +874,25 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 ))}
               </div>
             )}
+            {data.echo && (data.echo.formalActions || data.echo.informalActions || data.echo.inspections) ? (
+              <div style={{ marginTop: 16, padding: '12px 14px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 8 }}>
+                <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 1, marginBottom: 6 }}>
+                  EPA ECHO ENFORCEMENT
+                </div>
+                <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.55, margin: 0 }}>
+                  {data.echo.complianceStatus ? `${data.echo.complianceStatus}. ` : ''}
+                  {data.echo.inspections ? `${data.echo.inspections} inspection${data.echo.inspections === 1 ? '' : 's'}` : 'No inspections listed'}
+                  {data.echo.lastInspection ? ` (last ${data.echo.lastInspection})` : ''}.
+                  {data.echo.formalActions ? ` ${data.echo.formalActions} formal action${data.echo.formalActions === 1 ? '' : 's'}.` : ''}
+                  {data.echo.informalActions ? ` ${data.echo.informalActions} informal action${data.echo.informalActions === 1 ? '' : 's'}.` : ''}
+                </p>
+                {data.echo.echoUrl ? (
+                  <a href={data.echo.echoUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', marginTop: 8, fontSize: 13, color: '#67e8f9', fontWeight: 600 }}>
+                    Open EPA ECHO facility report
+                  </a>
+                ) : null}
+              </div>
+            ) : null}
             <p style={{ fontSize: 13, color: '#a8b4c4', margin: '14px 0 0', lineHeight: 1.6 }}>
               Source: EPA SDWIS Safe Drinking Water Information System · Showing most recent violations
             </p>

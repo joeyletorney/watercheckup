@@ -19,7 +19,7 @@ import { restoreLastGood, snapshotLastGood, writeFileAtomic } from './epa-refres
 import { downloadSdwaZip, forEachZipCsvRow, zipEntryPath, type CsvRow } from './epa-refresh/sdwa-zip';
 
 const OUT = path.join(process.cwd(), 'lib', 'lcr-data.json');
-const LEAD_CODES = new Set(['PB90', '1040']);
+const LEAD_CODES = new Set(['PB90']);
 const COPPER_CODES = new Set(['CU90', '1022']);
 
 type LcrRow = { lead?: number; copper?: number };

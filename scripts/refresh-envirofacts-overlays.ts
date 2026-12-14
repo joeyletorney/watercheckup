@@ -96,7 +96,7 @@ function latestPb90Ppb(rows: unknown[]): { ppb: number; sarId: string | number |
     if (!raw || typeof raw !== 'object') continue;
     const row = raw as Record<string, unknown>;
     const code = String(field(row, 'contaminant_code') ?? '').toUpperCase();
-    if (code !== 'PB90' && code !== '1040') continue;
+    if (code !== 'PB90') continue;
     const measure = Number(field(row, 'sample_measure'));
     if (!Number.isFinite(measure)) continue;
     const sar = Number(field(row, 'sar_id') ?? 0) || 0;
