@@ -4,6 +4,7 @@ import { SiteHeader } from '../components/SiteHeader';
 import { EPA_REFERENCE_LINKS } from '@/lib/epa-data';
 import { GRADE_MODEL_VERSION } from '@/lib/grade-model-version';
 import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export const metadata: Metadata = {
   title: 'How we grade tap water',
@@ -82,7 +83,7 @@ export default function HowWeGradePage() {
           A grade describes the water as it leaves the utility. Your tap can be different, especially lead from older pipes in your home. The only way to know your own water is to test it.
         </p>
         <p style={p}>
-          watercheckup.com is free to use. When you buy a filter through our links we may earn a commission, but that never changes a grade.
+          {AFFILIATE_DISCLOSURE_TEXT} That never changes a grade.
         </p>
 
         <h2 style={h2}>EPA sources we cite</h2>

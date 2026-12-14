@@ -159,12 +159,15 @@ test('Dec 9 whole-house issue uses the Dec 8 Aquasana and Waterdrop recheck', ()
     PRICE_DEC9.sections[2].price,
     "**Price I saw on Dec 8:** $269.99, marked down from $369.99, on Waterdrop's site. The page listed code **WD3TPG** for $100 off. Confirm it at checkout.",
   );
-  assert.match(PRICE_DEC9.disclosure || '', /Prices were checked on Dec 8, 2026/);
+  assert.match(PRICE_DEC9.disclosure || '', /As an Amazon Associate I earn from qualifying purchases/);
+  assert.match(PRICE_DEC9.disclosure || '', /I may earn a small commission/);
   assert.doesNotMatch(PRICE_DEC9.disclosure || '', /Dec 3, 2026/);
   for (const issue of [PRICE_DEC3, PRICE_DEC11, PRICE_DEC16, PRICE_DEC22]) {
-    assert.match(issue.disclosure || '', /Prices were checked on Dec 3, 2026/);
+    assert.match(issue.disclosure || '', /As an Amazon Associate I earn from qualifying purchases/);
+    assert.match(issue.disclosure || '', /I may earn a small commission/);
   }
-  assert.match(PRICE_DEC18.disclosure || '', /Prices were checked on Dec 3, 2026/);
+  assert.match(PRICE_DEC18.disclosure || '', /As an Amazon Associate I earn from qualifying purchases/);
+  assert.match(PRICE_DEC18.disclosure || '', /Confirm the shipping estimate/);
 });
 
 test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.com, and keeps affiliate params', () => {

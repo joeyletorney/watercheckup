@@ -1,5 +1,6 @@
 import { AMAZON_ASSOCIATE_TAG, amazonDpUrl, withAmazonAssociateTag } from '@/lib/amazon-affiliate';
 import { EARLY_2027_ISSUE_OVERRIDES } from '@/lib/newsletter-issues-early-2027';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { SIMPLELAB_CITY_TESTS_URL, SIMPLELAB_WELL_TESTS_URL, tapScoreUrl } from '@/lib/simplelab-links';
 import { WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 
@@ -400,7 +401,7 @@ Joe Letorney
 WaterCheckup
 30 years in water treatment`,
   zipCta: { label: 'Check your ZIP code', url: 'https://watercheckup.com' },
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. Prices were checked on Nov 28, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 };
 
 /** Unused. Monday 2026-12-07 uses the regular rotation, not this recap. Do not re-add to ISSUE_OVERRIDES. */
@@ -478,7 +479,7 @@ Joe Letorney
 WaterCheckup
 30 years in water treatment`,
   zipCta: { label: 'Check your ZIP code', url: 'https://watercheckup.com' },
-  disclosure: 'WaterCheckup may earn a commission if you buy through the Waterdrop or Amazon links above, at no extra cost to you. Prices were checked on Nov 28, 2026 and can change. Always confirm the live price and the exact model on the product page before you order.',
+  disclosure: AFFILIATE_DISCLOSURE_TEXT,
 };
 
 export const NEWSLETTER_POSTAL_ADDRESS = 'WaterCheckup, 6 Dogwood Lane, Marshfield, MA 02050';

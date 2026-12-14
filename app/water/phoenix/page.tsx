@@ -10,6 +10,7 @@ import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { CityFAQ } from '@/components/CityFAQ';
 import { phoenixFAQs } from '@/lib/faq-phoenix';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { CITIES } from '../[city]/cities-data';
 import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
@@ -205,7 +206,7 @@ export default function PhoenixWaterPage() {
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, and EPA UCMR5. Some filter links are affiliate links.
+          Data sourced from Phoenix Water CCR 2024, EPA SDWIS, and EPA UCMR5. {AFFILIATE_DISCLOSURE_TEXT}
         </p>
       </div>
     </div>

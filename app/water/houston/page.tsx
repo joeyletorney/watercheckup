@@ -22,6 +22,7 @@ import { CityDirectAnswer } from '@/components/CityDirectAnswer';
 import { FilterPickCertLine } from '@/components/FilterPickMeta';
 import { certClaimsForProductName } from '@/lib/filter-pick-clarity';
 import { merchantViewLabelForProduct } from '@/lib/product-buy-url';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 const AMAZON_TAG = 'watercheckup-20';
 
@@ -283,7 +284,7 @@ export default function HoustonWaterPage() {
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from Houston Water CCR 2024, EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with Houston Water or the EPA. Some filter links are affiliate links.
+          Data sourced from Houston Water CCR 2024, EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with Houston Water or the EPA. {AFFILIATE_DISCLOSURE_TEXT}
         </p>
       </div>
     </div>

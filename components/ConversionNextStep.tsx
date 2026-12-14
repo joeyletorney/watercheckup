@@ -4,6 +4,7 @@ import { AffiliateLink } from '@/components/AffiliateLink';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 import { conversionPicksFor, type ConversionPick, type ConversionPickKind } from '@/lib/conversion-picks';
 import { merchantViewLabel } from '@/lib/product-buy-url';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 type Props = {
   page: string;
@@ -88,8 +89,7 @@ export function ConversionNextStep({
             ))}
           </div>
           <p className="wc-next-step-affiliate">
-            As an Amazon Associate I earn from qualifying purchases. We may earn a commission if you buy through
-            links on this page, at no extra cost to you. Confirm the live listing, model, and certification before buying.
+            {AFFILIATE_DISCLOSURE_TEXT}
           </p>
         </>
       ) : null}

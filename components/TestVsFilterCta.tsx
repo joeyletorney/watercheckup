@@ -4,6 +4,7 @@ import { Suspense, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { AffiliateLink } from '@/components/AffiliateLink';
 import { SIMPLELAB_CITY_TESTS_URL } from '@/lib/simplelab-links';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 type Props = {
   /** e.g. "San Antonio" or "ZIP 78205" */
@@ -119,7 +120,7 @@ export function TestVsFilterCta({
             Compare Tap Score city test panels →
           </AffiliateLink>
           <p style={{ fontSize: 11, color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
-            Some links are affiliate links; WaterCheckup may earn a commission. A test describes the sampled water and included analytes.
+            {AFFILIATE_DISCLOSURE_TEXT} A test describes the sampled water and included analytes.
           </p>
         </div>
 

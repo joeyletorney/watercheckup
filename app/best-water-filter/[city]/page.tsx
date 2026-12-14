@@ -234,8 +234,7 @@ export default async function CityBestWaterFilterPage({
             Best water filters for {page.displayName}
           </h2>
           <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
-            These are WaterCheckup filter picks matched to this city’s data. We may earn a commission if you
-            buy through links on this page, at no extra cost to you. Prices move — check the live listing.
+            These are WaterCheckup filter picks matched to this city’s data.
           </p>
           <CityFilterPagePicks cityName={page.displayName} citySlug={slug} picks={page.picks} />
         </section>

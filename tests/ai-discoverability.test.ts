@@ -81,7 +81,8 @@ test('llms.txt follows llmstxt.org (H1, summary, H2 markdown link lists) and sta
     assert.equal(pageExists(pathname), true, `missing page for ${pathname}`);
   }
 
-  assert.match(text, /affiliate commissions/);
+  assert.match(text, /I may earn a small commission/);
+  assert.match(text, /As an Amazon Associate I earn from qualifying purchases/);
   assert.match(text, /does not affect the EPA data shown/i);
   assert.match(text, /not affiliated with the U\.S\. EPA or any state agency/);
   assert.match(text, /public water system, not a test of water from a household tap/);

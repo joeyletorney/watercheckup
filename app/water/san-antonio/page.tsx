@@ -11,6 +11,7 @@ import { PriorityCityEditorial } from '@/components/PriorityCityEditorial';
 import { CityFilterGuideLinks } from '@/components/CityFilterGuideLinks';
 import { CityFAQ } from '@/components/CityFAQ';
 import { sanAntonioFAQs } from '@/lib/faq-san-antonio';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { CITIES } from '../[city]/cities-data';
 import { CityDedicatedScoreHero } from '@/components/CityDedicatedScoreHero';
 import { PriorityCityLiveDataBlock } from '@/components/PriorityCityLiveDataBlock';
@@ -551,7 +552,7 @@ export default function SanAntonioWaterPage() {
         <FounderCityAttribution />
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Data sourced from SAWS 2026 Water Quality Report (2024 data), EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with SAWS or the EPA. Some filter links are affiliate links. We may earn a commission at no cost to you.
+          Data sourced from SAWS 2026 Water Quality Report (2024 data), EPA SDWIS, and EPA UCMR5. WaterCheckup is not affiliated with SAWS or the EPA. {AFFILIATE_DISCLOSURE_TEXT}
         </p>
       </div>
     </div>

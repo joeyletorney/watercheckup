@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -75,8 +76,7 @@ export default function PrivacyPage() {
 
         <h2 style={h2}>Affiliate links</h2>
         <p style={p}>
-          Some filter and product links are affiliate links (including Amazon Associates). If you click and buy, we may
-          earn a commission at no extra cost to you. Affiliate partners may receive standard referral data (e.g., that a
+          {AFFILIATE_DISCLOSURE_TEXT} Affiliate partners may receive standard referral data (e.g., that a
           click came from our site). We do not receive your payment details.
         </p>
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../../components/SiteHeader';
-import { AUTHOR_PAGE_URL, BLOG_AUTHOR_BYLINE } from '@/lib/site-stats';
+import { AFFILIATE_DISCLOSURE_TEXT, AUTHOR_PAGE_URL, BLOG_AUTHOR_BYLINE } from '@/lib/site-stats';
 import { BlogTopPicks } from '@/components/BlogTopPicks';
 import { getTopPicksSubtitle, resolveBlogTopPicks } from '@/lib/blog-top-picks';
 
@@ -316,8 +316,7 @@ export default function ReverseOsmosisVsDistilledWaterPage() {
         </div>
 
         <p style={{ fontSize: 13, color: '#94a3b8', marginTop: 32, lineHeight: 1.6, textAlign: 'center' }}>
-          Some links are affiliate links. Recommendations follow NSF certifications and field experience — not paid
-          placement. This article is educational and not medical advice.
+          {AFFILIATE_DISCLOSURE_TEXT} This article is educational and not medical advice.
         </p>
       </div>
     </div>

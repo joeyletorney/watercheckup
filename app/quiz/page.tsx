@@ -10,6 +10,7 @@ import { quizEntryContext, quizWaterSourceFromParams } from '@/lib/quiz-entry';
 import { trackEvent } from '@/lib/track-event';
 
 import { getQuizRecommendation as getRec, type QuizPick as AltPick } from '@/lib/quiz-recommendations';
+import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 function showBuyDirectForBrand(brand: string) {
   return brand === 'Waterdrop' || brand === 'Frizzlife';
@@ -248,7 +249,7 @@ export default function QuizPage() {
             <div style={{ marginBottom: 16, padding: '10px 14px', background: 'rgba(245,158,11,0.06)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: 8, display: 'flex', gap: 8, alignItems: 'flex-start' }}>
               <span style={{ fontSize: 14, flexShrink: 0 }}>ℹ️</span>
               <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.6, margin: 0 }}>
-                <strong style={{ color: '#fbbf24' }}>Affiliate disclosure:</strong> Some links below are affiliate links — if you purchase through them, WaterCheckup may earn a small commission at no extra cost to you. Compare the exact model’s published evidence and installation requirements before buying. As an Amazon Associate I earn from qualifying purchases.
+                <strong style={{ color: '#fbbf24' }}>Affiliate disclosure:</strong> {AFFILIATE_DISCLOSURE_TEXT}
               </p>
             </div>
 
