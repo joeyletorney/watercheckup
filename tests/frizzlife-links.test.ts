@@ -226,7 +226,6 @@ test('lead, PFAS, and blog pick renderers prefer FrizzLife Awin over Amazon', ()
   const top = readFileSync(join(root, 'app/water/[city]/TopPickBox.tsx'), 'utf8');
   assert.match(lead, /isFrizzlifeBrand\(f\.brand\) && f\.directLink/);
   assert.match(pfas, /isFrizzlifeBrand\(f\.brand\) && f\.directLink/);
-  assert.match(blog, /preferManufacturerDirect[\s\S]*frizzlife/i);
-  assert.match(top, /frizzlife/i);
-  assert.match(top, /brand === 'Waterdrop' \|\| \/frizzlife\/i\.test\(brand\)/);
+  assert.match(blog, /resolveProductBuyLink/);
+  assert.match(top, /resolveProductBuyLink/);
 });

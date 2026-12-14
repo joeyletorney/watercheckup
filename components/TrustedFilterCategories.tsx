@@ -1,28 +1,17 @@
 'use client';
-import { isAmazonSearch } from '@/lib/product-availability';
-
 import { useState } from 'react';
 import Link from 'next/link';
-import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
 import { AffiliateLink } from './AffiliateLink';
 import { BUDGET_PICK_BADGE, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import { TRUSTED_FILTER_CATEGORIES } from '@/lib/trusted-filter-categories';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
-import {
-  clearlyFilteredAmazonUrl,
-  isClearlyFilteredBrand,
-  isWaterdropBrand,
-  resolveAffiliateAmazonUrl,
-  waterdropDirectUrl,
-} from '@/lib/waterdrop-buy';
-import { frizzlifeUrlForName, isFrizzlifeBrand } from '@/lib/frizzlife-links';
-import { trackAffiliateClick } from '@/lib/affiliate-tracking';
+import { waterdropDirectUrl } from '@/lib/waterdrop-buy';
 import {
   assignQualitativeBadges,
   certClaimsForProduct,
   type FlaggedConcerns,
 } from '@/lib/filter-pick-clarity';
-import { merchantViewLabel } from '@/lib/product-buy-url';
+import { merchantViewLabel, resolveProductBuyLink } from '@/lib/product-buy-url';
 import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
 
 export type TrustedFilterProduct = {
@@ -52,10 +41,15 @@ function flagsForTrustedCategory(id: string): FlaggedConcerns | undefined {
 function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
   if (p.outOfStock) {
     return p.brandLink ? (
-      <a
+      <AffiliateLink
         href={p.brandLink}
+        product={p.name}
+        brand={p.brand}
+        destination="direct"
+        page="trusted-picks"
+        productId={String(p.id)}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="noopener noreferrer sponsored"
         style={{
           fontSize: 12,
           fontWeight: 700,
@@ -68,132 +62,33 @@ function PickBuyButtons({ p }: { p: TrustedFilterProduct }) {
         }}
       >
         Often out of stock — {brandSiteLabel(p.brand)}
-      </a>
+      </AffiliateLink>
     ) : (
       <span style={{ fontSize: 12, fontWeight: 700, color: '#f59e0b' }}>Often out of stock — check brand site</span>
     );
   }
 
-  const waterdropDirect = isWaterdropBrand(p.brand) ? waterdropDirectUrl(p.id) : undefined;
-  if (isWaterdropBrand(p.brand) && waterdropDirect) {
-    return (
-      <AffiliateLink
-        href={waterdropDirect}
-        product={p.name}
-        brand={p.brand}
-        destination="direct"
-        page="trusted-picks"
-        productId={String(p.id)}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        className="wc-buy-cta"
-      >
-        {merchantViewLabel({ destination: 'direct', brand: 'Waterdrop', href: waterdropDirect })}
-      </AffiliateLink>
-    );
-  }
-
-  const frizzlifeDirect = isFrizzlifeBrand(p.brand) ? frizzlifeUrlForName(p.name, p.brandLink) : undefined;
-  if (frizzlifeDirect) {
-    return (
-      <AffiliateLink
-        href={frizzlifeDirect}
-        product={p.name}
-        brand={p.brand}
-        destination="direct"
-        page="trusted-picks"
-        productId={String(p.id)}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        className="wc-buy-cta"
-      >
-        {merchantViewLabel({ destination: 'direct', brand: 'FrizzLife', href: frizzlifeDirect })}
-      </AffiliateLink>
-    );
-  }
-
-  const preferredAmazon = preferredAmazonPurchaseUrl(p.amazon);
-  if (preferredAmazon) return <AffiliateLink href={preferredAmazon} product={p.name} brand={p.brand} destination="amazon" page="trusted-picks" target="_blank" rel="sponsored noopener noreferrer" className="wc-buy-cta">{merchantViewLabel({ destination: 'amazon', href: preferredAmazon })}</AffiliateLink>;
-
-  if (
-    p.brandLink &&
-    !isAmazonSearch(p.amazon) &&
-    !isWaterdropBrand(p.brand) &&
-    !isClearlyFilteredBrand(p.brand)
-  ) {
-    return (
-      <AffiliateLink
-        href={p.brandLink}
-        product={p.name}
-        brand={p.brand}
-        destination="brand"
-        page="trusted-picks"
-        productId={String(p.id)}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        className="wc-buy-cta"
-      >
-        {brandSiteLabel(p.brand)}
-      </AffiliateLink>
-    );
-  }
-
-  const clearlyDirect = isClearlyFilteredBrand(p.brand)
-    ? clearlyFilteredAmazonUrl()
-    : undefined;
-  const amazon = resolveAffiliateAmazonUrl(p.brand, p.amazon);
-
-  const track = (destination: 'amazon' | 'direct' | 'brand', href?: string) =>
-    trackAffiliateClick({
-      product: p.name,
-      destination,
-      page: 'trusted-picks',
-      brand: p.brand,
-      productId: String(p.id),
-      href,
-    });
-
-  if (isClearlyFilteredBrand(p.brand) && clearlyDirect) {
-    return (
-      <a data-wc-affiliate-tracked="true"
-        href={clearlyDirect}
-        target="_blank"
-        rel="noopener noreferrer sponsored"
-        onClick={() => track('amazon', clearlyDirect)}
-        className="wc-buy-cta"
-      >
-        {merchantViewLabel({ destination: 'amazon', href: clearlyDirect })}
-      </a>
-    );
-  }
-
-  if (p.brandLink && !amazon) {
-    return (
-      <a
-        href={p.brandLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="wc-buy-cta"
-      >
-        {brandSiteLabel(p.brand)}
-      </a>
-    );
-  }
-
+  const waterdropMapped = waterdropDirectUrl(p.id);
+  const buy = resolveProductBuyLink({
+    name: p.name,
+    brand: p.brand,
+    amazon: p.amazon,
+    directLink: waterdropMapped ?? p.brandLink,
+  });
   return (
-    <div className="wc-product-cta-stack">
-      {amazon ? (
-        <a data-wc-affiliate-tracked="true"
-          href={amazon}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          onClick={() => track('amazon', amazon)}
-          className="wc-buy-cta"
-        >
-          {merchantViewLabel({ destination: 'amazon', href: amazon })}
-        </a>
-      ) : null}
-    </div>
+    <AffiliateLink
+      href={buy.href}
+      product={p.name}
+      brand={p.brand}
+      destination={buy.destination}
+      page="trusted-picks"
+      productId={String(p.id)}
+      target="_blank"
+      rel="noopener noreferrer sponsored"
+      className="wc-buy-cta"
+    >
+      {merchantViewLabel({ destination: buy.destination, brand: p.brand, href: buy.href })}
+    </AffiliateLink>
   );
 }
 

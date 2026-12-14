@@ -2,6 +2,7 @@
 
 import type { ComponentProps } from 'react';
 import { trackAffiliateClick, type AffiliateDestination } from '@/lib/affiliate-tracking';
+import { commissionableUrl } from '@/lib/commissionable-url';
 
 type Props = ComponentProps<'a'> & {
   product: string;
@@ -27,16 +28,17 @@ export function AffiliateLink({
   children,
   ...rest
 }: Props) {
+  const resolvedHref = typeof href === 'string' ? commissionableUrl(href) : href;
   return (
     <a
       {...rest}
-      href={href}
+      href={resolvedHref}
       data-wc-affiliate-tracked="true"
       data-product={product}
-      data-affiliate-href={typeof href === 'string' ? href : undefined}
+      data-affiliate-href={typeof resolvedHref === 'string' ? resolvedHref : undefined}
       onClick={(e) => {
-        const resolvedHref =
-          (typeof href === 'string' && href) ||
+        const clickedHref =
+          (typeof resolvedHref === 'string' && resolvedHref) ||
           (e.currentTarget instanceof HTMLAnchorElement ? e.currentTarget.href : undefined);
         trackAffiliateClick({
           product,
@@ -46,8 +48,8 @@ export function AffiliateLink({
           city,
           zip,
           productId,
-          href: resolvedHref,
-          linkUrl: resolvedHref,
+          href: clickedHref,
+          linkUrl: clickedHref,
         });
         onClick?.(e);
       }}

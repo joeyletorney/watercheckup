@@ -14,12 +14,12 @@ const TOP_3_RO = [
 const TOP_3_LEAD = [
   { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
 
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes TDS meter. Arsenic is not an NSF 53 listing.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
 ];
 const TOP_3_PITCHER = [
   { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
   { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
 ];
 
 
@@ -159,10 +159,10 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'The best filter for pregnant women'),
       React.createElement('p', { style: pStyle },
-        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFAS, nitrates, and DBPs in a single pass. Look for NSF 58 certification for PFAS removal and NSF 53 for lead. The Waterdrop G3P600 under-sink RO is NSF/ANSI 42, 58, 372 per the manufacturer; NSF 53 is not claimed here. Check current price. Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
+        'A reverse osmosis system is the most comprehensive option -- it removes lead, PFOA/PFOS, nitrates, and DBPs in a single pass when those claims are listed. Look for NSF/ANSI 53 with an explicit lead claim, and NSF/ANSI 53 or 58 with an explicit PFOA/PFOS claim. The Waterdrop G3P600 under-sink RO is IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976); it is not a certified lead listing. Check current price. Public systems are still working toward the 2024 PFAS MCLs (2029 compliance), and the Lead and Copper Rule Improvements require lead service line replacement within 10 years -- neither replaces a tap filter during pregnancy.'
       ),
       React.createElement('p', { style: pStyle },
-        'For renters or those who cannot install under-sink systems, the AquaTru Classic countertop RO requires no plumbing. Waterdrop K19-S is discontinued. A Clearly Filtered pitcher (NSF 42/372, lead figures from published lab tests) is another solid option if RO is not feasible. ZeroWater 10-cup has an NSF 42/53 lead listing. Check current prices.'
+        'For renters or those who cannot install under-sink systems, the AquaTru Classic countertop RO requires no plumbing. Waterdrop K19-S is discontinued. The ZeroWater 10-cup pitcher has an IAPMO NSF/ANSI 53 listing for lead, PFOA, and PFOS. Check current prices.'
       ),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Bottom line: '),
@@ -215,14 +215,14 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
         'The G3P600 is tankless, meaning no bulky reservoir under your sink. At 600 gallons per day it runs fast -- no waiting. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (file WC-14805) and to NSF/ANSI 58 for reverse osmosis (file WC-13976). Check current price. It installs in under an hour with no plumber needed. This is what most WaterCheckup users end up with.'
       ),
 
-      React.createElement('h3', { style: h3Style }, 'APEC ROES-50 -- Best budget pick'),
+      React.createElement('h3', { style: h3Style }, 'APEC ROTL-A1000 -- Best budget pick with a PFOA/PFOS listing'),
       React.createElement('p', { style: pStyle },
-        'APEC has been making RO systems since 1989 and the ROES-50 is their flagship under-sink unit. It uses a tank rather than tankless design -- bulkier but extremely reliable. NSF/ANSI 372 and 58 on the current Amazon listing — check current price. If you want a proven workhorse at lower cost, this is it. Confirm a listed PFOA/PFOS claim; NSF/ANSI 58 alone does not certify PFAS reduction.'
+        'APEC ROTL-A1000 is a tankless under-sink RO. IAPMO R&T lists it to NSF/ANSI 58 for TDS, PFOA, and PFOS (file WC-29791). Check current price. The older ROES-50 listing is NSF/ANSI 58 for TDS only, so it is not the PFAS pick here.'
       ),
 
-      React.createElement('h3', { style: h3Style }, 'iSpring RCC7AK -- Best for remineralization'),
+      React.createElement('h3', { style: h3Style }, 'APEC RO-90 -- When you also need listed arsenic, lead, or fluoride'),
       React.createElement('p', { style: pStyle },
-        'RO strips everything including beneficial minerals, which can make water taste flat. The iSpring RCC7AK adds an alkaline remineralization stage that puts calcium and magnesium back in. NSF/ANSI 58 certified. Check current price. Good choice if you find straight RO water tastes off.'
+        'WQA lists APEC RO-90 to NSF/ANSI 58 for arsenic V, lead, fluoride, hexavalent chromium, and TDS. Check current price. Use this model when those claims matter.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Best countertop RO for renters'),
@@ -232,14 +232,9 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
         'No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. Check current price. Waterdrop K19-S is discontinued; this is the current no-install RO we list. Performance is close to full under-sink RO for drinking and cooking.'
       ),
 
-      React.createElement('h2', { style: h2Style }, 'What RO does NOT remove'),
-      React.createElement('p', { style: pStyle },
-        'RO removes almost everything -- including fluoride, which is added intentionally for dental health. If you have children and want to maintain fluoride benefits, consider fluoride supplements or use filtered water only for drinking, not cooking. RO also wastes some water (typically 2-4 gallons per gallon filtered for modern systems). Factor this into your decision if water conservation matters in your area.'
-      ),
-
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Start here: '),
-        'Check watercheckup.com for your city first. If your PFAS levels are below the EPA action level, a Clearly Filtered pitcher may be sufficient. Check current price. If you are above EPA limits or have children at home, move straight to a certified RO system.'
+        'Check watercheckup.com for your city first. If you want a no-install pitcher with a listed PFOA/PFOS claim, the ZeroWater 10-cup has an IAPMO NSF/ANSI 53 listing. If you are above EPA limits or have children at home, move straight to a certified RO system with a listed PFOA/PFOS claim.'
       ),
     ),
   },

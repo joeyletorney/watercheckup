@@ -12,18 +12,18 @@ const AMAZON_TAG = 'watercheckup-20';
 // Shared top-3 pick sets used across blog posts
 const TOP_3_RO = [
 
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless design with smart LED faucet. NSF/ANSI 42, 58, 372 per the manufacturer, 600 GPD. NSF/ANSI 58 is a reduction standard; confirm listed PFOA/PFOS and lead claims. Best value under-sink RO.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO. IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Not a certified lead listing.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
 ];
 const TOP_3_LEAD = [
   { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'BEST FOR LEAD + PFAS' },
 
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'NSF 42/53 certified. Reduces lead and chromium to zero. Includes TDS meter. Budget-friendly renter option.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes TDS meter. Arsenic is not an NSF 53 listing.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST VALUE' },
 ];
 const TOP_3_PITCHER = [
   { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`, badge: 'EDITORS PICK' },
   { product: 'Waterdrop PT-07B Pitcher', brand: 'Waterdrop', price: 'Check current price', reason: 'Certified NSF/ANSI 42 and 372 only. Chlorine/taste; PFOA/PFOS reduction is third-party lab testing, not NSF 53 or certified lead reduction. No installation needed.', link: 'https://www.waterdropfilter.com/products/water-pitcher-with-filter?ref=anbyjkqb', amazon: '', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53. Removes lead, chromium, and arsenic. Comes with a TDS testing meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'REMOVES TDS' },
 ];
 
 
@@ -403,7 +403,7 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h2 style={h2Style}>When to add under-sink reverse osmosis</h2>
         <p style={pStyle}>
-          Add NSF/ANSI 58 RO at the kitchen tap when the city or ZIP report lists PFAS, nitrate, fluoride, arsenic, chromium-6, or high TDS. Fridge flow and contact time are not built for those jobs, and a 42-only cartridge does not become a PFAS filter because the refrigerator is expensive. A common split: RO for drinking and cooking, fridge cartridge for ice. Waterdrop G3P600 is the catalog under-sink RO (NSF/ANSI 42, 58, 372 per the manufacturer). Check current price.
+          Add NSF/ANSI 58 RO at the kitchen tap when the city or ZIP report lists PFAS, nitrate, fluoride, arsenic, chromium-6, or high TDS. Fridge flow and contact time are not built for those jobs, and a 42-only cartridge does not become a PFAS filter because the refrigerator is expensive. A common split: RO for drinking and cooking, fridge cartridge for ice. Waterdrop G3P600 is the catalog under-sink RO (IAPMO NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for reverse osmosis). Check current price.
         </p>
         <h2 style={h2Style}>Certified replacements vs knockoff cartridges</h2>
         <p style={pStyle}>
@@ -594,7 +594,7 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
         </p>
         <h3 style={h3Style}>Tradeoffs</h3>
         <p style={pStyle}>
-          <strong style={strongStyle}>Energy use and speed:</strong> boiling water takes electricity and time. <strong style={strongStyle}>Volatile compounds</strong> that co-distill or carry over may need venting or additional treatment in edge cases (some VOCs). Taste is often described as “flat” until remineralization. Output is usually modest — great for a few gallons a day, less ideal as whole-house supply.
+          <strong style={strongStyle}>Energy use and speed:</strong> boiling water takes electricity and time. <strong style={strongStyle}>Volatile compounds</strong> that co-distill or carry over may need venting or additional treatment in edge cases (some VOCs). Output is usually modest: great for a few gallons a day, less ideal as whole-house supply.
         </p>
 
         <h2 style={h2Style}>Reverse osmosis: purity through membrane rejection</h2>
@@ -627,10 +627,6 @@ export const EXTRA_POSTS_2: Record<string, Post> = {
           <strong style={strongStyle}>Choose RO</strong> if you want high purity at the kitchen sink for drinking and cooking, with reasonable flow and easier integration into daily life. That is why most “serious” home installations are RO-based.<br />
           <strong style={strongStyle}>Choose distillation</strong> if you want batch-produced ultra-low-TDS water for specific uses, or you prefer distillation’s simplicity of chemistry — accepting energy cost and lower throughput.
         </p>
-        <p style={pStyle}>
-          Many people add <strong style={strongStyle}>remineralization</strong> or drink blended water for taste — that slightly lowers “absolute” purity but improves palatability. Purity and taste are related but not identical goals.
-        </p>
-
         <h2 style={h2Style}>Bottom line</h2>
         <p style={pStyle}>
           For <strong style={strongStyle}>maximum practical purity</strong> from residential equipment, distillation and reverse osmosis are the two technologies that deserve the top tier. Between them, <strong style={strongStyle}>RO is usually the better fit for households</strong>; distillation remains a gold-standard batch method when you specifically want water produced by evaporation and condensation. Current catalog options: Waterdrop G3P600 tankless RO; CO-Z 4L countertop distiller; AquaTru Classic countertop RO. Check current prices.

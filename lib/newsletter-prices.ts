@@ -34,10 +34,10 @@ const G3P800_WATERDROP =
 const WHF3T_WATERDROP =
   'https://www.waterdropfilter.com/products/whole-house-water-filter-for-tap-water-wd-whf3t-pg?ref=anbyjkqb';
 const G3P600_AMAZON = 'https://www.amazon.com/dp/B0HDPNZ65Y?tag=watercheckup-20';
-const AQUATRU_CLASSIC_AMAZON = 'https://www.amazon.com/dp/B0F2GRXV71?tag=watercheckup-20';
+const AQUATRU_CLASSIC_AMAZON = 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20';
 const AQUATRU_CARAFE_AMAZON = 'https://www.amazon.com/dp/B0BT4FYHFJ?tag=watercheckup-20';
-const AQUATRU_CLASSIC_PAGE = 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier';
-const AQUASANA_WHOLE_HOUSE = 'https://www.aquasana.com/whole-house-water-filters/';
+const AQUATRU_CLASSIC_PAGE = 'https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20';
+const AQUASANA_WHOLE_HOUSE = 'https://www.amazon.com/dp/B0C4G2NNNK?tag=watercheckup-20';
 const UNDER_SINK_GUIDE = 'https://watercheckup.com/blog/best-under-sink-water-filter';
 const WHOLE_HOUSE_GUIDE = 'https://watercheckup.com/blog/best-whole-house-water-filter';
 const COUNTERTOP_GUIDE = 'https://watercheckup.com/blog/best-countertop-water-filter';
@@ -70,7 +70,7 @@ A quick note on timing, because I won't invent an end date. Waterdrop's homepage
     {
       color: '#059669',
       title: '2. Waterdrop G3P800: the same idea, more capacity',
-      body: "The faster 800-gallon-a-day version if you've got a larger household. Waterdrop lists a 3:1 pure-to-drain ratio (the G3P600 page lists 2:1) and NSF/ANSI 42, 53, 58, and 372. The page I checked today also said it was in stock, with an estimated delivery of 3–5 business days. That's an estimate, not a promise.",
+      body: "The faster 800-gallon-a-day version if you've got a larger household. Waterdrop lists NSF/ANSI 42, 53, 58, and 372. The page I checked today also said it was in stock, with an estimated delivery of 3-5 business days. That's an estimate, not a promise.",
       price:
         "**Price I saw on Dec 3:** $849, marked down from $999, on Waterdrop's site ($150 off). The special-offers page showed code **WDG3P800**. The product page tells you to apply the code at checkout for $150 off. Confirm the total before you pay.",
       buttons: [

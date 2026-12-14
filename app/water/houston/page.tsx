@@ -33,11 +33,11 @@ export function generateMetadata(): Metadata {
 
 const FILTER_PICKS = [
   {
-    name: 'Clearly Filtered Pitcher',
+    name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST BUDGET PICK',
     price: 'Check current price',
-    why: 'NSF/ANSI 42 and 372 certified. Broader PFAS and arsenic figures are published lab tests, not NSF listings. Good no-install option for renters.',
-    dp: 'B0DFC22BHT',
+    why: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Good no-install option for renters. Arsenic is not an NSF 53 listing.',
+    dp: 'B0DWTTYTQN',
     best: true,
   },
   {
@@ -52,7 +52,7 @@ const FILTER_PICKS = [
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'STRONGEST REMOVAL',
     price: 'Check current price',
-    why: "Removes 99%+ PFAS, arsenic, radium, TTHMs, sodium, and hardness. NSF/ANSI 42, 58, 372 per the manufacturer. The right choice for Houston's high PFAS and arsenic levels.",
+    why: "IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Pair with AquaTru Classic or APEC RO-90 when you need a listed arsenic claim. Not a certified lead listing.",
     directLink: WATERDROP_G3P600_URL,
     best: false,
   },

@@ -31,18 +31,18 @@ export function generateMetadata(): Metadata {
 
 const FILTERS = [
   {
-    name: 'Clearly Filtered Pitcher',
+    name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST BUDGET PICK',
     price: 'Check current price',
-    why: "NSF/ANSI 42 and 372 certified. Broader PFAS, arsenic, and chromium figures are published lab tests, not NSF listings. Good for renters who can't install under-sink systems.",
-    link: `https://www.amazon.com/dp/B0DFC22BHT?tag=${AMAZON_TAG}`,
+    why: "IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Good for renters who can't install under-sink systems. Arsenic is not an NSF 53 listing.",
+    link: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`,
     best: true,
   },
   {
     name: 'Waterdrop G3P600 Reverse Osmosis',
     badge: 'BEST FOR PHOENIX',
     price: 'Check current price',
-    why: "Removes chromium-6, PFAS, arsenic, hardness, and sodium. The only filter type that handles Phoenix's full contaminant profile. NSF/ANSI 42, 58, 372 per the manufacturer.",
+    why: "IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis including hexavalent chromium (WC-13976). Pair with a softener for Phoenix hardness. Not a certified lead listing.",
     link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     best: false,
   },

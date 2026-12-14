@@ -64,7 +64,7 @@ export function appendWaterdropRef(url: string): string {
 }
 
 export function isWaterdropBrand(brand: string): boolean {
-  return brand === 'Waterdrop';
+  return /waterdrop/i.test(brand);
 }
 
 export function isClearlyFilteredBrand(brand: string): boolean {

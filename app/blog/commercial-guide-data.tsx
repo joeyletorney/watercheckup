@@ -15,7 +15,7 @@ export type CommercialGuide = {
 
 const pitcher: Choice = {
   costSummary: 'See Brita’s current Elite cartridge packs for replacement cost; pitcher extra.',
-  merchant: { href: GUIDE_SOURCES.brita, label: 'Shop Brita Elite OB06 cartridges →', brand: 'Brita', sponsored: false },
+  merchant: { href: 'https://www.amazon.com/dp/B01N30IDMJ?tag=watercheckup-20', label: 'Shop Brita Elite OB06 cartridges →', brand: 'Brita', sponsored: true },
   option: 'Brita Elite OB06 in a compatible pitcher',
   fit: 'Compare for drinking-water lead reduction without plumbing.',
   constraint: 'Manual filling; cold water only. Buy the Elite cartridge, not an Original cartridge.',

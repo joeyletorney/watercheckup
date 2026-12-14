@@ -103,8 +103,8 @@ test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and di
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0HDPNZ65Y\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0F2GRXV71\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0BT4FYHFJ\?tag=watercheckup-20/);
-  assert.match(html, /https:\/\/www\.aquasana\.com\/whole-house-water-filters\//);
-  assert.match(html, /https:\/\/aquatru\.com\/products\/countertop-reverse-osmosis-water-purifier/);
+  assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0C4G2NNNK\?tag=watercheckup-20/);
+  assert.match(html, /https:\/\/www\.amazon\.com\/dp\/B0CQS3HQ8F\?tag=watercheckup-20/);
   assert.match(html, /https:\/\/watercheckup\.com\/blog\/best-under-sink-water-filter/);
   assert.match(html, /Check your ZIP code/);
   assert.match(html, /I may earn a small commission/);

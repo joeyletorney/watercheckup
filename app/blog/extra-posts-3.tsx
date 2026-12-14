@@ -59,7 +59,7 @@ const TOP_3_PFAS = [
 const PFAS_FILTER_FAQ = [
   {
     q: 'What water filters remove PFAS?',
-    a: 'Reverse osmosis systems and activated carbon filters certified for PFAS removal are the most effective. The Waterdrop G3P600 and AquaTru Classic countertop RO are the current RO options; Waterdrop K19-S is discontinued. The Clearly Filtered pitcher is the best no-install option with published PFAS lab tests (NSF 42/372 certified). Check current prices.',
+    a: 'Reverse osmosis systems and activated carbon filters certified for PFOA/PFOS removal are the most effective. The Waterdrop G3P600 and AquaTru Classic countertop RO are the current RO options; Waterdrop K19-S is discontinued. The ZeroWater 10-cup pitcher is the no-install option with an IAPMO NSF/ANSI 53 PFOA/PFOS listing. Check current prices.',
   },
   {
     q: 'Do Brita or PUR filters remove PFAS?',
@@ -254,11 +254,11 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, '7. Flat or Stale Taste'),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'What it is:'),
-        ' Water that has sat in pipes for a long time, or water that has been filtered by RO (which removes minerals that give water its "fresh" taste). High CO2 from certain source waters can also make water taste flat.'
+        ' Water that has sat in pipes for a long time. High CO2 from certain source waters can also make water taste stale.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Fix:'),
-        ' Run your tap for 30 seconds before using water that has sat overnight. If you use an RO system, add a remineralization filter to add calcium and magnesium back in — this dramatically improves taste.'
+        ' Run your tap for 30 seconds before using water that has sat overnight.'
       ),
 
       React.createElement('div', { style: calloutStyle },
@@ -353,7 +353,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Standard carbon filters'),
-        ' (Brita, PUR standard) do NOT remove fluoride. Neither does boiling. The Clearly Filtered pitcher is one of the few certified to reduce fluoride significantly.'
+        ' (Brita, PUR standard) do NOT remove fluoride. Neither does boiling. AquaTru Classic lists NSF/ANSI 58 fluoride reduction; G3P600 lists fluoride on IAPMO NSF/ANSI 58 (WC-13976).'
       ),
 
       React.createElement('div', { style: calloutStyle },
@@ -384,7 +384,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
     topPicks: TOP_3_RO,
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Reverse osmosis is the most comprehensive home water filtration technology available. It removes PFAS, lead, arsenic, nitrates, chromium-6, fluoride, microplastics, and hundreds of other contaminants. But it also wastes water, removes beneficial minerals, and costs more than simpler filters. Here is an honest breakdown.'
+        'Reverse osmosis is the most comprehensive home water filtration technology available. It removes PFAS, lead, arsenic, nitrates, chromium-6, fluoride, microplastics, and hundreds of other contaminants. It also wastes some water and costs more than simpler filters. Here is an honest breakdown.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How Reverse Osmosis Works'),
@@ -409,13 +409,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'The Cons'),
       React.createElement('h3', { style: h3Style }, 'Water waste'),
       React.createElement('p', { style: pStyle },
-        'Traditional RO systems produce 1 gallon of filtered water for every 3-4 gallons that go down the drain. That\'s a real concern in drought-affected regions and adds to your water bill. ',
-        React.createElement('strong', { style: strongStyle }, 'Newer tankless systems with permeate pumps'),
-        ' achieve 1.5:1 or better — dramatically more efficient. If water conservation matters to you, look for systems with a low drain ratio.'
-      ),
-      React.createElement('h3', { style: h3Style }, 'Removes beneficial minerals'),
-      React.createElement('p', { style: pStyle },
-        'RO removes calcium, magnesium, and potassium along with contaminants. This is a valid concern for people who get a meaningful portion of their mineral intake from water, though most nutritionists note that food is the primary mineral source. Remineralization filters (an extra stage that adds minerals back) solve this and also dramatically improve taste.'
+        'Modern RO systems waste about 1 to 3 gallons per gallon filtered. That is a real concern in drought-affected regions and adds to your water bill. If water conservation matters to you, look for tankless systems with a lower drain ratio.'
       ),
       React.createElement('h3', { style: h3Style }, 'Installation required'),
       React.createElement('p', { style: pStyle },
@@ -702,7 +696,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'How to Choose'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Decision guide: '),
-        'If you have multiple contaminants (PFAS + lead + nitrates + arsenic): under-sink RO (Waterdrop G3P600) is the most comprehensive solution. If you are a renter and cannot install under-sink: AquaTru Classic or Clearly Filtered pitcher (NSF 42/372, PFAS figures from published lab tests). If you want under-sink without RO: Frizzlife SK99-NEW (IAPMO 42/53) or Epic Smart Shield. Check current prices. Always verify the specific certification for PFAS — not all systems are certified even if they advertise PFAS removal.'
+        'If you have multiple contaminants (PFOA/PFOS + lead + nitrates + arsenic): AquaTru Classic (IAPMO 53 and 58, including lead and arsenic) or APEC RO-90 (WQA 58 arsenic V and lead). G3P600 lists PFOA/PFOS on IAPMO 53, not lead. Renters: AquaTru Classic or ZeroWater 10-cup (IAPMO 53 lead and PFOA/PFOS). Under-sink without RO: Frizzlife SK99-NEW (IAPMO 42/53 lead) or Epic Smart Shield. Always verify the specific listing for the contaminant you care about.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How to Know If You Have PFAS in Your Water'),

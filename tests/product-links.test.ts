@@ -27,7 +27,7 @@ test('legacy PD1000 remaps keep the Amazon ASIN for old URLs, but the catalog bu
 
 test('trusted-pick brand buttons opt out of the global sponsored-link fallback', () => {
   const src = readFileSync(new URL('../components/TrustedFilterCategories.tsx', import.meta.url), 'utf8');
-  assert.match(src, /<AffiliateLink[\s\S]*destination="brand"[\s\S]*page="trusted-picks"/);
+  assert.match(src, /<AffiliateLink[\s\S]*destination=\{buy\.destination\}[\s\S]*page="trusted-picks"/);
   assert.doesNotMatch(src, /rel="noopener noreferrer sponsored"\s+onClick=\{\(\) => trackAffiliateClick/);
 });
 
@@ -75,7 +75,9 @@ test('every catalog card has a real destination after brand routing', () => {
 
 test('catalog prices and names match the December 2026 product audit', () => {
   assert.equal(PRODUCTS.find(p => p.id === 47)?.price, 539);
-  assert.deepEqual(PRODUCTS.find(p => p.id === 47)?.cert, ['NSF/ANSI 42', 'NSF/ANSI 58', 'NSF/ANSI 372']);
+  assert.ok(PRODUCTS.find(p => p.id === 47)?.cert?.some((c: string) => /53.*PFOA\/PFOS/i.test(c)));
+  assert.ok(PRODUCTS.find(p => p.id === 47)?.cert?.some((c: string) => /\b58\b/.test(c)));
+  assert.ok(PRODUCTS.find(p => p.id === 47)?.cert?.some((c: string) => /\b42\b/.test(c)));
   assert.equal(PRODUCTS.find(p => p.id === 10)?.price, 23);
   assert.equal(PRODUCTS.find(p => p.id === 31)?.price, 475);
   assert.equal(PRODUCTS.find(p => p.id === 13)?.price, 60);

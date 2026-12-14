@@ -40,7 +40,7 @@ const DEFAULT_PICKS: ConversionPick[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    reason: 'No-install NSF 42/53 pitcher for lead, chromium, and arsenic. Includes a TDS meter.',
+    reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.',
     href: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon',
     badge: budgetPickBadgeForProductId(10),
@@ -55,7 +55,7 @@ const DEFAULT_PICKS: ConversionPick[] = [
   {
     product: 'Waterdrop G3P600',
     brand: 'Waterdrop',
-    reason: 'Tankless under-sink RO with NSF/ANSI 42, 58, 372 per the manufacturer listings.',
+    reason: 'Tankless under-sink RO. IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976).',
     href: WATERDROP_G3P600_URL,
     destination: 'direct',
   },
@@ -109,16 +109,22 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
 
 const PFAS_PICKS: ConversionPick[] = [
   {
-    product: 'Clearly Filtered 10-Cup Pitcher',
-    brand: 'Clearly Filtered',
-    reason: 'No-install pitcher. NSF 42/372 certified, with published PFAS lab tests — the budget pick when PFAS is the concern.',
-    href: clearlyFilteredAmazonUrl(),
+    product: 'ZeroWater 10-Cup Pitcher',
+    brand: 'ZeroWater',
+    reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium.',
+    href: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon',
-    badge: budgetPickBadgeForProductId(9),
+    badge: budgetPickBadgeForProductId(10),
   },
   DEFAULT_PICKS[2]!,
   DEFAULT_PICKS[3]!,
-  DEFAULT_PICKS[0]!,
+  {
+    product: 'PUR PLUS 11-Cup Pitcher',
+    brand: 'PUR',
+    reason: 'IAPMO NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.',
+    href: amazonDpUrl('B09LKTLVNR'),
+    destination: 'amazon',
+  },
 ];
 
 const SHOWER_PICKS: ConversionPick[] = [
@@ -158,7 +164,7 @@ const FAUCET_PICKS: ConversionPick[] = [
   {
     product: 'PUR PLUS Vertical Faucet Filter (Stainless Steel)',
     brand: 'PUR',
-    reason: 'NSF 42/53 faucet mount for lead, arsenic, and mercury. One-click on/off; no permanent install.',
+    reason: 'NSF/ANSI 53 faucet mount for lead, mercury, and VOC. One-click on/off; no permanent install.',
     href: amazonDpUrl('B009V9K6BY'),
     destination: 'amazon',
   },

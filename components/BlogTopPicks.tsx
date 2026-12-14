@@ -1,14 +1,11 @@
-import { unavailablePurchase, isAmazonSearch } from '@/lib/product-availability';
+import { unavailablePurchase } from '@/lib/product-availability';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { TopPickRow } from '@/app/blog/post-types';
 import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-picks';
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
-import { normalizeAmazonUrl } from '@/lib/amazon-affiliate';
-import { preferredAmazonPurchaseUrl } from '@/lib/home-shopping';
-import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { AffiliateLink } from '@/components/AffiliateLink';
-import { isKindWaterBrand } from '@/lib/kind-water-links';
+import { merchantViewLabel, resolveProductBuyLink } from '@/lib/product-buy-url';
 import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
 
 type Props = {
@@ -51,29 +48,12 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
       <p className="wc-blog-top-picks__subtitle">A filter may not be necessary. First confirm your supplier and a documented concern. These are options to compare, not a guarantee of every household result.</p>
       <div className="wc-blog-top-picks__list">
         {visible.map((pick, i) => {
-          const preferredAmazon = preferredAmazonPurchaseUrl(pick.amazon);
-          const brandHref = pick.link && !preferredAmazonPurchaseUrl(pick.link) ? pick.link : undefined;
-          const preferManufacturerDirect =
-            (pick.brand === 'Waterdrop' || /frizzlife/i.test(pick.brand) || isKindWaterBrand(pick.brand)) && !!brandHref;
-          const showDirect =
-            preferManufacturerDirect ||
-            (!preferredAmazon &&
-              !isAmazonSearch(pick.amazon) &&
-              !!brandHref &&
-              (isClearlyFilteredBrand(pick.brand) || !pick.amazon));
-          const directHref = isClearlyFilteredBrand(pick.brand)
-            ? clearlyFilteredAmazonUrl()
-            : brandHref ?? pick.link;
-          const directLabel =
-            pick.brand === 'Waterdrop'
-              ? 'Check price at Waterdrop →'
-              : /frizzlife/i.test(pick.brand)
-                ? 'Check price at FrizzLife →'
-              : isKindWaterBrand(pick.brand)
-                ? 'Check price at Kind Water →'
-              : isClearlyFilteredBrand(pick.brand)
-                ? 'Check price on Amazon →'
-                : 'Check manufacturer price →';
+          const buy = resolveProductBuyLink({
+            name: pick.product,
+            brand: pick.brand,
+            amazon: pick.amazon,
+            directLink: pick.link,
+          });
           const imgSrc = lookupFilterProductImage(pick);
           const whatsCertified =
             whatsCertifiedForProduct(pick.product, pick.brand) ?? pick.whatsCertified;
@@ -116,34 +96,19 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                 </div>
               </div>
               <div className="wc-blog-top-picks__actions">
-                {showDirect ? (
-                  <AffiliateLink
-                    href={directHref}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    product={pick.product}
-                    destination={isClearlyFilteredBrand(pick.brand) ? "amazon" : "direct"}
-                    page={page}
-                    brand={pick.brand}
-                    className={i === 0 ? 'wc-blog-top-picks__btn wc-blog-top-picks__btn--primary' : 'wc-blog-top-picks__btn wc-blog-top-picks__btn--secondary'}
-                  >
-                    {directLabel}
-                  </AffiliateLink>
-                ) : (
-                  <AffiliateLink
-                    href={preferredAmazon ?? normalizeAmazonUrl(pick.amazon) ?? pick.amazon}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    product={pick.product}
-                    destination="amazon"
-                    page={page}
-                    brand={pick.brand}
-                    className="wc-blog-top-picks__btn wc-blog-top-picks__btn--primary"
-                    aria-label={`${isAmazonSearch(pick.amazon) ? "Browse Amazon results" : "Check price on Amazon"} for ${pick.product}`}
-                  >
-                    {isAmazonSearch(pick.amazon) ? "Browse Amazon results →" : "Check price on Amazon →"}
-                  </AffiliateLink>
-                )}
+                <AffiliateLink
+                  href={buy.href}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  product={pick.product}
+                  destination={buy.destination}
+                  page={page}
+                  brand={pick.brand}
+                  className={i === 0 ? 'wc-blog-top-picks__btn wc-blog-top-picks__btn--primary' : 'wc-blog-top-picks__btn wc-blog-top-picks__btn--secondary'}
+                  aria-label={`${buy.label.replace(/ →$/, '')} for ${pick.product}`}
+                >
+                  {merchantViewLabel({ destination: buy.destination, brand: pick.brand, href: buy.href })}
+                </AffiliateLink>
               </div>
             </div>
           );

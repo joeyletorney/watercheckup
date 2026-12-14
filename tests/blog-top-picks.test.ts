@@ -33,7 +33,7 @@ test('pitcher, RO, and under-sink guides use explicit Top 3 that match the artic
 
   const ro = resolveBlogTopPicks(RO);
   assert.deepEqual(ro.map((p) => p.product), [
-    'APEC ROES-50',
+    'APEC ROTL-A1000',
     'Waterdrop G3P600',
     'AquaTru Classic Countertop RO',
   ]);
@@ -84,10 +84,20 @@ test('PT-07B buy buttons use the Waterdrop pitcher PDP with affiliate ref, not A
   assert.match(src, /products\/water-pitcher-with-filter\?ref=anbyjkqb/);
 });
 
-test('under-sink FAQ uses the G3P600 2:1 pure-to-drain ratio', () => {
+test('under-sink FAQ uses 1 to 3 gallons waste per gallon filtered', () => {
   const faq = POSTS[UNDERSINK].faq?.find((item) => /waste a lot of water/i.test(item.q));
   assert.ok(faq);
-  assert.match(faq!.a, /2:1/);
-  assert.doesNotMatch(faq!.a, /3:1/);
-  assert.match(faq!.a, /2 gallons purified per 1 wasted/);
+  assert.match(faq!.a, /1 to 3 gallons per gallon filtered/);
+  assert.doesNotMatch(faq!.a, /3–4 gallons|3-4 gallons|2:1|3:1/);
+});
+
+test('RO PFAS guide does not recommend iSpring RCC7AK or remineralization', () => {
+  const extra4 = readFileSync(join(process.cwd(), 'app/blog/extra-posts-4.tsx'), 'utf8');
+  const picks = readFileSync(join(process.cwd(), 'lib/blog-top-picks.ts'), 'utf8');
+  assert.doesNotMatch(extra4, /RCC7AK/);
+  assert.doesNotMatch(picks, /RCC7AK/);
+  assert.doesNotMatch(extra4, /What RO does NOT remove/);
+  assert.doesNotMatch(extra4, /fluoride supplements/);
+  const ro = resolveBlogTopPicks(RO);
+  assert.equal(ro.some((p) => /RCC7AK|iSpring/i.test(p.product)), false);
 });

@@ -102,7 +102,7 @@ export const FAQ_SECTIONS: FaqSection[] = [
       },
       {
         q: 'Can filters remove fluoride?',
-        a: 'Standard activated carbon filters (like Brita and most pitchers) do NOT remove fluoride. To remove fluoride you need: Reverse Osmosis (removes 90–95%), Activated Alumina filters (removes 90%+), Bone char carbon filters, or Distillation. If fluoride removal is your goal, an RO system is the most practical and effective solution. The EPA\'s MCL for fluoride is 4 mg/L, while the optimal level added by public water systems is 0.7 mg/L. Most concerns about fluoride involve long-term overconsumption from multiple sources (water + supplements + dental products) particularly in children whose teeth are developing.',
+        a: 'Standard activated carbon filters (like Brita and most pitchers) do NOT remove fluoride. To remove fluoride you need: Reverse Osmosis (removes 90–95%), Activated Alumina filters (removes 90%+), Bone char carbon filters, or Distillation. If fluoride removal is your goal, an RO system is the most practical and effective solution. The EPA\'s MCL for fluoride is 4 mg/L, while the optimal level added by public water systems is 0.7 mg/L. Kids can get fluoride at the dentist and from fluoride toothpaste.',
       },
       {
         q: 'Is bottled water safer than tap water?',

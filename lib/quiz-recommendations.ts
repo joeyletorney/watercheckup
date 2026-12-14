@@ -1,6 +1,5 @@
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL } from '@/lib/frizzlife-links';
-import { clearlyFilteredAmazonUrl } from '@/lib/waterdrop-buy';
 
 /** Recommendations describe fit, never diagnose a household's water. */
 export type QuizPick = { product: string; brand: string; price: string; reason: string; link: string; amazon: string; badge: string; evidence?: string; certs?: string[]; categoryLabel?: string; outOfStock?: boolean };
@@ -14,20 +13,20 @@ const countertop: QuizPick = {
 };
 const pitcher: QuizPick = {
   product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price',
-  reason: 'No outlet or installation. Smaller batches and manual refilling; filter life varies with incoming dissolved solids. Confirm the exact replacement cartridge and its listed reduction claims.',
-  link: 'https://shop.culligan.com/products/10-cup-zerowater-pitcher',
+  reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. No outlet. Filter life varies with incoming dissolved solids. Arsenic is not an NSF 53 listing.',
+  link: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   evidence: 'https://shop.culligan.com/pages/culligan-with-zerowater-technology-support',
   amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: budgetPickBadgeForProductId(10),
 };
 const pfasPitcher: QuizPick = {
-  product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price',
-  reason: 'No-install pitcher. NSF/ANSI 42 and 372 certified; broader PFAS figures are published lab tests, not NSF 53/401/P473 listings. Confirm the exact cartridge’s published reduction claims.',
-  link: clearlyFilteredAmazonUrl(),
-  amazon: clearlyFilteredAmazonUrl(), badge: budgetPickBadgeForProductId(9),
+  product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price',
+  reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium. Confirm the exact replacement cartridge.',
+  link: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
+  amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: budgetPickBadgeForProductId(10),
 };
 const undersink: QuizPick = {
   product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price',
-  reason: 'Under-sink drinking-water option. Requires an outlet, drain connection, compatible feed-water conditions and space for a dedicated faucet. Confirm the exact model’s listed contaminant claims before ordering.',
+  reason: 'Under-sink tankless RO. IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Needs an outlet, drain, and dedicated faucet. Not a certified lead listing.',
   link: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
   evidence: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system',
   amazon: '', badge: 'KITCHEN INSTALL',
