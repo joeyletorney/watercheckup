@@ -247,6 +247,46 @@ test('PFOA/PFOS strictly over 4 ppt caps at C; Hazard Index 1 still caps at C; 1
   assert.match(cMinus.grade, /^C-/);
 });
 
+test('undated lead overlay still caps near-limit at C+ without scoring Factor C', () => {
+  const omahaLike = computeGradeFromInputs(base({
+    pwsid: 'NE3105507',
+    leadPeriods: [{ endIso: '', ppb: 12.3, trusted: true }],
+  }));
+  assert.equal(omahaLike.factors.C.points, null);
+  assert.equal(omahaLike.factors.C.label, 'Not tested');
+  assert.ok(omahaLike.missingCore.includes('C'));
+  assert.ok(omahaLike.caps.some((c) => c.grade === 'B' && /Core data missing: C/.test(c.reason)));
+  assert.ok(omahaLike.caps.some((c) =>
+    c.grade === 'C+'
+    && c.reason === 'Lead 90th percentile 12.3 ppb (date not reported) is close to the 15 ppb action level'
+  ));
+  assert.equal(omahaLike.grade, 'C+');
+  assert.equal((omahaLike.score ?? 0) <= 79, true);
+  const explained = explainGrade(omahaLike);
+  assert.equal(explained.verdict, VERDICT_MEETS_EPA_LIMITS);
+  assert.ok(explained.topReasons.some((r) => /close to the 15 ppb action level/i.test(r)));
+
+  const overAl = computeGradeFromInputs(base({
+    leadPeriods: [{ endIso: '', ppb: 16.2, trusted: true }],
+  }));
+  assert.equal(overAl.factors.C.points, null);
+  assert.ok(overAl.caps.some((c) =>
+    c.grade === 'C'
+    && c.reason === 'Lead 90th percentile 16.2 ppb (date not reported) is over the 15 ppb action level'
+  ));
+  assert.match(overAl.grade, /^C/);
+  assert.equal(explainGrade(overAl).verdict, 'Over the EPA limit for lead');
+
+  const omaha = computeGrade('NE3105507');
+  assert.equal(omaha.factors.C.points, null);
+  assert.equal(omaha.factors.C.label, 'Not tested');
+  assert.ok(omaha.caps.some((c) =>
+    c.grade === 'C+'
+    && c.reason === 'Lead 90th percentile 12.3 ppb (date not reported) is close to the 15 ppb action level'
+  ));
+  assert.equal(omaha.grade, 'C+');
+});
+
 test('do-not-drink notice caps at F; boil-water stays D', () => {
   const dnd = computeGradeFromInputs(base({
     notices: [{ pwsid: 'TEST', kind: 'do-not-drink', startIso: '2026-12-01', endIso: null, source: 'hand file' }],
@@ -423,6 +463,8 @@ test('how-we-grade and methodology explain the 89 cap in Joe\'s voice, without s
   assert.match(blob, /starts at a C/);
   assert.match(blob, /tops out at C\+/);
   assert.match(blob, /do-not-drink notice is an F/);
+  assert.match(blob, /no sample date/);
+  assert.match(blob, /lead score stays Not tested/);
   const how = readFileSync(join(root, 'app/how-we-grade/page.tsx'), 'utf8');
   const methodology = readFileSync(join(root, 'app/methodology/page.tsx'), 'utf8');
   assert.match(how, /Why public water caps at 89/);

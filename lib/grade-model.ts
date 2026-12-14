@@ -252,8 +252,10 @@ export function nearLimitCapReason(opts: {
   limit: number;
   limitUnit: string;
   kind: 'action-level' | 'epa-limit';
+  dateUnknown?: boolean;
 }): string {
-  const valueText = `${formatGradeMeasure(opts.value)} ${displayLimitUnit(opts.valueUnit)}`;
+  const dateNote = opts.dateUnknown ? ' (date not reported)' : '';
+  const valueText = `${formatGradeMeasure(opts.value)} ${displayLimitUnit(opts.valueUnit)}${dateNote}`;
   const limitText = `${formatGradeMeasure(opts.limit)} ${displayLimitUnit(opts.limitUnit)}`;
   if (opts.kind === 'action-level') {
     return `${opts.name} 90th percentile ${valueText} is close to the ${limitText} action level`;
@@ -525,6 +527,60 @@ export function leadBand(ppb: number): number {
   return 15;
 }
 
+function leadPeriodUsable(p: LeadPeriod): boolean {
+  if (p.held) return false;
+  if (!(p.ppb >= 0) || !Number.isFinite(p.ppb)) return false;
+  if (p.ppb > 1000) return false;
+  if (!p.trusted && isRoundedTenPpbStep(p.ppb)) return false;
+  return true;
+}
+
+function leadPeriodHasSampleDate(p: LeadPeriod): boolean {
+  const iso = (p.endIso ?? '').trim();
+  if (!iso) return false;
+  const d = parseIsoDay(iso);
+  return !Number.isNaN(d.getTime());
+}
+
+/** Latest undated 90th percentile, used for C+/C caps only. Does not score Factor C. */
+export function undatedLeadForCap(periods: LeadPeriod[]): LeadPeriod | null {
+  const undated = periods.filter((p) => !leadPeriodHasSampleDate(p) && leadPeriodUsable(p));
+  return undated.length ? undated[undated.length - 1]! : null;
+}
+
+function applyUndatedLeadCaps(
+  ppb: number,
+  al: number,
+  reference: Date,
+  caps: GradeCap[],
+  alerts: GradeAlert[],
+  notes: string[],
+): void {
+  if (ppb > al) {
+    caps.push({
+      grade: 'C',
+      reason: `Lead 90th percentile ${formatGradeMeasure(ppb)} ppb (date not reported) is over the ${al} ppb action level`,
+    });
+    alerts.push({ text: 'Lead action level exceeded', cap: 'C' });
+  } else if (ppb >= 7.5 && ppb <= al) {
+    caps.push({
+      grade: 'C+',
+      reason: nearLimitCapReason({
+        name: 'Lead',
+        value: ppb,
+        valueUnit: 'ppb',
+        limit: al,
+        limitUnit: 'ppb',
+        kind: 'action-level',
+        dateUnknown: true,
+      }),
+    });
+    if (ppb > 10 && reference.getTime() < parseIsoDay('2027-11-01').getTime()) {
+      notes.push('Above the 10 ppb lead action level that takes effect Nov 1, 2027');
+    }
+  }
+}
+
 function factorC(
   inputs: GradeInputs,
   reference: Date,
@@ -536,7 +592,15 @@ function factorC(
   const { latest, held, aleInPastYear } = selectLatestLead(inputs.leadPeriods, reference);
   if (held) notes.push('Conflicting lead results in the same period were held out of the score');
   if (!latest) {
-    return { points: null, max: FACTOR_MAX.C, label: 'No EPA 90th-percentile result in the last 5 years' };
+    const undated = undatedLeadForCap(inputs.leadPeriods);
+    if (undated) {
+      applyUndatedLeadCaps(undated.ppb, leadActionLevelPpb(reference), reference, caps, alerts, notes);
+    }
+    return {
+      points: null,
+      max: FACTOR_MAX.C,
+      label: undated ? 'Not tested' : 'No EPA 90th-percentile result in the last 5 years',
+    };
   }
   const age = yearsBetween(parseIsoDay(latest.endIso), reference);
   if (age > 3) notes.push('Lead result is 3–5 years old');

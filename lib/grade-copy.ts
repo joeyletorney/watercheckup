@@ -26,7 +26,7 @@ export const PUBLIC_WATER_CAP_WHY_PARAGRAPHS = [
 
 export const OVER_AND_NEAR_LIMIT_PARAGRAPHS = [
   'If lead or PFOA or PFOS is over the EPA limit, the grade starts at a C and the points keep working down from there. Sitting right at the limit is not the same as going over it.',
-  'Anything health-related that sits at half its EPA limit or more tops out at C+. That includes lead at 7.5 ppb or more, PFOA or PFOS at 2 ppt or more, and contaminants like nitrate, arsenic, TTHM, or HAA5 at half their MCL. Close to a limit still costs real points. It is not a B.',
+  'Anything health-related that sits at half its EPA limit or more tops out at C+. That includes lead at 7.5 ppb or more, PFOA or PFOS at 2 ppt or more, and contaminants like nitrate, arsenic, TTHM, or HAA5 at half their MCL. Close to a limit still costs real points. It is not a B. If EPA has a lead 90th percentile but no sample date, that number still caps the grade. The lead score stays Not tested.',
   'A do-not-drink notice is an F. A boil-water notice stays a D. Follow the notice either way.',
 ] as const;
 
