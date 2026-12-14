@@ -109,6 +109,7 @@ test('water basics always has six rows and stays honest when EPA has no record',
     nitrateViolations: [],
     cityProfile: null,
     now,
+    violationCoverage: 'available',
   });
   assert.deepEqual(empty.rows.map((row) => row.id), ['lead', 'copper', 'nitrate', 'hardness', 'ph', 'iron']);
   assert.equal(empty.caveat, WATER_BASICS_CAVEAT);
@@ -172,6 +173,57 @@ test('live LCR extract uses PB90 and CU90 dates, not nitrate 1040', () => {
   assert.equal(extracted.lead?.ppb, 5.8);
   assert.equal(extracted.lead?.endDate, '2026-06-30');
   assert.equal(extracted.copper?.ppb, 210);
+});
+
+test('undated LCR rows pick the latest numeric SAR id, not string order', () => {
+  const f = (row: Record<string, unknown>, key: string) => row[key];
+  const extracted = extractLiveLcrNinetieths([
+    { contaminant_code: 'PB90', sample_measure: 0.009, unit_of_measure: 'mg/L', sar_id: '9' },
+    { contaminant_code: 'PB90', sample_measure: 0.004, unit_of_measure: 'mg/L', sar_id: '10' },
+    { contaminant_code: 'CU90', sample_measure: 0.21, unit_of_measure: 'mg/L', sar_id: '9' },
+    { contaminant_code: 'CU90', sample_measure: 0.11, unit_of_measure: 'mg/L', sar_id: '10' },
+  ], f);
+  assert.equal(extracted.lead?.ppb, 4);
+  assert.equal(extracted.copper?.ppb, 110);
+});
+
+test('CCR nondetect lead stays ND, not 0 ppb EPA', () => {
+  const sacramento = buildWaterBasics({
+    lcrLead: {
+      leadPpb: 0,
+      source: 'City of Sacramento 2025 Consumer Confidence Report (56 samples, 90th percentile ND, 0 above the action level)',
+      kind: 'ccr',
+      display: 'ND',
+    },
+    lcrCopper: null,
+    liveLcr: { lead: { ppb: 0, endDate: null }, copper: null },
+    nitrateViolations: [],
+    cityProfile: null,
+    now: new Date('2026-12-14T00:00:00Z'),
+    violationCoverage: 'available',
+  });
+  const lead = sacramento.rows.find((row) => row.id === 'lead')!;
+  assert.equal(lead.valueLabel, 'ND (90th percentile)');
+  assert.equal(lead.sourceBadge, "Your utility's report");
+  assert.match(String(lead.dateLabel), /2025/);
+  assert.doesNotMatch(lead.valueLabel, /^0 ppb/);
+});
+
+test('missing EPA violation coverage is not a clean nitrate record', () => {
+  const down = buildWaterBasics({
+    lcrLead: null,
+    lcrCopper: null,
+    liveLcr: { lead: null, copper: null },
+    nitrateViolations: [],
+    cityProfile: null,
+    now: new Date('2026-12-14T00:00:00Z'),
+    violationCoverage: 'unavailable',
+  });
+  const nitrate = down.rows.find((row) => row.id === 'nitrate')!;
+  assert.match(nitrate.valueLabel, /isn't available/i);
+  assert.doesNotMatch(nitrate.valueLabel, /No nitrate violation/);
+  assert.doesNotMatch(nitrate.valueLabel, /\blow\b|\bsafe\b/i);
+  assert.doesNotMatch(nitrate.meaning, /\blow\b|\bsafe\b/i);
 });
 
 test('nitrate violations are taken from EPA 1040 health-based rows', () => {

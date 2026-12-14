@@ -946,6 +946,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       nitrateViolations,
       cityProfile: getCityWaterProfileForPwsid(pwsid)?.profile ?? null,
       ccrHref: EPA_CCR_FINDER_URL,
+      violationCoverage,
     });
     const uniqueCounts = uniqueViolationDisplayCounts(
       pwsid,

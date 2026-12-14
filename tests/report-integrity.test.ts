@@ -100,6 +100,9 @@ test('a failed EPA violation request preserves historical records without claimi
     assert.equal(data.violationCoverage, 'unavailable');
     assert.equal(data.openViolations, null);
     assert.equal(data.totalViolations, null);
+    const nitrateBasics = data.waterBasics?.rows?.find((row: { id: string }) => row.id === 'nitrate');
+    assert.match(String(nitrateBasics?.valueLabel), /isn't available/i);
+    assert.doesNotMatch(String(nitrateBasics?.valueLabel), /No nitrate violation/);
     assert.ok(Array.isArray(data.contaminants));
     assert.equal(data.pwsid, 'NY7003493');
     assert.equal(typeof data.score, 'number');

@@ -130,14 +130,31 @@ export function getCityWaterProfileForPwsid(pwsid: string): { slug: string; name
   return null;
 }
 
+function parseSarId(value: unknown): number {
+  const n = Number(String(value ?? '').trim());
+  return Number.isFinite(n) ? n : 0;
+}
+
+/** Prefer a later sampling date, then a higher numeric SAR id. Never string-sort SAR ids. */
+function isNewerLcrSample(
+  next: { endDate: string | null; sar: number },
+  prev: { endDate: string | null; sar: number } | null,
+): boolean {
+  if (!prev) return true;
+  const nextDate = next.endDate || '';
+  const prevDate = prev.endDate || '';
+  if (nextDate !== prevDate) return nextDate > prevDate;
+  return next.sar >= prev.sar;
+}
+
 export function extractLiveLcrNinetieths(
   samples: unknown[],
   f: FieldGetter,
 ): { lead: LiveLcrNinetieth | null; copper: LiveLcrNinetieth | null } {
   let lead: LiveLcrNinetieth | null = null;
   let copper: LiveLcrNinetieth | null = null;
-  let leadKey = '';
-  let copperKey = '';
+  let leadRank: { endDate: string | null; sar: number } | null = null;
+  let copperRank: { endDate: string | null; sar: number } | null = null;
 
   for (const raw of samples) {
     if (!raw || typeof raw !== 'object') continue;
@@ -152,16 +169,16 @@ export function extractLiveLcrNinetieths(
     const endDate =
       parseEpaDate(f(row, 'sampling_end_date')) ||
       parseEpaDate(f(row, 'sampling_start_date'));
-    const sar = String(f(row, 'sar_id') || '');
-    const key = `${endDate || ''}:${sar}`;
+    const sar = parseSarId(f(row, 'sar_id'));
+    const rank = { endDate, sar };
     const next: LiveLcrNinetieth = { ppb: ppb < 0 ? 0 : ppb, endDate };
-    if (code === SDWIS_LEAD_SUMMARY_CODE && key >= leadKey) {
+    if (code === SDWIS_LEAD_SUMMARY_CODE && isNewerLcrSample(rank, leadRank)) {
       lead = next;
-      leadKey = key;
+      leadRank = rank;
     }
-    if (code === SDWIS_COPPER_SUMMARY_CODE && key >= copperKey) {
+    if (code === SDWIS_COPPER_SUMMARY_CODE && isNewerLcrSample(rank, copperRank)) {
       copper = next;
-      copperKey = key;
+      copperRank = rank;
     }
   }
   return { lead, copper };
@@ -243,16 +260,25 @@ export function buildWaterBasics(input: {
   cityProfile: CityProfileBasics | null;
   ccrHref?: string;
   now?: Date;
+  violationCoverage?: 'available' | 'cached' | 'unavailable';
 }): WaterBasicsCardData {
   const ccrHref = input.ccrHref || EPA_CCR_FINDER_URL;
   const now = input.now ?? new Date();
   const profile = input.cityProfile;
   const ccrLabel = "Open your utility's report on EPA.gov";
+  const violationCoverage = input.violationCoverage ?? 'available';
 
-  const leadValue = input.lcrLead?.leadPpb ?? input.liveLcr.lead?.ppb ?? null;
+  const canonicalLead = input.lcrLead;
   const leadDate = input.liveLcr.lead?.endDate ?? null;
-  const leadStale = isStaleIso(leadDate, now);
-  const lead: WaterBasicsRow = leadValue == null
+  const leadFromCcr = canonicalLead?.kind === 'ccr';
+  const leadNd = canonicalLead?.display === 'ND';
+  const leadValue = canonicalLead?.leadPpb ?? input.liveLcr.lead?.ppb ?? null;
+  const leadHasValue = canonicalLead != null || input.liveLcr.lead != null;
+  const leadDateLabel = leadFromCcr
+    ? profileDateLabel(canonicalLead?.source)
+    : lcrDateLabel(leadDate, isStaleIso(leadDate, now));
+  const leadStale = leadFromCcr ? false : isStaleIso(leadDate, now);
+  const lead: WaterBasicsRow = !leadHasValue
     ? {
         id: 'lead',
         name: 'Lead',
@@ -265,9 +291,11 @@ export function buildWaterBasics(input: {
     : {
         id: 'lead',
         name: 'Lead',
-        valueLabel: `${formatPpb(leadValue)} ppb (90th percentile)`,
-        sourceBadge: 'EPA record',
-        dateLabel: lcrDateLabel(leadDate, leadStale),
+        valueLabel: leadNd
+          ? 'ND (90th percentile)'
+          : `${formatPpb(leadValue ?? 0)} ppb (90th percentile)`,
+        sourceBadge: leadFromCcr ? "Your utility's report" : 'EPA record',
+        dateLabel: leadDateLabel,
         stale: leadStale,
         meaning: "EPA's action level is 15 ppb. There is no safe level for lead. This is a utility-wide 90th percentile from sampled homes, not your tap.",
       };
@@ -297,7 +325,20 @@ export function buildWaterBasics(input: {
 
   const nitrateHit = pickNitrate(input.nitrateViolations);
   let nitrate: WaterBasicsRow;
-  if (!nitrateHit) {
+  if (violationCoverage === 'unavailable') {
+    nitrate = {
+      id: 'nitrate',
+      name: 'Nitrate',
+      valueLabel: "EPA's nitrate record isn't available for this lookup.",
+      sourceBadge: 'EPA record',
+      dateLabel: null,
+      stale: false,
+      meaning:
+        "We could not load EPA's current nitrate violations for this system. That is not the same as a clean nitrate record. Check again later, or open your utility's yearly report.",
+      reportHref: ccrHref,
+      reportLabel: ccrLabel,
+    };
+  } else if (!nitrateHit) {
     nitrate = {
       id: 'nitrate',
       name: 'Nitrate',
