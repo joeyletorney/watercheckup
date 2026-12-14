@@ -120,6 +120,17 @@ test('holiday HTML uses direct product URLs, a hidden preheader, ZIP CTA, and di
   assert.match(dec7, /https:\/\/www\.waterdropfilter\.com\/products\/whole-house-water-filter-for-tap-water-wd-whf3t-pg\?ref=anbyjkqb/);
 });
 
+test('fluoride issue recommends only systems with a listed fluoride claim', () => {
+  const issue = ISSUES.find((item) => /fluoride in drinking water/i.test(item.subject));
+  assert.ok(issue);
+  const names = issue!.products.map((p) => p.name).join(' | ');
+  assert.doesNotMatch(names, /PUR PLUS|pitcher/i);
+  assert.ok(issue!.products.every((p) => /fluoride/i.test(`${p.tag} ${p.why}`)));
+  assert.ok(issue!.products.some((p) => /G3P600/.test(p.name)));
+  assert.ok(issue!.products.some((p) => /RO-90/.test(p.name)));
+  assert.ok(issue!.products.some((p) => /AquaTru/.test(p.name)));
+});
+
 test('existing issues still use Amazon keyword search unless a product has a direct url', () => {
   const weekly = buildWeeklyHtml(ISSUES[7], 'reader@example.com');
   assert.match(weekly, /amazon\.com\/s\?k=/);

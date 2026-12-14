@@ -26,6 +26,7 @@ function amazonForNonProgramShop(url: URL): string | undefined {
   if (host === 'zerowater.com' || host === 'shop.culligan.com') return amazonDpUrl('B0DWTTYTQN');
   if (host === 'epicwaterfilters.com') return amazonDpUrl('B076S1W5QY');
   if (host === 'aquasana.com') {
+    if (/pds|\.pdf|performance.data|support|help|demandware\.static/.test(path)) return undefined;
     if (/under-sink|claryum/.test(path)) return amazonDpUrl('B0FN9Y9JSP');
     return amazonDpUrl('B0C4G2NNNK');
   }

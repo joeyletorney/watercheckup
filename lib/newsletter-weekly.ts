@@ -266,10 +266,9 @@ export const ISSUES: Issue[] = [
     ],
     action: "Check your public water system's fluoride levels in your local report",
     products: [
-      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 53 · PFOA and PFOS", why: "IAPMO R&T lists G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
-      { name: "APEC ROTL-A1000", tag: "IAPMO NSF/ANSI 58 · PFOA and PFOS", why: "IAPMO R&T lists ROTL-A1000 to NSF/ANSI 58 for TDS, PFOA, and PFOS (WC-29791). Tankless under-sink RO with a listed PFOA/PFOS claim.", search: "APEC ROTL-A1000", url: "https://www.amazon.com/dp/B0FMCHS8TZ?tag=watercheckup-20" },
-      { name: "PUR PLUS 11-Cup Pitcher", tag: "IAPMO NSF/ANSI 53 · lead and Total PFAS", why: "IAPMO R&T lists PUR PLUS PPT111 with PPF951K to NSF/ANSI 53 for lead and Total PFAS, plus NSF/ANSI 401 for microplastics.", search: "PUR PLUS 11-cup pitcher", url: "https://www.amazon.com/dp/B09LKTLVNR?tag=watercheckup-20" },
-      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 53 and 58", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
+      { name: "Waterdrop G3P600", tag: "IAPMO NSF/ANSI 58 · fluoride", why: "IAPMO R&T lists G3P600 to NSF/ANSI 58 for reverse osmosis including fluoride (WC-13976) and NSF/ANSI 53 for PFOA/PFOS (WC-14805). Tankless under-sink RO. Not a certified lead listing.", search: "Waterdrop G3P600", url: "https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb", cta: "Check price at Waterdrop →" },
+      { name: "APEC RO-90", tag: "WQA NSF/ANSI 58 · fluoride", why: "WQA lists APEC RO-90 to NSF/ANSI 58 for arsenic V, lead, fluoride, hexavalent chromium, and TDS.", search: "APEC RO-90 reverse osmosis", url: "https://www.amazon.com/dp/B00HRHHFPW?tag=watercheckup-20" },
+      { name: "AquaTru Classic Countertop RO", tag: "IAPMO NSF/ANSI 58 · fluoride", why: "IAPMO R&T lists AquaTru Classic to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for lead, arsenic, nitrate, and fluoride. Countertop RO; needs an outlet and tank refills.", search: "AquaTru Classic countertop RO", url: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20" },
     ],
   },
   {

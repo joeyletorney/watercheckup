@@ -33,6 +33,8 @@ test('certification PDFs and support pages are not rewritten to Amazon', () => {
   assert.equal(commissionableUrl(pds), pds);
   const britaPds = 'https://www.brita.com/support/performance-data/brita-elite/';
   assert.equal(commissionableUrl(britaPds), britaPds);
+  const healthShield = 'https://www.aquasana.com/on/demandware.static/-/Sites-aquasana-Library/default/PDF/WH-HS_Performance_Data.pdf';
+  assert.equal(commissionableUrl(healthShield), healthShield);
 });
 
 test('resolveProductBuyLink never returns an untagged brand shop CTA', () => {
