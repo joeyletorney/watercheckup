@@ -85,7 +85,7 @@ export default function HoustonWaterPage() {
 
         <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 8 }}>CITY WATER REPORT · 2026</div>
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 8px' }}>
-          Is Houston Tap Water Safe?
+          What is in Houston Tap Water?
         </h1>
         <CityDirectAnswer
           cityName={CITIES.houston.name}

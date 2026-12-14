@@ -3,7 +3,7 @@
 
 export const gaithersburgFAQs = [
   {
-    question: "Is Gaithersburg, MD tap water safe to drink?",
+    question: "What is in Gaithersburg, MD tap water?",
     answer:
       "Gaithersburg's water, supplied by WSSC Water, meets all federal EPA legal limits. However, meeting legal compliance is not the same as being free of all health concerns — EPA limits are set based on treatment feasibility, not always the lowest level independent researchers recommend. Check the Gaithersburg city report for the current WaterCheckup letter grade.",
   },
@@ -18,9 +18,9 @@ export const gaithersburgFAQs = [
       "Gaithersburg's water utility is monitored under the EPA's UCMR5 program, which tracks PFAS ('forever chemicals') nationally. If you want protection beyond current utility compliance levels, an NSF/ANSI 53 or 58-certified filter rated for PFAS removal is recommended.",
   },
   {
-    question: "Is Gaithersburg water safe for infants or pregnant women?",
+    question: "Should infants or pregnant women filter Gaithersburg water?",
     answer:
-      "Gaithersburg's water meets federal legal standards, but vulnerable groups — infants, pregnant women, and people with compromised immune systems — are often advised to take extra precautions since EPA limits are set for the general population, not these more sensitive groups specifically. A certified filter can add a layer of protection.",
+      "Gaithersburg's water meets federal legal standards. I still recommend a filter matched to this supply if anyone in the house is immunocompromised, elderly, or you have a baby and you want near-zero levels. EPA limits are set for the general population, not these more sensitive groups specifically.",
   },
   {
     question: "Who supplies Gaithersburg, MD's tap water?",

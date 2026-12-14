@@ -1,7 +1,7 @@
 // lib/faq-baltimore.ts
 export const baltimoreFAQs = [
   {
-    question: "Is Baltimore, MD tap water safe to drink?",
+    question: "What is in Baltimore, MD tap water?",
     answer:
       "Yes. Baltimore City DPW reports full compliance with federal and state drinking water standards. Lead levels at the tap (90th percentile) remain below the EPA action level of 15 ppb system-wide, and 2022-2024 PFAS sampling at the city's treatment plants came in below the EPA's regulatory threshold.",
   },

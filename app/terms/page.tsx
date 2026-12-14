@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteHeader } from '../components/SiteHeader';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
+import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
+import { AUTHOR_WATER_EXPERT } from '@/lib/grade-copy';
 
 export const metadata: Metadata = {
   title: 'Terms of Use',
@@ -56,13 +58,18 @@ export default function TermsPage() {
           education. Reports are free and do not require an account.
         </p>
         <p style={p}>
-          Our Water Safety Score and letter grades are <strong style={{ color: '#e2e8f0' }}>independent indexes</strong>{' '}
-          — not official EPA grades, utility ratings, or lab results from your tap. See{' '}
+          Our WaterCheckup scores and letter grades are independent indexes, not official EPA grades, utility ratings, or lab results from your tap. See{' '}
           <Link href="/methodology" style={{ color: '#67e8f9', textDecoration: 'none' }}>
             methodology
           </Link>{' '}
+          and{' '}
+          <Link href="/how-we-grade" style={{ color: '#67e8f9', textDecoration: 'none' }}>
+            How we grade
+          </Link>{' '}
           for details.
         </p>
+        <p style={{ ...p, fontSize: 14 }}>{AUTHOR_WATER_EXPERT}</p>
+        <ScoreGradeDisclaimer showMethodologyLink={false} style={{ color: '#cbd5e1', fontSize: 16, lineHeight: 1.85, margin: '0 0 16px' }} />
 
         <h2 style={h2}>Not medical or legal advice</h2>
         <p style={p}>

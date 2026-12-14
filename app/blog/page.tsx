@@ -54,7 +54,7 @@ const POST_BY_SLUG: Record<
     badgeColor: '#ef4444',
   },
   'is-new-york-city-tap-water-safe-2026': {
-    title: 'Is New York City Tap Water Safe to Drink in 2026?',
+    title: 'New York City Tap Water Quality 2026',
     excerpt:
       'NYC has some of the best municipal source water in the country — but building pipes, lead, and PFAS still matter. Here is what the 2026 data shows for residents.',
     date: 'May 18, 2026',
@@ -349,7 +349,7 @@ const POST_BY_SLUG: Record<
   },
   'lead-in-tap-water-signs-and-symptoms': {
     title: 'Lead in Tap Water: Signs, Symptoms, and How to Know If Your Home Is at Risk',
-    excerpt: 'Lead has no safe exposure level. Here is how it gets into tap water, what symptoms look like, and how to find out if your home is affected.',
+    excerpt: 'Lead has an EPA health goal of zero. Here is how it gets into tap water, what symptoms look like, and how to find out if your home is affected.',
     date: 'April 19, 2026',
     readTime: '9 min read',
     badge: 'Lead',
@@ -380,15 +380,15 @@ const POST_BY_SLUG: Record<
     badgeColor: '#cbd5e1',
   },
   'is-tap-water-safe-to-drink': {
-    title: 'Is Tap Water Safe to Drink? The Honest Answer by City and Water Source',
-    excerpt: 'US tap water is generally safe — but "generally" hides a lot. Here is what the data shows and how to check your specific supply.',
+    title: 'Tap Water Quality: The Honest Answer by City and Water Source',
+    excerpt: 'Most US public systems meet EPA limits — but "generally" hides a lot. Here is what the data shows and how to check your specific supply.',
     date: 'April 15, 2026',
     readTime: '8 min read',
     badge: 'Safety',
     badgeColor: '#ef4444',
   },
   'tap-water-safety-during-pregnancy': {
-    title: 'Is Tap Water Safe During Pregnancy? What OBs and the EPA Say',
+    title: 'Tap Water During Pregnancy What OBs and the EPA Say',
     excerpt: 'Pregnant women face higher risk from lead, nitrates, PFAS, and disinfection byproducts in tap water. Here is what to filter and what to skip.',
     date: 'April 18, 2026',
     readTime: '8 min read',
@@ -642,7 +642,7 @@ export default function BlogIndex() {
           />
           <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>WATER QUALITY GUIDES</div>
           <p style={{ fontSize: 16, color: '#cbd5e1', margin: '0 0 20px', lineHeight: 1.8 }}>
-            Browse expert articles on tap water safety, PFAS, lead, and EPA violations — backed by the only free tool that combines 5 EPA databases.
+            Browse expert articles on tap water quality, PFAS, lead, and EPA violations — backed by the only free tool that combines 5 EPA databases.
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {CATEGORIES.map(cat => (

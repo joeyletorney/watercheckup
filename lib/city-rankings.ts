@@ -59,14 +59,14 @@ function buildAllCityScoreRows(): CityScoreRow[] {
   return withRanks([...rows].sort(compareBestFirst));
 }
 
-/** Lowest Water Safety Score first (worst exposure profile). */
+/** Lowest Water Score first (worst exposure profile). */
 export function buildWorstCitiesBySafetyScore(limit = 20): CityScoreRow[] {
   return [...buildAllCityScoreRows()]
     .sort((a, b) => a.rankingScore - b.rankingScore || a.score - b.score || a.name.localeCompare(b.name))
     .slice(0, limit);
 }
 
-/** Highest Water Safety Score first; hidden numeric score breaks displayed-grade ties. */
+/** Highest Water Score first; hidden numeric score breaks displayed-grade ties. */
 export function buildBestCitiesBySafetyScore(limit = 10): CityScoreRow[] {
   return withRanks([...buildAllCityScoreRows()].sort(compareBestFirst)).slice(0, limit);
 }
@@ -97,7 +97,7 @@ export function buildBestCitiesTieSummary(limit = 10): BestCitiesTieSummary {
 
 const LEAD_ISSUE_RE = /lead|service line|lsl/i;
 
-/** Cities with lead called out in profiles — sorted by safety score (lowest first). */
+/** Cities with lead called out in profiles — sorted by water score (lowest first). */
 export function buildLeadRiskCities(): CityScoreRow[] {
   return buildAllCityScoreRows()
     .filter((row) => {

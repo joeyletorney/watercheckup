@@ -54,8 +54,8 @@ const card: React.CSSProperties = {
 
 const STORY_ANGLES = [
   { href: '/state-of-tap-water-2026', label: 'State of U.S. Tap Water 2026', detail: 'Citable annual study: UCMR5 PFAS over 4 ppt, lead 90th percentiles, hardness, and Massachusetts rows — with sample sizes and a suggested citation.' },
-  { href: '/rankings', label: 'Best tap water by city', detail: 'City-level safety scores from EPA-linked records.' },
-  { href: '/worst-cities', label: 'Worst cities (safety score)', detail: 'Lowest-scoring cities in the current snapshot.' },
+  { href: '/rankings', label: 'Best tap water by city', detail: 'City-level water scores from EPA-linked records.' },
+  { href: '/worst-cities', label: 'Worst cities (water score)', detail: 'Lowest-scoring cities in the current snapshot.' },
   { href: '/worst-lead', label: 'Lead pipe risk cities', detail: 'Lead-service-line and LCR risk lists.' },
   { href: '/pfas', label: 'PFAS guide', detail: 'Forever-chemical context, UCMR5 state tables, methodology note, and a suggested citation.' },
   { href: '/blog/best-ro-system-for-pfas-removal', label: 'Does reverse osmosis remove PFAS?', detail: 'Direct answer on NSF/ANSI 58 and 53 PFOA/PFOS claims.' },
@@ -133,7 +133,7 @@ export default function PressPage() {
         <h2 style={h2}>What WaterCheckup is</h2>
         <p style={p}>
           WaterCheckup is a free lookup of public drinking-water records by US ZIP code. A report shows a WaterCheckup
-          Safety Score (0–100), PFAS signals from EPA UCMR5, violation history from EPA SDWIS where available, and
+          score (0–89), PFAS signals from EPA UCMR5, violation history from EPA SDWIS where available, and
           NSF-oriented filter comparisons. It is not a laboratory and it does not sample a household tap.
         </p>
         <p style={p}>
@@ -176,10 +176,10 @@ export default function PressPage() {
 
         <h2 style={h2}>Cite our data</h2>
         <p style={p}>
-          You may cite WaterCheckup for the Safety Score, ZIP lookup UX, and our plain-language summaries. For
+          You may cite WaterCheckup for the WaterCheckup score, ZIP lookup UX, and our plain-language summaries. For
           contaminant concentrations, violation counts, and PFAS results, cite the underlying EPA dataset (SDWIS, UCMR5,
           or the supplier Consumer Confidence Report) as the primary source and WaterCheckup as the presentation. Scores
-          are an independent 0–100 index — not an EPA grade. See{' '}
+          are an independent 0–89 index, not an EPA grade. See{' '}
           <Link href="/methodology" style={{ color: '#67e8f9' }}>
             methodology
           </Link>{' '}

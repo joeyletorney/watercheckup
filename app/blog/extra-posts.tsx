@@ -170,7 +170,7 @@ export const EXTRA_POSTS: Record<string, Post> = {
 
         <div style={warnStyle}>
           <strong style={{ color: '#ef4444' }}>Important: </strong>
-          Total dissolved solids (TDS) pens and strip tests cannot prove your water is safe. They are hints, not substitutes for a certified lab panel appropriate to your region and risks.
+          Total dissolved solids (TDS) pens and strip tests cannot prove your water meets health goals. They are hints, not substitutes for a certified lab panel appropriate to your region and risks.
         </div>
 
         <h2 style={h2Style}>Baseline tests (most wells)</h2>

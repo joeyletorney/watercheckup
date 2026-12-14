@@ -31,7 +31,7 @@ export default function HomeLanding() {
     <HomeStickyCta />
     <section id="wc-hero-anchor" aria-labelledby="wc-home-heading" style={{ margin: '12px auto 0', padding: '0 24px', position: 'relative', zIndex: 2 }}>
       <div className="wc-home-simple-intro">
-        <h1 id="wc-home-heading">Is Your Tap Water Safe?</h1>
+        <h1 id="wc-home-heading">What&apos;s in Your Tap Water?</h1>
         <p>Check water quality by ZIP code — free water quality report, no signup.</p>
       </div>
       <WaterSearch autoFocusDesktop />
@@ -70,11 +70,11 @@ export default function HomeLanding() {
           ))}
         </div></section>
         <details className="wc-home-resources"><summary>Explore water reports and learning resources</summary><div className="wc-home-guide-links">
-          <Link href="/water">Browse city reports →</Link><Link href="/utilities">Find a water utility →</Link><Link href="/water/honolulu">Honolulu water quality →</Link><Link href="/water/gaithersburg">Gaithersburg water testing →</Link><Link href="/water/parkersburg">Parkersburg tap water →</Link><Link href="/water/state/maryland">Maryland tap water →</Link><Link href="/water-hardness">Hardness by ZIP →</Link><Link href="/contaminants">Understand contaminants →</Link><Link href="/rankings">Worst drinking water by city — rankings →</Link><Link href="/worst-cities">Worst drinking water cities (safety score) →</Link><Link href="/faq">Frequently asked questions →</Link><Link href="/about/joe-letorney">Meet Joe Letorney →</Link><Link href="/blog">All guides →</Link>
+          <Link href="/water">Browse city reports →</Link><Link href="/utilities">Find a water utility →</Link><Link href="/water/honolulu">Honolulu water quality →</Link><Link href="/water/gaithersburg">Gaithersburg water testing →</Link><Link href="/water/parkersburg">Parkersburg tap water →</Link><Link href="/water/state/maryland">Maryland tap water →</Link><Link href="/water-hardness">Hardness by ZIP →</Link><Link href="/contaminants">Understand contaminants →</Link><Link href="/rankings">Worst drinking water by city — rankings →</Link><Link href="/worst-cities">Worst drinking water cities (water score) →</Link><Link href="/faq">Frequently asked questions →</Link><Link href="/about/joe-letorney">Meet Joe Letorney →</Link><Link href="/blog">All guides →</Link>
         </div></details>
         <HomeFilterShop categories={buildHomeShoppingCategories()} />
         <section aria-labelledby="wc-home-faq-heading" className="wc-home-faq">
-          <h2 id="wc-home-faq-heading">Tap water safety by ZIP code — FAQ</h2>
+          <h2 id="wc-home-faq-heading">Tap water quality by ZIP code — FAQ</h2>
           {HOME_FAQS.map(faq => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
         </section>
         <HomeNewsletterSignup />

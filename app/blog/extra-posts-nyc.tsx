@@ -93,11 +93,11 @@ const linkStyle: React.CSSProperties = { color: '#22d3ee', fontWeight: 700 };
 
 export const EXTRA_POSTS_NYC: Record<string, Post> = {
   'is-new-york-city-tap-water-safe-2026': {
-    title: 'Is New York City Tap Water Safe to Drink in 2026?',
+    title: 'New York City Tap Water Quality 2026',
     excerpt:
       'NYC has some of the best municipal source water in the country — but building pipes, lead, and PFAS still matter. Here is what the 2026 data shows for residents.',
     seo: {
-      title: 'Is NYC Tap Water Safe in 2026? Lead, PFAS & What to Know',
+      title: 'NYC Tap Water Quality 2026: Lead, PFAS & What to Know',
       description:
         'Great source water — older buildings can still add lead at the tap. PFAS monitoring, DEP context, and filter picks for NYC renters & owners.',
     },
@@ -119,11 +119,9 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
       React.createElement(
         'p',
         { style: pStyle },
-        'So is NYC tap water safe in 2026? The honest answer: ',
-        React.createElement('strong', { style: strongStyle }, 'yes for most people, most of the time'),
-        ' — but “safe” depends on what happens ',
+        'So does NYC tap water meet EPA limits in 2026? In this snapshot, DEP records show it meets legal limits at the plant. What happens ',
         React.createElement('em', null, 'after'),
-        ' the water leaves the reservoir. Lead in building plumbing, disinfection byproducts, and emerging PFAS detections are the issues that actually affect New Yorkers at the faucet.',
+        ' the water leaves the reservoir is a different question. Lead in building plumbing, disinfection byproducts, and PFAS detections are the issues that actually affect New Yorkers at the faucet.',
       ),
 
       React.createElement(
@@ -279,7 +277,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
       React.createElement(
         'p',
         { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'NYC tap water is safe to drink for most residents'),
+        React.createElement('strong', { style: strongStyle }, 'NYC tap water meets EPA legal limits in this snapshot for most listed contaminants'),
         ' when you account for building-specific risks. The municipal supply is excellent. Your job is to know your building, filter if needed, and not assume “great city water” means zero lead or PFAS at your tap.',
       ),
       React.createElement(

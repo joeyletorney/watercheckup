@@ -39,11 +39,10 @@ export async function GET(req: NextRequest) {
     const parsedScore = parseInt(rawScore, 10);
     const grade      = presentPublicWaterGrade(getTextParam(searchParams, 'grade', '—', 3));
     const ungraded   = isUngraded(grade) || !Number.isFinite(parsedScore);
-    const score      = ungraded ? '' : String(capPublicWaterScore(parsedScore));
+    const scoreNum   = ungraded ? NaN : capPublicWaterScore(parsedScore);
+    const score      = ungraded ? '' : String(scoreNum);
     const violations = getTextParam(searchParams, 'violations', '0', 4);
     const pwsid      = getTextParam(searchParams, 'pwsid', '', 16);
-
-    const scoreNum   = ungraded ? NaN : parsedScore;
     const scoreColor = ungraded ? '#94a3b8' : scoreNum >= 77 ? '#22d3ee' : scoreNum >= 65 ? '#f59e0b' : '#ef4444';
     const violNum    = parseInt(violations, 10) || 0;
     const scoreGlow =

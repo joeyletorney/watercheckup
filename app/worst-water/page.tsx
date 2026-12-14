@@ -185,7 +185,7 @@ export default async function WorstWaterPage() {
               a: 'Parts per trillion (ppt) is an almost incomprehensibly small unit — but PFAS compounds are dangerous at these trace levels because they accumulate in the body over decades and never break down. The EPA set the MCL for PFOA and PFOS at 4 ppt in 2024, reflecting the scientific consensus that there is no truly safe level of exposure. Systems showing 100+ ppt are delivering water at 25 times the legal limit.'
             },
             {
-              q: 'Does this mean the water is unsafe to drink?',
+              q: 'Does this mean the water is over an EPA limit?',
               a: 'If your water system is on this list with active historical peaks above benchmarks, the EPA requires the public water system to notify customers and take remediation steps. In the meantime, a certified reverse osmosis filter is the only technology independently proven to remove PFAS to safe levels at the tap. Standard Brita-style pitchers do not remove PFAS effectively.'
             },
             {

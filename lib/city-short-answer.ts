@@ -180,5 +180,5 @@ export function buildTapWaterSafeFaqAnswer(input: {
 }
 
 export function isTapWaterSafetyQuestion(question: string): boolean {
-  return /safe to drink/i.test(question);
+  return /safe to drink|what is in .+ tap water|does .+ meet epa limits/i.test(question);
 }

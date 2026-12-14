@@ -139,8 +139,8 @@ test('Honolulu and other ungraded systems show no numeric score and are not rank
   assert.equal(ws.label, NOT_ENOUGH_EPA_DATA_LABEL);
 
   const jsonLd = buildCityWaterScoreJsonLd(ws);
-  assert.equal(jsonLd.some((node) => node.name === 'Water Safety Score'), false);
-  assert.ok(jsonLd.some((node) => node.name === 'Water Safety Grade' && node.value === NOT_ENOUGH_EPA_DATA_LABEL));
+  assert.equal(jsonLd.some((node) => node.name === 'WaterCheckup Score' && typeof node.value === 'number'), false);
+  assert.ok(jsonLd.some((node) => node.name === 'WaterCheckup Grade' && node.value === NOT_ENOUGH_EPA_DATA_LABEL));
 
   const title = buildZipResultsTitle({ zip: '96801', city: 'Honolulu', score: 0, grade: '—' });
   assert.match(title, /Not enough recent EPA data/);

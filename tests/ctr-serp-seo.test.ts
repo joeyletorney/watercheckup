@@ -60,7 +60,7 @@ test('opportunity pages target the queries that actually earn clicks', () => {
   assert.match(worst.title, /^Worst Lead in Tap Water by City \(2026\)$/);
 
   const stamford = CTR_SERP_OVERRIDES['/water/stamford'];
-  assert.equal(stamford.title, 'Is Stamford Tap Water Safe? 2026 Report');
+  assert.equal(stamford.title, 'Stamford Tap Water Quality 2026 Report');
 });
 
 test('keep the 2025 pitcher URL instead of inventing a 2026 slug', async () => {
@@ -72,9 +72,9 @@ test('keep the 2025 pitcher URL instead of inventing a 2026 slug', async () => {
   assert.ok(CTR_SERP_OVERRIDES['/blog/best-water-filter-pitcher-2025']);
 });
 
-test('Jersey City, Stamford, Indianapolis, and Nashville H1s use the safety question', () => {
+test('Jersey City, Stamford, Indianapolis, and Nashville H1s use the quality question', () => {
   for (const slug of ['jersey-city', 'stamford', 'indianapolis', 'nashville']) {
-    assert.match(PRIORITY_CITY_H1[slug], /^Is .+ Tap Water Safe/);
+    assert.match(PRIORITY_CITY_H1[slug], /Tap Water Quality|What is in .+ Tap Water/);
   }
   assert.equal(PRIORITY_CITY_H1['san-antonio'], 'PFAS in San Antonio Water: Contamination & Hardness');
   assert.equal(PRIORITY_CITY_H1.gaithersburg, 'Gaithersburg Water Quality & Testing: City vs Well');
@@ -110,7 +110,7 @@ test('San Antonio PFAS post uses SAWS PWSID TX0150018 and links the city report'
   assert.match(html, /\/water\/san-antonio/);
   assert.match(html, /9\.2 ppt/);
   assert.doesNotMatch(html, /15 ppt/);
-  const safety = sanAntonioFAQs.find((f) => /safe to drink/i.test(f.question));
+  const safety = sanAntonioFAQs.find((f) => /what is in .+ tap water|safe to drink/i.test(f.question));
   assert.ok(safety);
   const pfasFaq = sanAntonioFAQs.find((f) => /PFAS in San Antonio/i.test(f.question));
   assert.ok(pfasFaq);

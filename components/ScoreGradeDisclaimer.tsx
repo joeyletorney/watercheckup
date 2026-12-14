@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
+import { GRADE_EDUCATIONAL_DISCLAIMER } from '@/lib/grade-copy';
 
-export const SCORE_GRADE_DISCLAIMER_TEXT =
-  'Independent 0–100 index from EPA public data (70% what’s in the water, 30% EPA-recorded track record). Taste and hardness are rated separately. Missing coverage is Not tested, not clean. Public systems cap at B+.';
+export const SCORE_GRADE_DISCLAIMER_TEXT = GRADE_EDUCATIONAL_DISCLAIMER;
 
 type Props = {
   className?: string;
   style?: CSSProperties;
-  /** Show link to /methodology (default true). */
+  /** Show link to /how-we-grade (default true). */
   showMethodologyLink?: boolean;
 };
 
@@ -32,7 +32,7 @@ export function ScoreGradeDisclaimer({
         <>
           {' '}
           <Link prefetch href="/how-we-grade" style={{ color: '#67e8f9', textDecoration: 'none', fontWeight: 600 }}>
-            How we grade →
+            How we grade
           </Link>
         </>
       ) : null}

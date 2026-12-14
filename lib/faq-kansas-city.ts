@@ -1,6 +1,6 @@
 export const kansasCityFAQs = [
   {
-    question: 'Is Kansas City, MO tap water safe to drink?',
+    question: 'What is in Kansas City, MO tap water?',
     answer:
       'Kansas City Water Services treats Missouri River water to meet federal legal standards most of the time. River water still carries agricultural runoff and organic matter that becomes disinfection byproducts after chlorination. EPA health goals are often lower than legal limits, which is why KC residents look up a graded report even when the city is in compliance.',
   },

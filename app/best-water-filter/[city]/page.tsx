@@ -133,7 +133,7 @@ export default async function CityBestWaterFilterPage({
 
         <section style={{ marginBottom: 56 }}>
           <h2 style={{ fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '0 0 12px', lineHeight: 1.3 }}>
-            Is {page.displayName} tap water safe?
+            What is in {page.displayName} tap water?
           </h2>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 12px' }}>
             {filterPageSafeSummary(page)}

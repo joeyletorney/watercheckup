@@ -613,7 +613,7 @@ export default function StateOfTapWater2026Page() {
           </Link>
           {' · '}
           <Link prefetch href="/worst-cities" style={link}>
-            lowest safety scores
+            lowest water scores
           </Link>
           {' · '}
           <Link prefetch href={AUTHOR_PAGE_PATH} style={link}>

@@ -6,12 +6,12 @@ import { NewsletterSignup } from '@/components/NewsletterSignup';
 export const metadata: Metadata = {
   title: 'Water Quality Rankings Hub — PFAS, Lead, Violations & More',
   description:
-    'All WaterCheckup data-backed rankings: Water Safety Score, PFAS MCL cities, lead risk, hardness, EPA violations, and state comparisons.',
+    'All WaterCheckup data-backed rankings: Water Score, PFAS MCL cities, lead risk, hardness, EPA violations, and state comparisons.',
   alternates: { canonical: 'https://watercheckup.com/worst' },
   openGraph: {
     title: 'Water Quality Rankings — PFAS, Lead, Violations & More',
     description:
-      'Explore EPA-backed rankings: safety scores, PFAS, lead risk, hardness, violations, and state comparisons.',
+      'Explore EPA-backed rankings: water scores, PFAS, lead risk, hardness, violations, and state comparisons.',
   },
 };
 
@@ -25,14 +25,14 @@ const SECTIONS: HubSection[] = [
     items: [
       {
         href: '/worst-cities',
-        title: '20 worst cities (Water Safety Score)',
+        title: '20 worst cities (Water Score)',
         tag: '0–100 composite · EPA public records',
         desc: 'Lowest exposure-profile scores among tracked metros — regulatory PFAS and contaminant flags.',
       },
       {
         href: '/best-cities',
         title: '10 best cities for tap water',
-        tag: 'Highest safety scores',
+        tag: 'Highest water scores',
         desc: 'Tracked cities with the fewest UCMR5 MCL flags and lighter contaminant profiles.',
       },
     ],
@@ -67,7 +67,7 @@ const SECTIONS: HubSection[] = [
         href: '/worst-lead',
         title: 'Top 25 lead pipe risk cities',
         tag: 'Lead service lines · profiles',
-        desc: 'Cities flagging lead or LSL risk — sorted by Water Safety Score.',
+        desc: 'Cities flagging lead or LSL risk — sorted by Water Score.',
       },
       {
         href: '/blog/disinfection-byproducts-tthm-haa5-explained',
@@ -139,7 +139,7 @@ export default function WorstHubPage() {
             Water quality rankings hub
           </h1>
           <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.8, margin: 0 }}>
-            Rankings use different lenses: <strong style={{ color: '#e2e8f0' }}>Water Safety Score</strong> (city
+            Rankings use different lenses: <strong style={{ color: '#e2e8f0' }}>Water Score</strong> (city
             exposure profile), <strong style={{ color: '#e2e8f0' }}>PFAS UCMR5</strong> (monitoring),{' '}
             <strong style={{ color: '#e2e8f0' }}>state % at risk</strong> (geography), and{' '}
             <strong style={{ color: '#e2e8f0' }}>ZIP compliance</strong> (live SDWIS on the homepage). Pick the list

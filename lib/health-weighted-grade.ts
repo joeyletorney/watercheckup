@@ -1,5 +1,5 @@
 /**
- * Health-weighted Water Safety Score.
+ * Health-weighted Water Score.
  *
  * Peak vs average (applied consistently):
  * - PFAS (UCMR5): historical **peak** per compound in the 2023–2025 window.
@@ -38,6 +38,17 @@ import {
   EPA_COPPER_ACTION_LEVEL_UGL,
   EPA_LEAD_ACTION_LEVEL_UGL,
 } from '@/lib/epa-data';
+import {
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_GRADE_CEILING_LABEL,
+  PUBLIC_WATER_SCORE_CEILING,
+} from '@/lib/water-grade';
+
+export {
+  PUBLIC_WATER_GRADE_CEILING,
+  PUBLIC_WATER_GRADE_CEILING_LABEL,
+  PUBLIC_WATER_SCORE_CEILING,
+};
 
 type CityPfasSnapshot = MonitoringSnapshot | null;
 
@@ -67,15 +78,11 @@ export const GRADE_WEIGHTS = {
 export const RECENCY_REFERENCE_YEAR = 2026;
 export const RECENCY_WINDOW_YEARS = 5;
 export const REPEAT_SOURCE_MULTIPLIER = 1.25;
+/** Extra health hits after the first: 100%, 70%, 50%. Public grades use computeGrade. */
+export const DIMINISHING_HIT_WEIGHTS = [1, 0.7, 0.5] as const;
 
 export const PFAS_2024_CAP_LABEL = "PFAS at or above a 2024 EPA limit (UCMR 5 testing)";
-export const PFAS_2024_CAP_SCORE = 72; // C- band on 0–100
-
-export {
-  PUBLIC_WATER_GRADE_CEILING,
-  PUBLIC_WATER_GRADE_CEILING_LABEL,
-  PUBLIC_WATER_SCORE_CEILING,
-} from '@/lib/water-grade';
+export const PFAS_2024_CAP_SCORE = 72; // C- band on the displayed 0–89 scale
 
 export type DetectionSource =
   | 'ucmr5-peak'
@@ -528,9 +535,10 @@ export function computeHealthSubScore(
   const sorted = health.slice().sort((a, b) => b.penalty - a.penalty);
   let penalty = 0;
   for (let i = 0; i < sorted.length; i++) {
-    penalty += sorted[i]!.penalty * (i === 0 ? 1 : 0.4);
+    const w = i <= 0 ? DIMINISHING_HIT_WEIGHTS[0] : i === 1 ? DIMINISHING_HIT_WEIGHTS[1] : DIMINISHING_HIT_WEIGHTS[2];
+    penalty += sorted[i]!.penalty * w;
   }
-  const score = Math.max(0, Math.min(88, 88 - penalty));
+  const score = Math.max(0, Math.min(PUBLIC_WATER_SCORE_CEILING, PUBLIC_WATER_SCORE_CEILING - penalty));
   const label = healthDriverLabel(health) ?? (health.length === 0 ? 'No health analytes detected' : 'Health analytes detected');
   return { score, grade: '', label, status: 'scored' };
 }
@@ -553,7 +561,7 @@ export function computeComplianceSubScore(
   } else if (openCount != null && openCount > 0) {
     penalty += Math.min(6 * openCount, 18);
   }
-  const score = Math.max(0, Math.min(88, 88 - penalty));
+  const score = Math.max(0, Math.min(PUBLIC_WATER_SCORE_CEILING, PUBLIC_WATER_SCORE_CEILING - penalty));
   const label = penalty > 0
     ? 'health-based violation'
     : 'No EPA violations in the past 5 years';
@@ -568,7 +576,7 @@ export function computeCosmeticSubScore(detections: ScoredDetection[]): SubScore
   let penalty = 0;
   for (const d of aes) penalty += d.penalty;
   penalty = Math.min(penalty, 24);
-  const score = Math.max(0, Math.min(88, 88 - penalty));
+  const score = Math.max(0, Math.min(PUBLIC_WATER_SCORE_CEILING, PUBLIC_WATER_SCORE_CEILING - penalty));
   const top = [...aes].sort((a, b) => b.penalty - a.penalty)[0]!;
   const label = isDisinfectantResidual(top.canonical)
     ? 'Disinfectant residual'

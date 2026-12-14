@@ -48,7 +48,7 @@ test('testing-near-me SERP copy answers how to get water tested and stays in lim
   assert.match(well.title, /certified lab/i);
   assert.match(well.description, /do not sell tests/i);
   assert.match(mail.description, /sales visit/i);
-  assert.match(gburg.description, /Is Gaithersburg tap water safe/);
+  assert.match(gburg.description, /What is in Gaithersburg tap water/);
   assert.match(gburg.description, /WSSC Water/);
   assert.match(balt.description, /Ashburton/i);
   assert.match(ann.description, /Annapolis well water testing/i);

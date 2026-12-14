@@ -38,7 +38,7 @@ test('Dec 2026 SERP copy matches approved titles and stays within limits', () =>
   assert.ok(BEST_CITIES_SEO_DESCRIPTION.length <= SERP_DESCRIPTION_MAX);
   assert.match(BEST_CITIES_SEO_DESCRIPTION, /Ties are listed together/);
 
-  assert.equal(HOME_SEO_TITLE, 'Is My Tap Water Safe by ZIP Code? Free Water Quality Report');
+  assert.equal(HOME_SEO_TITLE, 'Tap Water Quality Report by ZIP Code');
   assert.ok(HOME_SEO_TITLE.length <= SERP_TITLE_MAX);
   assert.equal(
     HOME_SEO_DESCRIPTION,
@@ -58,7 +58,7 @@ test('rankings default to worst-first and compute the short answer from existing
   assert.match(page, /WORST 10 STATES IN THIS DATASET/);
   assert.match(page, /href="\/state-of-tap-water-2026"/);
   assert.match(page, /Grades are based only on the city pages WaterCheckup tracks/);
-  assert.match(source('app/rankings/RankingsTable.tsx'), /CITIES SAFER/);
+  assert.match(source('app/rankings/RankingsTable.tsx'), /NO UCMR5 FLAG/);
 
   const { rows, statesWithGuidelinesConcern } = buildStateRankingRows();
   const lead = buildRankingsLeadStats(rows, statesWithGuidelinesConcern);
@@ -79,7 +79,7 @@ test('rankings default to worst-first and compute the short answer from existing
 
 test('best-cities page names the B+ ceiling tie instead of ten separate #1 labels', () => {
   const summary = buildBestCitiesTieSummary(10);
-  assert.ok(summary.topScore <= 100);
+  assert.ok(summary.topScore <= 89);
   assert.ok(summary.tiedCount >= 1);
   assert.equal(summary.shown.length, 10);
   assert.equal(summary.shown.every((row) => !row.grade.startsWith('A')), true);
@@ -118,7 +118,7 @@ test('homepage keeps the H1 and shows the real EPA records freshness line', () =
   assert.doesNotMatch(getDataUpdatedLine(), /Nov 2026/);
 
   const home = source('app/HomeLanding.tsx');
-  assert.match(home, /<h1 id="wc-home-heading">Is Your Tap Water Safe\?<\/h1>/);
+  assert.match(home, /<h1 id="wc-home-heading">What&apos;s in Your Tap Water\?<\/h1>/);
   assert.match(home, /getUtilityDataAsOfLine/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /getPageUpdatedLine/);

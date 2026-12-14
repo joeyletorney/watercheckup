@@ -45,7 +45,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'San Antonio Water System (SAWS) serves 1.5 million residents from the ',
         React.createElement('strong', { style: strongStyle }, 'Edwards Aquifer'),
-        ' — a limestone aquifer under the Texas Hill Country. The source water is generally safe by EPA standards, but it comes with a specific set of concerns: extreme hardness, naturally occurring radium, detected PFAS, and elevated sodium. Here\'s what the 2024 SAWS / UCMR5 snapshot shows and what to do about it in 2026. SAWS still has until 2029 to meet the April 2024 PFAS MCLs; hardness is unchanged by that rule. Current drinking-water RO: Waterdrop G3P600. Check current price.'
+        ' — a limestone aquifer under the Texas Hill Country. The source water meets EPA limits in this snapshot, but it comes with a specific set of concerns: extreme hardness, naturally occurring radium, detected PFAS, and elevated sodium. Here\'s what the 2024 SAWS / UCMR5 snapshot shows and what to do about it in 2026. SAWS still has until 2029 to meet the April 2024 PFAS MCLs; hardness is unchanged by that rule. Current drinking-water RO: Waterdrop G3P600. Check current price.'
       ),
 
       React.createElement('p', { style: pStyle },
@@ -59,7 +59,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         React.createElement('strong', { style: { color: '#22d3ee' } }, 'Full report: '),
         'See our ',
         React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio water quality report'),
-        ' for the current Water Safety Score (D+ · 58/88), PFAS detail, and filter picks. SAWS meets federal EPA limits; hardness, PFAS, and radium still matter for long-term exposure.'
+        ' for the current Water Score (D+ · 58/88), PFAS detail, and filter picks. SAWS meets federal EPA limits; hardness, PFAS, and radium still matter for long-term exposure.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'What\'s in San Antonio Tap Water'),
@@ -138,7 +138,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         '.'
       ),
 
-      React.createElement('h2', { style: h2Style }, 'Is San Antonio Tap Water Safe to Drink?'),
+      React.createElement('h2', { style: h2Style }, 'What is in San Antonio tap water?'),
       React.createElement('p', { style: pStyle },
         'By EPA legal limits: SAWS has no open EPA-recorded violations in this snapshot and the water meets federal MCLs. Meeting a legal limit is not the same as contaminant-free. UCMR5 still lists PFAS peaks, and the SAWS CCR profile lists radium and arsenic below their EPA MCLs. The EPA health goal for arsenic, PFOA, and PFOS is zero.'
       ),
@@ -156,7 +156,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Frequently Asked Questions'),
       ...[
-        { q: 'Is San Antonio tap water safe to drink in 2026?', a: 'SAWS meets EPA legal standards in this snapshot with no open EPA-recorded violations. UCMR5 still lists PFAS peaks, and the CCR profile lists radium and arsenic below their EPA MCLs. For children, pregnant women, or immunocompromised individuals, a certified RO filter is a common next step.' },
+        { q: 'What is in San Antonio tap water in 2026?', a: 'SAWS meets EPA legal standards in this snapshot with no open EPA-recorded violations. UCMR5 still lists PFAS peaks, and the CCR profile lists radium and arsenic below their EPA MCLs. For children, pregnant women, or immunocompromised individuals, a certified RO filter is a common next step.' },
         { q: 'Why does San Antonio water taste different?', a: 'The Edwards Aquifer water has naturally high mineral content — calcium, magnesium, and sodium — which gives it a distinctive taste. The hardness (272 mg/L) is one of the highest of any major US city. An RO filter removes these minerals and significantly improves taste.' },
         { q: 'Why is San Antonio water so hard?', a: 'Rainwater percolates through Texas Hill Country limestone before reaching the Edwards Aquifer. As it travels through porous rock, it dissolves calcium and magnesium — the minerals that cause hardness. At 272 mg/L, SA water is classified as "very hard."' },
         { q: 'Does San Antonio water have PFAS contamination?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not official compliance findings. None of the six EPA-regulated PFAS sit above April 2024 MCL benchmarks in this snapshot. NSF 58 RO or a PFAS-certified pitcher is the residential option if you want reduction at the tap.' },
@@ -192,13 +192,13 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
     content: React.createElement(React.Fragment, null,
 
       React.createElement('p', { style: pStyle },
-        'PFAS in San Antonio water is documented in EPA UCMR5 monitoring for San Antonio Water System (SAWS, PWSID TX0150018). This article answers that query with the UCMR5 snapshot: historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not current tap readings. The April 2024 PFAS drinking-water limits (PFOA/PFOS 4 ppt) have a 2029 compliance deadline, so a historical peak is not a treated-water violation in 2026. For hardness, radium, and the city safety grade, use the San Antonio water quality report.'
+        'PFAS in San Antonio water is documented in EPA UCMR5 monitoring for San Antonio Water System (SAWS, PWSID TX0150018). This article answers that query with the UCMR5 snapshot: historical peaks of PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not current tap readings. The April 2024 PFAS drinking-water limits (PFOA/PFOS 4 ppt) have a 2029 compliance deadline, so a historical peak is not a treated-water violation in 2026. For hardness, radium, and the city water grade, use the San Antonio water quality report.'
       ),
 
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#22d3ee' } }, 'City report: '),
-        'For PFAS alongside hardness, radium, and the safety grade, start with the ',
-        React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio tap water safety report'),
+        'For PFAS alongside hardness, radium, and the water grade, start with the ',
+        React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio tap water quality report'),
         ' and return here for the compound-level UCMR5 notes.'
       ),
 
@@ -222,7 +222,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         'For hardness, radium, and the scored San Antonio profile next to this PFAS snapshot, see the ',
-        React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio tap water safety report'),
+        React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio tap water quality report'),
         '.'
       ),
 

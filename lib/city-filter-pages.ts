@@ -5,7 +5,7 @@
  * hardness from the city water profile. Cities without those numbers are omitted
  * (no thin pages, no noindex stubs). Capped at the 500 largest eligible cities.
  *
- * “Is tap water safe?” stays on `/water/[city]` — those pages already use that
+ * City water quality questions stay on `/water/[city]` — those pages already use that
  * H1. These URLs target “best water filter for [city]” and add lead/PFAS
  * sections only when the snapshot or city record actually has that data.
  */
@@ -240,11 +240,11 @@ function buildFaqs(model: Omit<CityFilterPageModel, 'faqs'>): CityFilterFaq[] {
         : `Match a filter to the measured contaminants on the ${model.system} report, then confirm the exact NSF listing. This page does not substitute for a household tap test.`,
     },
     {
-      question: `Is ${model.displayName} tap water safe to drink?`,
+      question: `What is the WaterCheckup grade for ${model.displayName} tap water?`,
       answer:
         model.grade === '—'
-          ? `This ${model.displayName} page summarizes historical ${model.system} monitoring. Not enough recent EPA data is on file, so WaterCheckup does not assign a 0–100 grade. That gap is not a clean test result. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`
-          : `This ${model.displayName} report is a WaterCheckup Safety Score ${model.score}/100 (grade ${model.grade}) from historical public-supplier data. It is not a determination that every tap is safe or legally compliant. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`,
+          ? `This ${model.displayName} page summarizes historical ${model.system} monitoring. Not enough recent EPA data is on file, so WaterCheckup does not assign a 0–89 grade. That gap is not a clean test result. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`
+          : `This ${model.displayName} report is a WaterCheckup score ${model.score}/89 (grade ${model.grade}) from historical public-supplier data. It is not a determination that every tap meets every EPA limit at your faucet. Read the full ${model.displayName} water quality report and your supplier’s current Consumer Confidence Report.`,
     },
   ];
   if (model.hasPfasSection) {
@@ -325,9 +325,9 @@ export function filterPageSafeSummary(model: CityFilterPageModel): string {
   const names = measured.slice(0, 3).map((row) => row.name).join(', ');
   const measuredBit = names ? `This snapshot includes ${names}. ` : '';
   if (model.grade === '—') {
-    return `Not enough recent EPA data for ${model.system} (PWSID ${model.pwsid}) to assign a 0–100 grade. Missing coverage does not establish detection or nondetection. ${measuredBit}A citywide report is not a tap test.`;
+    return `Not enough recent EPA data for ${model.system} (PWSID ${model.pwsid}) to assign a 0–89 grade. Missing coverage does not establish detection or nondetection. ${measuredBit}A citywide report is not a tap test.`;
   }
-  return `WaterCheckup grades ${model.displayName} ${model.grade} (${model.score}/100) from historical ${model.system} monitoring (PWSID ${model.pwsid}). ${measuredBit}A grade is not a tap test or a compliance finding.`;
+  return `WaterCheckup grades ${model.displayName} ${model.grade} (${model.score}/89) from historical ${model.system} monitoring (PWSID ${model.pwsid}). ${measuredBit}A grade is not a tap test or a compliance finding.`;
 }
 
 export function filterPagePfasSummary(model: CityFilterPageModel): string {

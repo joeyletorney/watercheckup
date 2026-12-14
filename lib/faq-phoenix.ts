@@ -1,7 +1,7 @@
 // lib/faq-phoenix.ts
 export const phoenixFAQs = [
   {
-    question: "Is Phoenix, AZ tap water safe to drink?",
+    question: "What is in Phoenix, AZ tap water?",
     answer:
       "Phoenix water meets EPA and Arizona state drinking water standards in the records we cite. Arsenic is naturally occurring in desert geology, and chromium-6 has no federal enforceable MCL yet. Both can show up in monitoring while remaining within current EPA legal limits. Check the city report for the EPA snapshot, then a certified lab if you need an address-level result.",
   },

@@ -17,7 +17,7 @@ test('Gaithersburg, San Antonio, and lead SERP copy stay within limits and match
   assert.equal(gaithersburg.title, 'Gaithersburg, MD Tap Water Quality Report (2026): WSSC Water, PFAS & Lead');
   assert.ok(CTR_SERP_TITLE_MAX_EXCEPTIONS.has('/water/gaithersburg'));
   assert.ok(gaithersburg.description.length <= SERP_DESCRIPTION_MAX);
-  assert.match(gaithersburg.description, /Is Gaithersburg tap water safe/);
+  assert.match(gaithersburg.description, /What is in Gaithersburg tap water/);
   assert.match(gaithersburg.description, /WSSC Water/);
   assert.match(gaithersburg.description, /PFAS, lead and hardness/);
   assert.match(gaithersburg.description, /city or well water/);

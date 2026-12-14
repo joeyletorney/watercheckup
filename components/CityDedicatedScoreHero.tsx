@@ -40,7 +40,7 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pw
         {ws.grade !== '—' ? (
           <>
             <div style={{ fontSize: 48, fontWeight: 900, color: ws.scoreColor, lineHeight: 1 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.grade}</div>
-            <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>Score {ws.score} (0–100 scale)</div>
+            <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 4 }}>Score {ws.score} (0–89 scale)</div>
           </>
         ) : (
           <div style={{ fontSize: 16, fontWeight: 800, color: ws.scoreColor, lineHeight: 1.3 }}>{ws.label || 'Not enough recent EPA data'}</div>
@@ -48,7 +48,7 @@ export function CityDedicatedScoreHero({ urgency, issues, pfas, waterProfile, pw
       </div>
       <div style={{ flex: 1, minWidth: 200 }}>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#a8b4c4', letterSpacing: 2, marginBottom: 4 }}>
-          WATERCHECKUP SAFETY SCORE
+          WATERCHECKUP SCORE
         </div>
         <div style={{ fontSize: 18, fontWeight: 800, color: ws.scoreColor, marginBottom: 6 }} title={ws.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{ws.label}</div>
         <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 6px' }}>{summary}</p>

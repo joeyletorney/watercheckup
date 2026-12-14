@@ -14,6 +14,7 @@ import { RankingRelatedLinks } from '@/components/RankingRelatedLinks';
 import { breadcrumbListJsonLd } from '@/lib/breadcrumb-schema';
 import { AuthorByline } from '@/components/AuthorByline';
 import { getDataUpdatedLine } from '@/lib/water-data-meta';
+import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 
 const ctr = getCtrSerpOverride('/rankings');
 const rankingsTitle = ctr?.title ?? RANKINGS_SEO_TITLE;
@@ -107,8 +108,7 @@ export default function RankingsPage() {
           <Link prefetch href="/worst-cities" style={{ color: '#22d3ee', fontWeight: 700 }}>
             worst drinking water by city
           </Link>
-          {' '}(Water Safety Score). Grades here use the at-risk percentage only; &quot;safe&quot; cities are tracked
-          locations with no such flag and a low regional concern profile.
+          {' '}(WaterCheckup score). Grades here use the at-risk percentage only. Cities with no such flag and a low regional concern profile are listed separately.
         </p>
 
         <div
@@ -170,7 +170,7 @@ export default function RankingsPage() {
         </div>
         <RankingsTable rows={rows} />
         <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.65, margin: '12px 0 0' }}>
-          *Cities safer counts only tracked cities with no UCMR5/MCL flag and a low concern profile. In this dataset
+          *No UCMR5 flag counts only tracked cities with no UCMR5/MCL flag and a low concern profile. In this dataset
           that count is 0 for every state — cities that are not at-risk but have medium or high concern, or that lack a
           UCMR5 record, are not counted as safer. 0 does not mean every tracked city is at risk. Percent at risk uses
           city pages with UCMR5 data as the denominator, not every tracked city and not every water system in the state.
@@ -188,10 +188,10 @@ export default function RankingsPage() {
               borderBottom: '1px solid #0f2336',
             }}
           >
-            WORST DRINKING WATER BY CITY (LOWEST SAFETY SCORES)
+            WORST DRINKING WATER BY CITY (LOWEST WATER SCORES)
           </div>
           <p style={{ fontSize: 14, color: '#a8b4c4', margin: '0 0 18px', lineHeight: 1.6 }}>
-            Composite 0–100 exposure profile (EPA limits, health goals, lead, PFAS, violations).{' '}
+            Composite 0–89 exposure profile (EPA limits, health goals, lead, PFAS, violations).{' '}
             <Link prefetch href="/worst-cities" style={{ color: '#22d3ee', fontWeight: 700 }}>
               Full ranking →
             </Link>
@@ -216,7 +216,7 @@ export default function RankingsPage() {
                     <span style={{ color: '#a8b4c4', marginLeft: 8, fontSize: 13 }}>{c.state}</span>
                   </div>
                   <span style={{ fontWeight: 800, color: c.gradeColor, fontSize: 14 }}>
-                    {c.score}/100 · {c.grade}
+                    {c.score}/89 · {c.grade}
                   </span>
                 </div>
               </Link>
@@ -287,6 +287,7 @@ export default function RankingsPage() {
           percent of WaterCheckup city pages in that state with UCMR5 exceedance flags (B+ = 0–10% of those cities, B = 11–25%,
           C = 26–50%, D = 51–74%, F = 75% or more of those cities at risk). Public systems never receive an A-range grade. &quot;Worst contaminant&quot; is the analyte with
           the highest reported detection (ppt) among tracked cities in that state.
+          <ScoreGradeDisclaimer style={{ marginTop: 12, color: '#a8b4c4' }} />
         </div>
 
         <ConversionNextStep page="/rankings" headingId="wc-rankings-next-end" />
@@ -295,8 +296,8 @@ export default function RankingsPage() {
           title="Related city lists"
           links={[
             { href: '/state-of-tap-water-2026', label: 'State of U.S. Tap Water 2026', desc: 'Citable annual study with sample sizes and a suggested citation' },
-            { href: '/worst-cities', label: 'Worst drinking water by city', desc: 'Lowest Water Safety Scores among tracked metros' },
-            { href: '/best-cities', label: '10 best cities for tap water', desc: 'Highest Water Safety Scores' },
+            { href: '/worst-cities', label: 'Worst drinking water by city', desc: 'Lowest Water Scores among tracked metros' },
+            { href: '/best-cities', label: '10 best cities for tap water', desc: 'Highest Water Scores' },
             { href: '/worst-states', label: 'Worst states', desc: 'States ranked by share of cities at risk' },
             { href: '/', label: 'Check your ZIP', desc: 'Free water quality report by ZIP code' },
           ]}

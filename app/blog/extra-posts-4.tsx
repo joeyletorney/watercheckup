@@ -78,7 +78,7 @@ const HARDEST_TEN_CITIES: readonly { slug: string; title: string; short: string;
     slug: 'austin',
     title: 'Austin, Texas',
     short: 'Austin',
-    text: 'Central Texas limestone (Travis Peak / Edwards country) leaches calcium carbonate. Austin’s treated water is safe, but the same geology that builds caves builds scale in your coffee maker.',
+    text: 'Central Texas limestone (Travis Peak / Edwards country) leaches calcium carbonate. Austin’s treated water meets EPA legal limits in this snapshot, but the same geology that builds caves builds scale in your coffee maker.',
   },
   {
     slug: 'kansas-city',
@@ -96,10 +96,10 @@ const HARDEST_TEN_CITIES: readonly { slug: string; title: string; short: string;
 
 export const EXTRA_POSTS_4: Record<string, Post> = {
   'tap-water-safety-during-pregnancy': {
-    title: 'Is Tap Water Safe During Pregnancy? What OBs and the EPA Say',
+    title: 'Tap Water During Pregnancy What OBs and the EPA Say',
     excerpt: 'Pregnant women face higher risk from lead, nitrates, PFAS, and disinfection byproducts in tap water. Here is what to filter and what to skip.',
     seo: {
-      title: 'Is Tap Water Safe During Pregnancy? 2026 Expert Guide',
+      title: 'Tap Water During Pregnancy 2026 Expert Guide',
       description:
         'Pregnant women are more vulnerable to water contaminants including lead and PFAS. A 30-year water expert explains what to avoid and how to protect yourself and your baby.',
       canonical: 'https://watercheckup.com/blog/tap-water-safety-during-pregnancy',
@@ -475,7 +475,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'Phoenix ranks among the hardest — see our ',
         React.createElement('a', { href: '/water/phoenix', style: { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' } }, 'Phoenix water quality report'),
-        ' for the scored breakdown with PFAS, chromium-6, and the full safety grade.'
+        ' for the scored breakdown with PFAS, chromium-6, and the full water grade.'
       ),
 
       React.createElement('div', { style: calloutStyle },

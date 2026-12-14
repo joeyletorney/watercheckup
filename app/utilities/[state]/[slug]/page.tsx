@@ -43,6 +43,7 @@ import { zipFilterSignalsFromUtility } from "@/lib/zip-filter-picks";
 import { UtilityDataAsOf } from "@/components/UtilityDataAsOf";
 import { PageTapDisclaimer } from "@/components/PageTapDisclaimer";
 import { GradeBreakdown } from "@/components/GradeBreakdown";
+import { ScoreGradeDisclaimer } from "@/components/ScoreGradeDisclaimer";
 
 const UTILITY_TESTING_H1: Record<string, string> = {
   annapolis: "Annapolis Well Water Testing: City vs Private Wells",
@@ -192,7 +193,7 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             PUBLIC WATER SYSTEM REPORT
           </div>
           <h1 style={{ fontSize: 32, fontWeight: 900, color: "#f1f5f9", lineHeight: 1.2, margin: "0 0 12px" }}>
-            {UTILITY_TESTING_H1[params.slug] ?? `Is ${u.name} Water Safe to Drink in 2026?`}
+            {UTILITY_TESTING_H1[params.slug] ?? `${u.name} Tap Water Quality 2026`}
           </h1>
           <UtilityDataAsOf />
           {PLACE_TESTING_GUIDES[params.slug] ? <AuthorReviewBadge /> : null}
@@ -288,10 +289,11 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
               <div style={{ fontSize: 15, fontWeight: 700, color: "#e2e8f0", marginTop: 4 }} title={grade.grade === 'B+' ? 'Treated public water always carries residual disinfectant' : undefined}>{grade.label}</div>
               <div style={{ fontSize: 13, color: "#cbd5e1", marginTop: 4 }}>
                 {grade.grade === '—' || grade.score == null
-                  ? 'Not enough recent EPA data to assign a 0–100 score. Missing coverage is not a failing grade.'
-                  : `Model score ${grade.score}/100 — 70/30 water vs track record, with a B+ ceiling because treated public water always carries residual disinfectant. Not a laboratory test of your faucet.`}
+                  ? 'Not enough recent EPA data to assign a 0–89 score. Missing coverage is not a failing grade.'
+                  : `Model score ${grade.score}/89. 70/30 water vs track record, with a B+ ceiling because treated public water always carries residual disinfectant. Not a laboratory test of your faucet.`}
               </div>
               <GradeBreakdown result={grade} compact />
+              <ScoreGradeDisclaimer style={{ marginTop: 10 }} />
             </div>
           </div>
 

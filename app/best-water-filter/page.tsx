@@ -62,7 +62,7 @@ export default function BestWaterFilterHubPage() {
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 16px' }}>
           {count} city guides — one page per city, and only where WaterCheckup already has measured
           contaminant data (UCMR5 PFAS, EPA LCR samples, or a utility hardness profile). We do not
-          publish a page for a city with no numbers, and we do not add a second “is tap water safe”
+          publish a page for a city with no numbers, and we do not add a second city-quality
           URL on top of the existing city reports.
         </p>
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 28px' }}>
@@ -72,7 +72,7 @@ export default function BestWaterFilterHubPage() {
           <Link prefetch href="/water" style={{ color: '#67e8f9', fontWeight: 700, textDecoration: 'none' }}>
             City water quality reports
           </Link>
-          {' still answer “is the tap water safe.”'}
+          {' still show the grade and EPA snapshot.'}
         </p>
 
         {groups.map((group) => (

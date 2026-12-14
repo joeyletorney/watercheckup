@@ -1,7 +1,7 @@
 /** Visible homepage answers and structured data share one source. */
 export const HOME_FAQS = [
   {
-    question: 'Is my tap water safe?',
+    question: 'Does my tap water meet EPA limits?',
     answer: 'Most U.S. public systems meet EPA legal limits, but legal compliance is not the same as a test of your kitchen faucet. Enter your ZIP code for a free supplier snapshot (PFAS monitoring, lead-pipe context, and available EPA records). Building plumbing can add lead after water leaves the plant. The report is not a household tap test.',
   },
   {
