@@ -2571,6 +2571,12 @@ button.wc-nav-badge-nsf:focus-visible {
   color: #cbd5e1;
   font-weight: 500;
 }
+.wc-next-step--light .wc-next-step-pick .wc-product-cert-row {
+  color: #155e75;
+}
+.wc-next-step--light .wc-next-step-pick .wc-product-cert-row .wc-shop-cert-reduces {
+  color: #334155;
+}
 
 .wc-blog-top-picks__actions {
   flex-shrink: 0;

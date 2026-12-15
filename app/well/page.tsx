@@ -120,7 +120,7 @@ const PRODUCTS = [
     badge: 'BEST FOR PFOA/PFOS',
     badgeColor: '#0891b2',
     removes: ['PFOA/PFOS (IAPMO 53)', 'Fluoride (IAPMO 58)', 'Hexavalent chromium (IAPMO 58)', 'TDS (IAPMO 58)'],
-    why: 'Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for TDS, fluoride, cadmium, hexavalent chromium, and selenium. Arsenic, nitrate, and lead are not on the G3P600 listing. For those claims, compare AquaTru Classic or APEC RO-90.',
+    why: 'Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for TDS, fluoride, cadmium, hexavalent chromium, and selenium. Arsenic, nitrate, and lead are not on the G3P600 listing. AquaTru Classic lists arsenic, nitrate, and lead. APEC RO-90 lists arsenic and lead, not nitrate.',
     cert: 'IAPMO NSF/ANSI 42, 53, 58',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     amazon: '',
