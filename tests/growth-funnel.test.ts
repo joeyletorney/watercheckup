@@ -23,21 +23,23 @@ function source(rel: string) {
   return readFileSync(join(root, rel), 'utf8');
 }
 
-test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep affiliate tags', () => {
+test('matched ZIP filter picks follow PFAS and lead listings and keep affiliate tags', () => {
   const pfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, openViolations: 0, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
-  assert.equal(pfas[0].name, 'Waterdrop G3P600 RO');
-  assert.equal(pfas[0].guideHref, '/pfas');
-  assert.match(pfas[0].directLink || '', /ref=anbyjkqb/);
-  assert.match(pfas[0].reason, /EPA's 2024 PFAS limits/);
+  assert.equal(pfas[0].name, 'AquaTru Classic');
+  assert.match(pfas[0].reason, /Certified to reduce PFOA\/PFOS/);
+  const g3 = pfas.find((p) => /G3P600/.test(p.name))!;
+  assert.equal(g3.guideHref, '/pfas');
+  assert.match(g3.directLink || '', /ref=anbyjkqb/);
   assert.ok(pfas.some((p) => p.key === 'tapScore' && /awinmid=92253/.test(p.directLink || '')));
+  assert.equal(pfas.some((p) => /SK99/.test(p.name)), false);
 
   const lead = reportFilterFlags({ contaminants: [{ name: 'Lead' }], score: 70 });
   assert.equal(lead.hasLead, true);
-  const leadPicks = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
-  assert.equal(leadPicks[0].name, 'ZeroWater 10-Cup Pitcher');
-  assert.match(leadPicks[0].badge, /Best budget/);
+  const leadPicks = buildZipFilterPicks({ contaminants: [{ name: 'Lead', level: 18, limit: 15, severity: 'high' }], score: 70 }, 70);
+  assert.equal(leadPicks[0].name, 'AquaTru Classic');
   assert.equal(leadPicks[0].guideHref, '/blog/best-water-filter-for-lead-removal');
   assert.match(leadPicks[0].amazon, /tag=watercheckup-20/);
+  assert.equal(leadPicks.some((p) => /G3P600/.test(p.name)), false);
 
   const hard = buildZipFilterPicks({
     pfasCount: 0,
@@ -45,10 +47,9 @@ test('matched ZIP filter picks follow PFAS, lead, and hardness flags and keep af
     score: 80,
     contaminants: [{ name: 'Hardness', level: 272 }],
   }, 80);
-  assert.equal(hard[0].name, 'Kind Water Systems E-3000');
-  assert.equal(hard[0].guideHref, '/blog/best-water-filter-hard-water');
-  assert.match(hard[0].reason, /does NOT remove hardness/);
-  assert.match(hard[0].directLink || '', /awinmid=123784/);
+  assert.equal(hard[0].name, 'AquaTru Classic');
+  assert.match(hard[0].reason, /Certified to reduce/);
+  assert.equal(hard.some((p) => /Kind Water/.test(p.name)), false);
 });
 
 test('report page puts matching pick and 60-second quiz CTA above the tabs, with honest report-email capture', async () => {

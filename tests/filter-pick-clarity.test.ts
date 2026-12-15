@@ -71,20 +71,22 @@ test('qualitative badges are unique, catalog-backed, and skip Clearly Filtered f
   assert.equal(pfasPicks[2]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
 
   const zipPfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
-  assert.equal(zipPfas[0]!.name, 'Waterdrop G3P600 RO');
-  assert.ok(zipPfas[0]!.certClaims.some((c) => /PFOA and PFOS/i.test(c.label)));
-  assert.equal(zipPfas[0]!.certClaims.some((c) => /certified for PFAS\b/i.test(c.label)), false);
+  assert.equal(zipPfas[0]!.name, 'AquaTru Classic');
+  assert.equal(zipPfas[0]!.qualitativeBadge, QUALITATIVE_BADGES.pfas);
   const g3Zip = zipPfas.find((p) => /G3P600/.test(p.name))!;
-  assert.equal(g3Zip.qualitativeBadge, QUALITATIVE_BADGES.pfas);
+  assert.ok(g3Zip.certClaims.some((c) => /PFOA and PFOS/i.test(c.label)));
+  assert.equal(g3Zip.certClaims.some((c) => /certified for PFAS\b/i.test(c.label)), false);
+  assert.equal(g3Zip.qualitativeBadge, QUALITATIVE_BADGES.underSinkRo);
   assert.ok(g3Zip.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 58 certified for reverse osmosis'));
   assert.match(g3Zip.directLink || '', /ref=anbyjkqb/);
 
-  const zipLead = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
-  assert.equal(zipLead[0]!.name, 'ZeroWater 10-Cup Pitcher');
-  assert.equal(zipLead[0]!.qualitativeBadge, QUALITATIVE_BADGES.lead);
-  assert.ok(zipLead[0]!.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 53 certified for lead'));
-  assert.deepEqual(visibleBudgetWinners(zipLead), ['ZeroWater 10-Cup Pitcher']);
-  assert.equal(zipLead.find((p) => /Frizzlife/i.test(p.name))?.qualitativeBadge, undefined);
+  const zipLead = buildZipFilterPicks({ contaminants: [{ name: 'Lead', level: 18, limit: 15, severity: 'high' }], score: 70 }, 70);
+  assert.equal(zipLead[0]!.name, 'AquaTru Classic');
+  assert.match(zipLead[0]!.reason, /Certified to reduce lead/);
+  assert.equal(zipLead.some((p) => /G3P600/.test(p.name)), false);
+  const zero = zipLead.find((p) => /ZeroWater/.test(p.name));
+  assert.ok(zero);
+  assert.ok(zero!.certClaims.some((c) => c.label === 'IAPMO NSF/ANSI 53 certified for lead'));
 
   const leadListWithExistingBudget = assignQualitativeBadges(
     [

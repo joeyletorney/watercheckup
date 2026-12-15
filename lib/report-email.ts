@@ -463,7 +463,7 @@ function renderHtml(opts: {
 
   const matchLine = opts.pick?.matchedOn.length
     ? `Matched to ${escapeHtml(opts.pick.matchedOn.join(', '))} in this ZIP’s records.`
-    : 'EPA records look relatively clean, so this is the budget no-install pick we show on the report.';
+    : 'This water meets all EPA limits. This pick is optional if you want to go further.';
 
   const pickHtml = opts.pick
     ? `<div style="margin-top:8px;background:#0d2240;border-radius:8px;padding:16px 18px">

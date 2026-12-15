@@ -116,7 +116,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(results, /MatchedFilterPicks/);
   assert.ok(results.indexOf('CONTAMINANTS DETECTED') < results.lastIndexOf('<MatchedFilterPicks'));
   const zipPicks = source('lib/zip-filter-picks.ts');
-  assert.match(zipPicks, /YOUR MATCHING FILTER PICKS/);
+  assert.match(source('lib/certified-filter-match.ts'), /YOUR MATCHING FILTER PICKS/);
   assert.match(zipPicks, /clearlyFilteredAmazonUrl/);
   assert.match(zipPicks, /WATERDROP_G3P600_URL/);
   assert.match(source('components/MatchedFilterPicks.tsx'), /MatchedFilterPicks/);

@@ -3,9 +3,13 @@
 import Link from 'next/link';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { AffiliateLink } from '@/components/AffiliateLink';
-import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { FilterPickBadges } from '@/components/FilterPickMeta';
+import { ProductCertRow } from '@/components/ProductCertRow';
 import { resolveProductBuyLink } from '@/lib/product-buy-url';
 import {
+  BOIL_GUIDE_HREF,
+  RO_GAP_HREF,
+  WHOLE_HOUSE_GAP_HREF,
   ZIP_PICK_LINK_REL,
   buildMatchedFilterPicks,
   type ZipFilterPick,
@@ -77,56 +81,77 @@ export function MatchedFilterPicks({
   headingId?: string;
 }) {
   const set = buildMatchedFilterPicks(data, cappedScore);
-  if (!set.picks.length) return null;
+  if (!set.picks.length && !set.acuteWarning && !set.uncoveredMessage) return null;
+
+  const sectionClass =
+    set.mode === 'matched'
+      ? 'wc-matching-picks'
+      : 'wc-matching-picks wc-matching-picks--neutral';
 
   return (
-    <section
-      className={set.notable ? 'wc-matching-picks' : 'wc-matching-picks wc-matching-picks--neutral'}
-      aria-labelledby={headingId}
-    >
-      <AffiliateDisclosure />
-      <p className="wc-matching-pick-eyebrow">{set.heading}</p>
+    <section className={sectionClass} aria-labelledby={headingId}>
+      <p className="wc-matching-pick-eyebrow">
+        {set.mode === 'optional' ? 'OPTIONAL' : set.heading}
+      </p>
       <h2 id={headingId} className="wc-matching-picks-title">
-        {set.notable ? 'Filters matched to these findings' : 'Good to know'}
+        {set.mode === 'matched'
+          ? 'Filters matched to these findings'
+          : set.heading}
       </h2>
       <p className="wc-matching-picks-intro">{set.intro}</p>
-      <div className="wc-matching-picks-list">
-        {set.picks.map((pick) => (
-          <article
-            key={pick.key}
-            className={
-              pick.highlight ? 'wc-matching-pick wc-matching-pick--highlight' : 'wc-matching-pick'
-            }
-          >
-            <div className="wc-matching-pick-head">
-              <h3 className="wc-matching-pick-name">{pick.name}</h3>
-              <FilterPickBadges
-                badge={pick.badge}
-                qualitativeBadge={pick.qualitativeBadge}
+      {set.acuteWarning && set.mode !== 'acute' ? (
+        <p className="wc-matching-picks-acute">
+          {set.acuteWarning}{' '}
+          <Link href={BOIL_GUIDE_HREF} className="wc-matching-pick-guide">
+            Boil-water advisory guide →
+          </Link>
+        </p>
+      ) : null}
+      {set.uncoveredMessage ? (
+        <p className="wc-matching-picks-gap">
+          {set.uncoveredMessage}{' '}
+          <Link href={RO_GAP_HREF} className="wc-matching-pick-guide">
+            Reverse osmosis guide →
+          </Link>{' '}
+          <Link href={WHOLE_HOUSE_GAP_HREF} className="wc-matching-pick-guide">
+            Whole-house guide →
+          </Link>
+        </p>
+      ) : null}
+      {set.picks.length ? (
+        <div className="wc-matching-picks-list">
+          {set.picks.map((pick) => (
+            <article
+              key={pick.key}
+              className={
+                pick.highlight ? 'wc-matching-pick wc-matching-pick--highlight' : 'wc-matching-pick'
+              }
+            >
+              <div className="wc-matching-pick-head">
+                <h3 className="wc-matching-pick-name">{pick.name}</h3>
+                <FilterPickBadges
+                  badge={pick.badge}
+                  qualitativeBadge={pick.qualitativeBadge}
+                  highlight={pick.highlight}
+                />
+              </div>
+              {pick.role !== 'test' ? (
+                <ProductCertRow product={pick.name} brand={pick.brand} productId={pick.productId} />
+              ) : null}
+              <p className="wc-matching-pick-reason">{pick.reason}</p>
+              <PickBuyButton
+                prod={pick}
                 highlight={pick.highlight}
+                zip={zip}
+                city={city}
+                page={page}
               />
-            </div>
-            <FilterPickCertLine certClaims={pick.certClaims} />
-            {pick.role !== 'test' && pick.matchedOn.length > 0 ? (
-              <p className="wc-matching-pick-matched">
-                Matched to {pick.matchedOn.join(', ')} in these records.{' '}
-                <Link href={pick.guideHref} className="wc-matching-pick-guide">
-                  {pick.guideLabel} →
-                </Link>
-              </p>
-            ) : null}
-            <p className="wc-matching-pick-reason">{pick.reason}</p>
-            <PickBuyButton
-              prod={pick}
-              highlight={pick.highlight}
-              zip={zip}
-              city={city}
-              page={page}
-            />
-          </article>
-        ))}
-      </div>
-      {quizHref ? (
+            </article>
+          ))}
+        </div>
+      ) : null}
+      <AffiliateDisclosure style={{ margin: '12px 0 0', fontSize: 12 }} />
+      {quizHref && set.mode !== 'acute' ? (
         <Link href={quizHref} className="wc-report-quiz-cta">
           Find the right filter in 60 seconds →
         </Link>

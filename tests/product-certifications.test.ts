@@ -145,6 +145,7 @@ test('blog, city, and contaminant pick UIs reuse ProductCertRow', () => {
     'components/BlogTopPicks.tsx',
     'components/CityFilterPagePicks.tsx',
     'components/ConversionNextStep.tsx',
+    'components/MatchedFilterPicks.tsx',
     'app/lead/page.tsx',
     'app/pfas/page.tsx',
     'app/well/page.tsx',
