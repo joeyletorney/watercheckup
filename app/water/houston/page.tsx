@@ -36,7 +36,7 @@ const FILTER_PICKS = [
     name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST BUDGET PICK',
     price: 'Check current price',
-    why: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Good no-install option for renters. Arsenic is not an NSF 53 listing.',
+    why: 'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). Good no-install option for renters. Arsenic is not an NSF 53 listing.',
     dp: 'B0DWTTYTQN',
     best: true,
   },

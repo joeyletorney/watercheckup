@@ -34,7 +34,7 @@ const FILTERS = [
     name: 'ZeroWater 10-Cup Pitcher',
     badge: 'BEST BUDGET PICK',
     price: 'Check current price',
-    why: 'IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium. No-install pitcher. Confirm the exact replacement cartridge.',
+    why: 'IAPMO NSF/ANSI 53 for lead, Total PFAS, mercury, and hexavalent chromium (listed model ZEROP10). No-install pitcher. Confirm the exact replacement cartridge.',
     link: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`,
     best: true,
   },

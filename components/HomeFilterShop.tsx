@@ -7,6 +7,7 @@ import { AffiliateLink } from './AffiliateLink';
 import { AffiliateDisclosure } from './AffiliateDisclosure';
 import { BUDGET_PICK_BADGE, catalogNumericPrice, liveCatalogProduct, shouldLabelAsBudgetPick } from '@/lib/budget-picks';
 import type { HomeShoppingCategory, HomeShoppingProduct } from '@/lib/home-shopping';
+import { CERT_VERIFIED_LABEL, certificationForProductId } from '@/lib/product-certifications';
 
 function ProductPhoto({ product }: { product: HomeShoppingProduct }) {
   const [failed, setFailed] = useState(false);
@@ -46,12 +47,49 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
         const budgetLabel = idx === 0 && shouldLabelAsBudgetPick({ price, cat: catalog?.cat, name: product.name })
           ? BUDGET_PICK_BADGE
           : null;
+        const cert = certificationForProductId(pick.id);
         return <article className="wc-shop-card" key={pick.id}>
           <ProductPhoto key={product.id} product={product} />
           <div className="wc-shop-product-info"><p className="wc-shop-fit"><strong>Good for:</strong> {pick.fit}</p><h3>{product.name}{budgetLabel ? <span className="wc-shop-budget-badge">{budgetLabel}</span> : null}</h3></div>
-          <dl className="wc-shop-decision"><div><dt>Why consider it</dt><dd>{pick.advantage}</dd></div><div><dt>Main trade-off</dt><dd>{pick.tradeoff}</dd></div><div><dt>Replacement upkeep</dt><dd>{pick.upkeep}</dd></div></dl>
+          <dl className="wc-shop-decision">
+            <div><dt>Why consider it</dt><dd>{pick.advantage}</dd></div>
+            <div><dt>Main trade-off</dt><dd>{pick.tradeoff}</dd></div>
+            <div><dt>Replacement upkeep</dt><dd>{pick.upkeep}</dd></div>
+            {cert ? (
+              <div>
+                <dt>{cert.rowLabel}</dt>
+                <dd>
+                  {cert.cardStandards}
+                  {cert.cardContaminants ? <span className="wc-shop-cert-reduces">{cert.cardContaminants}</span> : null}
+                </dd>
+              </div>
+            ) : null}
+          </dl>
           <AffiliateLink href={product.href} target="_blank" rel="sponsored noopener noreferrer" product={product.name} brand={product.brand} destination={product.destination} page="home-shop" className="wc-shop-buy" aria-label={`${product.label.replace(/ →$/, '')} for ${product.name}`}>{product.label}</AffiliateLink>
-          <details><summary>Evidence and ongoing costs</summary><p>{pick.limits}</p><a href={pick.evidenceUrl} target="_blank" rel="noopener noreferrer">Manufacturer specifications →</a><p><Link href={pick.guide ?? category.guide}>Compare evidence and maintenance →</Link></p></details>
+          <details>
+            <summary>Evidence and ongoing costs</summary>
+            <p>{pick.limits}</p>
+            {cert ? (
+              <>
+                <p>{cert.evidenceDetail}</p>
+                {cert.fullContaminants.length ? (
+                  <ul className="wc-shop-cert-full">
+                    {cert.fullContaminants.map((line) => <li key={line}>{line}</li>)}
+                  </ul>
+                ) : null}
+                <div className="wc-shop-cert-sources">
+                  {cert.listings.map((listing) => (
+                    <p key={listing.sourceUrl}>
+                      <a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer">{listing.listingLabel} →</a>
+                      {' '}Verified {CERT_VERIFIED_LABEL}.
+                    </p>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            <a href={pick.evidenceUrl} target="_blank" rel="noopener noreferrer">Manufacturer specifications →</a>
+            <p><Link href={pick.guide ?? category.guide}>Compare evidence and maintenance →</Link></p>
+          </details>
         </article>;
       })}
     </div>

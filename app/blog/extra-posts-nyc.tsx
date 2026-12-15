@@ -28,7 +28,7 @@ const TOP_3_PITCHER = [
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
     price: 'Check current price',
-    reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes TDS meter. Arsenic is not an NSF 53 listing.',
+    reason: 'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). Includes TDS meter. Arsenic is not an NSF 53 listing.',
     link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers',
     amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`,
     badge: 'INCLUDES TDS METER',

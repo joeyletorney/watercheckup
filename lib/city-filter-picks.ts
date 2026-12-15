@@ -240,13 +240,13 @@ function reasonForProduct(
       return {
         badge: 'NO-INSTALL ALTERNATIVE',
         reason: concerns.hasHardness
-          ? `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is a no-install drinking-water alternative, not a softener. It does not treat hardness or protect showers, laundry, or the water heater.`
-          : `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis. It is not NSF/ANSI 58 and does not replace under-sink RO for this city's dissolved-contaminant profile.`,
+          ? `ZeroWater's 10-cup pitcher (listed model ZEROP10) is IAPMO NSF/ANSI 53 certified for lead, mercury, Total PFAS, and hexavalent chromium. For ${cityName} it is a no-install drinking-water alternative, not a softener. It does not treat hardness or protect showers, laundry, or the water heater.`
+          : `ZeroWater's 10-cup pitcher (listed model ZEROP10) is IAPMO NSF/ANSI 53 certified for lead, mercury, Total PFAS, and hexavalent chromium. For ${cityName} it is a no-install alternative when you cannot plumb reverse osmosis. It is not NSF/ANSI 58 and does not replace under-sink RO for this city's dissolved-contaminant profile.`,
       };
     }
     return {
       badge: 'PITCHER · NSF 53 LEAD',
-      reason: `ZeroWater's 10-cup pitcher is IAPMO NSF/ANSI 53 certified for lead, mercury, PFOA, PFOS, and hexavalent chromium. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise. Arsenic is not an NSF 53 listing.`,
+      reason: `ZeroWater's 10-cup pitcher (listed model ZEROP10) is IAPMO NSF/ANSI 53 certified for lead, mercury, Total PFAS, and hexavalent chromium. For ${cityName} it is the budget no-install pick when this report includes ${summary || 'lead or metals'}. Filter life shortens as incoming dissolved solids rise. Arsenic is not an NSF 53 listing.`,
     };
   }
   if (id === PRODUCT_IDS.fleckSoftener) {
@@ -269,7 +269,7 @@ function reasonForProduct(
   }
   return {
     badge: 'DIRECT-CONNECT CARBON',
-    reason: `Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 and uses the existing cold-water faucet. For ${cityName} it fits ${summary || 'chlorine, DBPs, or lead at the tap'} when you do not want an RO drain. It does not soften water or reduce dissolved salts.`,
+    reason: `Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 for chlorine, lead, and cysts and uses the existing cold-water faucet. For ${cityName} it fits ${summary || 'chlorine, DBPs, or lead at the tap'} when you do not want an RO drain. It does not soften water or reduce dissolved salts.`,
   };
 }
 

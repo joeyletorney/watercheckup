@@ -170,7 +170,7 @@ test('catalog FrizzLife products keep dest brandLinks and honest certifications'
   assert.doesNotMatch(pd1000?.name ?? '', /MWT3|IMC-1|Bundle/i);
   assert.deepEqual(pd1000?.cert, ['NSF/ANSI 372', 'Tested to NSF/ANSI 42/53/58 methods']);
   assert.equal(pd1000?.brandLink, FRIZZLIFE_DEST.pd1000);
-  assert.deepEqual(sk99?.cert, ['IAPMO NSF/ANSI 42', 'IAPMO NSF/ANSI 53']);
+  assert.deepEqual(sk99?.cert, ['IAPMO NSF/ANSI 42 (W-11830)', 'IAPMO NSF/ANSI 53 (lead, cyst W-11831)']);
   assert.equal(sk99?.cert?.includes('NSF/ANSI 372'), false);
   assert.equal(mk99?.brandLink, FRIZZLIFE_DEST.mk99);
   assert.equal(jg40?.name, 'Frizzlife JG40-100 Spin-Down Pre-Filter');
