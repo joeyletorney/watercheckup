@@ -8,7 +8,7 @@ const AMAZON_TAG = 'watercheckup-20';
 const TOP_3_RO = [
 
   { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO. IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Pair with a softener for SA hardness. Not a certified lead listing.', link: `https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb`, amazon: '', badge: 'BEST VALUE' },
-  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. No-install renter option. Arsenic is not an NSF 53 listing.', link: amazonDpUrl('B0DWTTYTQN'), amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST FOR RENTERS' },
+  { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). No-install renter option. Arsenic is not an NSF 53 listing.', link: amazonDpUrl('B0DWTTYTQN'), amazon: `https://www.amazon.com/dp/B0DWTTYTQN?tag=${AMAZON_TAG}`, badge: 'BEST FOR RENTERS' },
 ];
 
 const h2Style: React.CSSProperties = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '56px 0 18px', lineHeight: 1.3 };
@@ -290,7 +290,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       ...[
         { q: 'Does San Antonio tap water have PFAS?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those are historical peaks for this supplier, not a test of your kitchen tap. See the San Antonio city report for the scored profile and filter context.' },
         { q: 'Is the PFAS level in San Antonio water dangerous?', a: 'None of the six EPA-regulated PFAS have peaks above April 2024 MCL benchmarks in this SAWS snapshot. The EPA health goal (MCLG) for PFOA and PFOS is zero. A historical peak is not an official compliance finding.' },
-        { q: 'How do I remove PFAS from San Antonio tap water?', a: 'Use a reverse osmosis system with a listed PFOA/PFOS claim, or a pitcher with an NSF/ANSI 53 PFOA/PFOS listing. RO also reduces SA\'s radium, arsenic, and hardness minerals. Renters without under-sink install can use the ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for PFOA and PFOS).' },
+        { q: 'How do I remove PFAS from San Antonio tap water?', a: 'Use a reverse osmosis system with a listed PFOA/PFOS claim, or a pitcher with an NSF/ANSI 53 PFAS listing. RO also reduces SA\'s radium, arsenic, and hardness minerals. Renters without under-sink install can use the ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for Total PFAS, listed model ZEROP10).' },
         { q: 'Does boiling San Antonio water remove PFAS?', a: 'No. Boiling concentrates PFAS because it evaporates water while leaving the chemicals behind. The remaining water has higher PFAS concentration after boiling, not lower.' },
         { q: 'Does SAWS test for PFAS?', a: 'Yes — SAWS was included in the EPA\'s mandatory UCMR5 PFAS testing program (2023–2025). Results are publicly available. SAWS also conducts its own monitoring. Check the SAWS website or watercheckup.com for current data.' },
       ].map(({ q, a }) =>

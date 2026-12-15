@@ -252,7 +252,7 @@ const PRODUCTS = {
     amazon: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon' as const,
     reasonDefault:
-      'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Confirm the live listing and the exact replacement cartridge.',
+      'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10, replacement ZEROFXX). Confirm the live listing and the exact replacement cartridge.',
   },
   kindWater: {
     key: 'kindWater',

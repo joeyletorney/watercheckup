@@ -10,7 +10,7 @@ import {
 import { clearlyFilteredAmazonUrl, WATERDROP_DIRECT_BY_ID, WATERDROP_FRIDGE_FILTERS_URL, WATERDROP_G3P600_URL } from '@/lib/waterdrop-buy';
 import { FRIZZLIFE_JG40_URL } from '@/lib/frizzlife-links';
 import { KIND_WATER_E3000_URL } from '@/lib/kind-water-links';
-import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
+import { verifiedCertificationSummary } from '@/lib/product-certifications';
 
 export type ConversionPick = {
   product: string;
@@ -30,7 +30,7 @@ function withClarity(picks: ConversionPick[], flags?: FlaggedConcerns): Conversi
     picks.map((pick) => ({
       ...pick,
       certClaims: certClaimsForProductName(pick.product, flags),
-      whatsCertified: pick.whatsCertified ?? whatsCertifiedForProduct(pick.product, pick.brand),
+      whatsCertified: pick.whatsCertified ?? verifiedCertificationSummary(pick.product, pick.brand),
     })),
     { name: (pick) => pick.product, flags },
   );
@@ -40,7 +40,7 @@ const DEFAULT_PICKS: ConversionPick[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. Includes a TDS meter. Arsenic is not an NSF 53 listing.',
+    reason: 'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). Includes a TDS meter. Arsenic is not an NSF 53 listing.',
     href: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon',
     badge: budgetPickBadgeForProductId(10),
@@ -111,7 +111,7 @@ const PFAS_PICKS: ConversionPick[] = [
   {
     product: 'ZeroWater 10-Cup Pitcher',
     brand: 'ZeroWater',
-    reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium.',
+    reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for lead, Total PFAS, mercury, and hexavalent chromium (listed model ZEROP10).',
     href: amazonDpUrl('B0DWTTYTQN'),
     destination: 'amazon',
     badge: budgetPickBadgeForProductId(10),

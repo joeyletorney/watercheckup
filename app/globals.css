@@ -2718,6 +2718,11 @@ button.wc-nav-badge-nsf:focus-visible {
 .wc-shop-card details { color:#cbd5e1; font-size:13px; line-height:1.65; margin-top:16px; }
 .wc-shop-card summary { cursor:pointer; min-height:32px; font-weight:650; }
 .wc-shop-card details p { margin:8px 0; }
+.wc-shop-cert-reduces { display:block; margin-top:4px; color:#cbd5e1; }
+.wc-shop-cert-full { margin:8px 0 10px; padding-left:1.2em; color:#e2e8f0; }
+.wc-shop-cert-full li { margin:0 0 4px; }
+.wc-shop-cert-sources { font-size:12px; }
+.wc-shop-cert-sources a { color:#7dd3fc; }
 .wc-shop-video { margin:1rem 0; max-width:720px; }
 .wc-shop-video figcaption { color:#e2e8f0; }
 .wc-shop-video video { max-width:100%; }

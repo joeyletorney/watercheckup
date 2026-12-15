@@ -6,7 +6,7 @@ import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-pi
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
 import { AffiliateLink } from '@/components/AffiliateLink';
 import { merchantViewLabel, resolveProductBuyLink } from '@/lib/product-buy-url';
-import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
+import { verifiedCertificationSummary } from '@/lib/product-certifications';
 
 type Props = {
   picks: TopPickRow[];
@@ -56,7 +56,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
           });
           const imgSrc = lookupFilterProductImage(pick);
           const whatsCertified =
-            whatsCertifiedForProduct(pick.product, pick.brand) ?? pick.whatsCertified;
+            verifiedCertificationSummary(pick.product, pick.brand) ?? pick.whatsCertified;
           return (
             <div
               key={`${pick.brand}-${pick.product}`}

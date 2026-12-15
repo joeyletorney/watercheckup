@@ -13,14 +13,14 @@ const countertop: QuizPick = {
 };
 const pitcher: QuizPick = {
   product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price',
-  reason: 'IAPMO NSF/ANSI 53 for lead, mercury, PFOA, PFOS, and hexavalent chromium. No outlet. Filter life varies with incoming dissolved solids. Arsenic is not an NSF 53 listing.',
+  reason: 'IAPMO NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). No outlet. Filter life varies with incoming dissolved solids. Arsenic is not an NSF 53 listing.',
   link: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   evidence: 'https://shop.culligan.com/pages/culligan-with-zerowater-technology-support',
   amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: budgetPickBadgeForProductId(10),
 };
 const pfasPitcher: QuizPick = {
   product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price',
-  reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for PFOA, PFOS, lead, mercury, and hexavalent chromium. Confirm the exact replacement cartridge.',
+  reason: 'No-install pitcher. IAPMO NSF/ANSI 53 for lead, Total PFAS, mercury, and hexavalent chromium (listed model ZEROP10). Confirm the exact replacement cartridge.',
   link: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: budgetPickBadgeForProductId(10),
 };
@@ -33,7 +33,7 @@ const undersink: QuizPick = {
 };
 const sk99: QuizPick = {
   product: 'Frizzlife SK99-NEW', brand: 'Frizzlife', price: 'Check current price',
-  reason: 'Budget under-sink carbon on the existing faucet. IAPMO NSF/ANSI 42 and 53 on the product page — not reverse osmosis. Confirm the exact cartridge’s listed reduction claims.',
+  reason: 'Budget under-sink carbon on the existing faucet. IAPMO NSF/ANSI 42 and 53 for chlorine, lead, and cysts. Not reverse osmosis. Confirm the exact cartridge’s listed reduction claims.',
   link: FRIZZLIFE_SK99_URL,
   evidence: 'https://www.frizzlife.com/products/sk99-new',
   amazon: '', badge: 'BUDGET UNDER-SINK',
