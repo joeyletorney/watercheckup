@@ -2,16 +2,16 @@
   "utilities": {
     "id": "utilities",
     "asOf": "2026-12-15",
-    "generatedAt": "2026-12-15T00:43:48.527Z",
+    "generatedAt": "2026-12-15T12:00:13.584Z",
     "recordCount": 433862,
     "source": "ECHO SDWA national download CSVs inside https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
     "sourceUrl": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"
   },
   "ucmr5": {
     "id": "ucmr5",
-    "asOf": "2026-08-01",
-    "snapshotLabel": "August 2026",
-    "collectionStart": "2023-01-01",
+    "asOf": "2026-10-15",
+    "snapshotLabel": "October 2026",
+    "collectionStart": "2023-01-03",
     "collectionEnd": "2026-06-17",
     "recordCount": 10313,
     "source": "EPA UCMR5 occurrence data (final dataset)",
@@ -19,8 +19,8 @@
   },
   "lcr": {
     "id": "lcr",
-    "asOf": "2026-05-16",
-    "recordCount": 89625,
+    "asOf": "2033-12-31",
+    "recordCount": 90547,
     "source": "Packaged EPA LCR 90th-percentile snapshot in lib/lcr-data.json (mg/L at 0.01 mg/L resolution; sample year not stored per row)",
     "sourceUrl": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"
   },
@@ -41,7 +41,7 @@
   "lcrLeadOverlays": {
     "id": "lcrLeadOverlays",
     "asOf": "2026-12-15",
-    "recordCount": 144,
+    "recordCount": 145,
     "source": "City-guide LCR 90th-percentile overlays (CCR rows kept; Envirofacts PB90 rows refreshed)",
     "sourceUrl": "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/{pwsid}/JSON"
   }
