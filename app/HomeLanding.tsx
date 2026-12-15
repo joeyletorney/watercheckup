@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from './components/SiteHeader';
-import { HomeFilterShop } from '@/components/HomeFilterShop';
+import { HomeFilterShop, HomeTopThreeFilters } from '@/components/HomeFilterShop';
 import { buildHomeShoppingCategories } from '@/lib/home-shopping';
 import { HomeNewsletterSignup } from '@/components/HomeNewsletterSignup';
 import { WaterSearch } from '@/components/WaterSearch';
@@ -41,6 +41,7 @@ export default function HomeLanding() {
         <span><strong>Recommendations from a real Water Expert</strong><span>30 years in water treatment · Meet Joe →</span></span>
       </Link>
     </section>
+      <HomeTopThreeFilters />
       <div className="wc-home-shortcuts">
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>

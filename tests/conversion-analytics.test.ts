@@ -72,6 +72,8 @@ test('homepage ZIP search is numeric, fires form_start, and autofocuses only on 
   assert.doesNotMatch(home, /id="wc-zip-repeat"/);
   assert.doesNotMatch(home, /idPrefix="wc-repeat"/);
   assert.ok(home.indexOf('<WaterSearch autoFocusDesktop') < home.indexOf('wc-founder-intro'));
+  assert.ok(home.indexOf('<HomeTopThreeFilters') > home.indexOf('wc-founder-intro'));
+  assert.ok(home.indexOf('<HomeTopThreeFilters') < home.indexOf('Need help deciding?'));
   assert.ok(home.indexOf('<HomeFilterShop') > home.indexOf('Need help deciding?'));
   assert.ok(home.indexOf('<HomeFilterShop') < home.indexOf('wc-home-faq-heading'));
 

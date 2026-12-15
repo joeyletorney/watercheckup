@@ -85,3 +85,17 @@ export function buildHomeShoppingCategories(): HomeShoppingCategory[] {
     }),
   }));
 }
+
+/** Homepage featured row: the three no-install models with verified lead and PFAS listings. */
+export const HOME_TOP_THREE_IDS = [10, 11, 31] as const;
+export const HOME_TOP_THREE_HEADING = 'Top 3 filters certified for lead and PFAS';
+
+export type HomeShopPick = HomeShoppingCategory['picks'][number];
+
+export function buildHomeTopThreePicks(): HomeShopPick[] {
+  const byId = new Map(buildHomeShoppingCategories().flatMap((category) => category.picks.map((pick) => [pick.id, pick])));
+  return HOME_TOP_THREE_IDS.flatMap((id) => {
+    const pick = byId.get(id);
+    return pick ? [pick] : [];
+  });
+}
