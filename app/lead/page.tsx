@@ -16,6 +16,7 @@ import { LEAD_SEO_DESCRIPTION, LEAD_SEO_TITLE } from '@/lib/serp-copy';
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
+import { ProductCertRow } from '@/components/ProductCertRow';
 
 export const metadata: Metadata = {
   title: LEAD_SEO_TITLE,
@@ -96,8 +97,8 @@ const FILTERS: FilterPick[] = [
     price: 'Check current price',
     badge: budgetPickBadgeForProductId(10),
     badgeColor: '#059669',
-    why: 'NSF/ANSI 42 and 53 certified for lead, chromium, and arsenic. No-install pitcher with a TDS meter — the first easy-yes option when lead is the concern.',
-    cert: 'NSF/ANSI 42, 53',
+    why: 'Certified by IAPMO to NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). Arsenic is not an NSF 53 listing. No-install pitcher with a TDS meter.',
+    cert: 'IAPMO NSF/ANSI 42, 53, 401',
     amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20',
   },
   {
@@ -118,7 +119,7 @@ const FILTERS: FilterPick[] = [
     price: "Check current price",
     badge: "DIRECT-CONNECT CARBON",
     badgeColor: '#d97706',
-    why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
+    why: "Direct-connect carbon. Certified by IAPMO to NSF/ANSI 42 and 53 for chlorine, lead, and cysts. Not a PFOA/PFOS listing. Uses the existing faucet; no RO drain.",
     cert: "Check exact model performance data",
     amazon: '',
     directLink: FRIZZLIFE_SK99_URL,
@@ -130,8 +131,8 @@ const FILTERS: FilterPick[] = [
     price: 'Check current price',
     badge: 'STRONGEST REMOVAL',
     badgeColor: '#0891b2',
-    why: 'Reverse osmosis is the most reliable residential technology for lead — membranes block dissolved lead along with many other metals. NSF/ANSI 58 certified systems are the standard to look for.',
-    cert: 'NSF/ANSI 42, 58, 372 per the manufacturer',
+    why: 'Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for TDS, fluoride, cadmium, hexavalent chromium, and selenium. Not a certified lead listing. Use a lead-listed pitcher or carbon filter when lead is the concern.',
+    cert: 'IAPMO NSF/ANSI 42, 53, 58',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     amazon: '',
   },
@@ -258,8 +259,8 @@ export default function LeadPage() {
           <span style={label}>WHAT REMOVES LEAD</span>
           <h2 style={h2}>Certified filters — not guesswork</h2>
           <p style={p}>
-            Boiling <strong style={{ color: '#e2e8f0' }}>does not</strong> remove lead. Look for <strong style={{ color: '#e2e8f0' }}>NSF/ANSI 53</strong> (certified lead reduction) for carbon systems, or <strong style={{ color: '#e2e8f0' }}>NSF/ANSI 58</strong> for reverse osmosis.
-            Replace cartridges on schedule — expired filters lose performance.
+            Boiling <strong style={{ color: '#e2e8f0' }}>does not</strong> remove lead. Look for <strong style={{ color: '#e2e8f0' }}>NSF/ANSI 53</strong> (or IAPMO/WQA equivalent) with an explicit lead-reduction claim for carbon systems, or <strong style={{ color: '#e2e8f0' }}>NSF/ANSI 58</strong> only when the RO model lists lead.
+            Replace cartridges on schedule. Expired filters lose performance.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {FILTERS.map(f => (
@@ -271,7 +272,8 @@ export default function LeadPage() {
                       <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{f.name}</span>
                       <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, background: f.badgeColor, color: '#fff', padding: '2px 8px', borderRadius: 4 }}>{f.badge}</span>
                     </div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 6 }}>{f.brand} · {f.price} · {f.cert}</div>
+                    <div style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 6 }}>{f.brand} · {f.price}</div>
+                    <ProductCertRow product={f.name} brand={f.brand} fallback={f.cert} />
                     <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, margin: 0 }}>{f.why}</p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>

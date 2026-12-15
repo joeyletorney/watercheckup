@@ -17,7 +17,7 @@ const CONTAMINANTS = [
     what: 'A toxic heavy metal that leaches into drinking water primarily from aging lead service lines, lead solder (common in homes built before 1986), and brass fixtures. Lead does not come from the water source itself — it enters the water after it leaves the treatment plant.',
     sources: ['Lead service lines connecting homes to the main water supply', 'Lead solder used in plumbing before 1986', 'Brass faucets and fixtures', 'Corroded indoor plumbing in older homes'],
     healthEffects: ['Irreversible brain and nervous system damage in children', 'Reduced IQ, learning disabilities, and behavioral problems', 'Kidney and cardiovascular damage in adults', 'Developmental delays and growth problems in infants', 'No safe level of exposure has ever been established'],
-    removes: ['Reverse Osmosis — removes >99%', 'NSF/ANSI 53 certified carbon block filters', 'NSF/ANSI 58 certified RO systems', 'Distillation', 'Frizzlife SK99-NEW — IAPMO NSF/ANSI 42/53 carbon (confirm the live lead claim); Waterdrop G3P600 remains the NSF 58 RO top pick'],
+    removes: ['Reverse Osmosis — when the model lists lead', 'NSF/ANSI 53 listed carbon block filters', 'NSF/ANSI 58 RO systems that name lead', 'Distillation', 'Frizzlife SK99-NEW — IAPMO NSF/ANSI 53 for lead; Waterdrop G3P600 is the PFOA/PFOS RO pick, not a certified lead listing'],
     color: '#ef4444', icon: '☠️',
   },
   {

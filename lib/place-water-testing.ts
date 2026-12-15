@@ -356,7 +356,7 @@ export const GAITHERSBURG_TREATMENT_SECTIONS: { heading: string; body: string }[
   {
     heading: 'Gaithersburg reverse osmosis and water filtration',
     body:
-      'Gaithersburg reverse osmosis usually means a point-of-use NSF/ANSI 58 system under the kitchen sink (this site’s catalog pick is the Waterdrop G3P600 when PFAS or lead is the concern). Pitchers and under-sink carbon can help chlorine taste and, when the exact cartridge is NSF/ANSI 53 listed, lead at that faucet. Fridge filters rarely cover PFAS. Confirm the model’s current NSF, IAPMO, or WQA listing before buying.',
+      'Gaithersburg reverse osmosis usually means a point-of-use NSF/ANSI 58 system under the kitchen sink (this site’s catalog pick is the Waterdrop G3P600 when PFOA/PFOS is the concern; it is not a certified lead listing). Pitchers and under-sink carbon can help chlorine taste and, when the exact cartridge is NSF/ANSI 53 listed, lead at that faucet. Fridge filters rarely cover PFAS. Confirm the model’s current NSF, IAPMO, or WQA listing before buying.',
   },
   {
     heading: 'How to choose a water treatment company in Gaithersburg, MD',

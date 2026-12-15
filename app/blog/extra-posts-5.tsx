@@ -98,10 +98,10 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     content: React.createElement(React.Fragment, null,
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Quick answer. '),
-        'A whole-house carbon filter treats chlorine/chloramine taste at every tap and shower. It does not replace a salt-based softener for hardness, and it is not NSF 58 reverse osmosis for PFAS, nitrate, or fluoride at the kitchen tap. Start here if showers and laundry are the complaint; add under-sink RO if the city report lists dissolved contaminants.'
+        'A whole-house carbon filter treats chlorine/chloramine taste at every tap and shower. It does not replace a salt-based softener for hardness, and it is not a listed PFOA/PFOS reverse-osmosis unit for PFAS, nitrate, or fluoride at the kitchen tap. Start here if showers and laundry are the complaint; add under-sink RO if the city report lists dissolved contaminants.'
       ),
       React.createElement('p', { style: pStyle },
-        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current whole-house options: Aquasana WH-1000-B, Aquasana HealthShield, Waterdrop WHF3T-PG, iSpring WGB32B, Express Water WH300SCKS, Kind Water Systems E-3000, and Frizzlife JG40-100 (sediment only). Check current prices. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue — whole-house carbon is not a substitute for NSF 58 RO at the kitchen tap.'
+        'A whole-house water filter treats every gallon that enters your home — drinking water, shower water, laundry, ice maker, everything. For homeowners dealing with chloramine odor, PFAS contamination, or elevated THMs, it is the most comprehensive solution available. But the market is cluttered with systems that make big claims without certifications to back them up. Here is what you actually need to know. Current whole-house options: Aquasana WH-1000-B, Aquasana HealthShield, Waterdrop WHF3T-PG, iSpring WGB32B, Express Water WH300SCKS, Kind Water Systems E-3000, and Frizzlife JG40-100 (sediment only). Check current prices. The 2024 PFAS MCLs (2029 compliance) are a drinking-water issue. Whole-house carbon is not a substitute for a kitchen-tap RO with a listed PFOA/PFOS claim.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What a Whole-House Filter Does — and Doesn\'t Do'),
@@ -218,7 +218,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#0891b2',
     topPicks: TOP_3_UNDERSINK,
     faq: [
-      { q: 'What is the best under-sink water filter?', a: 'For comprehensive contaminant removal including PFAS and lead, the Waterdrop G3P600 RO is our top pick — NSF/ANSI 42, 58, 372 per the manufacturer, tankless, and 600 GPD. For the best budget option, the Frizzlife SK99-NEW is IAPMO certified to NSF/ANSI 42 and 53 (not NSF 401 or 58). Check current price.' },
+      { q: 'What is the best under-sink water filter?', a: 'For listed PFOA/PFOS reduction, the Waterdrop G3P600 RO is our top pick. It is certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58 (TDS, fluoride, cadmium, hexavalent chromium, selenium). It is not a certified lead listing. For a budget carbon option, the Frizzlife SK99-NEW is certified by IAPMO to NSF/ANSI 42 and 53 for chlorine, lead, and cysts. Check current price.' },
       { q: 'Do I need reverse osmosis or will a carbon filter work?', a: 'It depends on your water. If you have PFAS, nitrates, arsenic, or high TDS, reverse osmosis is the only certified solution. If your main concerns are lead and chlorine, an IAPMO-certified carbon filter like the Frizzlife SK99-NEW (NSF/ANSI 42 and 53) works at much lower cost. Check your water at WaterCheckup first.' },
       { q: 'How hard is it to install an under-sink water filter?', a: 'Most under-sink filters require connecting to the cold water line under your sink and drilling a small hole for the dedicated faucet. Most homeowners can install in 30–60 minutes with basic tools. The Waterdrop G3P600 includes an installation kit and video guide. If you rent, ask your landlord — most allow it since it\'s reversible.' },
       { q: 'Do under-sink RO systems waste a lot of water?', a: 'Modern RO systems waste about 1 to 3 gallons per gallon filtered. Tankless under-sink units are typically at the lower end of that range. Look for tankless RO if water conservation matters in your area.' },
@@ -232,10 +232,10 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'Under-Sink Carbon Filter vs. Reverse Osmosis: The Real Difference'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Under-sink carbon filter (e.g., Frizzlife SK99-NEW): '),
-        'Removes lead, chlorine, chloramine, PFAS, cysts, and VOCs. Does NOT remove nitrates, arsenic, fluoride, or TDS. Best for homes where lead and chlorine are the primary concerns.',
+        'IAPMO lists chlorine, lead, and cysts. It is not listed for chloramine, PFOA/PFOS, nitrates, arsenic, fluoride, or TDS. Best for homes where lead and chlorine are the primary concerns.',
         React.createElement('br', null), React.createElement('br', null),
         React.createElement('strong', { style: strongStyle }, 'Under-sink reverse osmosis (e.g., Waterdrop G3P600): '),
-        'Removes 99%+ of virtually all contaminants — PFAS, lead, arsenic, nitrates, fluoride, TDS, radium, and more. The most comprehensive drinking water solution available for residential use.',
+        'IAPMO lists PFOA/PFOS, fluoride, TDS, cadmium, hexavalent chromium, and selenium. It is not a certified lead, arsenic, or nitrate listing. Compare the exact model’s reduction claims before treating it as a catch-all.',
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Waterdrop G3P600 — Best Overall Under-Sink RO'),
@@ -243,7 +243,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
         'The G3P600 is the best-selling under-sink RO for a reason. Tankless design means no bulky storage tank under your sink. 600 GPD flow rate. IAPMO NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Smart LED faucet displays real-time TDS so you can see the system is working. Twist-off sealed cartridges make filter changes tool-free and mess-free.'
       ),
       React.createElement('p', { style: pStyle },
-        'Installation takes about an hour and a basic understanding of plumbing. Waterdrop provides a detailed video guide. If you have PFAS in your city water, lead pipes in an older home, or you simply want the cleanest possible drinking and cooking water, this is the right system.'
+        'Installation takes about an hour and a basic understanding of plumbing. Waterdrop provides a detailed video guide. If your concern is listed PFOA/PFOS, this is a strong under-sink option. It is not a certified lead listing; pair it with a lead-listed pitcher or carbon filter when lead is the concern.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Aquasana SmartFlow — Historical comparison only'),
@@ -313,21 +313,21 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badge: 'Comparison',
     badgeColor: '#7c3aed',
     topPicks: [
-      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. NSF/ANSI 42, 58, 372 per the manufacturer. Best if you want instant-flow water and real-time quality monitoring.', link: WATERDROP, amazon: '', badge: 'FASTEST FLOW' },
+      { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless 600 GPD flow with smart LED TDS faucet. Certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58. Not a certified lead listing. Best if you want instant-flow water and real-time TDS monitoring.', link: WATERDROP, amazon: '', badge: 'FASTEST FLOW' },
       { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
     ],
     faq: [
       { q: 'Is Waterdrop or Aquasana better in 2026?', a: 'For a new under-sink RO purchase, Waterdrop G3P600 is the current buy. Check current price. Aquasana SmartFlow listings were unavailable at our November 2026 check, so it is not a live shopping option here. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on 600 GPD tankless flow and a smart TDS faucet.' },
       { q: 'Is the Waterdrop G3P600 or Aquasana SmartFlow a better buy?', a: 'G3P600 is the current buy. Check current price. SmartFlow listings were unavailable at our November 2026 check. Historically SmartFlow added NSF 401 and WQA Gold Seal; G3P600 wins on flow (600 GPD) and has a smart TDS faucet.' },
       { q: 'Does the Aquasana SmartFlow remove PFAS?', a: 'NSF/ANSI 58 is the reverse-osmosis reduction standard, not an automatic PFAS claim. PFOA/PFOS reduction is a separately listed claim on the performance data sheet. Historically SmartFlow also listed NSF/ANSI 401 (emerging contaminants) — that is not a blanket PFAS listing. Confirm the current sheet if you already own one.' },
-      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'G3P600 is listed to NSF/ANSI 42 and 58, plus NSF/ANSI 372 (materials-only) per the manufacturer. NSF/ANSI 58 is a reduction standard; PFOA/PFOS is a separately listed claim. Confirm the current performance data sheet for the exact model and replacement cartridges before buying.' },
+      { q: 'Does the Waterdrop G3P600 remove PFAS?', a: 'The G3P600 is certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS (WC-14805). NSF/ANSI 58 (WC-13976) is the reverse-osmosis listing for TDS, fluoride, cadmium, hexavalent chromium, and selenium, not PFOA/PFOS. It is not a certified lead listing. Confirm the current listing for the exact model and replacement cartridges before buying.' },
       { q: 'What is the difference in flow rate between the G3P600 and SmartFlow?', a: 'The Waterdrop G3P600 produces 600 gallons per day — fast enough that you never wait for water. The Aquasana SmartFlow produces roughly 50 GPD, which is typical for non-tankless RO systems and is adequate for drinking and cooking but noticeably slower at the faucet.' },
       { q: 'Which has better filter replacement costs?', a: 'Check current replacement-pack prices on the live listings. The G3P600 uses Waterdrop\'s sealed cartridge system (no mess, no tools). The SmartFlow uses standard quick-connect filters. Catalog figures change; this page does not quote product dollar prices.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Verdict: '),
-        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is tankless at 600 GPD, NSF/ANSI 42 and 58 plus NSF/ANSI 372 (materials-only) per the manufacturer, with a smart TDS faucet. Confirm PFOA/PFOS on the current listing — NSF 58 is a reduction standard, not an automatic PFAS claim. Check current price. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check — treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
+        'Waterdrop is the better filter to buy in 2026 if you want a current under-sink reverse osmosis system. The G3P600 is tankless at 600 GPD, certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58, with a smart TDS faucet. It is not a certified lead listing. Check current price. Aquasana SmartFlow historically added NSF 401 and WQA Gold Seal at ~50 GPD, but retail listings were unavailable at our November 2026 check. Treat SmartFlow as a comparison for existing owners, not a shopping list. If you do not want RO drain and reject water, compare a non-RO carbon block (Frizzlife SK99-NEW) instead.'
       ),
       React.createElement('p', { style: pStyle },
         'The Waterdrop G3P600 and Aquasana SmartFlow have been two of the most compared under-sink RO systems — but they target different buyers. The G3P600 remains the current buy. Check current price. SmartFlow retail listings were unavailable at our November 2026 check, so treat the sections below as a historical comparison if you already own one, not a current shopping list.'
@@ -348,8 +348,8 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
               ['Current availability (Nov 2026)', 'Current catalog pick — check price', 'Retail listings unavailable at our check'],
               ['Type', 'Tankless under-sink RO', 'Traditional under-sink RO'],
               ['Flow rate', '600 GPD (tankless)', '~50 GPD'],
-              ['Certifications cited here', 'NSF/ANSI 42, 58; 372 materials-only per the manufacturer', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401 (historical listing)'],
-              ['PFOA/PFOS claim', 'Confirm on the current NSF 58 performance data sheet', 'Confirm on the current sheet; NSF 401 is not a PFAS listing'],
+              ['Certifications cited here', 'IAPMO NSF/ANSI 42, 53 (PFOA/PFOS), 58; not a lead listing', 'WQA Gold Seal; NSF/ANSI 42, 53, 58, 401 (historical listing)'],
+              ['PFOA/PFOS claim', 'IAPMO NSF/ANSI 53 (WC-14805)', 'Confirm on the current sheet; NSF 401 is not a PFAS listing'],
               ['TDS monitoring', 'Smart LED TDS faucet', 'No onboard TDS display'],
               ['Filter changes', 'Sealed cartridges; no tools', 'Quick-connect filters'],
               ['Replacement filters', 'Check current pack price', 'Check current pack price'],
@@ -368,7 +368,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'The Core Difference: Speed vs. Certifications'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: strongStyle }, 'Waterdrop G3P600: '),
-        '600 GPD tankless flow, NSF/ANSI 42 and 58 plus NSF/ANSI 372 (materials-only) per the manufacturer, smart LED TDS faucet. Confirm PFOA/PFOS on the current listing. Best if you want fast water and real-time quality monitoring.',
+        '600 GPD tankless flow. Certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58 (TDS, fluoride, cadmium, hexavalent chromium, selenium). Not a certified lead listing. Smart LED TDS faucet. Best if you want fast water and real-time quality monitoring.',
         React.createElement('br', null), React.createElement('br', null),
         React.createElement('strong', { style: strongStyle }, 'Aquasana SmartFlow: '),
         'Historically WQA Gold Seal + NSF/ANSI 42/53/58/401, ~50 GPD. NSF/ANSI 401 is an emerging-contaminants reduction standard, not a PFAS listing. Confirm PFOA/PFOS on the current sheet if you already own one.',
@@ -376,7 +376,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Certifications — read the listed claims'),
       React.createElement('p', { style: pStyle },
-        'Historically the SmartFlow held WQA Gold Seal plus NSF/ANSI 42, 53, 58, and 401. NSF/ANSI 42/53/401/58 are reduction standards; PFOA/PFOS is a separately listed claim, not implied by NSF 58 or NSF 401. NSF/ANSI 372 is materials-only. The G3P600 holds NSF/ANSI 42 and 58, plus NSF/ANSI 372 per the manufacturer, and lacks NSF 401 and WQA Gold Seal.'
+        'Historically the SmartFlow held WQA Gold Seal plus NSF/ANSI 42, 53, 58, and 401. NSF/ANSI 58 is a reduction standard, not an automatic PFAS claim. NSF/ANSI 42/53/401/58 are reduction standards; PFOA/PFOS is a separately listed claim, not implied by NSF 58 or NSF 401. NSF/ANSI 372 (materials-only) is not a reduction claim. The G3P600 is certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58; it is not a certified lead listing and has no NSF International DWTU listing.'
       ),
       React.createElement('p', { style: pStyle },
         'Do not assume either system reduces PFAS unless PFOA/PFOS (or another named PFAS claim) is on the current performance data sheet. If you specifically want the broadest paper certifications from the historical SmartFlow listing, that unit is not a current shopping option here.'
@@ -431,27 +431,27 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
     badgeColor: '#0891b2',
     topPicks: [
       { product: "AquaTru Classic Countertop RO", brand: "AquaTru", price: "Check current price", reason: "Countertop reverse osmosis without plumbing changes. Requires an outlet, manual tank refills and cleaning. Check the exact Classic model’s performance data and replacement costs.", link: "https://aquatru.com/products/countertop-reverse-osmosis-water-purifier", amazon: "https://www.amazon.com/dp/B0CQS3HQ8F?tag=watercheckup-20", badge: "COUNTERTOP RO" },
-      { product: 'AquaTru Classic Countertop RO', brand: 'AquaTru', price: 'Check current price', reason: 'Best certification coverage: NSF 42/53/58/401. Adds NSF 401 for emerging contaminants beyond standard RO scope. Quick-change filters. Worth it if you want the widest certified coverage.', link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier', amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON_TAG}`, badge: 'MOST CERTIFIED' },
+      { product: 'AquaTru Classic Countertop RO', brand: 'AquaTru', price: 'Check current price', reason: 'Certified by IAPMO to NSF/ANSI 42, 53, 58, and 401, including PFOA/PFOS and lead. Quick-change filters. Worth it if you want the widest certified coverage in a countertop RO.', link: 'https://aquatru.com/products/countertop-reverse-osmosis-water-purifier', amazon: `https://www.amazon.com/dp/B0CQS3HQ8F?tag=${AMAZON_TAG}`, badge: 'MOST CERTIFIED' },
     ],
     faq: [
-      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic. Check current price. AquaTru adds NSF 401 on the Classic PDS. Existing K19 owners can still buy K19RF replacements; see the live listing for current cost.' },
+      { q: 'Is the AquaTru worth more than the Waterdrop K19-S?', a: 'K19-S is discontinued, so the live choice is AquaTru Classic. Check current price. AquaTru is certified by IAPMO to NSF/ANSI 401 on the Classic listing. Existing K19 owners can still buy K19RF replacements; see the live listing for current cost.' },
       { q: 'Which is better for renters?', a: 'AquaTru Classic is the current no-install countertop RO we list. Check current price. K19-S is discontinued. Both were plug-in designs; do not buy a used K19 expecting the same support as a current Classic listing.' },
       { q: 'How do filter replacement costs compare?', a: 'See the live listings for current replacement-filter cost on the Waterdrop K19-S and AquaTru Classic. The AquaTru uses a 4-stage system with quick-change cartridges; the K19-S uses 4 stages as well.' },
-      { q: 'Do both remove PFAS?', a: 'Yes. Both are reverse osmosis systems certified to NSF/ANSI 58, which covers PFAS removal. The AquaTru additionally holds NSF 401 for emerging contaminants. Check your city\'s PFAS levels for free at WaterCheckup.' },
+      { q: 'Do both remove PFAS?', a: 'AquaTru Classic is certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS. NSF/ANSI 58 is the reverse-osmosis standard, not a PFAS listing by itself. K19-S is discontinued; do not inherit AquaTru claims onto a used K19. Check your city\'s PFAS levels for free at WaterCheckup.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
-        'Both the Waterdrop K19-S and AquaTru Classic sit on your countertop, plug into a standard outlet, and remove PFAS, lead, and arsenic through reverse osmosis — no installation, no plumber, no landlord permission. As of the November 2026 catalog check, K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO. Check current price. The rest of this comparison is for existing K19 owners and anyone still seeing old listings.'
+        'Both the Waterdrop K19-S and AquaTru Classic sit on your countertop, plug into a standard outlet, and run reverse osmosis with no plumber and no landlord permission. AquaTru Classic is certified by IAPMO for PFOA/PFOS, lead, and arsenic. Do not inherit those claims onto a used K19-S. As of the November 2026 catalog check, K19-S is discontinued. AquaTru Classic is the current plug-in countertop RO. Check current price. The rest of this comparison is for existing K19 owners and anyone still seeing old listings.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'What They Have in Common'),
       React.createElement('p', { style: pStyle },
-        'Both are NSF 42/53/58 certified countertop RO systems. Both remove 99%+ PFAS, lead, arsenic, nitrates, and TDS. Both are genuinely plug-and-pour — the only setup is filling the reservoir. Both have quick-change filter cartridges. At the core contaminant removal level, they perform comparably.'
+        'AquaTru Classic is certified by IAPMO to NSF/ANSI 42, 53, 58, and 401, including PFOA/PFOS and lead. The discontinued K19-S should not inherit those claims. Both are plug-and-pour countertop units: fill the reservoir, no plumber. Check the live listing for the exact model before transferring any reduction claim.'
       ),
 
-      React.createElement('h2', { style: h2Style }, 'Where the AquaTru Earns Its Premium: NSF 401'),
+      React.createElement('h2', { style: h2Style }, 'Where the AquaTru Earns Its Premium: NSF/ANSI 401'),
       React.createElement('p', { style: pStyle },
-        'The AquaTru Classic holds NSF 401 certification — a standard covering emerging contaminants beyond the NSF 58 scope, including certain microplastics, pharmaceuticals, and industrial chemicals. The K19-S does not hold NSF 401. If your water contains emerging contaminants that specifically fall under NSF 401 (check your public water system\'s UCMR5 data at ',
+        'The AquaTru Classic is certified by IAPMO to NSF/ANSI 401, covering named emerging contaminants beyond the NSF/ANSI 58 scope, including certain pharmaceuticals and industrial chemicals. The K19-S does not hold that 401 listing. If your water contains emerging contaminants that specifically fall under NSF/ANSI 401 (check your public water system\'s UCMR5 data at ',
         React.createElement('a', { href: '/', style: linkStyle }, 'WaterCheckup'),
         '), the AquaTru\'s additional certification is meaningful.'
       ),
@@ -507,7 +507,7 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
       { q: 'What is in Gaithersburg tap water?', a: 'WSSC water meets federal EPA standards in this snapshot and has no open EPA-recorded violations in the copy we cite. EPA UCMR5 monitoring detected PFPeA at 6.7 ppt in WSSC (MD0150005). Homes built before 1986 also face lead risk from premise plumbing. Reverse osmosis with a listed PFOA/PFOS claim under NSF/ANSI 58 or 53 is the residential option if you want PFAS and lead reduced at the tap.' },
       { q: 'Does Gaithersburg water have PFAS?', a: 'Yes. EPA UCMR5 monitoring detected PFPeA at 6.7 ppt in the WSSC system serving Gaithersburg (MD0150005). PFPeA is not one of the six PFAS with a 2024 EPA MCL. Reverse osmosis or a filter with a listed PFOA/PFOS claim is the residential option if you want reduction at the tap.' },
       { q: 'Where does Gaithersburg water come from?', a: 'Gaithersburg is served by WSSC Water (Washington Suburban Sanitary Commission), one of the largest public water systems in the US. WSSC draws primarily from the Potomac River at Little Falls and the Patuxent River at Rocky Gorge and Brighton Dam reservoirs.' },
-      { q: 'What filter removes DBPs from Gaithersburg water?', a: 'Disinfection byproducts (TTHMs and HAAs) form when chlorine reacts with organic matter in Potomac River source water. Reverse osmosis and activated carbon filters both reduce DBPs. NSF 58 certified RO systems like the Waterdrop G3P600 remove DBPs along with PFAS and lead in one system.' },
+      { q: 'What filter removes DBPs from Gaithersburg water?', a: 'Disinfection byproducts (TTHMs and HAAs) form when chlorine reacts with organic matter in Potomac River source water. Reverse osmosis and activated carbon filters both reduce DBPs. The Waterdrop G3P600 is certified by IAPMO for PFOA/PFOS; it is not a certified lead listing. AquaTru Classic is the countertop RO with IAPMO listings for both PFOA/PFOS and lead.' },
     ],
     content: React.createElement(React.Fragment, null,
       React.createElement('p', { style: pStyle },
@@ -528,17 +528,17 @@ export const EXTRA_POSTS_5: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'Why Reverse Osmosis is the Right Answer for Gaithersburg'),
       React.createElement('p', { style: pStyle },
-        'Gaithersburg\'s contamination profile — PFAS, DBPs, and potential lead — requires a single technology that addresses all three. Reverse osmosis certified to NSF 58 removes PFAS at 99%+, lead at 99%+, and reduces disinfection byproducts significantly. A carbon-only filter handles DBPs and chlorine but won\'t touch PFAS. A pitcher handles lead but not PFAS. RO does all three.'
+        'Gaithersburg\'s contamination profile — PFAS, DBPs, and potential lead — is not covered by every filter. NSF/ANSI 58 alone does not prove lead or PFAS reduction; check the named claims. AquaTru Classic is listed by IAPMO for PFOA/PFOS and for lead. The G3P600 is listed for PFOA/PFOS, not lead. A carbon-only filter can handle chlorine and some DBPs without a PFOA/PFOS listing. ZeroWater’s ZEROP10 pitcher is listed by IAPMO for lead and Total PFAS.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'For Homeowners: Waterdrop G3P600'),
       React.createElement('p', { style: pStyle },
-        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting — instant-pressure filtered water. NSF/ANSI 42, 58, 372 per the manufacturer. Smart LED faucet displays TDS in real time so you can verify it\'s working. See the live listing for replacement-filter cost. Takes about an hour to install and Waterdrop includes a video guide.'
+        'The G3P600 installs under the sink with a dedicated faucet. 600 GPD means no waiting. Certified by IAPMO to NSF/ANSI 42, 53 (PFOA/PFOS), and 58 (TDS, fluoride, cadmium, hexavalent chromium, selenium). Not a certified lead listing. Smart LED faucet displays TDS in real time so you can verify it\'s working. See the live listing for replacement-filter cost. Takes about an hour to install and Waterdrop includes a video guide.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'For Renters: AquaTru Classic'),
       React.createElement('p', { style: pStyle },
-        'If you can\'t drill under the sink, AquaTru Classic sits on the counter and plugs in. NSF 42/53/58/401 on the Classic PDS — PFAS, lead, and DBPs. Check current price. Waterdrop K19-S is discontinued. Public systems have until 2029 to meet the 2024 PFAS MCLs, so a tap filter still matters in Gaithersburg in 2026.'
+        'If you can\'t drill under the sink, AquaTru Classic sits on the counter and plugs in. Certified by IAPMO to NSF/ANSI 42, 53, 58, and 401, including PFOA/PFOS and lead. Check current price. Waterdrop K19-S is discontinued. Public systems have until 2029 to meet the 2024 PFAS MCLs, so a tap filter still matters in Gaithersburg in 2026.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Check Your Specific Address'),

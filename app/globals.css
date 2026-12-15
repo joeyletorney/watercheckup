@@ -2545,11 +2545,37 @@ button.wc-nav-badge-nsf:focus-visible {
   line-height: 1.5;
 }
 
-.wc-blog-top-picks__cert {
+.wc-blog-top-picks__cert,
+.wc-product-cert-row {
   font-size: 13px;
   color: #334155;
   margin-top: 6px;
   line-height: 1.5;
+}
+.wc-product-cert-row .wc-shop-cert-reduces {
+  color: inherit;
+}
+.wc-next-step-pick .wc-product-cert-row,
+.wc-pick-cert-line,
+[style*='0d2240'] .wc-product-cert-row,
+[style*='071828'] .wc-product-cert-row {
+  margin: 4px 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #7dd3fc;
+}
+.wc-next-step-pick .wc-product-cert-row .wc-shop-cert-reduces,
+[style*='0d2240'] .wc-product-cert-row .wc-shop-cert-reduces,
+[style*='071828'] .wc-product-cert-row .wc-shop-cert-reduces {
+  color: #cbd5e1;
+  font-weight: 500;
+}
+.wc-next-step--light .wc-next-step-pick .wc-product-cert-row {
+  color: #155e75;
+}
+.wc-next-step--light .wc-next-step-pick .wc-product-cert-row .wc-shop-cert-reduces {
+  color: #334155;
 }
 
 .wc-blog-top-picks__actions {

@@ -74,7 +74,7 @@ const FAQS = [
   },
   {
     q: 'What is the best water filter for Sugar Land?',
-    a: 'Given the historical 6:2 FTS peak of 672 ppt and PFOA peak of 4.1 ppt, an under-sink RO certified to NSF 58 is the gold standard. Standard Brita pitchers do not remove PFAS reliably.',
+    a: 'Given the historical 6:2 FTS peak of 672 ppt and PFOA peak of 4.1 ppt, an under-sink RO with a listed PFOA/PFOS claim (for example Waterdrop G3P600, IAPMO NSF/ANSI 53 WC-14805) is the current pick. NSF/ANSI 58 alone is not a PFAS listing. Standard Brita pitchers do not remove PFAS reliably.',
   },
 ];
 

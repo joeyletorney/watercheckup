@@ -38,6 +38,12 @@ export const CORRECTIONS_ENTRIES: CorrectionEntry[] = [
     date: '2026-12-04',
     dateDisplay: 'December 2026',
     title: 'Lead guide: G3P600 and ZeroWater listing wording',
-    body: 'The lead comparison treated Waterdrop G3P600 PFAS reduction as NSF/ANSI 58 and described ZeroWater’s NSF/ANSI 53 listing as covering arsenic. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805); the NSF/ANSI 58 file (WC-13976) covers TDS, fluoride, cadmium, barium, radium, and lead — not PFOA/PFOS. ZeroWater’s IAPMO NSF/ANSI 53 listing (W-14820) covers lead, hexavalent chromium, mercury, PFOA, and PFOS; arsenic is manufacturer-tested, not NSF 53.',
+    body: 'The lead comparison treated Waterdrop G3P600 PFAS reduction as NSF/ANSI 58 and described ZeroWater’s NSF/ANSI 53 listing as covering arsenic. IAPMO R&T lists WD-G3P600 to NSF/ANSI 53 for PFOA/PFOS (WC-14805); the NSF/ANSI 58 file (WC-13976) covers TDS, fluoride, cadmium, hexavalent chromium, and selenium, not lead. The current ZeroWater 10-cup listing is IAPMO W-17155 for ZEROP10 / ZEROFXX (lead, Total PFAS, and other named 53 claims); arsenic is not an NSF 53 listing.',
+  },
+  {
+    date: '2026-12-15',
+    dateDisplay: 'December 2026',
+    title: 'Blog and city pages: G3P600 is not certified for lead',
+    body: 'Article copy had treated Waterdrop G3P600 NSF/ANSI 58 as a lead listing, Epic Smart Shield and Frizzlife SK99-NEW as PFAS-certified, and some pitchers as “NSF certified” when IAPMO or WQA is the certifying body. Verified listings now drive the same certification row used on shop cards. G3P600 remains IAPMO-listed for PFOA/PFOS, not lead. SK99 and MK99 are IAPMO-listed for chlorine, lead, and cysts, not PFOA/PFOS. PUR PLUS and ZeroWater ZEROP10 carry IAPMO Total PFAS listings.',
   },
 ];

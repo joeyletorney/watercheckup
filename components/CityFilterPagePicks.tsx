@@ -1,6 +1,7 @@
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { AffiliateLink } from '@/components/AffiliateLink';
-import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { FilterPickBadges } from '@/components/FilterPickMeta';
+import { ProductCertRow } from '@/components/ProductCertRow';
 import type { CityFilterPick } from '@/lib/city-filter-picks';
 
 type Props = {
@@ -55,7 +56,7 @@ export function CityFilterPagePicks({ cityName, citySlug, picks }: Props) {
                 <div style={{ fontSize: 13, color: '#cbd5e1', marginTop: 2 }}>
                   {pick.brand}
                 </div>
-                <FilterPickCertLine certClaims={pick.certClaims} />
+                <ProductCertRow product={pick.product} brand={pick.brand} productId={pick.productId} />
                 <p style={{ fontSize: 13, color: '#cbd5e1', margin: '6px 0 0', lineHeight: 1.55 }}>{pick.reason}</p>
               </div>
               <AffiliateLink

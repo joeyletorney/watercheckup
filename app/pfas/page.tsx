@@ -14,6 +14,7 @@ import { RO_PFAS_ANSWER_PATH, RO_PFAS_DIRECT_ANSWER } from '@/lib/ro-pfas-answer
 import { clearlyFilteredAmazonUrl, isClearlyFilteredBrand } from '@/lib/waterdrop-buy';
 import { budgetPickBadgeForProductId } from '@/lib/budget-picks';
 import { FRIZZLIFE_SK99_URL, isFrizzlifeBrand } from '@/lib/frizzlife-links';
+import { ProductCertRow } from '@/components/ProductCertRow';
 import { PFOA_PFOS_LIMIT_EFFECTIVE_LINE } from '@/lib/grade-copy';
 
 export const metadata: Metadata = {
@@ -82,7 +83,7 @@ const FILTERS: FilterPick[] = [
     name: 'Clearly Filtered 10-Cup Pitcher',
     brand: 'Clearly Filtered',
     price: 'Check current price',
-    removal: '>99.9%',
+    removal: 'Lab tests, not an NSF PFAS listing',
     badge: budgetPickBadgeForProductId(9),
     badgeColor: '#059669',
     why: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings. Best no-install option for renters or anyone who can\'t install an under-sink system.',
@@ -97,7 +98,7 @@ const FILTERS: FilterPick[] = [
     removal: "Check the exact model’s documented PFAS reduction",
     badge: "DIRECT-CONNECT CARBON",
     badgeColor: '#d97706',
-    why: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.",
+    why: "Direct-connect carbon. Certified by IAPMO to NSF/ANSI 42 and 53 for chlorine, lead, and cysts. Not a PFOA/PFOS listing. Uses the existing faucet; no RO drain.",
     cert: "Check exact model performance data",
     amazon: '',
     directLink: FRIZZLIFE_SK99_URL,
@@ -110,8 +111,8 @@ const FILTERS: FilterPick[] = [
     removal: '>99%',
     badge: 'STRONGEST REMOVAL',
     badgeColor: '#0891b2',
-    why: 'Reverse osmosis is the gold standard for PFAS removal — the only residential technology proven to remove PFAS at >99%. The G3P600 is NSF 58 certified, tankless, 600 GPD, and removes PFOA, PFOS, GenX, and all 6 EPA-regulated PFAS compounds.',
-    cert: 'NSF/ANSI 42, 58, 372 per the manufacturer',
+    why: 'Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS (WC-14805) and NSF/ANSI 58 for reverse osmosis (WC-13976). Tankless, 600 GPD. The listed PFAS claim is PFOA/PFOS, not GenX or all six EPA-regulated PFAS compounds.',
+    cert: 'IAPMO NSF/ANSI 42, 53, 58',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     amazon: '',
   },
@@ -243,7 +244,7 @@ export default function PfasPage() {
         <div style={{ marginBottom: 96 }}>
           <span style={label}>WHAT ACTUALLY REMOVES PFAS</span>
           <h2 style={h2}>The only filters proven to remove PFAS</h2>
-          <p style={p}>Not all filters remove PFAS. Standard carbon pitcher filters (Brita, PUR) do not remove PFAS effectively. Reverse osmosis and certified activated carbon block filters are the only residential technologies with documented PFAS removal.</p>
+          <p style={p}>Not all filters remove PFAS. Basic Brita Original and non-PLUS PUR cartridges are not PFAS listings. PUR PLUS (PPF951K) and ZeroWater ZEROP10 carry IAPMO Total PFAS listings. Reverse osmosis helps only when the exact model lists PFOA/PFOS or Total PFAS.</p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {FILTERS.map(f => (
               <div key={f.rank} style={{ padding: '18px 20px', background: '#0d2240', border: '1px solid #1a3a5c', borderRadius: 12 }}>
@@ -254,7 +255,8 @@ export default function PfasPage() {
                       <span style={{ fontSize: 15, fontWeight: 800, color: '#f1f5f9' }}>{f.name}</span>
                       <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, background: f.badgeColor, color: '#fff', padding: '2px 8px', borderRadius: 4 }}>{f.badge}</span>
                     </div>
-                    <div style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 6 }}>{f.brand} · {f.price} · PFAS removal: {f.removal} · {f.cert}</div>
+                    <div style={{ fontSize: 13, color: '#cbd5e1', marginBottom: 6 }}>{f.brand} · {f.price} · PFAS claim: {f.removal}</div>
+                    <ProductCertRow product={f.name} brand={f.brand} fallback={f.cert} />
                     <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, margin: 0 }}>{f.why}</p>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0 }}>
@@ -277,7 +279,7 @@ export default function PfasPage() {
             ))}
           </div>
           <div style={{ marginTop: 14, padding: '14px 16px', background: '#071828', border: '1px solid #1a3a5c', borderRadius: 8, fontSize: 13, color: '#cbd5e1' }}>
-            ⚠ Filters labeled &quot;NSF certified&quot; without a specific standard number do not necessarily remove PFAS. Look for NSF/ANSI 58 (RO) or NSF/ANSI P473 (PFOA/PFOS specific) on the certification label.
+            ⚠ A label that only says NSF/ANSI 58 or &quot;NSF certified&quot; is not a PFAS listing. Look for a named PFOA/PFOS or Total PFAS claim on the NSF, WQA, or IAPMO listing for the exact model.
           </div>
         </div>
 
@@ -305,7 +307,7 @@ export default function PfasPage() {
               { href: '/worst-pfas-cities', label: 'Worst cities for PFAS (MCL + peaks)' },
               { href: '/water/sugar-land', label: 'Sugar Land TX water — 672 ppt 6:2 FTS in UCMR5' },
               { href: '/worst-water', label: 'US water systems with the highest UCMR5 PFAS monitoring results' },
-              { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — NSF certified options' },
+              { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — listed PFOA/PFOS options' },
               { href: '/water/san-antonio', label: 'PFAS in San Antonio water — free city report' },
               { href: '/water/miami', label: 'Miami-Dade PFAS monitoring — free city report' },
               { href: RO_PFAS_ANSWER_PATH, label: 'Does reverse osmosis remove PFAS?' },

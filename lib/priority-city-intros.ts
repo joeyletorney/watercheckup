@@ -113,7 +113,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   austin: [
     'Austin\'s water comes from the Colorado River and the Highland Lakes — beautiful sources that still pick up PFAS and disinfection byproducts on the way to your tap. EPA UCMR5 data shows PFOS above the 4 ppt legal limit in Austin Water monitoring.',
     'Austin\'s growth means new neighborhoods may be on different treatment blends than central city zones. Do not assume your coworker\'s test results apply to your suburb — check your ZIP.',
-    'Chloramine and Texas heat produce DBPs in summer peaks. Austin’s growth and tech transplants often ask for "what filter tech employees use" — the answer is usually NSF 58 RO under the sink, not trendy alkaline machines without certifications.',
+    'Chloramine and Texas heat produce DBPs in summer peaks. Austin’s growth and tech transplants often ask for "what filter tech employees use" — the answer is usually a listed under-sink RO, not trendy alkaline machines without certifications.',
   ],
   'fairfax-county': [
     'Fairfax County is one of the largest suburban counties in the US, served by multiple public water systems drawing from the Potomac watershed. EPA UCMR5 monitoring in the county\'s service area shows PFAS with PFOA and PFOS above federal MCLs.',
@@ -163,7 +163,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   baltimore: [
     'Baltimore City\'s aging infrastructure makes lead and main-break advisories part of daily life. Lake-based source water is treatable, but distribution system age is the customer-facing problem.',
     'PFAS monitoring is ongoing under UCMR5. Lead at the tap remains the urgent child-health issue — corrosion control helps but does not replace line replacement or filtration.',
-    'Rowhouse renters should use NSF 53 certified filters and flush after overnight stagnation. Homeowners in line-replacement queues should filter until the job is done, not after.',
+    'Rowhouse renters should use a filter listed to NSF/ANSI 53 (or IAPMO/WQA equivalent) for lead and flush after overnight stagnation. Homeowners in line-replacement queues should filter until the job is done, not after.',
   ],
   pittsburgh: [
     'Pittsburgh Water draws from the Allegheny River — industrial history leaves a PFAS and DBP footprint that modern treatment manages but does not erase. Lead service lines persist in many neighborhoods.',
@@ -183,7 +183,7 @@ export const PRIORITY_CITY_INTROS: Record<string, readonly string[]> = {
   pensacola: [
     'Pensacola and ECUA water carry a PFAS legacy linked to Eglin Air Force Base AFFF use — 220 ppt 6:2 FTS peak with multiple compounds above April 2024 comparison limits in federal monitoring. This is among the highest profiles in Florida.',
     'Military communities know the vocabulary of PFOA and PFOS already. Civilian neighborhoods downstream share the same aquifer and river influences.',
-    'Do not rely on fridge filters shipped with the refrigerator. NSF 58 RO or P473 pitchers are the minimum serious response at these concentrations.',
+    'Do not rely on fridge filters shipped with the refrigerator. Reverse osmosis or a pitcher with a listed PFOA/PFOS or Total PFAS claim is the residential option at these concentrations.',
   ],
   portland: [
     'Portland\'s Bull Run source is famously low-chlorine — some residents love the taste, but low residual disinfectant can mean different microbial risk management than chloramine cities. PFAS monitoring still applies under federal rules.',

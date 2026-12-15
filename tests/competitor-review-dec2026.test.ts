@@ -66,7 +66,8 @@ test('whole-house conversion cards keep What’s certified on the matching produ
   const picks = conversionPicksFor('wholeHouse');
   const whf3t = picks.find((p) => /WHF3T/.test(p.product));
   const kind = picks.find((p) => /Kind Water/.test(p.product));
-  assert.equal(whf3t?.whatsCertified, WHATS_CERTIFIED_WATERDROP_WHF3T);
+  assert.match(whf3t?.whatsCertified ?? '', /W-13936/);
+  assert.match(whf3t?.whatsCertified ?? '', /lead-free materials only/);
   assert.equal(kind?.whatsCertified, WHATS_CERTIFIED_KIND_E3000);
 
   const extraWhf3t = POSTS['best-whole-house-water-filter'].topPicks?.find((p) => /WHF3T/.test(p.product));
@@ -177,8 +178,8 @@ test('RO/PFAS and lead SERP copy answers the query in the title and first senten
   const leadHtml = renderToStaticMarkup(createElement('div', null, POSTS['best-water-filter-for-lead-removal'].content));
   assert.match(leadHtml, /NSF\/ANSI 53 \(or IAPMO equivalent\) with an explicit lead-reduction claim/);
   assert.match(leadHtml, /WC-14805/);
-  assert.match(leadHtml, /W-14820/);
-  assert.match(leadHtml, /Arsenic is manufacturer-tested, not NSF 53/);
+  assert.match(leadHtml, /W-17155/);
+  assert.match(leadHtml, /Arsenic is not an NSF 53 listing/);
   const leadTop = renderToStaticMarkup(createElement(LeadGuideTopPick));
   assert.match(leadTop, /IAPMO NSF\/ANSI 53, listing WC-14805/);
 });
@@ -200,7 +201,7 @@ test('city and utility templates add the Tap Score home-pipes CTA with the exist
 
 test('corrections page is seeded, linked, and in the sitemap', () => {
   assert.equal(CORRECTIONS_CONTACT_EMAIL, 'hello@watercheckup.com');
-  assert.equal(CORRECTIONS_ENTRIES.length, 5);
+  assert.equal(CORRECTIONS_ENTRIES.length, 6);
   assert.ok(CORRECTIONS_ENTRIES.every((e) => e.dateDisplay === 'December 2026'));
   assert.match(CORRECTIONS_ENTRIES[0]!.body, /Illinois EPA/);
   assert.match(CORRECTIONS_ENTRIES[0]!.body, /5\.47 ppt/);
@@ -210,6 +211,7 @@ test('corrections page is seeded, linked, and in the sitemap', () => {
   assert.match(CORRECTIONS_ENTRIES[2]!.body, /Music City/);
   assert.match(CORRECTIONS_ENTRIES[3]!.body, /NSF\/ANSI 58 is the reverse-osmosis standard/);
   assert.match(CORRECTIONS_ENTRIES[4]!.body, /WC-14805/);
+  assert.match(CORRECTIONS_ENTRIES[5]!.body, /G3P600 remains IAPMO-listed for PFOA\/PFOS, not lead/);
   const page = source('app/corrections/page.tsx');
   assert.match(page, /How data is refreshed/);
   assert.match(page, /ECHO/);

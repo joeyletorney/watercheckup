@@ -512,7 +512,7 @@ export default function SanAntonioWaterPage() {
             {[
               { href: '/blog/san-antonio-water-quality', label: 'San Antonio water quality 2026 — full SAWS report' },
               { href: '/blog/pfas-in-san-antonio-water', label: 'PFAS in San Antonio water — levels & filters' },
-              { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — NSF certified options' },
+              { href: '/blog/what-water-filter-removes-pfas', label: 'PFAS removal water filter — listed PFOA/PFOS options' },
               { href: '/blog/best-water-filter-for-lead-removal', label: 'Water filters that remove lead (NSF 53)' },
               { href: '/blog/hard-water-explained-scale-softeners-and-your-taps', label: 'What is hard water? Scale, softeners & taps' },
               { href: '/blog/best-water-filter-hard-water', label: 'Best filters for hard water — San Antonio & more' },

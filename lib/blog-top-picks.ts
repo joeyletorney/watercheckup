@@ -53,18 +53,18 @@ export function getBlogTopPicksHeading(visibleCount: number): string {
 }
 
 const SEGMENT_SUBTITLES: Record<BlogPickSegment, string> = {
-  lead: 'Lead removal — under-sink RO, under-counter carbon, and NSF 53 pitchers',
-  pfas: 'PFAS removal — NSF 58 RO systems and certified carbon / pitcher options',
-  ro: 'NSF-certified reverse osmosis and point-of-use filters for drinking water',
-  undersink: 'Under-sink RO and non-RO filters — quick-change, NSF-certified',
+  lead: 'Lead removal — under-sink RO, under-counter carbon, and NSF/ANSI 53 pitchers',
+  pfas: 'PFAS removal — RO and carbon/pitcher options with a listed PFOA/PFOS or Total PFAS claim',
+  ro: 'Listed reverse osmosis and point-of-use filters for drinking water',
+  undersink: 'Under-sink RO and non-RO filters — quick-change, third-party listed',
   countertop: 'Countertop RO — plug-in, no permanent plumbing',
-  pitcher: 'Pitcher filters — NSF 53 lead and PFAS options, no install',
+  pitcher: 'Pitcher filters — listed lead and PFAS options, no install',
   wholeHouse: 'Whole-house carbon systems — every tap and shower',
   shower: 'Shower filters — chlorine and chloramine reduction for skin and hair',
   faucet: 'Faucet-mount filters — renters, no under-sink install',
   well: 'Private well — UV, iron treatment, and drinking-water RO',
   hardWater: 'Hard water — softeners, whole-house carbon, RO, and shower filters',
-  distillerRo: 'High-purity water — countertop distillers and NSF 58 RO',
+  distillerRo: 'High-purity water — countertop distillers and listed reverse osmosis',
   compareG3: 'Head-to-head — Waterdrop G3P600 vs Aquasana SmartFlow RO',
   compareK19: 'Head-to-head — Waterdrop K19-S vs AquaTru Classic countertop RO',
 };
@@ -124,7 +124,7 @@ export const TOP_LEAD: TopPickRow[] = [
     product: 'Frizzlife MK99',
     brand: 'Frizzlife',
     price: 'Check current price',
-    reason: 'Under-sink carbon (not RO). NSF/ANSI 53 for lead — installs in minutes.',
+    reason: 'Under-sink carbon (not RO). Certified by IAPMO to NSF/ANSI 53 for lead and cysts. Installs in minutes.',
     link: FRIZZLIFE_MK99_URL,
     amazon: '',
     badge: 'UNDER-COUNTER',
@@ -142,7 +142,7 @@ export const TOP_LEAD: TopPickRow[] = [
     product: 'Epic Smart Shield',
     brand: 'Epic Water Filters',
     price: 'Check current price',
-    reason: 'NSF/ANSI 53 for lead plus NSF/ANSI 401 for emerging contaminants — non-RO. Amazon and brand prices often differ; check the live listing.',
+    reason: 'Certified by IAPMO to NSF/ANSI 53 for lead, cysts, mercury, and VOC, plus NSF/ANSI 401. Not a PFOA/PFOS listing. Amazon and brand prices often differ; check the live listing.',
     link: 'https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system',
     amazon: `https://www.amazon.com/gp/product/B076S1W5QY?tag=${AMAZON}`,
     badge: 'UNDER-COUNTER',
@@ -234,7 +234,7 @@ const PICK_CLARYUM: TopPickRow = {
   product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
   brand: 'Aquasana',
   price: 'Check current price',
-  reason: 'WQA NSF/ANSI 53 for lead, PFOA, and PFOS, plus NSF/ANSI 42 and 401. Three-stage carbon; no RO waste.',
+    reason: 'Certified by WQA to NSF/ANSI 42 and 53 for lead, PFOA, and PFOS. Three-stage carbon; no RO waste.',
   link: `https://www.amazon.com/dp/B0FN9Y9JSP?tag=${AMAZON}`,
   amazon: `https://www.amazon.com/dp/B0FN9Y9JSP?tag=${AMAZON}`,
   badge: 'UNDER-COUNTER',
@@ -261,7 +261,7 @@ const PICK_MK99: TopPickRow = {
   product: 'Frizzlife MK99',
   brand: 'Frizzlife',
   price: 'Check current price',
-  reason: 'Under-sink carbon (not RO). IAPMO NSF/ANSI 53 for lead. Installs in minutes.',
+    reason: 'Under-sink carbon (not RO). Certified by IAPMO to NSF/ANSI 53 for lead and cysts. Installs in minutes.',
   link: FRIZZLIFE_MK99_URL,
   amazon: '',
   badge: 'UNDER-COUNTER',
@@ -602,7 +602,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       brand: 'Brita',
       price: 'Check current price',
       reason:
-        'IAPMO NSF/ANSI 53 for lead and PFOA/PFOS on the OB06 cartridge in listed pitcher systems. Buy the Elite cartridge, not Original.',
+        'Certified by NSF to NSF/ANSI 53 for lead on listed Tidal and Pacifica pitchers with the OB06 Elite cartridge. Buy the Elite cartridge, not Original. PFOA/PFOS is not an NSF listing for OB06.',
       link: `https://www.amazon.com/dp/B01N30IDMJ?tag=${AMAZON}`,
       amazon: `https://www.amazon.com/dp/B01N30IDMJ?tag=${AMAZON}`,
       badge: 'BEST OVERALL',
@@ -665,7 +665,7 @@ export const GUIDE_TOP3_OVERRIDES: Record<string, TopPickRow[]> = {
       brand: 'Waterdrop',
       price: 'Check current price',
       reason:
-        'Add under-sink NSF 58 RO when the city report lists PFAS, nitrate, fluoride, or high TDS. Fridge cartridges are not RO.',
+        'Add under-sink RO when the city report lists PFAS, nitrate, fluoride, or high TDS, and the model lists that claim. G3P600 lists PFOA/PFOS and fluoride, not nitrate. Fridge cartridges are not RO.',
       link: WATERDROP_RO,
       amazon: '',
       badge: 'WHEN RO IS NEEDED',
@@ -791,7 +791,7 @@ export function getTopPicksSubtitle(slug: string, picks: TopPickRow[]): string |
   const segment = BLOG_SLUG_PICK_SEGMENT[slug];
   if (segment && SEGMENT_SUBTITLES[segment]) return SEGMENT_SUBTITLES[segment];
   const visible = picks.filter((p) => !p.outOfStock).length;
-  if (visible <= 2) return 'NSF-certified filters we recommend for this guide';
+  if (visible <= 2) return 'Listed filters we recommend for this guide';
   return undefined;
 }
 

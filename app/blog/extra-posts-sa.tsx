@@ -129,10 +129,10 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         '.'
       ),
       React.createElement('p', { style: pStyle },
-        'PFAS are not removed by standard pitcher filters (Brita, PUR) or boiling. The only reliable options are ',
-        React.createElement('strong', { style: strongStyle }, 'NSF 58-certified reverse osmosis'),
+        'PFAS are not removed by boiling or by basic Brita Original and non-PLUS PUR cartridges. Compare a listed PFOA/PFOS or Total PFAS claim. Options include ',
+        React.createElement('strong', { style: strongStyle }, 'RO with a listed PFOA/PFOS claim'),
         ' or ',
-        React.createElement('strong', { style: strongStyle }, 'NSF P473-certified carbon filters'),
+        React.createElement('strong', { style: strongStyle }, 'pitchers with an IAPMO Total PFAS listing (PUR PLUS, ZeroWater ZEROP10)'),
         '. See our full ',
         React.createElement('a', { href: '/blog/what-water-filter-removes-pfas', style: linkStyle }, 'PFAS removal filter guide'),
         '.'
@@ -144,7 +144,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       ),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Bottom line: '),
-        'Most people drink SA tap water their whole lives without acute health effects. The concern is long-term cumulative exposure to PFAS, radium, and arsenic — especially for children, pregnant women, and people with compromised immune systems. For these groups, an NSF-certified filter is worth the investment.'
+        'Most people drink SA tap water their whole lives without acute health effects. The concern is long-term cumulative exposure to PFAS, radium, and arsenic — especially for children, pregnant women, and people with compromised immune systems. For these groups, a filter with listed PFOA/PFOS, lead, or arsenic claims is worth matching to the report.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'Best Water Filters for San Antonio'),
@@ -159,8 +159,8 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         { q: 'What is in San Antonio tap water in 2026?', a: 'SAWS meets EPA legal standards in this snapshot with no open EPA-recorded violations. UCMR5 still lists PFAS peaks, and the CCR profile lists radium and arsenic below their EPA MCLs. For children, pregnant women, or immunocompromised individuals, a certified RO filter is a common next step.' },
         { q: 'Why does San Antonio water taste different?', a: 'The Edwards Aquifer water has naturally high mineral content — calcium, magnesium, and sodium — which gives it a distinctive taste. The hardness (272 mg/L) is one of the highest of any major US city. An RO filter removes these minerals and significantly improves taste.' },
         { q: 'Why is San Antonio water so hard?', a: 'Rainwater percolates through Texas Hill Country limestone before reaching the Edwards Aquifer. As it travels through porous rock, it dissolves calcium and magnesium — the minerals that cause hardness. At 272 mg/L, SA water is classified as "very hard."' },
-        { q: 'Does San Antonio water have PFAS contamination?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not official compliance findings. None of the six EPA-regulated PFAS sit above April 2024 MCL benchmarks in this snapshot. NSF 58 RO or a PFAS-certified pitcher is the residential option if you want reduction at the tap.' },
-        { q: 'What is the best water filter for San Antonio water?', a: 'For San Antonio\'s full contaminant profile (PFAS, radium, arsenic, hardness), a reverse osmosis system is the gold standard. For whole-home hard water, pair it with a salt-based softener. Renters can use the ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead, PFOA, and PFOS) — no installation. Check current price.' },
+        { q: 'Does San Antonio water have PFAS contamination?', a: 'Yes. The UCMR5 snapshot for SAWS (TX0150018) lists PFBA 9.2 ppt, PFBS 3.8 ppt, and PFPeA 3.2 ppt. Those peaks are not official compliance findings. None of the six EPA-regulated PFAS sit above April 2024 MCL benchmarks in this snapshot. Reverse osmosis with a listed PFOA/PFOS claim, or a pitcher with a Total PFAS listing (ZeroWater ZEROP10), is the residential option if you want reduction at the tap.' },
+        { q: 'What is the best water filter for San Antonio water?', a: 'For San Antonio\'s full contaminant profile (PFAS, radium, arsenic, hardness), match the claims: AquaTru Classic or APEC RO-90 list lead and arsenic; G3P600 lists PFOA/PFOS, not lead or arsenic. Pair with a salt-based softener for hardness. Renters can use the ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead and Total PFAS). Check current price.' },
       ].map(({ q, a }) =>
         React.createElement(React.Fragment, { key: q },
           React.createElement('h3', { style: h3Style }, q),
@@ -172,16 +172,16 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
 
   'pfas-in-san-antonio-water': {
     title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
-    excerpt: 'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
+    excerpt: 'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and listed PFOA/PFOS filter options.',
     seo: {
       title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
       description:
-        'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and NSF 58 filter options.',
+        'PFAS in San Antonio water: UCMR5 compounds for SAWS (TX0150018), how they compare with EPA limits, and listed PFOA/PFOS filter options.',
       canonical: 'https://watercheckup.com/blog/pfas-in-san-antonio-water',
       openGraph: {
         title: 'PFAS in San Antonio Water: 2026 EPA UCMR5 Data',
         description:
-          'Which PFAS compounds showed up in SAWS UCMR5 monitoring, how they compare with EPA limits, and which NSF filters are built to remove them.',
+          'Which PFAS compounds showed up in SAWS UCMR5 monitoring, how they compare with EPA limits, and which listed PFOA/PFOS filters match those claims.',
       },
     },
     ...blogPostDateFields('pfas-in-san-antonio-water', '2026-05-27'),
@@ -253,15 +253,15 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'What Filters Remove PFAS from San Antonio Water?'),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'The short answer: only reverse osmosis and NSF P473-certified carbon filters.'),
-        ' Standard pitcher filters, refrigerator filters, boiling, and water softeners do not remove PFAS.'
+        ' Basic pitcher cartridges without a PFAS listing, refrigerator filters, boiling, and water softeners do not establish a PFAS reduction claim.'
       ),
       React.createElement('h3', { style: h3Style }, '1. Reverse Osmosis (Most Effective)'),
       React.createElement('p', { style: pStyle },
-        'NSF 58-certified RO systems remove 94–99%+ of PFAS by forcing water through a membrane with pores smaller than PFAS molecules. For San Antonio, RO also removes radium, arsenic, hardness minerals, and sodium — making it the most comprehensive solution for SA\'s full contaminant profile.'
+        'RO systems with a listed PFOA/PFOS claim reduce those compounds by forcing water through a membrane. NSF/ANSI 58 alone is not a PFAS listing. For San Antonio, compare the named claims for radium, arsenic, and hardness separately. A salt softener treats hardness; it does not list PFAS reduction.'
       ),
       React.createElement('h3', { style: h3Style }, '2. NSF P473-Certified Carbon Filters'),
       React.createElement('p', { style: pStyle },
-        'High-capacity carbon block filters certified to NSF/ANSI 53 or P473 for PFOA/PFOS can reduce those compounds through adsorption. The ZeroWater 10-cup pitcher has an IAPMO NSF/ANSI 53 listing for PFOA and PFOS. It requires no installation — a practical option for renters.'
+        'High-capacity carbon block filters certified to NSF/ANSI 53 or P473 for PFOA/PFOS can reduce those compounds through adsorption. The ZeroWater 10-cup pitcher (listed model ZEROP10) has an IAPMO NSF/ANSI 53 listing for Total PFAS. It requires no installation — a practical option for renters.'
       ),
       React.createElement('h3', { style: h3Style }, 'What Does NOT Work for PFAS'),
       React.createElement('div', { style: warnStyle },
@@ -279,7 +279,7 @@ export const EXTRA_POSTS_SA: Record<string, Post> = {
         React.createElement('br', null),
         '• SAWS is not currently required to treat for PFBA',
         React.createElement('br', null),
-        '• An NSF 58 RO system removes PFAS + radium + arsenic + hardness in one unit',
+        '• An RO with listed PFOA/PFOS, lead, and arsenic claims covers drinking water; NSF/ANSI 58 alone does not. Pair with a softener for hardness',
         React.createElement('br', null),
         '• See the full ',
         React.createElement('a', { href: '/water/san-antonio', style: linkStyle }, 'San Antonio water quality report'),

@@ -172,7 +172,7 @@ export default function HoustonWaterPage() {
           </p>
           <p style={{ fontSize: 14, color: '#cbd5e1', lineHeight: 1.8, margin: 0 }}>
             At 22.4 ppt total PFAS, Houston exceeds the EPA&apos;s 2024 limits significantly.{' '}
-            <strong style={{ color: '#e2e8f0' }}>Only reverse osmosis or NSF 58-certified filters reliably remove PFAS.</strong> Standard pitcher filters, Brita, and PUR do not remove PFAS.
+            <strong style={{ color: '#e2e8f0' }}>Look for a listed PFOA/PFOS or Total PFAS claim, not a standard number alone.</strong> Basic Brita Original and non-PLUS PUR cartridges are not PFAS listings. PUR PLUS (PPF951K) is listed by IAPMO for Total PFAS. ZeroWater ZEROP10 is listed for Total PFAS. NSF/ANSI 58 by itself is not a PFAS listing.
           </p>
         </div>
 

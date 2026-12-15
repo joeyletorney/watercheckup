@@ -179,7 +179,7 @@ export const EXTRA_POSTS_NYC: Record<string, Post> = {
         { style: { ...pStyle, paddingLeft: 22 } },
         React.createElement('li', { style: { marginBottom: 8 } }, 'Run cold water for 30–60 seconds before drinking or cooking'),
         React.createElement('li', { style: { marginBottom: 8 } }, 'Never use hot tap water for drinking or baby formula'),
-        React.createElement('li', { style: { marginBottom: 8 } }, 'Use an NSF 53-certified filter certified for lead reduction'),
+        React.createElement('li', { style: { marginBottom: 8 } }, 'Use a filter listed to NSF/ANSI 53 (or IAPMO/WQA equivalent) for lead reduction'),
         React.createElement(
           'li',
           { style: { marginBottom: 8 } },

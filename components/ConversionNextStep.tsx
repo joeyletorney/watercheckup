@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { AffiliateLink } from '@/components/AffiliateLink';
-import { FilterPickBadges, FilterPickCertLine } from '@/components/FilterPickMeta';
+import { FilterPickBadges } from '@/components/FilterPickMeta';
+import { ProductCertRow } from '@/components/ProductCertRow';
 import { conversionPicksFor, type ConversionPick, type ConversionPickKind } from '@/lib/conversion-picks';
 import { merchantViewLabel } from '@/lib/product-buy-url';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
@@ -60,13 +61,11 @@ export function ConversionNextStep({
                   <FilterPickBadges badge={pick.badge} qualitativeBadge={pick.qualitativeBadge} />
                   <strong>{pick.product}</strong>
                   <span>{pick.brand}</span>
-                  <FilterPickCertLine certClaims={pick.certClaims} />
-                  {pick.whatsCertified ? (
-                    <p className="wc-pick-cert-line">
-                      <strong>What&apos;s certified: </strong>
-                      {pick.whatsCertified}
-                    </p>
-                  ) : null}
+                  <ProductCertRow
+                    product={pick.product}
+                    brand={pick.brand}
+                    fallback={pick.whatsCertified}
+                  />
                   <p>{pick.reason}</p>
                 </div>
                 <AffiliateLink

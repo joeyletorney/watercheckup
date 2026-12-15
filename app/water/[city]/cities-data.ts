@@ -1688,7 +1688,7 @@ export const CITIES: Record<string, {
       'Four PFAS compounds exceeded EPA MCLs: PFOS (33 ppt), PFOA (14 ppt), PFHxS (9.4 ppt), and PFNA (6.5 ppt).',
       'Miami-Dade serves 2.8 million residents via the Biscayne Aquifer — one of the most vulnerable aquifer systems in the US to contamination.',
       'Lead service lines are present in older Miami neighborhoods built before 1986. The public water system\'s own tests show 10 ppb at the 90th percentile.',
-      'Only reverse osmosis (NSF 58 certified) removes all four PFAS compounds detected above EPA limits.',
+      'Reverse osmosis with a listed PFOA/PFOS claim is the residential option for drinking water. NSF/ANSI 58 alone does not prove PFAS reduction, and a PFOA/PFOS listing is not a listing for every PFAS compound detected.',
     ],
     urgency: 'high',
     waterProfile: { hardness: 165, tds: 310, pH: 7.9, treatment: 'chloramine', fluoride: 0.7, nitrate: 1.8, source: 'MDWASA CCR 2024' },
