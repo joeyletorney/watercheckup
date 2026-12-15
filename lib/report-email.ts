@@ -193,10 +193,13 @@ function findingFromContaminant(c: ReportEmailContaminant): ReportFinding | null
   else if (hardness) kind = 'hardness';
 
   let limitLabel: string | null = null;
+  const lithium = /^lithium$/i.test(name);
   if (hardness) {
     limitLabel = 'Not an EPA health MCL';
   } else if (lead) {
     limitLabel = `EPA action level ${EPA_LEAD_ACTION_LEVEL_UGL} ppb`;
+  } else if (lithium && limit != null) {
+    limitLabel = `EPA health reference level ${withUnit(formatLevelVal(limit), unit)}`;
   } else if (limit != null) {
     limitLabel = `EPA limit ${withUnit(formatLevelVal(limit), unit)}`;
   }
@@ -219,6 +222,8 @@ function findingFromContaminant(c: ReportEmailContaminant): ReportFinding | null
     } else {
       summary = 'Detected in EPA UCMR5 monitoring. This compound has no individual EPA MCL yet — the snapshot is not a test of your tap.';
     }
+  } else if (lithium && limit != null && level != null) {
+    summary = `EPA has no federal lithium MCL. ${withUnit(formatLevelVal(limit), unit)} is EPA's UCMR5 health reference level, not a legal limit. This snapshot is not a reading at your tap.`;
   } else if (limit != null && level != null && level > limit) {
     summary = `This measurement is above the EPA limit of ${withUnit(formatLevelVal(limit), unit)}. Confirm current instructions with your supplier; this is not a reading at your tap.`;
   } else if (limit != null && level != null) {

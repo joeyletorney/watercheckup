@@ -1,10 +1,10 @@
 /**
  * Unique SDWIS violation records (one row per violation_id).
  *
- * data/utilities.json.violationCount counts rows in EPA's
- * SDWA_VIOLATIONS_ENFORCEMENT.csv join, where one violation can appear many
- * times because it is paired with enforcement actions. Do not display that
- * join count as a unique-violation total.
+ * data/utilities.json.violationCount is unique ViolationIDs from EPA's
+ * SDWA_VIOLATIONS_ENFORCEMENT.csv. That file can still list more IDs than the
+ * Envirofacts VIOLATION table. Do not display the catalog count as the unique
+ * total when Envirofacts unique records are available.
  */
 
 import uniqueRaw from '@/data/sdwis-unique-violations.json';
@@ -165,8 +165,8 @@ export function formatUniqueViolationSubject(row: UniqueViolationRow): string {
 }
 
 /**
- * Packaged enforcement-join row count from utilities.json. For display copy when
- * unique records are unavailable, never as a unique-violation total.
+ * Packaged catalog unique-ViolationID count from utilities.json. For display
+ * copy when unique Envirofacts records are unavailable, never in place of those.
  */
 export function packagedEnforcementJoinCount(pwsid: string): number | null {
   return getPackagedViolationCount(pwsid);
@@ -221,9 +221,12 @@ export function uniqueViolationDisplayCounts(
   const packed = getUniqueViolationSummary(pwsid);
   if (liveRows) {
     const uniqueLive = uniqueLiveViolationRows(liveRows);
+    const packedCount = packed?.count ?? 0;
     return {
       openCount: uniqueOpenLiveCount(uniqueLive),
-      totalCount: packed?.count ?? uniqueLive.length,
+      // Packaged unique-ID totals can outrank a truncated live page; a complete
+      // live unique set can outrank an incomplete ECHO DFR extract (NYC).
+      totalCount: Math.max(packedCount, uniqueLive.length),
       asOf,
       source: packed?.source ?? 'live-unique',
     };

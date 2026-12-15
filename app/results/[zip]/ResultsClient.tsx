@@ -132,7 +132,7 @@ function ContaminantBar({ c }: { c: any }) {
                 {limitPart ? (
                   <span style={{ color: '#a8b4c4' }}>
                     {' '}
-                    / limit {limitPart}
+                    / {c.limitKind === 'health-reference' ? 'health reference level' : c.limitKind === 'action-level' ? 'action level' : 'limit'} {limitPart}
                   </span>
                 ) : null}
               </>

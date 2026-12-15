@@ -6,7 +6,6 @@
  */
 export const CITY_FILTER_FALLBACK_SLUGS = [
   'albuquerque',
-  'colorado-springs',
   'des-moines',
   'hartford',
   'montgomery',

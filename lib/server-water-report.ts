@@ -283,7 +283,7 @@ const HEALTH_CONTEXT: Record<string, { effects: string; sources: string; epa_act
   Lead: {
     effects: 'No safe level. Causes irreversible brain damage and developmental delays in children. Affects kidneys and cardiovascular system in adults.',
     sources: 'Corroding lead service lines and indoor plumbing, especially in homes built before 1986.',
-    epa_action: 'EPA Action Level: 15 ppb. EPA proposed lowering to 10 ppb in 2024.',
+    epa_action: 'EPA Action Level: 15 ppb. That action level drops to 10 ppb on November 1, 2027.',
   },
   PFOA: {
     effects: 'Linked to kidney and testicular cancer, thyroid disease, immune suppression, high cholesterol, and preeclampsia. Does not break down in the body or environment.',
@@ -848,9 +848,10 @@ export async function lookupWaterReport(zip: string, refresh = false) {
         name: 'Lithium',
         level: lithiumVal,
         limit: 10,
+        limitKind: 'health-reference',
         unit: 'μg/L',
         severity: lithiumVal > 10 ? 'moderate' : 'low',
-        note: `EPA UCMR5 2023-2025 — MCLG under review`,
+        note: 'EPA UCMR5 2023-2025. There is no federal lithium MCL. 10 μg/L is EPA\'s health reference level.',
         source: 'EPA UCMR5',
         healthEffects: ctx?.effects,
         healthSources: ctx?.sources,
@@ -996,10 +997,10 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       ? 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'
       : violationCoverage === 'cached'
       ? 'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.'
-      : openCount > 0
-      ? `${pwsName} has ${openCount} open EPA violation${openCount === 1 ? '' : 's'} (unique violation IDs, as of ${violationAsOf}).`
       : totalUniqueCount > 0
-      ? `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file (as of ${violationAsOf}).`
+      ? openCount > 0
+        ? `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file, including ${openCount} open (as of ${violationAsOf}).`
+        : `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file (as of ${violationAsOf}).`
       : `${pwsName} returned no unique EPA violation records in this lookup. This is not a certification of current compliance.`;
 
     const pfasSummary = combinedPfas.stateResults.length

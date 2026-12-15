@@ -14,7 +14,7 @@ import {
  * Waterdrop (B07P1XFYJP) and FrizzLife (B08NDYVZV5) are manufacturer/Awin, never Amazon.
  */
 const VERIFIED_ASINS = new Set([
-  'B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B0DK2GNB3R',
+  'B076S1W5QY', 'B0DFC22BHT', 'B0DWTTYTQN', 'B09LKTLVNR', 'B0CQS3HQ8F', 'B008GNRMYK',
   'B0C4G2NNNK', 'B01LFMTYBM', 'B07CM1GFQ4', 'B07Q6JQH8Q', 'B00KFRXJ6A', 'B07CM1N2QK',
   'B086Q7NS7S', 'B0FN9Y9JSP', 'B009V9K6BY', 'B00006IV0P', 'B01MUBU0YC', 'B0FLHFTGYD',
   'B01BLO3FAU', 'B01N2YMU3O', 'B08TMZYYQY', 'B078GHJ921', 'B0FMCHS8TZ', 'B00HRHHFPW',
@@ -42,7 +42,7 @@ export const HOME_SHOPPING_CATEGORIES = [
     { id: 25, fit: "Kitchens where drilling a separate faucet is impractical", advantage: "Carbon-block filtration through your existing cold-water faucet.", tradeoff: "Not reverse osmosis or a softener; verify the exact reduction claims you need.", evidenceUrl: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", limits: 'Confirm cold-water line fittings, installation clearance and the Smart Shield performance data.', upkeep: 'Compare Smart Shield replacement-filter cost and rated capacity at your household’s use.' },
   ] },
   { id: 'whole-home', label: 'Whole-home treatment', description: 'Compare carbon and sediment systems for incoming water. These are not hardness-removing softeners.', guide: '/blog/best-water-filter-hard-water', picks: [
-    { id: 19, fit: "Homeowners comparing standard-size cartridge systems", advantage: "Uses 20-inch sediment and carbon cartridges in separate housings.", tradeoff: "Needs main-line plumbing and cartridge-changing clearance; it is not a softener.", evidenceUrl: "https://www.amazon.com/dp/B0DK2GNB3R?tag=watercheckup-20", limits: 'Main-line installation and service clearance. Does not soften hard water or disinfect an unsafe well.', upkeep: 'Replace sediment/carbon cartridges on the model’s schedule; water quality and flow affect life.' },
+    { id: 19, fit: "Homeowners comparing standard-size cartridge systems", advantage: "Uses 20-inch sediment and carbon cartridges in separate housings.", tradeoff: "Needs main-line plumbing and cartridge-changing clearance; it is not a softener.", evidenceUrl: "https://www.amazon.com/dp/B008GNRMYK?tag=watercheckup-20", limits: 'Main-line installation and service clearance. Does not soften hard water or disinfect an unsafe well.', upkeep: 'Replace sediment/carbon cartridges on the model’s schedule; water quality and flow affect life.' },
     { id: 32, fit: "Homeowners who prefer a main media-tank system", advantage: "A replaceable main tank treats incoming water before it reaches the taps.", tradeoff: "A larger installation footprint; pre/post filters still need scheduled changes.", evidenceUrl: "https://www.amazon.com/dp/B0C4G2NNNK?tag=watercheckup-20", limits: 'Check the exact bundle, flow rating and fittings. Do not assume a softener or UV system is included.', upkeep: 'Include pre/post-filter changes, eventual media replacement and installation in the budget.' },
     { id: 33, fit: "Homeowners who want pressure gauges", advantage: "Three pressure gauges help you compare pressure across the filter stages.", tradeoff: "Needs main-line installation and replacement sets; this model does not soften water.", evidenceUrl: "https://www.amazon.com/dp/B01LFMTYBM?tag=watercheckup-20", limits: 'Requires main-line plumbing and room to change housings. Not a substitute for a softener.', upkeep: 'Compare replacement sets and service costs at your household’s actual usage.' },
   ] },

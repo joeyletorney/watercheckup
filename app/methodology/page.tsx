@@ -64,7 +64,7 @@ export default function MethodologyPage() {
           <span style={tag}>SOURCE 3</span>
           <span style={{ fontSize: 14, fontWeight: 800, color: '#0f172a' }}>EPA Lead & Copper Rule — Tap Sampling Results</span>
           <p style={{ margin: '10px 0 0' }}>
-            Lead doesn't come from source water — it leaches from aging lead service lines and in-home plumbing into your tap. The EPA's Lead & Copper Rule requires public water systems to collect tap samples from high-risk homes (typically those with older plumbing) and report the 90th percentile result. We surface these results alongside a flag if the action level of 15 ppb has been approached or exceeded. Keep in mind: sampling is done at a limited number of high-risk homes, not at every tap. Your home's actual lead exposure depends on its plumbing age and whether your service line is lead.
+            Lead doesn't come from source water — it leaches from aging lead service lines and in-home plumbing into your tap. The EPA's Lead & Copper Rule requires public water systems to collect tap samples from high-risk homes (typically those with older plumbing) and report the 90th percentile result. We surface these results alongside a flag if the action level of 15 ppb has been approached or exceeded. That action level drops to 10 ppb on November 1, 2027. Keep in mind: sampling is done at a limited number of high-risk homes, not at every tap. Your home's actual lead exposure depends on its plumbing age and whether your service line is lead.
           </p>
         </div>
 

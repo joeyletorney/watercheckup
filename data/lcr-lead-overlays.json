@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-15",
   "note": "City-guide PWSID lead 90th-percentile overlays. Prefer the most recent EPA Envirofacts PB90 (latest SAR id). CCR rows remain only when they are the latest available figure. Packaged lib/lcr-data.json 10 ppb steps are not used for action-level calls.",
   "byPwsid": {
     "CA3410020": {
@@ -710,6 +710,16 @@
     "MI0002310": {
       "leadPpb": 3,
       "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 23249547 (0.003 mg/L = 3 ppb, retrieved Dec 11, 2026)",
+      "kind": "epa-envirofacts"
+    },
+    "CO0121150": {
+      "leadPpb": 5.7,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 21639329 (0.0057 mg/L = 5.7 ppb, retrieved December 15, 2026)",
+      "kind": "epa-envirofacts"
+    },
+    "OH5703512": {
+      "leadPpb": 0,
+      "source": "EPA Envirofacts LCR_SAMPLE_RESULT, latest PB90 row by SAR id 23184243 (0 mg/L = 0 ppb, retrieved December 15, 2026)",
       "kind": "epa-envirofacts"
     }
   }

@@ -1,9 +1,9 @@
 {
   "utilities": {
     "id": "utilities",
-    "asOf": "2026-05-16",
-    "generatedAt": "2026-05-16T03:37:37.023Z",
-    "recordCount": 432803,
+    "asOf": "2026-12-15",
+    "generatedAt": "2026-12-15T00:43:48.527Z",
+    "recordCount": 433862,
     "source": "ECHO SDWA national download CSVs inside https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip",
     "sourceUrl": "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"
   },
@@ -26,10 +26,10 @@
   },
   "zipLookup": {
     "id": "zipLookup",
-    "asOf": "2026-05-16",
+    "asOf": "2026-12-15",
     "recordCount": 21399,
     "source": "Nearest-system ZIP map in lib/zip-lookup.json (generated artifact; not auto-replaced)",
-    "note": "One-off ZIP remaps live in lib/zip-supplier.ts. Auto-refresh does not rewrite this file."
+    "note": "Nearest-system ZIP map. Population figures are copied from data/utilities.json; PWSID assignments are not auto-replaced. One-off remaps live in lib/zip-supplier.ts."
   },
   "envirofactsViolationCounts": {
     "id": "envirofactsViolationCounts",
@@ -40,8 +40,8 @@
   },
   "lcrLeadOverlays": {
     "id": "lcrLeadOverlays",
-    "asOf": "2026-12-11",
-    "recordCount": 142,
+    "asOf": "2026-12-15",
+    "recordCount": 144,
     "source": "City-guide LCR 90th-percentile overlays (CCR rows kept; Envirofacts PB90 rows refreshed)",
     "sourceUrl": "https://data.epa.gov/efservice/LCR_SAMPLE_RESULT/PWSID/{pwsid}/JSON"
   }

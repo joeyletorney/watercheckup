@@ -8,14 +8,14 @@
  *   npx tsx scripts/refresh-epa-data.ts
  *   npx tsx scripts/refresh-epa-data.ts --refresh          # ignore local ZIP caches
  *   npx tsx scripts/refresh-epa-data.ts --skip-envirofacts
- *   npx tsx scripts/refresh-epa-data.ts --only=utilities,ucmr5
+ *   npx tsx scripts/refresh-epa-data.ts --only=utilities,ucmr5,zip-pops
  */
 
 import { spawn } from 'child_process';
 import * as path from 'path';
 import { pathToFileURL } from 'url';
 
-const STEPS = ['utilities', 'lcr', 'ucmr5', 'envirofacts', 'as-of'] as const;
+const STEPS = ['utilities', 'zip-pops', 'lcr', 'ucmr5', 'envirofacts', 'as-of'] as const;
 type Step = (typeof STEPS)[number];
 
 function argvFlag(name: string): boolean {
@@ -31,6 +31,7 @@ function argvOnly(): Set<Step> | null {
     if ((STEPS as readonly string[]).includes(step)) set.add(step);
   }
   if (argvFlag('--skip-envirofacts')) set.delete('envirofacts');
+  if (set.has('utilities')) set.add('zip-pops');
   set.add('as-of');
   return set;
 }
@@ -58,6 +59,11 @@ async function main(): Promise<void> {
     process.stderr.write('\n=== utilities.json (ECHO SDWA ZIP) ===\n');
     const code = await run('scripts/fetch-utilities.ts', refresh);
     if (code !== 0) failed.push('utilities');
+  }
+  if (want('zip-pops')) {
+    process.stderr.write('\n=== lib/zip-lookup.json populations (from utilities.json) ===\n');
+    const code = await run('scripts/update-zip-lookup-pops.ts', []);
+    if (code !== 0) failed.push('zip-pops');
   }
   if (want('lcr')) {
     process.stderr.write('\n=== lib/lcr-data.json (ECHO LCR samples) ===\n');

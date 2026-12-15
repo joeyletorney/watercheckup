@@ -544,8 +544,7 @@ export default async function CityPage(props: { params: Promise<{ city: string }
   const filterPage = getCityFilterPage(slug);
   const hasPfas =
     (pfas?.compounds?.length ?? 0) > 0 ||
-    Boolean(filterPage?.concerns.hasPfas) ||
-    (cd?.issues ?? []).some((issue) => /pfas/i.test(issue));
+    Boolean(filterPage?.concerns.hasPfas);
   const cityPicks =
     TOP_PICKS[slug] ||
     (hasPfas

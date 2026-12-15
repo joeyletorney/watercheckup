@@ -213,9 +213,10 @@ function ucmrLithiumContaminants(pwsid: string): ContaminantRow[] {
     name: 'Lithium',
     level: snap.lithiumUgL,
     limit: 10,
+    limitKind: 'health-reference' as const,
     unit: 'μg/L',
     severity: snap.lithiumUgL > 10 ? 'moderate' : 'low',
-    note: 'EPA UCMR5 2023-2025',
+    note: 'EPA UCMR5 2023-2025. There is no federal lithium MCL. 10 μg/L is EPA\'s health reference level.',
     source: 'EPA UCMR5',
   }];
 }

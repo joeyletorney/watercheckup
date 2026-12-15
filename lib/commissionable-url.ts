@@ -42,7 +42,7 @@ function amazonForNonProgramShop(url: URL): string | undefined {
   if (host === 'expresswater.com') return amazonDpUrl('B01LFMTYBM');
   if (host === 'ispringwatersystems.com' || host === '123filter.com') {
     if (/wcfm|iron|sulfur/.test(path)) return amazonDpUrl('B08TMZYYQY');
-    return amazonDpUrl('B0DK2GNB3R');
+    return amazonDpUrl('B008GNRMYK');
   }
   if (host === 'sonaki.com') return amazonDpUrl('B01BLO3FAU');
   if (host === 'hquatech.com') return amazonDpUrl('B01N2YMU3O');

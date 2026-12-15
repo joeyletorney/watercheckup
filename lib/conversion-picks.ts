@@ -95,7 +95,7 @@ const WHOLE_HOUSE_PICKS: ConversionPick[] = [
     product: 'iSpring WGB32B 3-Stage',
     brand: 'iSpring',
     reason: 'DIY whole-house sediment + dual carbon. Manufacturer-tested, not certified — NSF listings for iSpring are RO (NSF/ANSI 58).',
-    href: amazonDpUrl('B0DK2GNB3R'),
+    href: amazonDpUrl('B008GNRMYK'),
     destination: 'amazon',
   },
   {

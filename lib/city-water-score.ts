@@ -299,10 +299,11 @@ export function getCityKeyFinding(
     return 'PFAS Detected';
   }
 
-  const top = issues[0] ?? '';
+  // Editorial issue tags are not EPA UCMR5 detections. Skip PFAS wording here
+  // when the snapshot lists no reportable PFAS (Colorado Springs and similar).
+  const top = issues.find((issue) => !/pfas/i.test(issue)) ?? '';
   if (/lead/i.test(top)) return 'Lead Pipe Risk';
   if (/chromium/i.test(top)) return 'Chromium-6 Flagged';
-  if (/PFAS|pfas/i.test(top)) return 'PFAS Concern';
   if (/nitrate/i.test(top)) return 'Nitrates Flagged';
   if (/THM|byproduct|DBP/i.test(top)) return 'Disinfection Byproducts';
   if (/hard/i.test(top)) return 'Very Hard Water';
