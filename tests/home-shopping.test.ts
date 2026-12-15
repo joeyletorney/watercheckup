@@ -92,30 +92,52 @@ test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', ()
   assert.equal(k19.href, '/quiz');
 });
 
-test('homepage top 3 are the no-install models certified for lead and PFAS', () => {
-  assert.equal(HOME_TOP_THREE_HEADING, 'Top 3 filters certified for lead and PFAS');
+test('homepage top 3 are AquaTru, G3P600, and SK99 with listed claims only', () => {
+  assert.equal(HOME_TOP_THREE_HEADING, "Top 3 filters I'd put in my own home");
   assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\u2014/);
   assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\bsafe\b/i);
   assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\$/);
-  assert.deepEqual([...HOME_TOP_THREE_IDS], [10, 11, 31]);
+  assert.doesNotMatch(HOME_TOP_THREE_HEADING, /lead and PFAS/i);
+  assert.deepEqual([...HOME_TOP_THREE_IDS], [31, 47, 23]);
 
   const picks = buildHomeTopThreePicks();
-  assert.deepEqual(picks.map((p) => p.id), [10, 11, 31]);
+  assert.deepEqual(picks.map((p) => p.id), [31, 47, 23]);
   assert.deepEqual(picks.map((p) => p.product.name), [
-    'ZeroWater 10-Cup Pitcher',
-    'PUR PLUS 11-Cup Pitcher',
     'AquaTru Classic',
+    'Waterdrop G3P600',
+    'Frizzlife SK99-NEW',
   ]);
-  for (const pick of picks) {
-    const url = new URL(pick.product.href);
-    assert.equal(url.hostname, 'www.amazon.com');
-    assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
-    const cert = certificationForProductId(pick.id);
-    assert.ok(cert);
-    const text = `${cert!.cardContaminants} ${cert!.fullContaminants.join(' ')}`;
-    assert.match(text, /\blead\b/i);
-    assert.match(text, /PFAS|PFOA\/PFOS/i);
+
+  const aquatru = picks[0]!.product;
+  assert.equal(aquatru.destination, 'amazon');
+  assert.equal(new URL(aquatru.href).searchParams.get('tag'), 'watercheckup-20');
+  const aquatruCert = certificationForProductId(31)!;
+  assert.match(aquatruCert.cardStandards, /Certified by IAPMO to NSF\/ANSI 42, 53, 58, and 401/);
+  assert.match(aquatruCert.cardContaminants, /PFOA\/PFOS/);
+  assert.match(aquatruCert.cardContaminants, /\blead\b/);
+
+  const g3 = picks[1]!.product;
+  assert.equal(g3.destination, 'direct');
+  assert.equal(new URL(g3.href).searchParams.get('ref'), 'anbyjkqb');
+  assert.match(g3.href, /waterdropfilter\.com/);
+  const g3Cert = certificationForProductId(47)!;
+  assert.match(g3Cert.cardStandards, /Certified by IAPMO to NSF\/ANSI 42, 53, and 58/);
+  assert.match(g3Cert.cardContaminants, /PFOA\/PFOS/);
+  assert.doesNotMatch(g3Cert.cardContaminants, /\blead\b/i);
+
+  const sk99 = picks[2]!.product;
+  assert.equal(sk99.destination, 'direct');
+  assert.doesNotMatch(sk99.href, /amazon\.com/i);
+  const sk99Url = new URL(sk99.href);
+  if (sk99Url.hostname === 'www.awin1.com') {
+    assert.match(sk99Url.searchParams.get('ued') ?? '', /frizzlife\.com\/products\/sk99/);
+  } else {
+    assert.match(sk99.href, /frizzlife\.com\/products\/sk99/);
   }
+  const sk99Cert = certificationForProductId(23)!;
+  assert.match(sk99Cert.cardStandards, /Certified by IAPMO to NSF\/ANSI 42 and 53/);
+  assert.match(sk99Cert.cardContaminants, /\blead\b/);
+  assert.doesNotMatch(sk99Cert.cardContaminants, /PFOA|PFOS|PFAS/i);
 });
 
 test('homepage affiliate disclosure sits below the product cards, not above them', () => {

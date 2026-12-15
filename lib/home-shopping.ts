@@ -86,14 +86,19 @@ export function buildHomeShoppingCategories(): HomeShoppingCategory[] {
   }));
 }
 
-/** Homepage featured row: the three no-install models with verified lead and PFAS listings. */
-export const HOME_TOP_THREE_IDS = [10, 11, 31] as const;
-export const HOME_TOP_THREE_HEADING = 'Top 3 filters certified for lead and PFAS';
+/** Homepage featured row: AquaTru Classic, Waterdrop G3P600, Frizzlife SK99. */
+export const HOME_TOP_THREE_IDS = [31, 47, 23] as const;
+export const HOME_TOP_THREE_HEADING = "Top 3 filters I'd put in my own home";
 
 export type HomeShopPick = HomeShoppingCategory['picks'][number];
 
 export function buildHomeTopThreePicks(): HomeShopPick[] {
-  const byId = new Map(buildHomeShoppingCategories().flatMap((category) => category.picks.map((pick) => [pick.id, pick])));
+  const byId = new Map<number, HomeShopPick>();
+  for (const category of buildHomeShoppingCategories()) {
+    for (const pick of category.picks) {
+      byId.set(pick.id, { ...pick, guide: pick.guide ?? category.guide });
+    }
+  }
   return HOME_TOP_THREE_IDS.flatMap((id) => {
     const pick = byId.get(id);
     return pick ? [pick] : [];
