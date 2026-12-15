@@ -81,7 +81,9 @@ test('historical report offers a neutral quiz handoff before measurements withou
   assert.match(html, /current compliance unverified/);
   assert.match(html, /do not establish that treatment is necessary/);
   assert.match(html, /Affiliate disclosure/);
-  assert.match(html, /Want to go further than the EPA limits\?/);
+  assert.match(html, /Want a filter anyway\?/);
+  assert.doesNotMatch(html, /Want to go further than the EPA limits\?/);
+  assert.doesNotMatch(html, /Meets all EPA limits/);
   assert.match(html, /Waterdrop G3P600/);
 });
 

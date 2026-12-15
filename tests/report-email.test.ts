@@ -107,6 +107,29 @@ test('matched pick follows the report-page ZIP filter logic and keeps affiliate 
   })!;
   assert.equal(hardOnly.name, 'AquaTru Classic');
   assert.match(hardOnly.reason, /Certified to reduce/);
+  assert.equal(hardOnly.matchMode, 'optional');
+  assert.equal(hardOnly.meetsAllEpaLimits, true);
+});
+
+test('open-violation and unavailable-record emails do not claim the water meets all EPA limits', () => {
+  const gap = matchedFilterPick({ zip: '10001', openViolations: 2, contaminants: [] })!;
+  assert.equal(gap.matchMode, 'gap');
+  assert.equal(gap.meetsAllEpaLimits, false);
+  const gapEmail = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '10001',
+    report: { zip: '10001', openViolations: 2, contaminants: [] },
+  });
+  assert.doesNotMatch(gapEmail.html, /This water meets all EPA limits/);
+  assert.doesNotMatch(gapEmail.text, /This water meets all EPA limits/);
+
+  const historical = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '98101',
+    report: { zip: '98101', violationCoverage: 'unavailable', contaminants: [] },
+  });
+  assert.doesNotMatch(historical.html, /This water meets all EPA limits/);
+  assert.match(historical.html, /optional/);
 });
 
 test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and newsletter footer', () => {

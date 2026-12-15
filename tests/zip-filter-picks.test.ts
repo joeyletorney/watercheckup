@@ -217,6 +217,18 @@ test('boil-water messaging is used instead of a filter pick', () => {
   assert.match(html, /boil-water-advisory-what-to-do-and-how-long/);
 });
 
+test('cached EPA records keep the optional row without a meets-all-limits claim', () => {
+  const cached = buildMatchedFilterPicks({ contaminants: [], violationCoverage: 'cached' }, 80);
+  assert.equal(cached.mode, 'optional');
+  assert.equal(cached.meetsAllEpaLimits, false);
+  assert.doesNotMatch(cached.intro, /Meets all EPA limits/);
+  assert.deepEqual(filterPicks(cached.picks).map((p) => p.name), [
+    'AquaTru Classic',
+    'Waterdrop G3P600',
+    'Frizzlife SK99-NEW',
+  ]);
+});
+
 test('Clearly Filtered Amazon-only URL is unchanged in the catalog helper', () => {
   assert.match(clearlyFilteredAmazonUrl(), /tag=watercheckup-20/);
   assert.match(SIMPLELAB_CITY_TESTS_URL, /awinmid=92253/);

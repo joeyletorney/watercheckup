@@ -315,7 +315,7 @@ const TAP_SCORE: ShopProduct = {
 };
 
 function guideForKeys(keys: CanonicalContaminantKey[]): { href: string; label: string } {
-  if (keys.includes('pfas')) return GUIDE_PFAS;
+  if (keys.includes('pfas') || keys.includes('otherPfas')) return GUIDE_PFAS;
   if (keys.includes('lead')) return GUIDE_LEAD;
   if (keys.includes('arsenic') || keys.includes('nitrate') || keys.includes('fluoride') || keys.includes('chromium')) {
     return GUIDE_RO;
@@ -326,10 +326,10 @@ function guideForKeys(keys: CanonicalContaminantKey[]): { href: string; label: s
 function zipConcernFlags(data: ZipFilterSignals, filterable: FlaggedContaminant[]): FlaggedConcerns {
   const keys = new Set(filterable.map((f) => f.key));
   return {
-    hasPfas: keys.has('pfas') || Number(data.pfasAboveMcl) > 0,
+    hasPfas: keys.has('pfas') || keys.has('otherPfas') || Number(data.pfasAboveMcl) > 0,
     hasLead: keys.has('lead') || keys.has('copper'),
     hasHardness: false,
-    hasChlorine: keys.has('chlorine'),
+    hasChlorine: keys.has('chlorine') || keys.has('chloramine'),
     hasDbp: filterable.some((f) => /tthm|haa|byproduct/i.test(f.displayName)),
   };
 }

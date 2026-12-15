@@ -35,6 +35,7 @@ function zipFilterSignalsFromReport(data: {
   contaminants?: ZipFilterSignals['contaminants'];
   acuteWarnings?: string[];
   alerts?: Array<{ text?: string }>;
+  violationCoverage?: ZipFilterSignals['violationCoverage'];
 }): ZipFilterSignals {
   return {
     pfasCount: data.pfasCount,
@@ -43,6 +44,7 @@ function zipFilterSignalsFromReport(data: {
     contaminants: data.contaminants,
     acuteWarnings: data.acuteWarnings,
     alerts: data.alerts,
+    violationCoverage: data.violationCoverage,
   };
 }
 

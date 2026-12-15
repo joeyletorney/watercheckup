@@ -42,6 +42,7 @@ export const CERTIFIED_PICK_ORDER = [
 export type CanonicalContaminantKey =
   | 'lead'
   | 'pfas'
+  | 'otherPfas'
   | 'arsenic'
   | 'nitrate'
   | 'fluoride'
@@ -52,6 +53,7 @@ export type CanonicalContaminantKey =
   | 'selenium'
   | 'barium'
   | 'chlorine'
+  | 'chloramine'
   | 'voc'
   | 'cysts'
   | 'microplastics'
@@ -110,11 +112,13 @@ export type CertifiedMatchInput = {
   contaminants?: MatchContaminantRow[];
   acuteWarnings?: string[];
   alerts?: Array<{ text?: string }>;
+  violationCoverage?: 'available' | 'cached' | 'unavailable' | null;
 };
 
 const DISPLAY_NAME: Record<CanonicalContaminantKey, string> = {
   lead: 'lead',
   pfas: 'PFOA/PFOS',
+  otherPfas: 'PFHxS, PFNA, or GenX',
   arsenic: 'arsenic',
   nitrate: 'nitrate',
   fluoride: 'fluoride',
@@ -125,6 +129,7 @@ const DISPLAY_NAME: Record<CanonicalContaminantKey, string> = {
   selenium: 'selenium',
   barium: 'barium',
   chlorine: 'chlorine',
+  chloramine: 'chloramine',
   voc: 'VOCs',
   cysts: 'cysts',
   microplastics: 'microplastics',
@@ -176,7 +181,10 @@ export function canonicalKeyFromText(raw: string): CanonicalContaminantKey | Acu
   if (ACUTE_NAME_RE.test(t)) return 'bacteria';
   if (/hardness|lithium/.test(t)) return null;
   if (/\blead\b/.test(t)) return 'lead';
-  if (/total pfas|pfoa|pfos|pfas|pfhxs|pfna|genx|hfpo|perfluoro/.test(t)) return 'pfas';
+  if (/total pfas/.test(t)) return 'otherPfas';
+  if (/\bpfoa\b|\bpfos\b/.test(t) && !/pfhxs|pfna|genx|hfpo/.test(t)) return 'pfas';
+  if (/pfhxs|pfna|genx|hfpo/.test(t)) return 'otherPfas';
+  if (/\bpfas\b|perfluoro/.test(t)) return 'unmapped';
   if (/arsenic/.test(t)) return 'arsenic';
   if (/nitrate|nitrite/.test(t)) return 'nitrate';
   if (/fluoride/.test(t)) return 'fluoride';
@@ -186,7 +194,8 @@ export function canonicalKeyFromText(raw: string): CanonicalContaminantKey | Acu
   if (/hexavalent|chromium/.test(t)) return 'chromium';
   if (/selenium/.test(t)) return 'selenium';
   if (/barium/.test(t)) return 'barium';
-  if (/chloramine|chlorine/.test(t)) return 'chlorine';
+  if (/\bchloramine\b/.test(t)) return 'chloramine';
+  if (/\bchlorine\b/.test(t)) return 'chlorine';
   if (/\bvocs?\b|chloroform|benzene|carbon tetrachloride|tetrachloroethylene|toluene|xylene|ethylbenzene/.test(t)) {
     return 'voc';
   }
@@ -222,6 +231,11 @@ export function listedReductionKeys(cert: ProductCertification): Set<CanonicalCo
     if (!listingIsReduction(cert, listing)) continue;
     for (const token of listing.contaminants) {
       const key = canonicalKeyFromText(token);
+      if (key === 'otherPfas' && /total pfas/i.test(token)) {
+        keys.add('pfas');
+        keys.add('otherPfas');
+        continue;
+      }
       if (key && key !== 'bacteria' && key !== 'unmapped') keys.add(key);
     }
   }
@@ -301,11 +315,13 @@ export function flaggedContaminantsFromSignals(input: CertifiedMatchInput): Flag
     if (!name) continue;
     const key = canonicalKeyFromText(name);
     if (key === 'bacteria' || isAcuteName(name)) {
-      out.push({
-        key: 'bacteria',
-        displayName: name,
-        source: 'acute',
-      });
+      if (rowIsViolationFlag(row) || rowExceedsEpaLimit(row)) {
+        out.push({
+          key: 'bacteria',
+          displayName: name,
+          source: 'acute',
+        });
+      }
       continue;
     }
     const over = rowExceedsEpaLimit(row);
@@ -332,7 +348,7 @@ export function flaggedContaminantsFromSignals(input: CertifiedMatchInput): Flag
     });
   }
 
-  if (Number(input.pfasAboveMcl) > 0 && !out.some((f) => f.key === 'pfas')) {
+  if (Number(input.pfasAboveMcl) > 0 && !out.some((f) => f.key === 'pfas' || f.key === 'otherPfas')) {
     out.push({ key: 'pfas', displayName: DISPLAY_NAME.pfas, source: 'pfas-mcl' });
   }
 
@@ -347,8 +363,16 @@ export function flaggedContaminantsFromSignals(input: CertifiedMatchInput): Flag
   return uniqueFlagged(out);
 }
 
-function reasonForCovered(keys: CanonicalContaminantKey[]): string {
-  const names = keys.map((k) => DISPLAY_NAME[k]);
+function reasonForCovered(
+  keys: CanonicalContaminantKey[],
+  filterable?: FlaggedContaminant[],
+): string {
+  const names = filterable?.length
+    ? filterable
+        .filter((row) => row.key !== 'bacteria' && row.key !== 'unmapped' && keys.includes(row.key))
+        .map((row) => row.displayName)
+        .filter((name, i, arr) => arr.indexOf(name) === i)
+    : keys.map((k) => DISPLAY_NAME[k]);
   const joined = joinContaminantNames(names);
   return joined ? `Certified to reduce ${joined}` : 'Certified listing';
 }
@@ -389,7 +413,7 @@ function pickProducts(filterable: FlaggedContaminant[]): CertifiedMatch[] {
     selected.push({
       productId: next.cert.productId,
       coveredKeys: next.covered,
-      reason: reasonForCovered(next.covered),
+      reason: reasonForCovered(next.covered, filterable),
     });
   }
 
@@ -473,16 +497,23 @@ export function matchCertifiedFilters(input: CertifiedMatchInput): CertifiedMatc
       coveredKeys: Array.from(listedKeysForProductId(productId)),
       reason: optionalReasons(productId),
     }));
+    const coverage = input.violationCoverage;
+    const recordsCurrent = coverage !== 'cached' && coverage !== 'unavailable';
+    const intro = recordsCurrent
+      ? `${VERDICT_MEETS_EPA_LIMITS}. These three are optional if you want to filter anyway. They are not matched to a finding on this page.`
+      : coverage === 'cached'
+        ? 'These EPA violation records are from a cached snapshot, not a live check. These three are optional if you want to filter anyway. They are not matched to a finding on this page.'
+        : 'Current EPA violation records were not available for this lookup. These three are optional if you want to filter anyway. They are not matched to a finding on this page.';
     return {
       mode: 'optional',
-      meetsAllEpaLimits: true,
+      meetsAllEpaLimits: recordsCurrent,
       flagged,
       filterable,
       acute,
       matches: optional,
       uncovered: [],
-      heading: 'Want to go further than the EPA limits?',
-      intro: `${VERDICT_MEETS_EPA_LIMITS}. These three are optional if you want to filter anyway. They are not matched to a finding on this page.`,
+      heading: recordsCurrent ? 'Want to go further than the EPA limits?' : 'Want a filter anyway?',
+      intro,
       acuteWarning,
       uncoveredMessage: null,
     };

@@ -152,3 +152,67 @@ test('PFAS compounds without an EPA limit are not uncovered findings', () => {
   assert.equal(result.uncoveredMessage, null);
   assert.ok(result.matches.every((m) => m.coveredKeys.includes('pfas')));
 });
+
+test('chloramine over the EPA limit does not pick chlorine-only SK99 or G3P600', () => {
+  const result = matchCertifiedFilters({
+    contaminants: [{ name: 'Chloramine', level: 4.5, limit: 4, severity: 'high' }],
+  });
+  assert.equal(result.mode, 'matched');
+  assert.match(result.intro, /Over the EPA limit for chloramine/);
+  assert.doesNotMatch(result.intro, /chlorine/i);
+  for (const pick of result.matches) {
+    assert.equal(certificationCoversKey(certificationForProductId(pick.productId)!, 'chloramine'), true);
+    assert.match(pick.reason, /chloramine/i);
+    assert.doesNotMatch(pick.reason, /Certified to reduce chlorine/i);
+  }
+  assert.equal(result.matches.some((p) => p.productId === 23 || p.productId === 47), false);
+  assert.equal(listedKeysForProductId(23).has('chloramine'), false);
+  assert.equal(listedKeysForProductId(47).has('chloramine'), false);
+  assert.equal(listedKeysForProductId(31).has('chloramine'), true);
+});
+
+test('PFHxS over the EPA limit is not treated as a PFOA/PFOS listing', () => {
+  const result = matchCertifiedFilters({
+    pfasAboveMcl: 1,
+    contaminants: [{ name: 'PFHxS', level: 20, limit: 10, isPFAS: true, severity: 'high' }],
+  });
+  assert.equal(result.mode, 'matched');
+  assert.equal(result.matches.some((p) => p.productId === 47), false, 'G3P600 is PFOA/PFOS only');
+  assert.equal(result.matches.some((p) => p.productId === 23), false);
+  assert.ok(result.matches.some((p) => p.productId === 10), 'ZeroWater lists Total PFAS');
+  for (const pick of result.matches) {
+    assert.ok(pick.coveredKeys.includes('otherPfas'));
+    assert.equal(pick.coveredKeys.includes('pfas'), false);
+    assert.match(pick.reason, /PFHxS/);
+    assert.doesNotMatch(pick.reason, /PFOA\/PFOS/);
+  }
+  assert.equal(listedKeysForProductId(47).has('otherPfas'), false);
+  assert.equal(listedKeysForProductId(10).has('otherPfas'), true);
+});
+
+test('cached or unavailable EPA records do not claim the water meets all EPA limits', () => {
+  const cached = matchCertifiedFilters({ contaminants: [], violationCoverage: 'cached' });
+  assert.equal(cached.mode, 'optional');
+  assert.equal(cached.meetsAllEpaLimits, false);
+  assert.doesNotMatch(cached.intro, /Meets all EPA limits/);
+  assert.match(cached.intro, /cached snapshot/);
+
+  const down = matchCertifiedFilters({ contaminants: [], violationCoverage: 'unavailable' });
+  assert.equal(down.mode, 'optional');
+  assert.equal(down.meetsAllEpaLimits, false);
+  assert.doesNotMatch(down.intro, /Meets all EPA limits/);
+  assert.match(down.intro, /were not available/);
+});
+
+test('a resolved bacteria violation is not treated as a current boil-water finding', () => {
+  const result = matchCertifiedFilters({
+    contaminants: [{
+      name: 'Total coliform',
+      severity: 'moderate',
+      violationBased: true,
+    }],
+  });
+  assert.equal(result.mode, 'optional');
+  assert.equal(result.acute.length, 0);
+  assert.equal(result.meetsAllEpaLimits, true);
+});
