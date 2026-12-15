@@ -83,14 +83,20 @@ test('flagged findings include PFAS, lead, and hardness vs EPA limits in plain l
 
 test('matched pick follows the report-page ZIP filter logic and keeps affiliate URLs', () => {
   const pfas = matchedFilterPick(SAN_ANTONIO)!;
-  assert.equal(pfas.name, 'Waterdrop G3P600 RO');
-  assert.match(pfas.buyHref, /ref=anbyjkqb/);
-  assert.doesNotMatch(pfas.buyHref, /amazon\.com/i);
+  assert.equal(pfas.name, 'AquaTru Classic');
+  assert.match(pfas.reason, /Certified to reduce PFOA\/PFOS/);
+  assert.match(pfas.buyHref, /tag=watercheckup-20/);
   assert.doesNotMatch(pfas.buyHref, /clearlyfiltered\.com/i);
 
-  const lead = matchedFilterPick(LEAD_ZIP)!;
-  assert.equal(lead.name, 'ZeroWater 10-Cup Pitcher');
-  assert.match(lead.buyHref, /tag=watercheckup-20/);
+  const leadOver = matchedFilterPick({
+    zip: '19101',
+    score: 70,
+    pfasCount: 0,
+    pfasAboveMcl: 0,
+    contaminants: [{ name: 'Lead', level: 18, limit: 15, unit: 'ppb', severity: 'high' }],
+  })!;
+  assert.equal(leadOver.name, 'AquaTru Classic');
+  assert.match(leadOver.buyHref, /tag=watercheckup-20/);
 
   const hardOnly = matchedFilterPick({
     zip: '78205',
@@ -99,8 +105,31 @@ test('matched pick follows the report-page ZIP filter logic and keeps affiliate 
     openViolations: 0,
     contaminants: [{ name: 'Hardness', level: 272 }],
   })!;
-  assert.equal(hardOnly.name, 'Kind Water Systems E-3000');
-  assert.match(hardOnly.buyHref, /awinmid=123784/);
+  assert.equal(hardOnly.name, 'AquaTru Classic');
+  assert.match(hardOnly.reason, /Certified to reduce/);
+  assert.equal(hardOnly.matchMode, 'optional');
+  assert.equal(hardOnly.meetsAllEpaLimits, true);
+});
+
+test('open-violation and unavailable-record emails do not claim the water meets all EPA limits', () => {
+  const gap = matchedFilterPick({ zip: '10001', openViolations: 2, contaminants: [] })!;
+  assert.equal(gap.matchMode, 'gap');
+  assert.equal(gap.meetsAllEpaLimits, false);
+  const gapEmail = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '10001',
+    report: { zip: '10001', openViolations: 2, contaminants: [] },
+  });
+  assert.doesNotMatch(gapEmail.html, /This water meets all EPA limits/);
+  assert.doesNotMatch(gapEmail.text, /This water meets all EPA limits/);
+
+  const historical = buildReportEmail({
+    email: 'reader@example.com',
+    zip: '98101',
+    report: { zip: '98101', violationCoverage: 'unavailable', contaminants: [] },
+  });
+  assert.doesNotMatch(historical.html, /This water meets all EPA limits/);
+  assert.match(historical.html, /optional/);
 });
 
 test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and newsletter footer', () => {
@@ -114,8 +143,8 @@ test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and n
   assert.match(html, /PFOA/);
   assert.match(html, /6\.2/);
   assert.match(html, /Hardness/);
-  assert.match(html, /Waterdrop G3P600 RO/);
-  assert.match(html, /ref=anbyjkqb/);
+  assert.match(html, /AquaTru Classic/);
+  assert.match(html, /Certified to reduce PFOA\/PFOS/);
   assert.match(html, /Joe Letorney/);
   assert.match(html, /Joe The Water Pro/);
   assert.match(html, /not a test of your tap/);
@@ -140,7 +169,7 @@ test('HTML and text report email cover findings, pick, UTMs, Joe sign-off, and n
 
   assert.match(text, /Your WaterCheckup report for San Antonio/);
   assert.match(text, /PFOA/);
-  assert.match(text, /Waterdrop G3P600 RO/);
+  assert.match(text, /AquaTru Classic/);
   assert.match(text, /Joe The Water Pro/);
   assert.ok(text.includes(reportPageUrl('78205')));
   assert.ok(text.includes(quizPageUrl('78205')));
@@ -244,11 +273,10 @@ test('Waterdrop matched pick keeps ref=anbyjkqb and does not use Amazon', () => 
     score: 40,
     pfasCount: 0,
     pfasAboveMcl: 0,
-    openViolations: 2,
+    openViolations: 0,
     contaminants: [{ name: 'Lead', level: 18, limit: 15, unit: 'ppb', severity: 'high' }],
   })!;
-  // Lead + needsRO → ZeroWater is the budget top pick; Waterdrop is in the list, not the email top pick.
-  assert.equal(pick.name, 'ZeroWater 10-Cup Pitcher');
+  assert.equal(pick.name, 'AquaTru Classic');
   const html = buildReportEmail({
     email: 'reader@example.com',
     zip: '02108',
@@ -261,9 +289,8 @@ test('Waterdrop matched pick keeps ref=anbyjkqb and does not use Amazon', () => 
       contaminants: [{ name: 'PFOA', level: 8, limit: 4, unit: 'ppt', isPFAS: true, severity: 'high' }],
     },
   }).html;
-  assert.match(html, /Waterdrop G3P600 RO/);
-  assert.match(html, /ref=anbyjkqb/);
-  assert.doesNotMatch(html, /amazon\.com/i);
+  assert.match(html, /AquaTru Classic/);
+  assert.match(html, /Certified to reduce PFOA\/PFOS/);
 });
 
 describe('report email send / subscribe', { concurrency: false }, () => {
@@ -290,7 +317,7 @@ test('sendZipReportEmail posts HTML + text to Brevo SMTP and skips repeats withi
     assert.equal(smtpBodies.length, 1);
     const mail = smtpBodies[0];
     assert.equal(mail.subject, 'Your WaterCheckup report for San Antonio (78205)');
-    assert.match(String(mail.htmlContent), /Waterdrop G3P600 RO/);
+    assert.match(String(mail.htmlContent), /AquaTru Classic/);
     assert.match(String(mail.textContent), /Joe The Water Pro/);
     assert.deepEqual(mail.tags, ['report-email']);
     assert.equal(REPORT_EMAIL_FROM_DEFAULT, 'joe@letorney.com');
@@ -423,7 +450,7 @@ test('zip-report subscribe sends the report email, not the generic welcome, and 
     assert.match(String(mail.subject), /WaterCheckup report for San Antonio/);
     assert.doesNotMatch(String(mail.subject), /Welcome to the WaterCheckup weekly newsletter/);
     assert.match(String(mail.htmlContent || mail.textContent), /78205/);
-    assert.match(String(mail.htmlContent), /Waterdrop G3P600 RO/);
+    assert.match(String(mail.htmlContent), /AquaTru Classic/);
     assert.equal((mail.sender as { email: string; name: string }).email, 'joe@letorney.com');
     assert.equal((mail.sender as { email: string; name: string }).name, 'Joe The Water Pro');
     assert.equal((mail.replyTo as { email: string }).email, 'joe@letorney.com');

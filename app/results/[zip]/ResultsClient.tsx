@@ -33,12 +33,18 @@ function zipFilterSignalsFromReport(data: {
   pfasAboveMcl?: number;
   openViolations?: number;
   contaminants?: ZipFilterSignals['contaminants'];
+  acuteWarnings?: string[];
+  alerts?: Array<{ text?: string }>;
+  violationCoverage?: ZipFilterSignals['violationCoverage'];
 }): ZipFilterSignals {
   return {
     pfasCount: data.pfasCount,
     pfasAboveMcl: data.pfasAboveMcl,
     openViolations: data.openViolations,
     contaminants: data.contaminants,
+    acuteWarnings: data.acuteWarnings,
+    alerts: data.alerts,
+    violationCoverage: data.violationCoverage,
   };
 }
 

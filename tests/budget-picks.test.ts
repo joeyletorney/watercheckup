@@ -125,14 +125,16 @@ test('city profile picks: RO/PFAS lead with G3P600; lead-only still leads with Z
   }
 });
 
-test('ZIP matching pick is the cheapest suitable option, not an unmatched cheap pitcher', () => {
+test('ZIP matching pick uses verified listings, not an unmatched cheap pitcher', () => {
   const pfas = buildZipFilterPicks({ pfasCount: 2, pfasAboveMcl: 1, score: 40, contaminants: [{ name: 'PFOA', level: 6, limit: 4 }] }, 40);
-  assert.equal(pfas[0]!.name, 'Waterdrop G3P600 RO');
-  assert.equal(pfas.some((p) => p.key === 'zeroWater'), false);
+  assert.equal(pfas[0]!.name, 'AquaTru Classic');
+  assert.ok(pfas.some((p) => /G3P600/.test(p.name)));
+  assert.equal(pfas.some((p) => /SK99/.test(p.name)), false);
 
-  const lead = buildZipFilterPicks({ contaminants: [{ name: 'Lead' }], score: 70 }, 70);
-  assert.equal(lead[0]!.name, 'ZeroWater 10-Cup Pitcher');
+  const lead = buildZipFilterPicks({ contaminants: [{ name: 'Lead', level: 18, limit: 15, severity: 'high' }], score: 70 }, 70);
+  assert.equal(lead[0]!.name, 'AquaTru Classic');
   assert.match(lead[0]!.amazon, /tag=watercheckup-20/);
+  assert.equal(lead.some((p) => /G3P600/.test(p.name)), false);
 });
 
 test('quiz results lead with a budget no-install pick that still matches the concern', () => {

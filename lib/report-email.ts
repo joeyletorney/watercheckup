@@ -10,7 +10,8 @@ import { quizHrefFromReport } from '@/lib/results-quiz-link';
 import { tapScoreUrl } from '@/lib/simplelab-links';
 import { SITE_ORIGIN, siteUrl } from '@/lib/site-url';
 import { analyzeHardnessMgL } from '@/lib/water-hardness-shared';
-import { buildZipFilterPicks, type ZipFilterPick } from '@/lib/zip-filter-picks';
+import type { CertifiedMatchMode } from '@/lib/certified-filter-match';
+import { buildMatchedFilterPicks } from '@/lib/zip-filter-picks';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 
 export const REPORT_EMAIL_UTM = { utm_source: 'report_email', utm_medium: 'email' } as const;
@@ -88,6 +89,8 @@ export type ReportEmailPick = {
   buyHref: string;
   buyLabel: string;
   matchedOn: string[];
+  matchMode: CertifiedMatchMode;
+  meetsAllEpaLimits: boolean;
 };
 
 export type BuiltReportEmail = {
@@ -302,17 +305,18 @@ export function selectFlaggedFindings(report: ReportEmailSnapshot): ReportFindin
 export function matchedFilterPick(report: ReportEmailSnapshot): ReportEmailPick | null {
   const contaminants = report.contaminants || [];
   const score = capScore(report.score);
-  const picks: ZipFilterPick[] = buildZipFilterPicks(
+  const set = buildMatchedFilterPicks(
     {
       pfasCount: Number(report.pfasCount) || 0,
       pfasAboveMcl: Number(report.pfasAboveMcl) || 0,
       openViolations: Number(report.openViolations) || 0,
       score,
       contaminants,
+      violationCoverage: report.violationCoverage,
     },
     score,
   );
-  const top = picks.find((p) => p.role !== 'test') ?? picks[0];
+  const top = set.picks.find((p) => p.role !== 'test') ?? set.picks[0];
   if (!top) return null;
   const buy = resolveProductBuyLink({
     name: top.name,
@@ -328,7 +332,22 @@ export function matchedFilterPick(report: ReportEmailSnapshot): ReportEmailPick 
     buyHref: buy.href,
     buyLabel: buy.label,
     matchedOn: top.matchedOn,
+    matchMode: set.mode,
+    meetsAllEpaLimits: set.meetsAllEpaLimits,
   };
+}
+
+function pickMatchLine(pick: ReportEmailPick): string {
+  if (pick.matchMode === 'optional' && pick.meetsAllEpaLimits) {
+    return 'This water meets all EPA limits. This pick is optional if you want to go further.';
+  }
+  if (pick.matchMode === 'optional') {
+    return 'This pick is optional. Current EPA violation records were not a live check for this lookup.';
+  }
+  if (pick.matchedOn.length) {
+    return `Matched to ${pick.matchedOn.join(', ')} in this ZIP’s records.`;
+  }
+  return pick.reason || 'No listed filter maps to this finding. Test your own tap.';
 }
 
 export function buildReportEmail(input: {
@@ -461,9 +480,7 @@ function renderHtml(opts: {
           : 'We could not attach the live snapshot to this note. Use the report link below — it is the same page you just viewed.'
       }</div>`;
 
-  const matchLine = opts.pick?.matchedOn.length
-    ? `Matched to ${escapeHtml(opts.pick.matchedOn.join(', '))} in this ZIP’s records.`
-    : 'EPA records look relatively clean, so this is the budget no-install pick we show on the report.';
+  const matchLine = opts.pick ? pickMatchLine(opts.pick) : '';
 
   const pickHtml = opts.pick
     ? `<div style="margin-top:8px;background:#0d2240;border-radius:8px;padding:16px 18px">
@@ -589,7 +606,7 @@ function renderText(opts: {
     lines.push('');
     lines.push('YOUR MATCHING FILTER PICK');
     lines.push(`${opts.pick.name} (${opts.pick.badge}${opts.pick.price ? ` · ${opts.pick.price}` : ''})`);
-    if (opts.pick.matchedOn.length) lines.push(`Matched to ${opts.pick.matchedOn.join(', ')}.`);
+    lines.push(pickMatchLine(opts.pick));
     lines.push(opts.pick.reason);
     lines.push(opts.pick.buyHref);
   }

@@ -3400,11 +3400,29 @@ button.wc-nav-badge-nsf:focus-visible {
   line-height: 1.25;
   margin: 0 0 8px;
 }
-.wc-matching-picks-intro {
+.wc-matching-picks-intro,
+.wc-matching-picks-acute,
+.wc-matching-picks-gap {
   font-size: 14px;
   color: #cbd5e1;
   line-height: 1.6;
   margin: 0 0 16px;
+}
+.wc-matching-picks-acute {
+  color: #fbbf24;
+}
+.wc-matching-picks-gap {
+  color: #cbd5e1;
+}
+.wc-matching-picks .wc-product-cert-row {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #7dd3fc;
+  line-height: 1.5;
+}
+.wc-matching-picks .wc-affiliate-disclosure {
+  font-size: 12px;
+  color: #94a3b8;
 }
 .wc-matching-picks-list {
   display: flex;
