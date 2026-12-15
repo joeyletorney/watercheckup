@@ -1,6 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HOME_SHOPPING_CATEGORIES, homeShoppingProduct, preferredAmazonPurchaseUrl } from '../lib/home-shopping';
+import {
+  HOME_SHOPPING_CATEGORIES,
+  HOME_TOP_THREE_HEADING,
+  HOME_TOP_THREE_IDS,
+  buildHomeTopThreePicks,
+  homeShoppingProduct,
+  preferredAmazonPurchaseUrl,
+} from '../lib/home-shopping';
+import { certificationForProductId } from '../lib/product-certifications';
 import { resolveProductBuyLink } from '../lib/product-buy-url';
 
 test('short home categories contain three distinct available exact-model destinations each', () => {
@@ -80,6 +88,32 @@ test('Waterdrop models prefer waterdropfilter.com affiliate ref over Amazon', ()
   const k19 = resolveProductBuyLink({ name: 'Waterdrop K19-S', brand: 'Waterdrop', amazon: '' });
   assert.equal(k19.destination, 'direct');
   assert.equal(k19.href, '/quiz');
+});
+
+test('homepage top 3 are the no-install models certified for lead and PFAS', () => {
+  assert.equal(HOME_TOP_THREE_HEADING, 'Top 3 filters certified for lead and PFAS');
+  assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\u2014/);
+  assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\bsafe\b/i);
+  assert.doesNotMatch(HOME_TOP_THREE_HEADING, /\$/);
+  assert.deepEqual([...HOME_TOP_THREE_IDS], [10, 11, 31]);
+
+  const picks = buildHomeTopThreePicks();
+  assert.deepEqual(picks.map((p) => p.id), [10, 11, 31]);
+  assert.deepEqual(picks.map((p) => p.product.name), [
+    'ZeroWater 10-Cup Pitcher',
+    'PUR PLUS 11-Cup Pitcher',
+    'AquaTru Classic',
+  ]);
+  for (const pick of picks) {
+    const url = new URL(pick.product.href);
+    assert.equal(url.hostname, 'www.amazon.com');
+    assert.equal(url.searchParams.get('tag'), 'watercheckup-20');
+    const cert = certificationForProductId(pick.id);
+    assert.ok(cert);
+    const text = `${cert!.cardContaminants} ${cert!.fullContaminants.join(' ')}`;
+    assert.match(text, /\blead\b/i);
+    assert.match(text, /PFAS|PFOA\/PFOS/i);
+  }
 });
 
 test('current home picks exclude unavailable models and preserve RO versus carbon distinctions', () => {
