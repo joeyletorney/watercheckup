@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   HOME_SHOPPING_CATEGORIES,
   HOME_TOP_THREE_HEADING,
@@ -113,6 +115,20 @@ test('homepage top 3 are the no-install models certified for lead and PFAS', () 
     const text = `${cert!.cardContaminants} ${cert!.fullContaminants.join(' ')}`;
     assert.match(text, /\blead\b/i);
     assert.match(text, /PFAS|PFOA\/PFOS/i);
+  }
+});
+
+test('homepage affiliate disclosure sits below the product cards, not above them', () => {
+  const source = readFileSync(join(process.cwd(), 'components/HomeFilterShop.tsx'), 'utf8');
+  const top3 = source.slice(source.indexOf('export function HomeTopThreeFilters'), source.indexOf('export function HomeFilterShop'));
+  const shop = source.slice(source.indexOf('export function HomeFilterShop'));
+  for (const block of [top3, shop]) {
+    const heading = block.search(/<h2 |wc-shop-category-note/);
+    const products = block.indexOf('className="wc-shop-products"');
+    const disclosure = block.indexOf('<AffiliateDisclosure');
+    assert.ok(heading >= 0 && products >= 0 && disclosure >= 0);
+    assert.ok(products > heading);
+    assert.ok(disclosure > products);
   }
 });
 

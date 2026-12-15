@@ -92,7 +92,6 @@ export function HomeTopThreeFilters() {
   if (!picks.length) return null;
   return <section className="wc-shop wc-shop-top3" aria-labelledby="wc-top3-heading">
     <h2 id="wc-top3-heading">{HOME_TOP_THREE_HEADING}</h2>
-    <AffiliateDisclosure style={{ margin: '0 0 8px' }} />
     <div className="wc-shop-products" aria-label={HOME_TOP_THREE_HEADING}>
       {picks.map((pick, idx) => (
         <HomeShopCard
@@ -104,6 +103,7 @@ export function HomeTopThreeFilters() {
         />
       ))}
     </div>
+    <AffiliateDisclosure style={{ margin: '8px 0 0' }} />
   </section>;
 }
 
@@ -130,7 +130,6 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
     </figure>
     <div className="wc-shop-choices" role="group" aria-label="Filter installation options">{categories.map(c => <button key={c.id} type="button" aria-pressed={c.id === categoryId} aria-controls="wc-shop-products" onClick={() => setCategoryId(c.id)}>{c.label}</button>)}</div>
     <p className="wc-shop-category-note">{category.description} <Link href={category.guide}>Read the buying guide →</Link></p>
-    <AffiliateDisclosure style={{ margin: '0 0 8px' }} />
     <div id="wc-shop-products" className="wc-shop-products" aria-label={`${category.label}: compare ${category.picks.length} options`}>
       {category.picks.map((pick, idx) => (
         <HomeShopCard
@@ -142,6 +141,7 @@ export function HomeFilterShop({ categories }: { categories: HomeShoppingCategor
         />
       ))}
     </div>
+    <AffiliateDisclosure style={{ margin: '8px 0 0' }} />
     <p className="wc-shop-help">Private well or uncertain water quality? <Link href="/well">Start with well-water testing guidance.</Link> Looking for hardness removal? <Link href="/blog/best-water-filter-hard-water">Compare softeners and drinking-water filters.</Link></p>
   </section>;
 }
