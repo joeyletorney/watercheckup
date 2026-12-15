@@ -28,6 +28,9 @@ export const EPA_LEAD_MCLG_UGL = 0;
 export const EPA_LEAD_ACTION_LEVEL_UGL = 15;
 /** Lead and Copper Rule Improvements (Oct 2024) action level (µg/L / ppb). */
 export const EPA_LCRI_ACTION_LEVEL_UGL = 10;
+/** One-sentence note used wherever copy explains the current 15 ppb lead action level. */
+export const LEAD_ACTION_LEVEL_DROP_NOTE =
+  `That action level drops to ${EPA_LCRI_ACTION_LEVEL_UGL} ppb on November 1, 2027.`;
 /** Lead and Copper Rule 90th-percentile copper action level (µg/L / ppb). */
 export const EPA_COPPER_ACTION_LEVEL_UGL = 1300;
 

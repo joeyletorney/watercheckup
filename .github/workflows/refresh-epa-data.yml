@@ -79,10 +79,11 @@ jobs:
             | Packaged LCR 90th-percentile lead/copper | `lib/lcr-data.json` | Same ECHO ZIP (`SDWA_LCR_SAMPLES`) |
             | UCMR5 PFAS (+ lithium) | `lib/ucmr5.json` | EPA UCMR5 occurrence zip |
             | City-guide Envirofacts violation counts | `data/epa-violation-counts.json` | Envirofacts `VIOLATION/.../count` |
-            | City-guide LCR PB90 overlays (not CCR rows) | `data/lcr-lead-overlays.json` | Envirofacts `LCR_SAMPLE_RESULT` |
+            | City-guide LCR PB90 overlays (not CCR rows) | `data/lcr-lead-overlays.json` | Envirofacts `LCR_SAMPLE_RESULT` PB90 |
+            | ZIP populations (PWSID map unchanged) | `lib/zip-lookup.json` | Copied from `data/utilities.json` |
             | Data-as-of dates | `data/epa-data-as-of.json` | Written from the files above |
 
-            **Not rewritten:** `lib/zip-lookup.json` (nearest-system map; one-off remaps stay in `lib/zip-supplier.ts`).
+            ZIP populations in `lib/zip-lookup.json` are copied from the refreshed catalog. PWSID assignments are not rebuilt (one-off remaps stay in `lib/zip-supplier.ts`).
 
             Live ZIP lookups (violations, LCR samples, ECHO facility info) are **not** in this PR. They refresh from EPA Envirofacts when someone looks up a ZIP, with a ~7 day cache and a last-good fallback if EPA is down.
 
@@ -104,3 +105,4 @@ jobs:
             data/lcr-lead-overlays.json
             lib/ucmr5.json
             lib/lcr-data.json
+            lib/zip-lookup.json

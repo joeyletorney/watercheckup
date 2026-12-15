@@ -3,6 +3,10 @@
  *  - data/epa-violation-counts.json (VIOLATION /count)
  *  - data/lcr-lead-overlays.json (latest PB90 for epa-envirofacts rows)
  *
+ * LCR pulls filter CONTAMINANT_CODE=PB90. Unfiltered LCR_SAMPLE_RESULT rows/0:249
+ * can be household samples only, so a real 90th-percentile (e.g. Colorado Springs
+ * 5.7 ppb) never appears in the first 250 rows and the overlay is skipped.
+ *
  * CCR overlay rows are never overwritten. Failed or empty EPA pulls keep last-good.
  */
 
@@ -171,7 +175,7 @@ async function main(): Promise<void> {
     await pacedDelay();
     try {
       const rows = await epaGetJson(
-        `${EPA}/LCR_SAMPLE_RESULT/PWSID/${encodeURIComponent(pwsid)}/rows/0:249/JSON`,
+        `${EPA}/LCR_SAMPLE_RESULT/PWSID/${encodeURIComponent(pwsid)}/CONTAMINANT_CODE/PB90/rows/0:99/JSON`,
       );
       if (!Array.isArray(rows) || rows.length === 0) {
         lcrFail += 1;

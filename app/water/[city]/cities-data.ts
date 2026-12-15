@@ -679,14 +679,14 @@ export const CITIES: Record<string, {
   'colorado-springs': {
     name: 'Colorado Springs', state: 'CO', zip: '80901', population: '480K',
     system: 'Colorado Springs Utilities', pwsid: 'CO0121150',
-    issues: ['PFAS from Peterson SFB', 'Wildfire-impacted watershed', 'Disinfection byproducts'],
+    issues: ['Wildfire-impacted watershed', 'Disinfection byproducts'],
     facts: [
-      'Peterson Space Force Base has been identified as a major PFAS source in the Colorado Springs area.',
+      'EPA UCMR5 lists no reportable PFAS detections for Colorado Springs Utilities (CO0121150).',
       'Wildfire smoke and ash from Colorado mountain fires have impacted Pikes Peak watershed water quality.',
-      'Colorado Springs Utilities has invested heavily in treatment but PFAS levels remain a concern.',
-      'RO filtration is recommended for Colorado Springs residents -- especially near military installations.',
+      'Colorado Springs Utilities treats surface water from the Pikes Peak watershed and related mountain sources.',
+      'Certified carbon or RO can address disinfection byproducts; a citywide report is not a test of your tap.',
     ],
-    urgency: 'high',
+    urgency: 'medium',
   },
   'wichita': {
     name: 'Wichita', state: 'KS', zip: '67201', population: '390K',

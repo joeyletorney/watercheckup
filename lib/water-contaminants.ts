@@ -7,10 +7,14 @@ export { CONTAM_CODE_NAMES } from './sdwis-contaminant-codes';
  * EPA SDWIS / LCR contaminant catalog and helpers for /api/water.
  */
 
+export type ContaminantLimitKind = 'epa-limit' | 'action-level' | 'health-reference' | 'secondary';
+
 export type ContaminantRow = {
   name: string;
   level: number | null;
   limit: number | null;
+  /** How to label `limit`. Lithium has no federal MCL; 10 μg/L is EPA's health reference level. */
+  limitKind?: ContaminantLimitKind;
   unit: string;
   severity: 'high' | 'moderate' | 'low';
   note: string;
@@ -29,6 +33,22 @@ export type ContaminantRow = {
   filterRo?: boolean;
   filterIonExchange?: boolean;
 };
+
+/** Phrase for the comparison number next to a contaminant result. */
+export function contaminantLimitPhrase(row: Pick<ContaminantRow, 'limitKind'>): string {
+  if (row.limitKind === 'health-reference') return 'EPA health reference level';
+  if (row.limitKind === 'action-level') return 'EPA action level';
+  if (row.limitKind === 'secondary') return 'EPA secondary standard';
+  return 'EPA limit';
+}
+
+/** Short phrase for compact ZIP rows (`/ health reference level 10 μg/L`). */
+export function contaminantLimitShortPhrase(row: Pick<ContaminantRow, 'limitKind'>): string {
+  if (row.limitKind === 'health-reference') return 'health reference level';
+  if (row.limitKind === 'action-level') return 'action level';
+  if (row.limitKind === 'secondary') return 'secondary standard';
+  return 'limit';
+}
 
 export type EpaContaminantSpec = {
   name: string;

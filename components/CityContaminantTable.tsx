@@ -90,7 +90,7 @@ function ContaminantDetailRow({
   const color = SEVERITY_COLOR[c.severity] ?? '#a8b4c4';
   const levelStr =
     c.level != null
-      ? `${c.level} ${c.unit}${c.limit != null ? ` (EPA limit ${c.limit} ${c.unit})` : ''}`
+      ? `${c.level} ${c.unit}${c.limit != null ? ` (${c.limitKind === 'health-reference' ? 'EPA health reference level' : c.limitKind === 'action-level' ? 'EPA action level' : 'EPA limit'} ${c.limit} ${c.unit})` : ''}`
       : '—';
   const tech =
     c.filterCarbon != null

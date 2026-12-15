@@ -8,7 +8,7 @@
 
 import { CITIES, type WaterProfile } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
-import { EPA_CCR_FINDER_URL } from '@/lib/epa-data';
+import { EPA_CCR_FINDER_URL, EPA_LEAD_ACTION_LEVEL_UGL, LEAD_ACTION_LEVEL_DROP_NOTE } from '@/lib/epa-data';
 import type { LcrCopperResult, LcrLeadResult } from '@/lib/lcr-lead';
 import {
   SDWIS_COPPER_SUMMARY_CODE,
@@ -287,7 +287,7 @@ export function buildWaterBasics(input: {
         sourceBadge: 'EPA record',
         dateLabel: null,
         stale: false,
-        meaning: "EPA's action level is 15 ppb. There is no safe level for lead.",
+        meaning: `EPA's action level is ${EPA_LEAD_ACTION_LEVEL_UGL} ppb. ${LEAD_ACTION_LEVEL_DROP_NOTE} There is no safe level for lead.`,
       }
     : {
         id: 'lead',
@@ -298,7 +298,7 @@ export function buildWaterBasics(input: {
         sourceBadge: leadFromCcr ? "Your utility's report" : 'EPA record',
         dateLabel: leadDateLabel,
         stale: leadStale,
-        meaning: "EPA's action level is 15 ppb. There is no safe level for lead. This is a utility-wide 90th percentile from sampled homes, not your tap.",
+        meaning: `EPA's action level is ${EPA_LEAD_ACTION_LEVEL_UGL} ppb. ${LEAD_ACTION_LEVEL_DROP_NOTE} There is no safe level for lead. This is a utility-wide 90th percentile from sampled homes, not your tap.`,
       };
 
   const copperValue = input.lcrCopper?.copperPpb ?? input.liveLcr.copper?.ppb ?? null;

@@ -63,9 +63,9 @@ test('UCMR5 for Creve Coeur stays a non-detect and is not overwritten', () => {
   assert.equal(combined.stateResults[0]?.analyte, 'PFOS');
 });
 
-test('unique Envirofacts violations are 2 resolved and 0 open, not the enforcement-join 55', () => {
-  assert.equal(getPackagedViolationCount(PWSID), 55);
-  assert.equal(packagedEnforcementJoinCount(PWSID), 55);
+test('unique Envirofacts violations are 2 resolved and 0 open, not the packaged catalog count', () => {
+  assert.equal(getPackagedViolationCount(PWSID), 14);
+  assert.equal(packagedEnforcementJoinCount(PWSID), 14);
   assert.equal(getEnvirofactsViolationCount(PWSID), 2);
 
   const unique = getUniqueViolationSummary(PWSID);

@@ -18,6 +18,7 @@
     "refresh-ucmr5": "tsx scripts/refresh-ucmr5.ts",
     "refresh-lcr": "tsx scripts/refresh-lcr.ts",
     "refresh-envirofacts-overlays": "tsx scripts/refresh-envirofacts-overlays.ts",
+    "update-zip-lookup-pops": "tsx scripts/update-zip-lookup-pops.ts",
     "write-epa-as-of": "tsx scripts/write-epa-as-of.ts",
     "test": "tsx --test tests/*.test.ts",
     "indexnow": "npm run build-utility-indexes && tsx scripts/indexnow.ts"

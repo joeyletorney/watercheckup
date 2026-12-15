@@ -19,7 +19,7 @@ The site grades US drinking water from EPA public records. Packaged snapshots li
 | SDWIS/ECHO utility catalog (name, population, cities, ECHO violation counts) | `data/utilities.json` | `npm run fetch-utilities` (ECHO quarterly SDWA ZIP) |
 | UCMR5 PFAS + lithium | `lib/ucmr5.json` | `scripts/build-ucmr5.py` via `npm run refresh-ucmr5` |
 | LCR 90th-percentile lead/copper | `lib/lcr-data.json` | `npm run refresh-lcr` from `SDWA_LCR_SAMPLES` in the same ECHO ZIP |
-| ZIP → supplier map | `lib/zip-lookup.json` | Generated artifact; **not** auto-replaced. One-off remaps: `lib/zip-supplier.ts` |
+| ZIP → supplier map | `lib/zip-lookup.json` | PWSID assignments are **not** rebuilt. After a utilities refresh, `npm run update-zip-lookup-pops` copies SDWIS population onto matching rows. One-off remaps: `lib/zip-supplier.ts` |
 | City-guide Envirofacts violation counts | `data/epa-violation-counts.json` | Paced Envirofacts `/count` (`npm run refresh-envirofacts-overlays`) |
 | City-guide LCR PB90 overlays | `data/lcr-lead-overlays.json` | Same command; CCR rows are kept |
 | Data-as-of dates | `data/epa-data-as-of.json` | Written after a refresh (`npm run write-epa-as-of`) |

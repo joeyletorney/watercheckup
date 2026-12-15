@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12",
-  "source": "EPA Envirofacts VIOLATION table, unique violation_id rows for PWSID IL1790100 (https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/JSON). Not the ECHO SDWA_VIOLATIONS_ENFORCEMENT.csv join used in data/utilities.json.",
-  "sourceUrl": "https://data.epa.gov/efservice/VIOLATION/PWSID/IL1790100/JSON",
+  "generatedAt": "2026-12-15",
+  "source": "EPA Envirofacts VIOLATION table, unique violation_id rows (https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/JSON). Not the ECHO SDWA_VIOLATIONS_ENFORCEMENT.csv join used in data/utilities.json.",
+  "sourceUrl": "https://data.epa.gov/efservice/VIOLATION/PWSID/{pwsid}/JSON",
   "byPwsid": {
     "IL1790100": {
       "count": 2,
@@ -28,6 +28,122 @@
           "contaminantCode": "7000",
           "contaminantName": "Consumer Confidence Rule",
           "ruleCode": "420"
+        }
+      ]
+    },
+    "NY7003493": {
+      "count": 10,
+      "openCount": 1,
+      "violations": [
+        {
+          "id": "1005",
+          "category": "MR",
+          "beginIso": "1999-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1105",
+          "category": "MR",
+          "beginIso": "1999-07-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1205",
+          "category": "MR",
+          "beginIso": "2000-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1305",
+          "category": "MR",
+          "beginIso": "2001-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1405",
+          "category": "MR",
+          "beginIso": "2002-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1505",
+          "category": "MR",
+          "beginIso": "2003-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "1605",
+          "category": "MR",
+          "beginIso": "2004-06-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "#20170201",
+          "category": "TT",
+          "beginIso": "2017-02-01",
+          "status": "Open",
+          "publicNotificationTier": 2,
+          "healthBased": true,
+          "contaminantCode": "0800",
+          "contaminantName": "Long Term 2 Enhanced Surface Water Treatment Rule",
+          "ruleCode": "123"
+        },
+        {
+          "id": "805",
+          "category": "MR",
+          "beginIso": "1998-01-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
+        },
+        {
+          "id": "905",
+          "category": "MR",
+          "beginIso": "1998-07-01",
+          "status": "Resolved",
+          "publicNotificationTier": 3,
+          "healthBased": false,
+          "contaminantCode": "5000",
+          "contaminantName": "Lead and Copper Rule",
+          "ruleCode": "350"
         }
       ]
     }

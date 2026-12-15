@@ -100,7 +100,9 @@ export function buildEpaDataAsOf(prev: EpaDataAsOfFile): EpaDataAsOfFile {
     },
     zipLookup: {
       ...prev.zipLookup,
+      asOf: utilAsOf,
       recordCount: Object.keys(zipLookup).length,
+      note: 'Nearest-system ZIP map. Population figures are copied from data/utilities.json; PWSID assignments are not auto-replaced. One-off remaps live in lib/zip-supplier.ts.',
     },
     envirofactsViolationCounts: {
       ...prev.envirofactsViolationCounts,
