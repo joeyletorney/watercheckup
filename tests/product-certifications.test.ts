@@ -139,3 +139,67 @@ test('name lookup covers blog and conversion product titles', () => {
   const zero = defaults.find((p) => /ZeroWater/.test(p.product));
   assert.match(zero?.whatsCertified ?? '', /ZEROP10/);
 });
+
+test('blog, city, and contaminant pick UIs reuse ProductCertRow', () => {
+  for (const file of [
+    'components/BlogTopPicks.tsx',
+    'components/CityFilterPagePicks.tsx',
+    'components/ConversionNextStep.tsx',
+    'app/lead/page.tsx',
+    'app/pfas/page.tsx',
+    'app/well/page.tsx',
+  ]) {
+    const src = readFileSync(join(process.cwd(), file), 'utf8');
+    assert.match(src, /ProductCertRow/, file);
+  }
+});
+
+test('newly verified blog products have sourced listings and no invented claims', () => {
+  const mk99 = certificationForProductName('Frizzlife MK99', 'Frizzlife')!;
+  assert.equal(mk99.listedModel, 'MK99');
+  assert.equal(mk99.listings.every((l) => l.certifier === 'IAPMO'), true);
+  assert.doesNotMatch(mk99.cardContaminants, /PFOA|PFOS/i);
+
+  const clearly = certificationForProductName('Clearly Filtered 10-Cup Pitcher', 'Clearly Filtered')!;
+  assert.match(clearly.cardStandards, /Certified by NSF to NSF\/ANSI 42/);
+  assert.doesNotMatch(clearly.cardContaminants, /PFOA|PFOS|lead reduction/i);
+
+  const ob06 = certificationForProductName('Brita Elite OB06', 'Brita')!;
+  assert.match(ob06.cardContaminants, /lead/);
+  assert.match(ob06.summary, /PFOA\/PFOS is not an NSF reduction listing/);
+
+  const purFaucet = certificationForProductName('PUR Vertical Faucet', 'PUR')!;
+  assert.match(purFaucet.cardStandards, /Certified by NSF to NSF\/ANSI 42, 53, and 401/);
+  assert.match(purFaucet.summary, /not a PFOA\/PFOS or Total PFAS listing/);
+
+  const claryum = certificationForProductName('Aquasana Claryum', 'Aquasana')!;
+  assert.match(claryum.cardStandards, /Certified by WQA to NSF\/ANSI 42 and 53/);
+  assert.match(claryum.cardContaminants, /PFOA, PFOS/);
+  assert.doesNotMatch(claryum.summary, /NSF\/ANSI 401/);
+
+  const rotl = certificationForProductName('APEC ROTL-A1000', 'APEC')!;
+  assert.match(rotl.cardStandards, /Certified by IAPMO to NSF\/ANSI 58/);
+  assert.match(rotl.cardContaminants, /PFOA/);
+  assert.doesNotMatch(rotl.cardContaminants, /\blead\b/i);
+
+  const ro90 = certificationForProductName('APEC RO-90', 'APEC')!;
+  assert.match(ro90.cardStandards, /Certified by WQA to NSF\/ANSI 58/);
+  assert.match(ro90.cardContaminants, /lead/);
+  assert.match(ro90.summary, /Not a PFOA\/PFOS listing/);
+
+  const pt07 = certificationForProductName('Waterdrop PT-07B', 'Waterdrop')!;
+  assert.match(pt07.cardStandards, /Certified by NSF to NSF\/ANSI 42/);
+  assert.doesNotMatch(pt07.cardContaminants, /PFOA|PFOS|\blead\b/i);
+});
+
+test('G3P600 blog copy does not treat NSF 58 as a lead or manufacturer-only listing', () => {
+  const extra5 = readFileSync(join(process.cwd(), 'app/blog/extra-posts-5.tsx'), 'utf8');
+  assert.doesNotMatch(extra5, /372 \(materials-only\) per the manufacturer/);
+  assert.match(extra5, /Certified by IAPMO to NSF\/ANSI 42, 53 \(PFOA\/PFOS\)/);
+  assert.doesNotMatch(extra5, /NSF\/ANSI 58, which covers PFAS/);
+
+  const extra3 = readFileSync(join(process.cwd(), 'app/blog/extra-posts-3.tsx'), 'utf8');
+  assert.doesNotMatch(extra3, /Reverse osmosis \(NSF 58 certified\)/);
+  assert.doesNotMatch(extra3, /NSF 58-certified RO systems/);
+  assert.match(extra3, /G3P600 lists PFOA\/PFOS, not lead/);
+});

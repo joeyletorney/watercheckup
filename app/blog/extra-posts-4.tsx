@@ -128,7 +128,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
       ),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#ef4444' } }, 'Key fact: '),
-        'Boiling water does NOT remove lead. It concentrates it. The only residential solutions that work are certified RO filtration or NSF 53 certified pitcher filters.'
+        'Boiling water does NOT remove lead. It concentrates it. The residential options that work are an RO with a listed lead claim, or a pitcher or carbon filter listed to NSF/ANSI 53 (or IAPMO/WQA equivalent) for lead.'
       ),
 
       React.createElement('h3', { style: h3Style }, '2. Nitrates'),
@@ -229,7 +229,7 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, 'AquaTru Classic Countertop RO -- No installation required'),
       React.createElement('p', { style: pStyle },
-        'No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. Check current price. Waterdrop K19-S is discontinued; this is the current no-install RO we list. Performance is close to full under-sink RO for drinking and cooking.'
+        'No plumbing change. Plug in, fill the tank, and pour. Certified by IAPMO to NSF/ANSI 42, 53, 58, and 401. Check current price. Waterdrop K19-S is discontinued; this is the current no-install RO we list. Performance is close to full under-sink RO for drinking and cooking.'
       ),
 
       React.createElement('div', { style: calloutStyle },
@@ -422,11 +422,11 @@ export const EXTRA_POSTS_4: Record<string, Post> = {
       ),
       React.createElement('div', { style: warnStyle },
         React.createElement('strong', { style: { color: '#fca5a5' } }, 'Standard pitcher filters (basic Brita, PUR) '),
-        'remove chlorine taste and some sediment. They do NOT reliably remove lead, PFAS, nitrates, or arsenic. If your water has any of these, a standard pitcher is not enough.',
+        'remove chlorine taste and some sediment. Basic Brita Original and non-PLUS PUR cartridges are not lead or PFAS listings. PUR PLUS and ZeroWater ZEROP10 do carry IAPMO lead and Total PFAS listings. Nitrates and arsenic still need a listed RO claim.',
       ),
       React.createElement('div', { style: calloutStyle },
-        React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Reverse osmosis (NSF 58 certified) '),
-        'removes 99%+ of PFAS, lead, nitrates, arsenic, and hundreds of other contaminants. It is the only technology proven to reduce PFAS to safe levels at the tap. Under-sink RO or countertop RO (for renters) are both effective options.',
+        React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Reverse osmosis with a listed claim '),
+        'can reduce PFOA/PFOS, lead, nitrates, or arsenic when those substances appear on the exact model’s NSF, WQA, or IAPMO listing. NSF/ANSI 58 alone is not a PFAS or lead listing. Under-sink RO or countertop RO (for renters) are both options to compare.',
       ),
       React.createElement('p', { style: pStyle },
         'If your water report shows any PFAS above 4 ppt, lead above 5 ppb, or nitrates above 5 ppm — a certified reverse osmosis system is the right call. Use WaterCheckup to see your specific city\'s report, then take the 3-question filter quiz to find the right system for your home.'

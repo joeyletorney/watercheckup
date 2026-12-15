@@ -213,8 +213,8 @@ function buildFilterPageDescription(input: {
   const top = input.labels.slice(0, 3).join(', ');
   const certs = input.certCodes.slice(0, 3).join(', ');
   const candidates = [
-    `${input.displayName} (${input.system}): ${top || 'measured contaminant data'}. ${certs || 'NSF'} picks from this city's report — not a tap test.`,
-    `${input.displayName} filter picks from measured ${top || 'city water data'}. NSF-certified options — not a household tap test.`,
+    `${input.displayName} (${input.system}): ${top || 'measured contaminant data'}. ${certs || 'Listed'} picks from this city's report — not a tap test.`,
+    `${input.displayName} filter picks from measured ${top || 'city water data'}. Third-party listed options. Not a household tap test.`,
   ];
   const fit = candidates.find((t) => t.length <= SERP_DESCRIPTION_MAX);
   return fit ?? clipMeta(candidates[0]!, SERP_DESCRIPTION_MAX);

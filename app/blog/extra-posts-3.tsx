@@ -158,12 +158,12 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
         'If your water report shows concerns, here is what works:'
       ),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'Reverse osmosis (NSF 58 certified)'),
-        ' removes the widest range of contaminants: PFAS, lead, arsenic, nitrates, chromium-6, fluoride, and microplastics. It is the most comprehensive option for drinking water.'
+        React.createElement('strong', { style: strongStyle }, 'Reverse osmosis (when the listing names the claim)'),
+        ' can reduce PFAS, lead, arsenic, nitrates, chromium-6, and fluoride when those substances appear on the exact model’s NSF, WQA, or IAPMO listing. NSF/ANSI 58 is the RO standard; it is not a PFAS or lead listing by itself.'
       ),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'Solid carbon block filters (NSF 53 certified)'),
-        ' remove lead, PFAS, chlorine, and VOCs without wasting water. More practical for renters or those who want a simpler solution.'
+        React.createElement('strong', { style: strongStyle }, 'Solid carbon block filters (NSF/ANSI 53 when listed)'),
+        ' can reduce lead, chlorine, and some VOCs without wasting water, if those claims are on the listing. PFOA/PFOS is a separately listed NSF/ANSI 53 claim, not implied by 53 alone. More practical for renters or those who want a simpler solution.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Standard pitcher filters'),
@@ -216,7 +216,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Fix:'),
-        ' NSF 53-certified carbon block or RO system. Both remove copper, zinc, and lead. A ZeroWater pitcher also removes TDS to near zero, eliminating mineral-related metallic taste.'
+        ' A carbon block or RO listed to NSF/ANSI 53 (or IAPMO/WQA equivalent) for lead. NSF/ANSI 53 does not automatically cover copper or zinc. A ZeroWater pitcher also reduces TDS (manufacturer claim, not the IAPMO listing).'
       ),
 
       React.createElement('h2', { style: h2Style }, '4. Rotten Egg or Sulfur Smell'),
@@ -311,7 +311,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'The US Public Health Service recommends ',
         React.createElement('strong', { style: strongStyle }, '0.7 mg/L'),
-        ' as the optimal fluoride level — reduced from the previous range of 0.7–1.2 mg/L in 2015 based on newer research. The EPA\'s enforceable maximum is 4.0 mg/L, with a secondary non-enforceable limit of 2.0 mg/L for cosmetic effects (dental fluorosis). Those numbers are unchanged in 2026; they are separate from the 2024 PFAS MCLs. Pitcher filters certified only to NSF 42 (Waterdrop PT-07B) do not remove fluoride — NSF 58 RO does (Waterdrop G3P600, AquaTru Classic). Check current prices.'
+        ' as the optimal fluoride level — reduced from the previous range of 0.7–1.2 mg/L in 2015 based on newer research. The EPA\'s enforceable maximum is 4.0 mg/L, with a secondary non-enforceable limit of 2.0 mg/L for cosmetic effects (dental fluorosis). Those numbers are unchanged in 2026; they are separate from the 2024 PFAS MCLs. Pitcher filters certified only to NSF 42 (Waterdrop PT-07B) do not remove fluoride. Reverse osmosis does when fluoride is on the listing: G3P600 and AquaTru Classic both list fluoride on NSF/ANSI 58. Check current prices.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Emerging Concerns'),
@@ -343,7 +343,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'How to Remove Fluoride If You Want To'),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Reverse osmosis'),
-        ' removes fluoride to near-undetectable levels and is the most reliable method. NSF 58 certified systems are verified for fluoride reduction.'
+        ' can reduce fluoride when the exact model lists fluoride on NSF/ANSI 58 (or IAPMO/WQA equivalent). NSF/ANSI 58 alone does not prove fluoride reduction.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Activated alumina filters'),
@@ -393,15 +393,15 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'The Pros'),
       React.createElement('h3', { style: h3Style }, 'Removes the widest range of contaminants'),
       React.createElement('p', { style: pStyle },
-        'No other home filter technology matches RO for breadth. An NSF 58-certified RO system removes: PFAS (99%+), lead (99%+), arsenic (95%+), nitrates (85-92%), chromium-6 (95%+), fluoride (90%+), microplastics, bacteria, viruses, and TDS. If you have multiple concerns, RO handles them all in one system.'
+        'No other home filter technology matches RO for breadth when the exact model lists those claims. NSF/ANSI 58 is the reverse-osmosis standard; it does not by itself prove lead, PFAS, arsenic, or nitrate reduction. Check the named contaminants on the listing. AquaTru Classic lists lead, arsenic, nitrate, and PFOA/PFOS. Waterdrop G3P600 lists PFOA/PFOS, not lead.'
       ),
-      React.createElement('h3', { style: h3Style }, 'NSF 58 certification is rigorous'),
+      React.createElement('h3', { style: h3Style }, 'NSF/ANSI 58 listings are specific'),
       React.createElement('p', { style: pStyle },
-        'NSF/ANSI Standard 58 for RO systems is one of the most demanding water filter certifications. It tests contaminant reduction claims under controlled conditions and verifies that the system performs as advertised. Look for this certification on any RO system you consider.'
+        'NSF/ANSI Standard 58 is the reverse-osmosis reduction standard. It tests named contaminant claims under controlled conditions. NSF/ANSI 58 by itself is not a lead, PFAS, or arsenic listing. Match the exact model to the NSF, WQA, or IAPMO listing for the contaminant you care about.'
       ),
       React.createElement('h3', { style: h3Style }, 'Long-term cost savings vs. bottled water'),
       React.createElement('p', { style: pStyle },
-        'An under-sink RO system like the Waterdrop G3P600 needs scheduled replacement filters; see the live listing for current cost. AquaTru Classic is the current countertop RO we list. Check current unit prices. Bottled water at typical household use is far more expensive over a year. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why NSF 58 still matters more than taste-only carbon.'
+        'An under-sink RO system like the Waterdrop G3P600 needs scheduled replacement filters; see the live listing for current cost. AquaTru Classic is the current countertop RO we list. Check current unit prices. Bottled water at typical household use is far more expensive over a year. An RO system typically pays for itself in well under a year versus bottled water. The 2024 PFAS MCLs (2029 compliance) are why a listed PFOA/PFOS claim still matters more than taste-only carbon.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'The Cons'),
@@ -489,12 +489,12 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
       React.createElement('h2', { style: h2Style }, 'What Actually Removes Lead From Water'),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'NSF 53-certified filters'),
-        ' remove lead. This includes solid carbon block filters (under-sink and countertop) and Brita Elite OB06 in a listed pitcher. Clearly Filtered 10-cup is NSF 42/372; its lead figures are published lab tests, not an NSF 53 listing. Do not assume all filters remove lead — Waterdrop PT-07B (check current price) is NSF 42/372 only.'
+        React.createElement('strong', { style: strongStyle }, 'Filters listed to NSF/ANSI 53 for lead'),
+        ' reduce lead. This includes solid carbon block filters (under-sink and countertop) and Brita Elite OB06 in a listed pitcher. Clearly Filtered 10-cup is NSF 42/372; its lead figures are published lab tests, not an NSF 53 listing. Do not assume all filters remove lead. Waterdrop PT-07B (check current price) is NSF 42/372 only.'
       ),
       React.createElement('p', { style: pStyle },
-        React.createElement('strong', { style: strongStyle }, 'NSF 58-certified RO systems'),
-        ' remove lead to below detectable limits — the most thorough option. Boiling water does NOT remove lead and can actually concentrate it.'
+        React.createElement('strong', { style: strongStyle }, 'RO systems that list lead'),
+        ' on NSF/ANSI 58 (or IAPMO/WQA equivalent) are the more thorough option. NSF/ANSI 58 alone is not a lead listing; Waterdrop G3P600 is an example of an RO that lists PFOA/PFOS, not lead. Boiling water does NOT remove lead and can actually concentrate it.'
       ),
     ),
   },
@@ -653,7 +653,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, '🥇 Countertop — AquaTru Classic Countertop RO'),
       React.createElement('p', { style: pStyle },
-        'Reverse osmosis is the gold standard for PFAS removal. No plumbing change — plug in, fill the tank, and pour. NSF 42/53/58/401 on the Classic PDS. Check current price. Waterdrop K19-S is discontinued. Best current no-install RO for renters.'
+        'Reverse osmosis is the gold standard for PFAS removal when PFOA/PFOS is listed. No plumbing change. Plug in, fill the tank, and pour. Certified by IAPMO to NSF/ANSI 42, 53, 58, and 401. Check current price. Waterdrop K19-S is discontinued. Best current no-install RO for renters.'
       ),
       React.createElement('p', { style: { ...pStyle, marginBottom: 56 } },
         '👉 ',
@@ -694,7 +694,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('h2', { style: h2Style }, 'How to Choose'),
       React.createElement('div', { style: calloutStyle },
         React.createElement('strong', { style: { color: '#e2e8f0' } }, 'Decision guide: '),
-        'If you have multiple contaminants (PFOA/PFOS + lead + nitrates + arsenic): AquaTru Classic (IAPMO 53 and 58, including lead and arsenic) or APEC RO-90 (WQA 58 arsenic V and lead). G3P600 lists PFOA/PFOS on IAPMO 53, not lead. Renters: AquaTru Classic or ZeroWater 10-cup (IAPMO 53 lead and PFOA/PFOS). Under-sink without RO: Frizzlife SK99-NEW (IAPMO 42/53 lead) or Epic Smart Shield. Always verify the specific listing for the contaminant you care about.'
+        'If you have multiple contaminants (PFOA/PFOS + lead + nitrates + arsenic): AquaTru Classic (IAPMO 53 and 58, including lead and arsenic) or APEC RO-90 (WQA 58 arsenic V and lead). G3P600 lists PFOA/PFOS on IAPMO 53, not lead. Renters: AquaTru Classic or ZeroWater 10-cup (IAPMO 53 lead and Total PFAS). Under-sink without RO: Frizzlife SK99-NEW (IAPMO 42/53 lead and cysts) or Epic Smart Shield (lead, not PFOA/PFOS). Always verify the specific listing for the contaminant you care about.'
       ),
 
       React.createElement('h2', { style: h2Style }, 'How to Know If You Have PFAS in Your Water'),
@@ -707,7 +707,7 @@ export const EXTRA_POSTS_3: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'Also worried about lead? Lead and PFAS often co-occur in older city water systems. See our ',
         React.createElement('a', { href: '/blog/best-water-filter-for-lead-removal', style: { color: '#22d3ee', fontWeight: 600, textDecoration: 'none' } }, 'best water filters for lead removal'),
-        ' guide — we break down which NSF 53-certified options handle both contaminants.'
+        ' guide. We break down which listings name both lead and PFOA/PFOS (or Total PFAS). NSF/ANSI 53 alone is not a PFAS listing.'
       ),
     ),
   },

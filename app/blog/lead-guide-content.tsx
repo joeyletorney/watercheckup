@@ -23,29 +23,29 @@ const ROWS: Row[] = [
   },
   {
     product: 'AquaTru Classic (countertop RO)',
-    nsf53: 'Yes — IAPMO R&T to NSF/ANSI 53 (plus 42/58/372/401)',
-    pfas: 'NSF/ANSI 58; NSF/ANSI 401 on the Classic PDS',
+    nsf53: 'Lead is IAPMO NSF/ANSI 58 (W-10194), not 53. IAPMO also lists 42/53/401.',
+    pfas: 'IAPMO NSF/ANSI 53 for PFOA/PFOS (W-10193)',
     price: 'Check current price',
     yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'Brita Elite OB06 (pitcher cartridge)',
-    nsf53: 'Lead reduction listed on Brita’s Elite performance sheet — confirm the pitcher/cartridge pair in a certification directory',
+    nsf53: 'Yes — NSF lists Tidal OB63/OB06 and Pacifica OB41/OB06 for lead. Confirm the pitcher/cartridge pair.',
     pfas: 'Not established on the sheet reviewed here',
     price: 'Pitcher extra; cartridge packs listed on Brita',
     yearly: 'See Brita’s current cartridge packs for replacement cost',
   },
   {
     product: 'ZeroWater 10-cup pitcher',
-    nsf53: 'Yes — IAPMO R&T NSF/ANSI 53 for lead, hexavalent chromium, mercury, PFOA, and PFOS (W-14820). Arsenic is manufacturer-tested, not NSF 53.',
-    pfas: 'IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (W-14820)',
+    nsf53: 'Yes — IAPMO R&T NSF/ANSI 53 for lead, hexavalent chromium, mercury, Total PFAS, and fluoride (W-17155, listed model ZEROP10). Arsenic is not an NSF 53 listing.',
+    pfas: 'IAPMO R&T NSF/ANSI 53 for Total PFAS (W-17155)',
     price: 'Check current price',
     yearly: 'Check current cartridge packs',
   },
   {
     product: 'PUR PLUS 11-cup pitcher',
-    nsf53: 'IAPMO R&T certification for lead on the PPT111 product page',
-    pfas: 'Not used here as a PFAS-certified pick',
+    nsf53: 'Yes — WQA and IAPMO list NSF/ANSI 53 for lead on PPT111W / PPF951K',
+    pfas: 'IAPMO R&T W-29904 lists Total PFAS for the PLUS cartridge',
     price: 'Check current price',
     yearly: 'Check the 40-gallon / two-month cartridge',
   },
@@ -58,15 +58,15 @@ const ROWS: Row[] = [
   },
   {
     product: 'Frizzlife MK99 (under-sink carbon)',
-    nsf53: 'Yes — NSF/ANSI 53 for lead (plus 42)',
+    nsf53: 'Yes — IAPMO NSF/ANSI 53 for lead and cysts (W-11831), plus 42',
     pfas: 'Not NSF 58',
     price: 'Check current price',
     yearly: 'See the live listing for current replacement-filter cost',
   },
   {
     product: 'Aquasana Claryum 3-Stage Max Flow (AQ-6300M)',
-    nsf53: 'NSF/ANSI 42, 53, and 401 on manufacturer listings — confirm the exact SKU',
-    pfas: 'NSF/ANSI 401 on listings; not NSF 58 RO',
+    nsf53: 'Yes — WQA Gold Seal NSF/ANSI 53 for lead, PFOA, and PFOS on AQ-6300M',
+    pfas: 'WQA NSF/ANSI 53 for PFOA and PFOS; not NSF 58 RO',
     price: 'Check current price',
     yearly: 'Check current carbon replacements',
   },
@@ -95,7 +95,7 @@ export function LeadGuideTopPick() {
         QUICK ANSWER · TOP-RATED NSF 53 LEAD AND PFAS PICK
       </p>
       <p style={{ margin: '0 0 10px', fontSize: 18, fontWeight: 800, color: '#0f172a', lineHeight: 1.35 }}>
-        NSF/ANSI 53 with an explicit lead-reduction claim is the listing that matters for lead. Best budget pick: ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead). Premium: Waterdrop G3P600 under-sink RO when you also want certified PFOA/PFOS reduction (IAPMO NSF/ANSI 53, listing WC-14805).
+        NSF/ANSI 53 with an explicit lead-reduction claim is the listing that matters for lead. Best budget pick: ZeroWater 10-cup pitcher (IAPMO NSF/ANSI 53 for lead). Premium PFAS option: Waterdrop G3P600 under-sink RO when you want certified PFOA/PFOS reduction (IAPMO NSF/ANSI 53, listing WC-14805). G3P600 is not a certified lead listing.
       </p>
       <p style={{ margin: '0 0 14px', fontSize: 15, color: '#334155', lineHeight: 1.7 }}>
         Check current prices. See the live listing for G3P600 replacement-filter cost.
@@ -181,7 +181,7 @@ export function LeadGuideArticle() {
         For lead plus PFAS, use a system with both a lead claim (NSF/ANSI 53 or IAPMO equivalent) and a listed PFOA/PFOS
         claim (NSF/ANSI 53 or 58). AquaTru Classic (IAPMO R&T to 42/53/58/372/401 on the Classic PDS) is the current pick
         on this site that meets that split. Waterdrop G3P600 has IAPMO R&T NSF/ANSI 53 for PFOA/PFOS (WC-14805) and
-        NSF/ANSI 58 for reverse osmosis including lead (WC-13976). Do not infer PFAS reduction from NSF/ANSI 372 or from
+        NSF/ANSI 58 for TDS, fluoride, cadmium, hexavalent chromium, and selenium (WC-13976). It is not a certified lead listing. Do not infer PFAS reduction from NSF/ANSI 372 or from
         a chlorine (42) claim. Public systems have until 2029 to meet the 2024 PFAS MCLs; that deadline does not replace
         a tap filter in 2026.
       </p>
@@ -190,8 +190,8 @@ export function LeadGuideArticle() {
       <p>
         Chlorine taste is NSF/ANSI 42; lead is NSF/ANSI 53. Products in the table that carry both include AquaTru
         Classic, Frizzlife SK99-NEW (IAPMO 42/53), Frizzlife MK99, ZeroWater, and Aquasana Claryum listings that name
-        42 and 53. G3P600 is IAPMO R&T NSF/ANSI 42 for chlorine and NSF/ANSI 58 for lead (WC-13976), plus NSF/ANSI 53 for
-        PFOA/PFOS (WC-14805). A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city
+        42 and 53. G3P600 is IAPMO R&T NSF/ANSI 42 for chlorine plus NSF/ANSI 53 for PFOA/PFOS (WC-14805); its NSF/ANSI 58
+        file is not a lead listing. A fridge filter that only cites 42 is not a lead filter. Chloramine (common on some city
         systems) is a separate 42 claim — check the sheet.
       </p>
 

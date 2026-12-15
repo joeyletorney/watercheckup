@@ -220,7 +220,7 @@ function reasonForProduct(
   if (id === PRODUCT_IDS.aquatruClassic) {
     return {
       badge: 'NO PLUMBING',
-      reason: `AquaTru Classic is a countertop reverse osmosis unit listed to NSF/ANSI 42, 53, 58, and 401 — useful in ${cityName} when you cannot drill a faucet. It is aimed at ${summary || 'the dissolved contaminants on this report'}. Needs an outlet and tank refills.`,
+      reason: `AquaTru Classic is a countertop reverse osmosis unit certified by IAPMO to NSF/ANSI 42, 53, 58, and 401 — useful in ${cityName} when you cannot drill a faucet. It is aimed at ${summary || 'the dissolved contaminants on this report'}. Needs an outlet and tank refills.`,
     };
   }
   if (id === PRODUCT_IDS.clearlyFiltered) {

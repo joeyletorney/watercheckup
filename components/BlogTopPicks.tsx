@@ -6,7 +6,7 @@ import { getBlogTopPicksHeading, orderPicksBudgetFirst } from '@/lib/blog-top-pi
 import { lookupFilterProductImage } from '@/lib/filter-product-images';
 import { AffiliateLink } from '@/components/AffiliateLink';
 import { merchantViewLabel, resolveProductBuyLink } from '@/lib/product-buy-url';
-import { verifiedCertificationSummary } from '@/lib/product-certifications';
+import { ProductCertRow } from '@/components/ProductCertRow';
 
 type Props = {
   picks: TopPickRow[];
@@ -55,8 +55,6 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
             directLink: pick.link,
           });
           const imgSrc = lookupFilterProductImage(pick);
-          const whatsCertified =
-            verifiedCertificationSummary(pick.product, pick.brand) ?? pick.whatsCertified;
           return (
             <div
               key={`${pick.brand}-${pick.product}`}
@@ -87,12 +85,7 @@ export function BlogTopPicks({ picks, subtitle, page = 'blog', preserveOrder = f
                     {pick.brand} · Check current price
                   </div>
                   <div className="wc-blog-top-picks__reason">{!preserveOrder && pick === budget ? 'Lowest listed upfront cost among these options. ' : !preserveOrder && pick === renter ? 'No permanent plumbing changes; compare its tank or cartridge capacity. ' : !preserveOrder && pick === homeowner ? 'Under-sink option for a homeowner who can install a dedicated system. ' : ''}Compare the exact model and cartridge’s current contaminant-reduction listing, rated capacity, and annual replacement cost before buying.</div>
-                  {whatsCertified ? (
-                    <p className="wc-blog-top-picks__cert">
-                      <strong>What&apos;s certified: </strong>
-                      {whatsCertified}
-                    </p>
-                  ) : null}
+                  <ProductCertRow product={pick.product} brand={pick.brand} fallback={pick.whatsCertified} />
                 </div>
               </div>
               <div className="wc-blog-top-picks__actions">

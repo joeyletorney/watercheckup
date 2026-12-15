@@ -497,6 +497,340 @@ export const PRODUCT_CERTIFICATIONS: ProductCertification[] = [
       }),
     ],
   },
+  {
+    productId: 24,
+    productMatch: 'MK99',
+    listedModel: 'MK99',
+    replacementComponent: 'FZ-2',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by IAPMO to NSF/ANSI 42 and 53 (listed model MK99).',
+    cardContaminants: 'Key reductions: chlorine, lead, cysts.',
+    summary:
+      'Certified by IAPMO to NSF/ANSI 42 and 53 for listed model MK99 with replacement cartridge FZ-2. Key reductions are chlorine, taste and odor, particulate Class I, lead, and cysts. Not listed for PFOA/PFOS, chloramine, or fluoride. NSF International has no Frizzlife DWTU listing.',
+    evidenceDetail:
+      'IAPMO R&T lists MK99 on the same files as SK99. W-11830 (NSF/ANSI 42) covers chlorine, taste and odor, and particulate Class I. W-11831 (NSF/ANSI 53) covers lead and cysts. Manufacturer pages that name mercury, VOCs, or PFAS are not IAPMO reduction listings. NSF DWTU search for Frizzlife returned no matching products.',
+    fullContaminants: [
+      'NSF/ANSI 42 (IAPMO W-11830): chlorine, taste and odor, particulate Class I',
+      'NSF/ANSI 53 (IAPMO W-11831): lead, cysts',
+    ],
+    listings: [
+      listing({
+        certifier: IAPMO,
+        standard: 'NSF/ANSI 42',
+        fileNo: 'W-11830',
+        listedModel: 'MK99',
+        replacementComponent: 'FZ-2',
+        contaminants: ['chlorine', 'taste and odor', 'particulate Class I'],
+        sourceUrl: IAPMO_FILE('0011830'),
+        listingLabel: 'IAPMO R&T W-11830 (NSF/ANSI 42)',
+      }),
+      listing({
+        certifier: IAPMO,
+        standard: 'NSF/ANSI 53',
+        fileNo: 'W-11831',
+        listedModel: 'MK99',
+        replacementComponent: 'FZ-2',
+        contaminants: ['lead', 'cysts'],
+        sourceUrl: IAPMO_FILE('0011831'),
+        listingLabel: 'IAPMO R&T W-11831 (NSF/ANSI 53)',
+      }),
+    ],
+  },
+  {
+    productId: 9,
+    productMatch: 'Clearly Filtered',
+    listedModel: 'Filtered Water Pitcher',
+    replacementComponent: 'Pitcher Replacement Filter',
+    rowLabel: 'Certified to reduce',
+    cardStandards:
+      'Certified by NSF to NSF/ANSI 42. NSF/ANSI/CAN 372 is lead-free materials, not lead reduction.',
+    cardContaminants: 'Key reductions: chlorine, taste and odor.',
+    summary:
+      'Certified by NSF to NSF/ANSI 42 for chlorine, taste, and odor. NSF/ANSI/CAN 372 is a materials lead-content mark, not lead removal. Broader PFAS and lead figures on Clearly Filtered pages are published laboratory tests, not NSF 53, 58, 401, or P473 listings.',
+    evidenceDetail:
+      'NSF DWTU lists Clearly Filtered’s pour-through pitcher under NSF/ANSI 42 for chlorine reduction and taste and odor reduction, with a 100-gallon service cycle. The same listing footnotes NSF/ANSI/CAN 372 lead-free materials. NSF has no Clearly Filtered NSF/ANSI 53, 58, 401, or P473 reduction listing.',
+    fullContaminants: [
+      'NSF/ANSI 42 (NSF): chlorine, taste and odor',
+      'NSF/ANSI/CAN 372 (NSF): lead-free materials only, not contaminant reduction',
+    ],
+    listings: [
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 42',
+        listedModel: 'Filtered Water Pitcher',
+        replacementComponent: 'Pitcher Replacement Filter',
+        contaminants: ['chlorine', 'taste and odor'],
+        sourceUrl: 'https://info.nsf.org/Certified/DWTU/Listings.asp?CompanyName=Clearly+Filtered',
+        listingLabel: 'NSF DWTU listing for Clearly Filtered (NSF/ANSI 42)',
+      }),
+    ],
+  },
+  {
+    productId: 101,
+    productMatch: 'OB06',
+    listedModel: 'Tidal OB63 / Pacifica OB41',
+    replacementComponent: 'OB06',
+    rowLabel: 'Certified to reduce',
+    cardStandards:
+      'Certified by NSF to NSF/ANSI 53 for listed Tidal and Pacifica pitchers with the OB06 Elite cartridge.',
+    cardContaminants: 'Key reductions: lead.',
+    summary:
+      'Certified by NSF to NSF/ANSI 53 for lead reduction on Tidal (OB63/OB06) and Pacifica (OB41/OB06) pitchers with the OB06 cartridge. NSF DWTU search for OB06 under NSF/ANSI 42 returned no matching products. PFOA/PFOS is not an NSF reduction listing for OB06.',
+    evidenceDetail:
+      'NSF DWTU lists Tidal Model OB63/OB06 and Pacifica Model OB41/OB06 with replacement element OB06 under NSF/ANSI 53 for lead reduction at 120 gallons. Buy the Elite OB06 cartridge, not an Original cartridge. NSF search for OB06 under NSF/ANSI 42 returned no matching products. There is no NSF PFOA/PFOS listing for this cartridge.',
+    fullContaminants: ['NSF/ANSI 53 (NSF): lead'],
+    listings: [
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 53',
+        listedModel: 'Tidal OB63 / Pacifica OB41',
+        replacementComponent: 'OB06',
+        contaminants: ['lead'],
+        sourceUrl: NSF_DWTU_TRADE('OB06', '053'),
+        listingLabel: 'NSF DWTU listing for OB06 (NSF/ANSI 53)',
+      }),
+    ],
+  },
+  {
+    productId: 13,
+    productMatch: 'Vertical Faucet',
+    listedModel: 'PFM200B',
+    replacementComponent: 'RF-9999',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by NSF to NSF/ANSI 42, 53, and 401 (listed model PFM200B).',
+    cardContaminants: 'Key reductions: chlorine, lead, mercury, VOCs, asbestos, microplastics.',
+    summary:
+      'Certified by NSF to NSF/ANSI 42, 53, and 401 for PUR PFM200B with replacement filter RF-9999. Key reductions include chlorine, lead, mercury, asbestos, VOCs, and microplastics. This faucet listing is not a PFOA/PFOS or Total PFAS listing.',
+    evidenceDetail:
+      'NSF DWTU lists PUR PFM200B with RF-9999. NSF/ANSI 42 covers chlorine, taste and odor, and particulate Class I. NSF/ANSI 53 covers asbestos, chlordane, lead, mercury, toxaphene, and VOC. NSF/ANSI 401 covers microplastics and named emerging compounds. PFOA/PFOS is not on this faucet listing. The pitcher PLUS cartridge (PPF951K) is a different listing.',
+    fullContaminants: [
+      'NSF/ANSI 42 (NSF): chlorine, taste and odor, particulate Class I',
+      'NSF/ANSI 53 (NSF): asbestos, chlordane, lead, mercury, toxaphene, VOC',
+      'NSF/ANSI 401 (NSF): microplastics, bisphenol A, estrone, naproxen, phenytoin, and other named 401 compounds',
+    ],
+    listings: [
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 42',
+        listedModel: 'PFM200B',
+        replacementComponent: 'RF-9999',
+        contaminants: ['chlorine', 'taste and odor', 'particulate Class I'],
+        sourceUrl: 'https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=PFM200',
+        listingLabel: 'NSF DWTU listing for PFM200B (NSF/ANSI 42)',
+      }),
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 53',
+        listedModel: 'PFM200B',
+        replacementComponent: 'RF-9999',
+        contaminants: ['asbestos', 'chlordane', 'lead', 'mercury', 'toxaphene', 'VOC'],
+        sourceUrl: 'https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=PFM200',
+        listingLabel: 'NSF DWTU listing for PFM200B (NSF/ANSI 53)',
+      }),
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 401',
+        listedModel: 'PFM200B',
+        replacementComponent: 'RF-9999',
+        contaminants: ['microplastics', 'bisphenol A', 'estrone', 'naproxen', 'phenytoin'],
+        sourceUrl: 'https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=PFM200',
+        listingLabel: 'NSF DWTU listing for PFM200B (NSF/ANSI 401)',
+      }),
+    ],
+  },
+  {
+    productId: 14,
+    productMatch: 'Elite Advanced Faucet',
+    listedModel: 'FF-100 / SAFF-100',
+    replacementComponent: 'FR-200',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by WQA to NSF/ANSI 42 and 53 (listed models FF-100 and SAFF-100).',
+    cardContaminants: 'Key reductions: chlorine, lead, asbestos, VOCs.',
+    summary:
+      'Certified by WQA to NSF/ANSI 42 and 53 for Brita faucet models FF-100 and SAFF-100 with replacement filter FR-200. Key reductions include chlorine, lead, asbestos, chlordane, toxaphene, and VOC (as chloroform). Not a PFOA/PFOS listing.',
+    evidenceDetail:
+      'WQA Gold Seal lists Brita Faucet Filtration System FF-100 and SAFF-100 with FR-200. NSF/ANSI 42 covers aesthetic chlorine, particulate Class I, and taste and odor. NSF/ANSI 53 covers asbestos, chlordane, lead, toxaphene, and VOC (as chloroform). NSF DWTU was not used as the certifying body for this faucet. PFOA/PFOS is not on the WQA 53 row.',
+    fullContaminants: [
+      'NSF/ANSI 42 (WQA): aesthetic chlorine, particulate Class I, taste and odor',
+      'NSF/ANSI 53 (WQA): asbestos, chlordane, lead, toxaphene, VOC (as chloroform)',
+    ],
+    listings: [
+      listing({
+        certifier: WQA,
+        standard: 'NSF/ANSI 42',
+        listedModel: 'FF-100 / SAFF-100',
+        replacementComponent: 'FR-200',
+        contaminants: ['aesthetic chlorine', 'particulate Class I', 'taste and odor'],
+        sourceUrl: 'https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/brita_lp/sid/1/keyword/FF-100',
+        listingLabel: 'WQA Gold Seal listing for FF-100 / SAFF-100 (NSF/ANSI 42)',
+      }),
+      listing({
+        certifier: WQA,
+        standard: 'NSF/ANSI 53',
+        listedModel: 'FF-100 / SAFF-100',
+        replacementComponent: 'FR-200',
+        contaminants: ['asbestos', 'chlordane', 'lead', 'toxaphene', 'VOC (as chloroform)'],
+        sourceUrl: 'https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/brita_lp/sid/3/keyword/brita',
+        listingLabel: 'WQA Gold Seal listing for FF-100 / SAFF-100 (NSF/ANSI 53)',
+      }),
+    ],
+  },
+  {
+    productId: 102,
+    productMatch: 'Claryum',
+    listedModel: 'AQ-6300M',
+    replacementComponent: 'AQ-C3M-R',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by WQA to NSF/ANSI 42 and 53 (listed model AQ-6300M).',
+    cardContaminants: 'Key reductions: chlorine, chloramine, lead, PFOA, PFOS, VOCs.',
+    summary:
+      'Certified by WQA to NSF/ANSI 42 and 53 for Claryum 3-Stage Max Flow AQ-6300M with replacement set AQ-C3M-R. Key reductions include chlorine, chloramine, lead, PFOA, PFOS, asbestos, cysts, mercury, and VOC. NSF International DWTU search for Aquasana returned UV systems only, not this under-sink carbon unit.',
+    evidenceDetail:
+      'WQA Gold Seal lists Claryum 3-Stage Max Flow AQ-6300M with AQ-C3M-R. NSF/ANSI 42 covers aesthetic chloramine, aesthetic chlorine, particulate Class I, and taste and odor. NSF/ANSI 53 covers asbestos, cyst, lead, mercury, MTBE, PFOA, PFOS, turbidity, and VOC (as chloroform). A WQA NSF/ANSI 401 directory search for AQ-6300M returned no matching products, so 401 is not treated as a verified listing here. NSF DWTU search for Aquasana lists NSF/ANSI 55 UV units, not AQ-6300M.',
+    fullContaminants: [
+      'NSF/ANSI 42 (WQA): aesthetic chloramine, aesthetic chlorine, particulate Class I, taste and odor',
+      'NSF/ANSI 53 (WQA): asbestos, cyst, lead, mercury, MTBE, PFOA, PFOS, turbidity, VOC (as chloroform)',
+    ],
+    listings: [
+      listing({
+        certifier: WQA,
+        standard: 'NSF/ANSI 42',
+        listedModel: 'AQ-6300M',
+        replacementComponent: 'AQ-C3M-R',
+        contaminants: ['aesthetic chloramine', 'aesthetic chlorine', 'particulate Class I', 'taste and odor'],
+        sourceUrl: 'https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/1?keyword=aq-6300m',
+        listingLabel: 'WQA Gold Seal listing for AQ-6300M (NSF/ANSI 42)',
+      }),
+      listing({
+        certifier: WQA,
+        standard: 'NSF/ANSI 53',
+        listedModel: 'AQ-6300M',
+        replacementComponent: 'AQ-C3M-R',
+        contaminants: ['asbestos', 'cyst', 'lead', 'mercury', 'MTBE', 'PFOA', 'PFOS', 'turbidity', 'VOC (as chloroform)'],
+        sourceUrl: 'https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/aquasana_inc/sid/3?keyword=aq-6300m',
+        listingLabel: 'WQA Gold Seal listing for AQ-6300M (NSF/ANSI 53)',
+      }),
+    ],
+  },
+  {
+    productId: 103,
+    productMatch: 'ROTL-A1000',
+    listedModel: 'ROTL-A1000',
+    replacementComponent: 'FI-ROA1000',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by IAPMO to NSF/ANSI 58 (listed model ROTL-A1000).',
+    cardContaminants: 'Key reductions: TDS, PFOA, PFOS.',
+    summary:
+      'Certified by IAPMO to NSF/ANSI 58 for ROTL-A1000. Listed reductions are TDS, PFOA, and PFOS (WC-29791). Not a certified lead listing. NSF International has no APEC DWTU listing.',
+    evidenceDetail:
+      'IAPMO R&T WC-29791 lists ROTL-A1000 and ROTL-A1000ALK under NSF/ANSI 58 for TDS, PFOA, and PFOS. Lead is not on that reduction listing. NSF DWTU search for APEC returned no matching products. Manufacturer pages that name lead or arsenic as NSF 58 certified for this model are not the IAPMO reduction claims.',
+    fullContaminants: ['NSF/ANSI 58 (IAPMO WC-29791): TDS, PFOA, PFOS'],
+    listings: [
+      listing({
+        certifier: IAPMO,
+        standard: 'NSF/ANSI 58',
+        fileNo: 'WC-29791',
+        listedModel: 'ROTL-A1000',
+        replacementComponent: 'FI-ROA1000',
+        contaminants: ['TDS', 'PFOA', 'PFOS'],
+        sourceUrl: IAPMO_FILE('0029791'),
+        listingLabel: 'IAPMO R&T WC-29791 (NSF/ANSI 58)',
+      }),
+    ],
+  },
+  {
+    productId: 104,
+    productMatch: 'RO-90',
+    listedModel: 'RO-90',
+    replacementComponent: '1-SED10, 23-CAB10, MEM-90, 5-TCR',
+    rowLabel: 'Certified to reduce',
+    cardStandards: 'Certified by WQA to NSF/ANSI 58 (listed model RO-90).',
+    cardContaminants: 'Key reductions: TDS, lead, arsenic V, fluoride, hexavalent chromium.',
+    summary:
+      'Certified by WQA to NSF/ANSI 58 for APEC RO-90. Key reductions include TDS, lead, arsenic (V) at a 300 ppb influent level, fluoride, hexavalent chromium, barium, cadmium, copper, radium 226/228, selenium, trivalent chromium, and turbidity. Not a PFOA/PFOS listing. NSF International has no APEC DWTU listing.',
+    evidenceDetail:
+      'WQA Gold Seal lists APEC RO-90 under NSF/ANSI 58 with replacement elements 1-SED10, 23-CAB10, MEM-90, and 5-TCR. Named claims are arsenic (V) at 300 ppb influent, barium, cadmium, copper, fluoride, hexavalent chromium, lead, radium 226/228, selenium, TDS, trivalent chromium, and turbidity. PFOA/PFOS is not on this row. APEC ROES-50 is a different model with a narrower listing. NSF DWTU search for APEC returned no matching products.',
+    fullContaminants: [
+      'NSF/ANSI 58 (WQA): arsenic (V) (300 ppb influent), barium, cadmium, copper, fluoride, hexavalent chromium, lead, radium 226/228, selenium, TDS, trivalent chromium, turbidity',
+    ],
+    listings: [
+      listing({
+        certifier: WQA,
+        standard: 'NSF/ANSI 58',
+        listedModel: 'RO-90',
+        replacementComponent: '1-SED10, 23-CAB10, MEM-90, 5-TCR',
+        contaminants: [
+          'arsenic (V) (300 ppb influent)',
+          'barium',
+          'cadmium',
+          'copper',
+          'fluoride',
+          'hexavalent chromium',
+          'lead',
+          'radium 226/228',
+          'selenium',
+          'TDS',
+          'trivalent chromium',
+          'turbidity',
+        ],
+        sourceUrl: 'https://find.wqa.org/find-products/ctl/detail/mid/1054/cid/apec_water_systems/sid/5?keyword=RO-90',
+        listingLabel: 'WQA Gold Seal listing for RO-90 (NSF/ANSI 58)',
+      }),
+    ],
+  },
+  {
+    productId: 105,
+    productMatch: 'PT-07B',
+    listedModel: 'WD-PT-07B',
+    replacementComponent: 'WD-PF-01A',
+    rowLabel: 'Certified to reduce',
+    cardStandards:
+      'Certified by NSF to NSF/ANSI 42. NSF/ANSI/CAN 372 is lead-free materials, not lead reduction.',
+    cardContaminants: 'Key reductions: chlorine, taste and odor.',
+    summary:
+      'Certified by NSF to NSF/ANSI 42 for WD-PT-07B with replacement filters WD-PF-01A and WD-PF-01A Plus. Key reductions are chlorine, taste, and odor. NSF/ANSI/CAN 372 is materials only. PFOA/PFOS figures on Waterdrop pages are third-party lab tests, not an NSF 53 listing.',
+    evidenceDetail:
+      'NSF DWTU lists Waterdrop WD-PT-07B under NSF/ANSI 42 for chlorine reduction and taste and odor reduction, 200 gallons, with WD-PF-01A or WD-PF-01A Plus. NSF/ANSI/CAN 372 covers lead-free materials. NSF has no NSF/ANSI 53 lead or PFOA/PFOS listing for PT-07B.',
+    fullContaminants: [
+      'NSF/ANSI 42 (NSF): chlorine, taste and odor',
+      'NSF/ANSI/CAN 372 (NSF): lead-free materials only, not contaminant reduction',
+    ],
+    listings: [
+      listing({
+        certifier: NSF,
+        standard: 'NSF/ANSI 42',
+        listedModel: 'WD-PT-07B',
+        replacementComponent: 'WD-PF-01A',
+        contaminants: ['chlorine', 'taste and odor'],
+        sourceUrl: 'https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=PT-07B',
+        listingLabel: 'NSF DWTU listing for WD-PT-07B (NSF/ANSI 42)',
+      }),
+    ],
+  },
+  {
+    productId: 34,
+    productMatch: 'WHF3T',
+    listedModel: 'WHF3T-PG',
+    replacementComponent: '',
+    rowLabel: 'Certification',
+    cardStandards: 'IAPMO R&T listing W-13936 to NSF/ANSI/CAN 372, lead-free materials only.',
+    cardContaminants: '',
+    summary:
+      'IAPMO R&T listing W-13936 to NSF/ANSI/CAN 372-2022, lead-free materials only, not contaminant reduction. Chlorine reduction percentages are Waterdrop’s own third-party lab tests, not NSF/ANSI 42 or 53.',
+    evidenceDetail:
+      'IAPMO R&T W-13936 lists NSF/ANSI/CAN 372 lead-free materials for WHF3T. Chlorine, chloramine, VOC, and herbicide percentages on the product page are manufacturer or third-party lab tests, not NSF/ANSI 42 or 53 reduction listings.',
+    fullContaminants: [],
+    listings: [
+      listing({
+        certifier: IAPMO,
+        standard: 'NSF/ANSI/CAN 372 (materials)',
+        fileNo: 'W-13936',
+        contaminants: [],
+        sourceUrl: IAPMO_FILE('0013936'),
+        listingLabel: 'IAPMO Product Listing Directory',
+      }),
+    ],
+  },
 ];
 
 function normalizeName(value: string): string {

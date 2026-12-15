@@ -111,11 +111,11 @@ export const POSTS: Record<string, Post> = {
       React.createElement('h3', { style: h3Style }, '✅ Does remove PFAS'),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Reverse osmosis (RO) systems'),
-        ' — The most effective technology. RO membranes filter at 0.0001 microns, blocking PFAS molecules. Look for NSF/ANSI 58 certification. Under-sink RO systems like Waterdrop remove 99%+ of PFAS.'
+        ' — Compare models with a listed PFOA/PFOS claim. NSF/ANSI 58 is the RO standard; it is not a PFAS listing by itself. Waterdrop G3P600 is certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Certified activated carbon block filters'),
-        ' — Some high-end pitcher and countertop filters like certified countertop RO units are NSF 53/58 certified for PFAS removal. They\'re less effective than RO but better than nothing and require no installation.'
+        ' — Some pitcher and countertop units carry a listed PFOA/PFOS or Total PFAS claim (for example ZeroWater ZEROP10 or PUR PLUS). NSF/ANSI 53 or 58 is not a PFAS listing by itself. They require no installation.'
       ),
       React.createElement('p', { style: pStyle },
         React.createElement('strong', { style: strongStyle }, 'Granular activated carbon (GAC)'),
@@ -126,10 +126,10 @@ export const POSTS: Record<string, Post> = {
       React.createElement('p', { style: pStyle },
         'For drinking and cooking water, a ',
         React.createElement('strong', { style: strongStyle }, 'tankless under-sink RO system'),
-        ' is the gold standard. The Waterdrop G3 and G2 series are NSF 58 certified, install under your kitchen sink in about 30 minutes, and produce clean water at the tap. At roughly $0.10 per gallon, it\'s far cheaper than bottled water and far more effective than most pitcher filters.'
+        ' is the current under-sink pick when the listing names PFOA/PFOS. The Waterdrop G3P600 is certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for reverse osmosis. It is not a certified lead listing. Check current price. A pitcher with a Total PFAS listing (ZeroWater ZEROP10 or PUR PLUS) is the no-install alternative.'
       ),
       React.createElement('p', { style: pStyle },
-        'If you\'re a renter with no plumbing access, the AquaTru Classic countertop RO is the current no-install option with NSF 42/53/58/401 listings. Waterdrop K19-S is discontinued. Check current price.'
+        'If you\'re a renter with no plumbing access, the AquaTru Classic countertop RO is the current no-install option, certified by IAPMO to NSF/ANSI 42, 53, 58, and 401. Waterdrop K19-S is discontinued. Check current price.'
       ),
       React.createElement('p', { style: pStyle },
         'The most important thing: ',
@@ -218,7 +218,7 @@ export const POSTS: Record<string, Post> = {
 
       React.createElement('h3', { style: h3Style }, 'Medium term'),
       React.createElement('p', { style: pStyle },
-        'Install a certified filter appropriate for the contaminant that violated. Nitrate violation? You need an RO system — the only technology that removes nitrates. Lead violation? NSF 53 certified filter or RO. Disinfection byproduct violation? Certified carbon block or RO. PFAS? RO or NSF 58 certified filter.'
+        'Install a certified filter appropriate for the contaminant that violated. Nitrate violation? You need an RO system with a listed nitrate claim. Lead violation? A filter listed to NSF/ANSI 53 (or IAPMO/WQA equivalent) for lead, or an RO that lists lead. Disinfection byproduct violation? Certified carbon block or RO. PFAS? An RO or carbon system with a listed PFOA/PFOS or Total PFAS claim, not NSF/ANSI 58 by itself.'
       ),
 
       React.createElement('h3', { style: h3Style }, 'Long term'),

@@ -10,6 +10,7 @@ import { SiteTrustedFilterPicks } from '@/components/SiteTrustedFilterPicks';
 import { GetWaterTestedHere } from '@/components/GetWaterTestedHere';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { getCtrSerpOverride } from '@/lib/ctr-serp-seo';
+import { ProductCertRow } from '@/components/ProductCertRow';
 
 const HERO_IMAGE = '/lookingdownwell.jpg';
 const HERO_ALT = 'Looking down into a water well — private well water quality';
@@ -104,7 +105,7 @@ const CONTAMINANTS = [
     color: '#ef4444',
     risk: 'Growing risk nationwide',
     desc: 'Industrial and military contamination has reached groundwater in every state. Private wells near military bases, airports, and industrial sites are highest risk. EPA now regulates PFAS at 4 ppt.',
-    removes: 'Reverse osmosis removes >99% of PFAS including PFOA, PFOS, and GenX.',
+    removes: 'Reverse osmosis with a listed PFOA/PFOS claim at the kitchen tap. NSF/ANSI 58 alone is not a PFAS listing, and a PFOA/PFOS listing is not a listing for GenX.',
     states: 'Highest documented contamination: NY, MI, CA, CO, TX, NC, and near all military bases.',
   },
 ];
@@ -116,11 +117,11 @@ const PRODUCTS = [
     name: 'Waterdrop G3P600 RO System',
     brand: 'Waterdrop',
     price: 'Check current price',
-    badge: 'BEST FOR ARSENIC, NITRATES & PFAS',
+    badge: 'BEST FOR PFOA/PFOS',
     badgeColor: '#0891b2',
-    removes: ['Arsenic >99%', 'Nitrates >97%', 'PFAS >99%', 'Lead >99%', 'Heavy metals', 'TDS'],
-    why: 'Reverse osmosis is the only affordable residential technology that handles arsenic, nitrates, and PFAS simultaneously. The G3P600 is the highest-rated under-sink RO on the market — 600 GPD, tankless, 10-stage filtration.',
-    cert: 'NSF/ANSI 42, 58, 372 per the manufacturer',
+    removes: ['PFOA/PFOS (IAPMO 53)', 'Fluoride (IAPMO 58)', 'Hexavalent chromium (IAPMO 58)', 'TDS (IAPMO 58)'],
+    why: 'Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for TDS, fluoride, cadmium, hexavalent chromium, and selenium. Arsenic, nitrate, and lead are not on the G3P600 listing. For those claims, compare AquaTru Classic or APEC RO-90.',
+    cert: 'IAPMO NSF/ANSI 42, 53, 58',
     directLink: 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb',
     amazon: '',
   },
@@ -145,7 +146,7 @@ const PRODUCTS = [
     badgeColor: '#d97706',
     removes: ['Iron up to 12 ppm', 'Manganese', 'Hydrogen sulfide', 'Rotten-egg odor'],
     why: 'If your well water stains fixtures orange or smells like rotten eggs, this is the system. Whole-house oxidizing media filter handles iron and manganese levels that would destroy standard RO membranes.',
-    cert: 'WQA tested',
+    cert: 'Confirm the current WQA or NSF listing for the exact model',
     amazon: 'https://www.amazon.com/dp/B08TMZYYQY?tag=watercheckup-20',
   },
   {
@@ -169,7 +170,7 @@ const PRODUCTS = [
     badgeColor: '#d97706',
     removes: ['Hardness >99%', 'Scale', 'Calcium', 'Magnesium'],
     why: 'Salt-based ion exchange is the standard when you need full hardness removal for every tap, shower, and appliance. The Fleck 5600SXT is a widely trusted metered valve platform — size grain capacity to your household and lab hardness.',
-    cert: 'NSF/ANSI 44 (typical for softener systems)',
+    cert: 'Confirm NSF/ANSI 44 on the exact valve and tank listing',
     amazon: 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20',
   },
 ] as const;
@@ -383,7 +384,7 @@ export default function WellWaterPage() {
         <div style={{ marginBottom: 96 }}>
           <span style={s.label}>TOP 5 WELL WATER FILTERS — EXPERT PICKS</span>
           <h2 style={s.h2}>The best certified filters for well water</h2>
-          <p style={s.p}>Matched to the most common well water contaminants. All NSF certified. Waterdrop picks link to Waterdrop.com; other brands link to Amazon.</p>
+          <p style={s.p}>Matched to the most common well water contaminants. Check each model’s NSF, WQA, or IAPMO listing. Waterdrop picks link to Waterdrop.com; other brands link to Amazon.</p>
           <AffiliateDisclosure />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {PRODUCTS.map(p => (
@@ -395,7 +396,8 @@ export default function WellWaterPage() {
                       <span style={{ fontSize: 16, fontWeight: 800, color: '#f1f5f9' }}>{p.name}</span>
                       <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: 1, background: p.badgeColor, color: '#fff', padding: '2px 8px', borderRadius: 4 }}>{p.badge}</span>
                     </div>
-                    <div style={{ fontSize: 13, color: '#b8cad9', marginBottom: 8 }}>{p.brand} · {p.price} · {p.cert}</div>
+                    <div style={{ fontSize: 13, color: '#b8cad9', marginBottom: 8 }}>{p.brand} · {p.price}</div>
+                    <ProductCertRow product={p.name} brand={p.brand} fallback={p.cert} />
                     <p style={{ fontSize: 13, color: '#cbd5e1', lineHeight: 1.65, margin: '0 0 18px' }}>{p.why}</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                       {p.removes.map(r => (

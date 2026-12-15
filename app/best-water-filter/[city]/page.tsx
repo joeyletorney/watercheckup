@@ -117,7 +117,7 @@ export default async function CityBestWaterFilterPage({
         </h1>
         <AuthorReviewBadge />
         <p style={{ fontSize: 15, color: '#cbd5e1', lineHeight: 1.75, margin: '0 0 8px' }}>
-          NSF-certified picks matched to measured contaminants for {page.system} (PWSID {page.pwsid}),
+          Filter picks matched to measured contaminants for {page.system} (PWSID {page.pwsid}),
           serving {page.population} residents.
         </p>
         <PageTapDisclaimer />

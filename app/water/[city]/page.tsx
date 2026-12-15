@@ -121,11 +121,11 @@ function getPfasData(pwsid: string) {
   return getCityPfasData(pwsid);
 }
 
-const ZERO_WATER_PICK = { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Reduces TDS to zero. NSF 42/53 certified for lead, chromium, and arsenic. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'BEST BUDGET PICK' };
+const ZERO_WATER_PICK = { product: 'ZeroWater 10-Cup Pitcher', brand: 'ZeroWater', price: 'Check current price', reason: 'Certified by IAPMO to NSF/ANSI 53 for lead, mercury, Total PFAS, and hexavalent chromium (listed model ZEROP10). Arsenic is not an NSF 53 listing. Includes TDS meter.', link: 'https://zerowater.com/collections/water-filter-pitchers-dispensers', amazon: 'https://www.amazon.com/dp/B0DWTTYTQN?tag=watercheckup-20', badge: 'BEST BUDGET PICK' };
 const CLEARLY_FILTERED_PICK = { product: 'Clearly Filtered 10-Cup Pitcher', brand: 'Clearly Filtered', price: 'Check current price', reason: 'NSF/ANSI 42 and 372 certified. Broader PFAS, lead, and 53/401/P473 figures are published lab tests, not NSF listings.', link: amazonDpUrl('B0DFC22BHT'), amazon: amazonDpUrl('B0DFC22BHT'), badge: 'BEST BUDGET PICK' };
 
 const RO_PICKS = [
-  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO — NSF/ANSI 42, 58, 372 per the manufacturer. Top pick for PFAS, lead, and dissolved contaminants. Confirm the live listing before you buy.', link: WATERDROP_G3P600_URL, amazon: '', badge: 'UNDER-SINK RO' },
+  { product: 'Waterdrop G3P600 RO', brand: 'Waterdrop', price: 'Check current price', reason: 'Tankless under-sink RO. Certified by IAPMO to NSF/ANSI 53 for PFOA/PFOS and NSF/ANSI 58 for reverse osmosis. Not a certified lead listing. Confirm the live listing before you buy.', link: WATERDROP_G3P600_URL, amazon: '', badge: 'UNDER-SINK RO' },
   { product: 'Frizzlife PD1000-TAM4', brand: 'Frizzlife', price: 'Check current price', reason: 'Tankless 1000 GPD under-sink RO. NSF/ANSI 372; tested to NSF/ANSI 42/53/58 methods, not an NSF 58 listing. Alternative to Waterdrop, not a replacement top pick.', link: FRIZZLIFE_PD1000_URL, amazon: '', badge: 'ALT UNDER-SINK RO' },
   { product: "Frizzlife SK99-NEW", brand: "Frizzlife", price: "Check current price", reason: "Direct-connect carbon filtration for municipal cold water. Uses the existing faucet; no RO drain or electrical outlet. Does not reduce dissolved salts or soften water. Verify the exact cartridge’s listed reduction claims.", link: FRIZZLIFE_SK99_URL, amazon: '', badge: "DIRECT-CONNECT CARBON" },
   { product: "Epic Smart Shield", brand: "Epic Water Filters", price: "Check current price", reason: "Carbon-block under-sink filter connecting to the existing cold-water line. No RO drain or dedicated faucet. Not reverse osmosis or a softener; check the exact model’s performance data for your concern.", link: "https://www.epicwaterfilters.com/products/epic-smart-shield-under-sink-water-filter-system", amazon: "https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20", badge: "DIRECT-CONNECT CARBON" },
@@ -193,7 +193,7 @@ const LOCAL_SEARCH_INTENT: Record<string, CityLocalSearchIntent> = {
       {
         heading: 'PFAS in San Antonio water',
         body:
-          'EPA UCMR5 monitoring is the federal dataset to watch for PFAS in SAWS water. If PFAS is detected, the most defensible home treatment is NSF 58 reverse osmosis or a filter specifically certified for PFAS reduction. Standard taste-and-odor carbon filters are not enough for this concern.',
+          'EPA UCMR5 monitoring is the federal dataset to watch for PFAS in SAWS water. If PFAS is detected, the most defensible home treatment is reverse osmosis or carbon with a listed PFOA/PFOS or Total PFAS claim. NSF/ANSI 58 alone is not a PFAS listing. Standard taste-and-odor carbon filters are not enough for this concern.',
       },
       {
         heading: 'San Antonio hard water treatment',
