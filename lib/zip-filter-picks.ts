@@ -356,6 +356,8 @@ export function zipFilterSignalsFromUtility(opts: {
   contaminants?: ZipFilterSignals['contaminants'];
   openViolations?: number;
   acuteWarnings?: string[];
+  alerts?: ZipFilterSignals['alerts'];
+  violationCoverage?: ZipFilterSignals['violationCoverage'];
 }): ZipFilterSignals {
   const compounds = opts.pfasCompounds ?? [];
   const fromCompounds = compounds.map(([name, level]) => ({ name, level }));
@@ -365,6 +367,8 @@ export function zipFilterSignalsFromUtility(opts: {
     score: opts.score,
     openViolations: opts.openViolations,
     acuteWarnings: opts.acuteWarnings,
+    alerts: opts.alerts,
+    violationCoverage: opts.violationCoverage,
     contaminants: [...fromCompounds, ...(opts.contaminants ?? [])],
   };
 }

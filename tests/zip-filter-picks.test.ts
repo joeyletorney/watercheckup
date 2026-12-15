@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { test } from 'node:test';
@@ -13,6 +15,7 @@ import {
   buildMatchedFilterPicks,
   buildZipFilterPicks,
   reportFilterFlags,
+  zipFilterSignalsFromUtility,
   type ZipFilterPick,
 } from '../lib/zip-filter-picks';
 
@@ -215,6 +218,32 @@ test('boil-water messaging is used instead of a filter pick', () => {
   assert.match(html, /Bacteria and E\. coli are acute issues/);
   assert.doesNotMatch(html, /Certified to reduce E/);
   assert.match(html, /boil-water-advisory-what-to-do-and-how-long/);
+});
+
+test('utility pages pass open violations so they do not get a meets-all-limits row', () => {
+  const withOpens = buildMatchedFilterPicks(
+    zipFilterSignalsFromUtility({ openViolations: 2, contaminants: [] }),
+    70,
+  );
+  assert.equal(withOpens.mode, 'gap');
+  assert.equal(withOpens.meetsAllEpaLimits, false);
+  assert.doesNotMatch(withOpens.intro, /Meets all EPA limits/);
+
+  const withBoil = buildMatchedFilterPicks(
+    zipFilterSignalsFromUtility({
+      acuteWarnings: [ACUTE_BOIL_WATER_WARNING],
+      contaminants: [],
+    }),
+    40,
+  );
+  assert.equal(withBoil.mode, 'acute');
+  assert.doesNotMatch(withBoil.intro, /Meets all EPA limits/);
+
+  const utilityPage = readFileSync(join(process.cwd(), 'app/utilities/[state]/[slug]/page.tsx'), 'utf8');
+  assert.match(utilityPage, /openViolations:\s*unique\?\.openCount/);
+  assert.match(utilityPage, /acuteWarnings:\s*grade\.acuteWarnings/);
+  assert.match(utilityPage, /alerts:\s*grade\.alerts/);
+  assert.match(utilityPage, /violationCoverage:\s*unique \? 'available' : 'unavailable'/);
 });
 
 test('cached EPA records keep the optional row without a meets-all-limits claim', () => {

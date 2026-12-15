@@ -465,6 +465,10 @@ export default async function UtilityPage(props: { params: Promise<{ state: stri
             pfasCompounds: pfas?.compounds,
             score: grade.score ?? undefined,
             contaminants: statePfasContaminantRows(u.pwsid),
+            openViolations: unique?.openCount ?? 0,
+            acuteWarnings: grade.acuteWarnings,
+            alerts: grade.alerts,
+            violationCoverage: unique ? 'available' : 'unavailable',
           })}
           cappedScore={grade.score}
           city={u.name}
