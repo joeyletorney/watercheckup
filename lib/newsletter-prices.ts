@@ -205,7 +205,7 @@ A whole-house system like the Aquasana Rhino or the Waterdrop WHF3T-PG is still 
       title: '1. Waterdrop G3P600: under-sink RO for most homes',
       body: "A tankless under-sink RO, 600 gallons a day. Waterdrop's product page lists NSF/ANSI 42, 58, and 372, and says the system is designed to reduce TDS, PFOA, PFOS, fluoride, and other contaminants. Read the performance data on the product page, then confirm the live price.",
       price:
-        "**Price I saw on Dec 3:** $439, marked down from $539, on Waterdrop's site. The special-offers page showed code **WDG3P600**. Enter it at checkout if the discount isn't already in your total, and confirm the final price before you pay.",
+        "**Price I saw on Dec 15:** $429, marked down from $539, on Waterdrop's site. The special-offers page showed code **WDG3P600**. Enter it at checkout if the discount isn't already in your total, and confirm the final price before you pay.",
       buttons: [
         { label: 'Waterdrop, with our referral link', url: G3P600_WATERDROP },
         { label: 'Amazon', url: G3P600_AMAZON },
@@ -217,7 +217,7 @@ A whole-house system like the Aquasana Rhino or the Waterdrop WHF3T-PG is still 
       title: '2. Waterdrop G3P800: more capacity, and a PFOS/PFOA claim on the page',
       body: 'The 800-gallon-a-day version for a larger household. Waterdrop lists NSF/ANSI 42, 53, 58, and 372, and the product page I checked said it "Reduces PFOA & PFOS by 99%." That\'s the manufacturer\'s claim, backed by the certifications listed on that page. Read the performance data yourself.',
       price:
-        "**Price I saw on Dec 3:** $849, marked down from $999, on Waterdrop's site. The special-offers page showed code **WDG3P800**. Confirm the total at checkout.",
+        "**Price I saw on Dec 15:** $759, marked down from $999, on Waterdrop's site. The special-offers page showed code **WDG3P800**. Confirm the total at checkout.",
       buttons: [{ label: 'Waterdrop, with our referral link', url: G3P800_WATERDROP }],
     },
     {
@@ -225,7 +225,7 @@ A whole-house system like the Aquasana Rhino or the Waterdrop WHF3T-PG is still 
       title: '3. AquaTru Classic: countertop RO, no plumber',
       body: "If you rent or don't want to cut into the sink, this is the plug-in option. AquaTru's page says the Classic is independently tested and certified by IAPMO to NSF standards to reduce 84 contaminants, including PFAS (PFOA and PFOS), lead, fluoride, chlorine, chromium-6, and microplastics.",
       price:
-        "**Price I saw on Dec 3:** $475 on AquaTru's own site. I am not going to quote an Amazon price. Check the live price and the exact model on the product page.",
+        "**Price I saw on Dec 15:** $475 on AquaTru's own site. I am not going to quote an Amazon price. Check the live price and the exact model on the product page.",
       buttons: [
         { label: "AquaTru's official Classic page", url: AQUATRU_CLASSIC_PAGE },
         { label: 'Amazon, AquaTru Classic', url: AQUATRU_CLASSIC_AMAZON },
