@@ -66,6 +66,7 @@ const BLOG_HERO_BY_BADGE: Record<string, string> = {
   'buying guide': BLOG_HERO_FILTERS,
   education: BLOG_HERO_DEFAULT,
   'san antonio': BLOG_HERO_DEFAULT,
+  'water myths': BLOG_HERO_DEFAULT,
 };
 
 export function getBlogFeaturedImageUrl(slug: string, badge?: string): string {

@@ -9,7 +9,7 @@ const SHOPPING_GUIDES = new Set([
   'why-distilled-water-and-reverse-osmosis-are-best-for-high-purity', 'reverse-osmosis-vs-distilled-water',
 ]);
 const WELL_GUIDES = new Set(['private-well-water-testing-101', 'nitrate-in-well-water-infants-and-pregnancy', 'arsenic-in-well-water-epa-limit-and-treatment', 'radon-in-drinking-water']);
-const HARDNESS_GUIDES = new Set(['hard-water-explained-scale-softeners-and-your-taps', 'top-10-cities-hardest-tap-water']);
+const HARDNESS_GUIDES = new Set(['hard-water-explained-scale-softeners-and-your-taps', 'top-10-cities-hardest-tap-water', 'magnetic-salt-free-water-softeners']);
 const TESTING = '/blog/how-to-test-your-tap-water-mail-in-labs-explained';
 export type ArticleNextSteps = { title: string; description: string; links: { href: string; label: string; detail: string; step: string }[] };
 
@@ -56,6 +56,15 @@ export function articleNextSteps(slug: string): ArticleNextSteps | undefined {
       { href: '/well', label: 'I use a private well', detail: 'Review well-water testing and laboratory options.', step: 'well_testing' },
       { href: '/', label: 'I use a public water supplier', detail: 'Check available supplier records for context; they are not a test of your tap.', step: 'supplier_report' },
       { href: 'https://www.epa.gov/dwlabcert', label: 'Find a certified laboratory', detail: 'Use EPA’s laboratory-certification resources for your state.', step: 'certified_laboratory' },
+    ],
+  };
+  if (slug === 'why-boiling-water-doesnt-fix-every-water-problem') return {
+    title: 'Match the tool to the problem',
+    description: 'Boiling handles germs during an advisory. Dissolved contaminants need a different treatment. Start with what is in your water.',
+    links: [
+      { href: '/blog/boil-water-advisory-what-to-do-and-how-long', label: 'Boil-advisory playbook', detail: 'What to do, what to avoid, and how long notices last.', step: 'boil_guide' },
+      { href: '/', label: 'Check my ZIP', detail: 'See available public-supplier records for your system.', step: 'supplier_report' },
+      { href: TESTING, label: 'Understand laboratory testing', detail: 'Compare what a test measures and how samples are collected.', step: 'testing_guide' },
     ],
   };
   if (slug === 'water-testing-annapolis-anne-arundel-chestertown-md') return {

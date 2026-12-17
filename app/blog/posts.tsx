@@ -12,6 +12,7 @@ import { EXTRA_POSTS_SA } from './extra-posts-sa';
 import { EXTRA_POSTS_SHOWER } from './extra-posts-shower';
 import { EXTRA_POSTS_ALERTS } from './extra-posts-alerts';
 import { EXTRA_POSTS_MD } from './extra-posts-md';
+import { EXTRA_POSTS_MYTHS } from './extra-posts-myths';
 import { amazonDpUrl } from '@/lib/amazon-affiliate';
 
 const WATERDROP = 'https://www.waterdropfilter.com/products/waterdrop-reverse-osmosis-water-filtration-system?ref=anbyjkqb';
@@ -246,4 +247,5 @@ export const POSTS: Record<string, Post> = {
   ...EXTRA_POSTS_SHOWER,
   ...EXTRA_POSTS_ALERTS,
   ...EXTRA_POSTS_MD,
+  ...EXTRA_POSTS_MYTHS,
 };

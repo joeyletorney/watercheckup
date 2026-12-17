@@ -15,6 +15,7 @@ export const BLOG_UPDATED_DISPLAY: Record<string, string> = {
   '2026-11-21': 'Updated November 21, 2026',
   '2026-12-01': 'Updated December 1, 2026',
   '2026-12-04': 'Updated December 4, 2026',
+  '2026-12-17': 'Updated December 17, 2026',
 };
 
 /** slug → ISO dateModified (and visible Updated label). */
@@ -72,6 +73,15 @@ export const BLOG_POST_DATE_MODIFIED: Record<string, string> = {
 
   // Real publish date is Nov 21, 2026 — do not backdate into the Oct/Nov mix.
   'drinking-water-alerts-november-2026': '2026-11-21',
+
+  // Real publish date is Dec 17, 2026 — myths and marketing series.
+  'alkaline-hydrogen-oxygenated-water': '2026-12-17',
+  'does-reverse-osmosis-strip-minerals-from-your-body': '2026-12-17',
+  'door-to-door-electrolyzer-trick': '2026-12-17',
+  'magnetic-salt-free-water-softeners': '2026-12-17',
+  'structured-living-hexagonal-water': '2026-12-17',
+  'what-a-basic-carbon-pitcher-actually-removes': '2026-12-17',
+  'why-boiling-water-doesnt-fix-every-water-problem': '2026-12-17',
 };
 
 export function blogUpdatedDisplay(iso: string): string {
