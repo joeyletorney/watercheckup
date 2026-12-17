@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Post } from './post-types';
 import { blogPostDateFields } from '@/lib/blog-post-dates';
+import { WATER_MYTHS_BADGE, WATER_MYTHS_BADGE_COLOR } from '@/lib/blog-water-myths';
 
 const h2Style: React.CSSProperties = { fontSize: 22, fontWeight: 800, color: '#f1f5f9', margin: '56px 0 18px', lineHeight: 1.3 };
 const pStyle: React.CSSProperties = { margin: '0 0 20px', color: '#cbd5e1', lineHeight: 1.85 };
@@ -20,8 +21,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('alkaline-hydrogen-oxygenated-water', '2026-12-17'),
     readTime: "8 min read",
-    badge: "Education",
-    badgeColor: "#0891b2",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -95,8 +96,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('magnetic-salt-free-water-softeners', '2026-12-17'),
     readTime: "8 min read",
-    badge: "Hardness",
-    badgeColor: "#cbd5e1",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -169,8 +170,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('structured-living-hexagonal-water', '2026-12-17'),
     readTime: "7 min read",
-    badge: "Science",
-    badgeColor: "#8b5cf6",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -239,8 +240,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('does-reverse-osmosis-strip-minerals-from-your-body', '2026-12-17'),
     readTime: "7 min read",
-    badge: "RO",
-    badgeColor: "#06b6d4",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -309,8 +310,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('door-to-door-electrolyzer-trick', '2026-12-17'),
     readTime: "7 min read",
-    badge: "Safety",
-    badgeColor: "#ef4444",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -388,8 +389,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('why-boiling-water-doesnt-fix-every-water-problem', '2026-12-17'),
     readTime: "7 min read",
-    badge: "Safety",
-    badgeColor: "#ef4444",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>
@@ -468,8 +469,8 @@ export const EXTRA_POSTS_MYTHS: Record<string, Post> = {
     },
     ...blogPostDateFields('what-a-basic-carbon-pitcher-actually-removes', '2026-12-17'),
     readTime: "7 min read",
-    badge: "Pitcher",
-    badgeColor: "#06b6d4",
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
     topPicks: [],
     content: (
       <>

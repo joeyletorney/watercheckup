@@ -5,9 +5,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { POSTS } from '../app/blog/posts';
+import { EXTRA_POSTS_MYTHS } from '../app/blog/extra-posts-myths';
 import { BLOG_POST_SLUGS } from '../lib/blog-post-slugs';
 import { BLOG_POST_DATE_MODIFIED } from '../lib/blog-post-dates';
 import { isShoppingGuide, articleNextSteps } from '../lib/blog-next-steps';
+import {
+  WATER_MYTH_SLUGS,
+  WATER_MYTHS_BADGE,
+  WATER_MYTHS_LABEL,
+} from '../lib/blog-water-myths';
 import sitemap from '../app/sitemap';
 
 const MYTHS: { slug: string; title: string; phrase: string }[] = [
@@ -68,7 +74,22 @@ test('Dec 17 2026 myth posts are registered, dated, and indexed', () => {
     assert.ok(map.some((row) => row.url.endsWith(`/blog/${slug}`)), slug);
     assert.match(index, new RegExp(`'${slug}'`));
     assert.match(slugs, new RegExp(`'${slug}'`));
+    assert.equal(post.badge, WATER_MYTHS_BADGE, slug);
   }
+});
+
+test('blog index has a dedicated Water Myths section fed by WATER_MYTH_SLUGS', () => {
+  assert.equal(WATER_MYTHS_LABEL, 'Water Myths');
+  assert.deepEqual(Object.keys(EXTRA_POSTS_MYTHS), [...WATER_MYTH_SLUGS]);
+
+  const index = readFileSync(join(process.cwd(), 'app/blog/page.tsx'), 'utf8');
+  assert.match(index, /label: WATER_MYTHS_LABEL/);
+  assert.match(index, /slugs: \[\.\.\.WATER_MYTH_SLUGS\]/);
+  assert.match(index, /\.\.\.WATER_MYTH_SLUGS,/);
+  assert.doesNotMatch(index, /Myths and marketing/);
+
+  const registry = readFileSync(join(process.cwd(), 'lib/blog-water-myths.ts'), 'utf8');
+  assert.match(registry, /Append a slug here/);
 });
 
 test('myth posts keep the draft wording, with no em dashes, prices, or affiliate blocks', () => {

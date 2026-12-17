@@ -77,5 +77,6 @@ test('well and filter guides reuse on-site photos already used on similar pages'
   assert.equal(getBlogFeaturedImageUrl('best-shower-filter-2026', 'Filters'), '/watersplashingintoglass.jpg');
   assert.equal(getBlogFeaturedImageUrl('lead-in-tap-water-signs-and-symptoms', 'Lead'), '/faucetdripping.jpg');
   assert.equal(getBlogFeaturedImageUrl('unknown-slug', 'UnknownBadge'), BLOG_HERO_DEFAULT);
+  assert.equal(getBlogFeaturedImageUrl('alkaline-hydrogen-oxygenated-water', 'Water Myths'), BLOG_HERO_DEFAULT);
   assert.ok(COMMERCIAL_GUIDES['best-water-filter-pitcher-2025']);
 });

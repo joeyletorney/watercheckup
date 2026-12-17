@@ -1,5 +1,12 @@
 import { COMMERCIAL_GUIDES } from './commercial-guide-data';
 import { BLOG_POST_DATE_MODIFIED, blogUpdatedDisplay } from '@/lib/blog-post-dates';
+import {
+  WATER_MYTH_SLUGS,
+  WATER_MYTHS_BADGE,
+  WATER_MYTHS_BADGE_COLOR,
+  WATER_MYTHS_ICON,
+  WATER_MYTHS_LABEL,
+} from '@/lib/blog-water-myths';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,8 +41,8 @@ const POST_BY_SLUG: Record<
       'Alkaline, hydrogen, and oxygenated water show up in grocery coolers and as faucet machines. Most of what you pay for is marketing, not a health upgrade.',
     date: 'December 17, 2026',
     readTime: '8 min read',
-    badge: 'Education',
-    badgeColor: '#0891b2',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'magnetic-salt-free-water-softeners': {
     title: 'Magnetic and Electronic "Salt-Free Water Softeners"',
@@ -43,8 +50,8 @@ const POST_BY_SLUG: Record<
       'Clamp-on magnets and electronic descalers promise soft water without salt. They do not remove hardness. Here is how they differ from a real softener.',
     date: 'December 17, 2026',
     readTime: '8 min read',
-    badge: 'Hardness',
-    badgeColor: '#cbd5e1',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'structured-living-hexagonal-water': {
     title: 'Structured, Hexagonal, and "Living" Water',
@@ -52,8 +59,8 @@ const POST_BY_SLUG: Record<
       'Structured, hexagonal, and living water claim to rearrange molecules for better hydration. Liquid water does not hold a structure like that.',
     date: 'December 17, 2026',
     readTime: '7 min read',
-    badge: 'Science',
-    badgeColor: '#8b5cf6',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'does-reverse-osmosis-strip-minerals-from-your-body': {
     title: 'Does Reverse Osmosis Strip Minerals From Your Body?',
@@ -61,8 +68,8 @@ const POST_BY_SLUG: Record<
       'Sales pitches say RO water is dead water that leaches minerals from your body. Your minerals come from food, and the extra cartridge is usually an add-on sale.',
     date: 'December 17, 2026',
     readTime: '7 min read',
-    badge: 'RO',
-    badgeColor: '#06b6d4',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'door-to-door-electrolyzer-trick': {
     title: 'The Door-to-Door Electrolyzer Trick: Why Your Tap Water Turned Brown',
@@ -70,8 +77,8 @@ const POST_BY_SLUG: Record<
       'A door-to-door demo turns tap water brown with metal rods. The sludge comes from the rods, not from contaminants in your glass.',
     date: 'December 17, 2026',
     readTime: '7 min read',
-    badge: 'Safety',
-    badgeColor: '#ef4444',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'why-boiling-water-doesnt-fix-every-water-problem': {
     title: "Why Boiling Water Doesn't Fix Every Water Problem",
@@ -79,8 +86,8 @@ const POST_BY_SLUG: Record<
       'Boiling kills germs and is the right move during a boil-water advisory. It does not remove lead, nitrates, arsenic, PFAS, or hardness.',
     date: 'December 17, 2026',
     readTime: '7 min read',
-    badge: 'Safety',
-    badgeColor: '#ef4444',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'what-a-basic-carbon-pitcher-actually-removes': {
     title: "What a Basic Carbon Pitcher Actually Removes (And What It Doesn't)",
@@ -88,8 +95,8 @@ const POST_BY_SLUG: Record<
       'A basic carbon pitcher is good for chlorine taste and odor. It is not a catch-all for lead, PFAS, arsenic, nitrates, or bacteria.',
     date: 'December 17, 2026',
     readTime: '7 min read',
-    badge: 'Pitcher',
-    badgeColor: '#06b6d4',
+    badge: WATER_MYTHS_BADGE,
+    badgeColor: WATER_MYTHS_BADGE_COLOR,
   },
   'drinking-water-alerts-november-2026': {
     title: 'Drinking Water Alerts (Nov 2026): Spartanburg SC, Watertown WI, Marshfield WI & What to Do',
@@ -489,13 +496,7 @@ const POST_BY_SLUG: Record<
  * then filters & testing, contaminants & health, wells, then broader home / purity guides.
  */
 const BLOG_INDEX_ORDER = [
-  'alkaline-hydrogen-oxygenated-water',
-  'magnetic-salt-free-water-softeners',
-  'structured-living-hexagonal-water',
-  'does-reverse-osmosis-strip-minerals-from-your-body',
-  'door-to-door-electrolyzer-trick',
-  'why-boiling-water-doesnt-fix-every-water-problem',
-  'what-a-basic-carbon-pitcher-actually-removes',
+  ...WATER_MYTH_SLUGS,
   'drinking-water-alerts-november-2026',
   'san-antonio-water-quality',
   'pfas-in-san-antonio-water',
@@ -554,6 +555,11 @@ const POSTS = BLOG_INDEX_ORDER.map(slug => {
 // Category groupings for the blog index
 const CATEGORIES: { label: string; icon: string; slugs: string[] }[] = [
   {
+    label: WATER_MYTHS_LABEL,
+    icon: WATER_MYTHS_ICON,
+    slugs: [...WATER_MYTH_SLUGS],
+  },
+  {
     label: 'PFAS & Forever Chemicals',
     icon: '☣️',
     slugs: ['pfas-in-new-york-city-water', 'is-pfas-in-my-tap-water', 'what-water-filter-removes-pfas', 'best-ro-system-for-pfas-removal'],
@@ -562,19 +568,6 @@ const CATEGORIES: { label: string; icon: string; slugs: string[] }[] = [
     label: 'Lead & Heavy Metals',
     icon: '⚠️',
     slugs: ['best-water-filter-for-lead-removal', 'lead-in-tap-water-signs-and-symptoms'],
-  },
-  {
-    label: 'Myths and marketing',
-    icon: '💡',
-    slugs: [
-      'alkaline-hydrogen-oxygenated-water',
-      'magnetic-salt-free-water-softeners',
-      'structured-living-hexagonal-water',
-      'does-reverse-osmosis-strip-minerals-from-your-body',
-      'door-to-door-electrolyzer-trick',
-      'why-boiling-water-doesnt-fix-every-water-problem',
-      'what-a-basic-carbon-pitcher-actually-removes',
-    ],
   },
   {
     label: 'Safety & Health',
