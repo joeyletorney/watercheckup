@@ -1,6 +1,7 @@
 /** Blog post slugs only — used by sitemap so we never import full POSTS (React content). */
 
 export const BLOG_POST_SLUGS = [
+  'alkaline-hydrogen-oxygenated-water',
   'arsenic-in-well-water-epa-limit-and-treatment',
   'best-countertop-water-filter',
   'best-ro-system-for-pfas-removal',
@@ -16,6 +17,8 @@ export const BLOG_POST_SLUGS = [
   'chloramine-vs-chlorine-in-tap-water',
   'chromium-6-in-drinking-water-should-you-worry',
   'disinfection-byproducts-tthm-haa5-explained',
+  'does-reverse-osmosis-strip-minerals-from-your-body',
+  'door-to-door-electrolyzer-trick',
   'drinking-water-alerts-november-2026',
   'fluoride-in-tap-water-safe-or-not',
   'hard-water-explained-scale-softeners-and-your-taps',
@@ -25,6 +28,7 @@ export const BLOG_POST_SLUGS = [
   'is-pfas-in-my-tap-water',
   'is-tap-water-safe-to-drink',
   'lead-in-tap-water-signs-and-symptoms',
+  'magnetic-salt-free-water-softeners',
   'microplastics-in-drinking-water-what-we-know',
   'moving-to-new-city-water-quality-check',
   'nitrate-in-well-water-infants-and-pregnancy',
@@ -36,15 +40,18 @@ export const BLOG_POST_SLUGS = [
   'reverse-osmosis-pros-and-cons',
   'reverse-osmosis-vs-distilled-water',
   'san-antonio-water-quality',
+  'structured-living-hexagonal-water',
   'tap-water-safety-during-pregnancy',
   'top-10-cities-hardest-tap-water',
   'water-testing-annapolis-anne-arundel-chestertown-md',
   'waterdrop-g3p600-vs-aquasana-smartflow',
   'waterdrop-k19s-vs-aquatru-classic',
+  'what-a-basic-carbon-pitcher-actually-removes',
   'what-does-epa-water-violation-mean',
   'what-is-ppm-ppb-ppt-water-quality',
   'what-water-filter-removes-pfas',
   'whole-house-water-filter-vs-under-sink-which-to-choose',
+  'why-boiling-water-doesnt-fix-every-water-problem',
   'why-distilled-water-and-reverse-osmosis-are-best-for-high-purity',
   'why-does-tap-water-taste-bad',
 ] as const;

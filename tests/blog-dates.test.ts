@@ -29,6 +29,15 @@ const ALERTS = 'drinking-water-alerts-november-2026';
 const MAIL_IN = 'how-to-test-your-tap-water-mail-in-labs-explained';
 const MD_TESTING = 'water-testing-annapolis-anne-arundel-chestertown-md';
 const DEC4_UPDATED = new Set([MAIL_IN, MD_TESTING]);
+const DEC17_UPDATED = new Set([
+  'alkaline-hydrogen-oxygenated-water',
+  'does-reverse-osmosis-strip-minerals-from-your-body',
+  'door-to-door-electrolyzer-trick',
+  'magnetic-salt-free-water-softeners',
+  'structured-living-hexagonal-water',
+  'what-a-basic-carbon-pitcher-actually-removes',
+  'why-boiling-water-doesnt-fix-every-water-problem',
+]);
 
 test('every indexed blog slug has a dateModified and a matching sitemap lastmod', () => {
   const map = sitemap();
@@ -41,6 +50,8 @@ test('every indexed blog slug has a dateModified and a matching sitemap lastmod'
       assert.equal(iso, '2026-11-21');
     } else if (DEC4_UPDATED.has(slug)) {
       assert.equal(iso, '2026-12-04');
+    } else if (DEC17_UPDATED.has(slug)) {
+      assert.equal(iso, '2026-12-17');
     } else {
       assert.ok(MIX.has(iso), `${slug} dateModified ${iso} is not in the Oct/Nov mix`);
     }
@@ -67,6 +78,13 @@ test('POSTS keep original datePublished and show an Updated label from dateModif
   assert.equal(POSTS[ALERTS].date, '2026-11-21');
   assert.equal(POSTS[ALERTS].dateModified, '2026-11-21');
   assert.equal(POSTS[ALERTS].dateDisplay, 'Updated November 21, 2026');
+
+  for (const slug of Array.from(DEC17_UPDATED)) {
+    assert.ok(POSTS[slug], slug);
+    assert.equal(POSTS[slug].date, '2026-12-17', slug);
+    assert.equal(POSTS[slug].dateModified, '2026-12-17', slug);
+    assert.equal(POSTS[slug].dateDisplay, 'Updated December 17, 2026', slug);
+  }
 
   for (const day of BLOG_UPDATED_DATES) {
     // Oct 1/3 mix shrinks as factual product updates move to Nov 19.

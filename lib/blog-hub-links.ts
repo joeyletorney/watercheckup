@@ -15,6 +15,13 @@ const BLOG_HUB_LABELS: Record<string, string> = {
   'best-water-filter-for-lead-removal': 'Best filters for lead',
   'best-water-filter-hard-water': 'Hard water filter guide',
   'what-water-filter-removes-pfas': 'Filters that remove PFAS',
+  'alkaline-hydrogen-oxygenated-water': 'Alkaline, hydrogen, oxygenated water',
+  'magnetic-salt-free-water-softeners': 'Magnetic salt-free softeners',
+  'structured-living-hexagonal-water': 'Structured and hexagonal water',
+  'does-reverse-osmosis-strip-minerals-from-your-body': 'Does RO strip minerals?',
+  'door-to-door-electrolyzer-trick': 'Door-to-door electrolyzer trick',
+  'why-boiling-water-doesnt-fix-every-water-problem': 'Why boiling water is not enough',
+  'what-a-basic-carbon-pitcher-actually-removes': 'What a carbon pitcher removes',
 };
 
 function labelForSlug(slug: string): string {
