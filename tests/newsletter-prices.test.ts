@@ -203,6 +203,26 @@ test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.
   assert.doesNotMatch(shippingHtml, /2026-12-19/);
 });
 
+test('Dec 18 shipping issue uses rechecked Waterdrop prices, WHF3T-PG delivery, and the water-pro opener', () => {
+  assert.match(PRICE_DEC18.intro, /Joe the water pro here\./);
+  assert.doesNotMatch(PRICE_DEC18.intro, /Joe Letorney/);
+  assert.doesNotMatch(PRICE_DEC18.intro, /here here/);
+  assert.match(PRICE_DEC18.intro, /Waterdrop's WHF3T-PG page said "In Stock\. Estimated delivery in 3-5 business days\."/);
+  assert.doesNotMatch(PRICE_DEC18.intro, /G3P800 and WHF3T-PG pages/);
+  assert.doesNotMatch(PRICE_DEC18.intro, /G3P800.{0,80}3-5 business days/);
+  assert.doesNotMatch(PRICE_DEC18.intro, /\u2014/);
+  assert.match(
+    PRICE_DEC18.sections[1].price || '',
+    /G3P600 at \$429, marked down from \$539 \(code \*\*WDG3P600\*\*\)/,
+  );
+  assert.match(
+    PRICE_DEC18.sections[1].price || '',
+    /G3P800 at \$759, marked down from \$999 \(code \*\*WDG3P800\*\*\)/,
+  );
+  assert.doesNotMatch(PRICE_DEC18.sections[1].price || '', /\$439/);
+  assert.doesNotMatch(PRICE_DEC18.sections[1].price || '', /\$849/);
+});
+
 test('vercel.json keeps the Monday cron and adds the December price-series cron', () => {
   const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {
     crons: { path: string; schedule: string }[];
