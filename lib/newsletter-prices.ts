@@ -244,11 +244,11 @@ export const PRICE_DEC18 = letter({
   preview: "I can't promise a Christmas arrival. Read the shipping estimate at checkout, then match the system to your zip code.",
   intro: `Hi,
 
-Joe Letorney again. If you're thinking about ordering a filter this late in December, start with shipping, not with a sale banner. I am not going to invent a cutoff date, and I can't promise anything will arrive by Christmas.
+Joe The Water Pro here. If you're thinking about ordering a filter this late in December, start with shipping, not with a sale banner. I am not going to invent a cutoff date, and I can't promise anything will arrive by Christmas.
 
 Here's what the pages said when I last checked on Dec 3, which has to be rechecked before this goes out:
 
-- Waterdrop's G3P800 and WHF3T-PG pages said "In Stock—Estimated delivery in 3-5 business days."
+- Waterdrop's WHF3T-PG page said "In Stock. Estimated delivery in 3-5 business days."
 - Waterdrop also said they need 24 to 48 hours to prepare an order, and that most packages ship within 24 hours, **excluding weekends and holidays.**
 - An order placed now may not start that preparation window until the next business day. Three to five business days from there is a tight, uncertain window before Christmas, not a guarantee.
 
@@ -275,7 +275,7 @@ As always, take two minutes at [watercheckup.com](https://watercheckup.com) firs
       title: 'If an under-sink RO is what you actually need: G3P600 or G3P800',
       body: "These are still the under-sink systems I'd point most homes to, but only if the live shipping estimate works for you and you have time to install them.",
       price:
-        '**Prices I saw on Dec 3, on Waterdrop\'s site:** G3P600 at $439, marked down from $539 (code **WDG3P600**); G3P800 at $849, marked down from $999 (code **WDG3P800**). Confirm the live price, the code, and the shipping estimate at checkout.',
+        '**Prices I saw on Dec 3, on Waterdrop\'s site:** G3P600 at $429, marked down from $539 (code **WDG3P600**); G3P800 at $759, marked down from $999 (code **WDG3P800**). Confirm the live price, the code, and the shipping estimate at checkout.',
       buttons: [
         { label: 'G3P600, with our referral link', url: G3P600_WATERDROP },
         { label: 'G3P600 on Amazon', url: G3P600_AMAZON },
