@@ -244,7 +244,7 @@ export const PRICE_DEC18 = letter({
   preview: "I can't promise a Christmas arrival. Read the shipping estimate at checkout, then match the system to your zip code.",
   intro: `Hi,
 
-Joe the water pro here. If you're thinking about ordering a filter this late in December, start with shipping, not with a sale banner. I am not going to invent a cutoff date, and I can't promise anything will arrive by Christmas.
+Joe The Water Pro here. If you're thinking about ordering a filter this late in December, start with shipping, not with a sale banner. I am not going to invent a cutoff date, and I can't promise anything will arrive by Christmas.
 
 Here's what the pages said when I last checked on Dec 3, which has to be rechecked before this goes out:
 

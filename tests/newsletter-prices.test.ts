@@ -204,7 +204,7 @@ test('price-series HTML has no amazon.com dollar-price text, no clearlyfiltered.
 });
 
 test('Dec 18 shipping issue uses rechecked Waterdrop prices, WHF3T-PG delivery, and the water-pro opener', () => {
-  assert.match(PRICE_DEC18.intro, /Joe the water pro here\./);
+  assert.match(PRICE_DEC18.intro, /Joe The Water Pro here\./);
   assert.doesNotMatch(PRICE_DEC18.intro, /Joe Letorney/);
   assert.doesNotMatch(PRICE_DEC18.intro, /here here/);
   assert.match(PRICE_DEC18.intro, /Waterdrop's WHF3T-PG page said "In Stock\. Estimated delivery in 3-5 business days\."/);
