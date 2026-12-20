@@ -58,7 +58,7 @@ export function ProductCertRow({
           ) : null}
           <div className="wc-shop-cert-sources">
             {cert.listings.map((listing) => (
-              <p key={listing.sourceUrl}>
+              <p key={listing.listingLabel}>
                 <a href={listing.sourceUrl} target="_blank" rel="noopener noreferrer">
                   {listing.listingLabel} →
                 </a>{' '}

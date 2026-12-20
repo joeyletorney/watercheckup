@@ -6,11 +6,14 @@ import { HOME_SHOPPING_CATEGORIES } from '../lib/home-shopping';
 import {
   CERT_VERIFIED_DATE,
   CERT_VERIFIED_LABEL,
+  IAPMO_FILE,
+  PRODUCT_CERTIFICATIONS,
   certificationForProductId,
   certificationForProductName,
   userFacingCertCopy,
   verifiedCertificationSummary,
 } from '../lib/product-certifications';
+import { IAPMO_PLD_URL } from '../lib/whole-house-certifications';
 import { liveCatalogProduct } from '../lib/budget-picks';
 import { conversionPicksFor } from '../lib/conversion-picks';
 
@@ -45,6 +48,21 @@ test('every homepage shop product has a sourced certification record', () => {
       assert.equal(listing.verifiedDate, CERT_VERIFIED_DATE);
       assert.ok(listing.listingLabel.trim());
     }
+  }
+});
+
+test('IAPMO listing links use the live pld.iapmo.org directory, not mirobase', () => {
+  assert.equal(IAPMO_FILE('0010188'), IAPMO_PLD_URL);
+  assert.equal(IAPMO_PLD_URL, 'https://pld.iapmo.org/');
+  const source = readFileSync(join(process.cwd(), 'lib/product-certifications.ts'), 'utf8');
+  assert.doesNotMatch(source, /mirobase\.iapmo\.org/);
+  const iapmoListings = PRODUCT_CERTIFICATIONS.flatMap((row) =>
+    row.listings.filter((listing) => listing.certifier === 'IAPMO'),
+  );
+  assert.ok(iapmoListings.length >= 17, `expected at least 17 IAPMO listings, got ${iapmoListings.length}`);
+  for (const listing of iapmoListings) {
+    assert.equal(listing.sourceUrl, IAPMO_PLD_URL, listing.listingLabel);
+    assert.doesNotMatch(listing.sourceUrl, /mirobase/i);
   }
 });
 
