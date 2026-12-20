@@ -5,6 +5,18 @@ export const HOME_FAQS = [
     answer: 'Most U.S. public systems meet EPA legal limits, but legal compliance is not the same as a test of your kitchen faucet. Enter your ZIP code for a free supplier snapshot (PFAS monitoring, lead-pipe context, and available EPA records). Building plumbing can add lead after water leaves the plant. The report is not a household tap test.',
   },
   {
+    question: 'Is my tap water safe by ZIP code?',
+    answer: 'A ZIP lookup shows whether the listed public supplier meets EPA legal limits or exceeds an EPA limit in available records. Most EPA limits reflect lifetime exposure. Acute risks such as bacteria or nitrate for infants are flagged separately. Enter your ZIP for a free supplier snapshot with EPA records, PFAS monitoring, and lead-pipe context. It is not a lab test of your kitchen faucet. Building plumbing can add lead after water leaves the plant.',
+  },
+  {
+    question: 'How do I check water quality by ZIP code?',
+    answer: 'Enter your ZIP on the homepage search. Check water quality by ZIP code for free, with no signup. WaterCheckup matches that ZIP to a public water supplier and shows available EPA records, including historical PFAS monitoring when coverage exists. That is a water quality report by ZIP code for the listed supplier, not a lab result from your own tap. Check the source notes and your utility\'s current Consumer Confidence Report.',
+  },
+  {
+    question: 'Can I get a water report by ZIP code?',
+    answer: 'Yes. A water report by ZIP code on WaterCheckup matches your ZIP to a public water supplier and shows available EPA records. The ZIP lookup is free. Read the source notes and your utility\'s current Consumer Confidence Report for the latest treated-water summary. The ZIP report is not a sample from your faucet.',
+  },
+  {
     question: 'What does my water report show?',
     answer: 'Your ZIP is matched to a public water supplier and available records, including historical measurements and compliance information when available. Source coverage and dates vary. The report describes the listed supplier, not a test of water from your own tap.',
   },

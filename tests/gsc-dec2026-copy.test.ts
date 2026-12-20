@@ -123,7 +123,8 @@ test('homepage keeps the H1 and shows the real EPA records freshness line', () =
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /getPageUpdatedLine/);
   assert.equal(getUtilityDataAsOfLine(), `Utility data as of ${isoToLongDate(UTILITIES_DATA_LASTMOD)}`);
-  assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
+  assert.match(home, /id="wc-zip-repeat-heading">Free water quality report by ZIP code</);
+  assert.doesNotMatch(home, /<h1[^>]*>Is my tap water safe by ZIP code/i);
   assert.doesNotMatch(home, /Nov 2026/);
   assert.doesNotMatch(source('app/rankings/page.tsx'), /Nov 2026/);
   assert.doesNotMatch(source('app/best-cities/page.tsx'), /Nov 2026/);
