@@ -95,17 +95,30 @@ test('homepage ZIP-code SERP copy and FAQ schema match GSC queries', () => {
 
   const home = readFileSync(join(process.cwd(), 'app/HomeLanding.tsx'), 'utf8');
   assert.match(home, /<h1 id="wc-home-heading">What&apos;s in Your Tap Water\?<\/h1>/);
-  assert.doesNotMatch(home, /Is my tap water safe by ZIP code/i);
+  assert.match(home, /id="wc-zip-repeat-heading">Free water quality report by ZIP code</);
+  assert.match(home, /Check water quality by ZIP code for free, with no signup/);
+  assert.doesNotMatch(home, /for free \u2014 no signup/);
+  assert.match(home, /<WaterSearch variant="compact" idPrefix="wc-repeat" \/>/);
+  assert.doesNotMatch(home, /<h1[^>]*>Is my tap water safe by ZIP code/i);
   const css = readFileSync(join(process.cwd(), 'app/globals.css'), 'utf8');
   assert.match(css, /\.wc-home-simple-intro h1[^}]*text-transform:\s*uppercase/);
 
   assert.ok(HOME_FAQS.some((faq) => faq.question === 'Does my tap water meet EPA limits?'));
+  assert.ok(HOME_FAQS.some((faq) => faq.question === 'Is my tap water safe by ZIP code?'));
+  assert.ok(HOME_FAQS.some((faq) => faq.question === 'How do I check water quality by ZIP code?'));
+  assert.ok(HOME_FAQS.some((faq) => faq.question === 'Can I get a water report by ZIP code?'));
   assert.ok(HOME_FAQS.some((faq) => faq.question === 'What does my water report show?'));
   assert.ok(HOME_FAQS.some((faq) => faq.question === 'Where should I start if I use a private well?'));
-  assert.equal(HOME_FAQS.length, 3);
-  assert.ok(!HOME_FAQS.some((faq) => /by ZIP code/i.test(faq.question)));
+  assert.equal(HOME_FAQS.length, 6);
   assert.equal(SITE_FAQ_SCHEMA['@type'], 'FAQPage');
   assert.equal(SITE_FAQ_SCHEMA.mainEntity.length, HOME_FAQS.length);
+  for (const faq of HOME_FAQS) {
+    const entity = SITE_FAQ_SCHEMA.mainEntity.find((item) => item.name === faq.question);
+    assert.ok(entity, faq.question);
+    assert.equal(entity.acceptedAnswer.text, faq.answer);
+    assert.doesNotMatch(faq.answer, /\u2014/);
+    assert.doesNotMatch(faq.answer, /\bis safe\b/i);
+  }
   assert.match(home, /free water quality report, no signup/);
   assert.match(home, /getEpaRecordsFreshnessLine/);
   assert.match(home, /href="\/rankings"/);

@@ -67,12 +67,15 @@ test('homepage ZIP search is numeric, fires form_start, and autofocuses only on 
 
   const home = readFileSync(join(root, 'app/HomeLanding.tsx'), 'utf8');
   assert.match(home, /<h1 id="wc-home-heading">What&apos;s in Your Tap Water\?<\/h1>/);
-  assert.doesNotMatch(home, /by ZIP code\?/);
+  assert.doesNotMatch(home, /<h1[^>]*>.*by ZIP code\?/);
   assert.match(home, /<WaterSearch autoFocusDesktop \/>/);
-  assert.doesNotMatch(home, /id="wc-zip-repeat"/);
-  assert.doesNotMatch(home, /idPrefix="wc-repeat"/);
+  assert.match(home, /id="wc-zip-repeat"/);
+  assert.match(home, /idPrefix="wc-repeat"/);
+  assert.match(home, /Free water quality report by ZIP code/);
   assert.ok(home.indexOf('<WaterSearch autoFocusDesktop') < home.indexOf('wc-founder-intro'));
   assert.ok(home.indexOf('<HomeTopThreeFilters') > home.indexOf('wc-founder-intro'));
+  assert.ok(home.indexOf('id="wc-zip-repeat"') > home.indexOf('<HomeTopThreeFilters'));
+  assert.ok(home.indexOf('id="wc-zip-repeat"') < home.indexOf('Need help deciding?'));
   assert.ok(home.indexOf('<HomeTopThreeFilters') < home.indexOf('Need help deciding?'));
   assert.ok(home.indexOf('<HomeFilterShop') > home.indexOf('Need help deciding?'));
   assert.ok(home.indexOf('<HomeFilterShop') < home.indexOf('wc-home-faq-heading'));

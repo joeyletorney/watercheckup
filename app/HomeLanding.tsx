@@ -42,6 +42,12 @@ export default function HomeLanding() {
       </Link>
     </section>
       <HomeTopThreeFilters />
+      <section id="wc-zip-repeat" className="wc-home-zip-repeat" aria-labelledby="wc-zip-repeat-heading">
+        <h2 id="wc-zip-repeat-heading">Free water quality report by ZIP code</h2>
+        <p>Check water quality by ZIP code for free, with no signup. Your city average is not your tap. Look up your public water supplier, then take the 60-second filter quiz.</p>
+        <WaterSearch variant="compact" idPrefix="wc-repeat" />
+        <Link href="/quiz" className="wc-home-zip-repeat-quiz">Take the 60-second filter quiz →</Link>
+      </section>
       <div className="wc-home-shortcuts">
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>
