@@ -1,17 +1,17 @@
 /**
  * Verified drinking-water treatment certifications for shop cards.
  * Only listings read from NSF (info.nsf.org/Certified/DWTU), WQA Gold Seal,
- * or IAPMO R&T (pld.iapmo.org / mirobase.iapmo.org). Manufacturer "tested to
+ * or IAPMO R&T (pld.iapmo.org). Manufacturer "tested to
  * NSF" claims are not certifications.
  */
 
-import { whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
+import { IAPMO_PLD_URL, whatsCertifiedForProduct } from '@/lib/whole-house-certifications';
 
 export const CERT_VERIFIED_DATE = '2026-12-15';
 export const CERT_VERIFIED_LABEL = 'December 15, 2026';
 
-export const IAPMO_FILE = (fileNo: string) =>
-  `https://mirobase.iapmo.org/pld/file_info.asp?file_no=${fileNo}`;
+/** IAPMO's directory is a search SPA with no stable per-file URLs; file_info.asp 404s. */
+export const IAPMO_FILE = (_fileNo: string) => IAPMO_PLD_URL;
 
 export const NSF_DWTU_TRADE = (trade: string, standard: string) =>
   `https://info.nsf.org/Certified/DWTU/Listings.asp?TradeName=${encodeURIComponent(trade)}&Standard=${standard}`;
