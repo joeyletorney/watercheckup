@@ -33,7 +33,7 @@ export const CHESTERTOWN_CCR_URL =
 export const MONTGOMERY_DPS_WELL_SEPTIC_URL =
   'https://www.montgomerycountymd.gov/department-environmental-protection/water/water-supply-wastewater/private-well-septic-service/onsite-well-septic-system-testing-permitting';
 export const MONTGOMERY_DPS_WELL_GUIDE_PDF_URL =
-  'https://www.montgomerycountymd.gov/DPS/Resources/Files/Land_Development/DPS_Guide_Well_Water1.pdf';
+  'https://assets.montgomerycountymd.gov/files/2026-04/DPS_Guide_Well_Water1.pdf';
 export const EPA_PRIVATE_WELLS_URL = 'https://www.epa.gov/privatewells';
 export const EPA_DW_LAB_CERT_URL = 'https://www.epa.gov/dwlabcert';
 
@@ -53,7 +53,9 @@ export const RALEIGH_FREE_LEAD_KIT_URL =
 export const WAKE_COUNTY_WELL_TESTING_URL =
   'https://www.wake.gov/departments-government/onsite-water-protection/groundwater-protection-and-wells/well-water-testing';
 
-export const MLGW_LEAD_TEST_KIT_URL = 'https://public.mlgw.org/WaterLabForms/';
+export const MLGW_WATER_QUALITY_REPORT_URL = 'https://www.mlgw.com/about/waterqualityreport';
+/** Live MLGW water-quality report (the old WaterLabForms host dropped connections). */
+export const MLGW_LEAD_TEST_KIT_URL = MLGW_WATER_QUALITY_REPORT_URL;
 
 /** Existing statewide Maryland testing hub on this site. */
 export const MARYLAND_TESTING_GUIDE_PATH = '/water/state/maryland';

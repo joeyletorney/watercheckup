@@ -63,3 +63,29 @@ export function envirofactsRowRange(firstIndexZeroBased: number, lastIndexZeroBa
   const end = Math.max(start, Math.floor(lastIndexZeroBased));
   return `rows/${start}:${end}`;
 }
+
+/** Envirofacts default page size for live VIOLATION pulls. 50 truncated Denver (128), Mesa (100), Chandler (178). */
+export const ENVIROFACTS_DEFAULT_PAGE_SIZE = 500;
+export const ENVIROFACTS_MAX_ROWS = 10_000;
+
+/**
+ * Walk Envirofacts `/rows/{start}:{end}` pages until a short page or maxRows.
+ * A null page is an outage: return rows already collected, or null if none.
+ */
+export async function collectEnvirofactsPages<T>(
+  fetchRange: (firstInclusive: number, lastInclusive: number) => Promise<T[] | null>,
+  pageSize = ENVIROFACTS_DEFAULT_PAGE_SIZE,
+  maxRows = ENVIROFACTS_MAX_ROWS,
+): Promise<T[] | null> {
+  const size = Math.max(1, Math.floor(pageSize));
+  const cap = Math.max(size, Math.floor(maxRows));
+  const all: T[] = [];
+  for (let start = 0; start < cap; start += size) {
+    const last = Math.min(start + size - 1, cap - 1);
+    const page = await fetchRange(start, last);
+    if (!Array.isArray(page)) return all.length ? all : null;
+    all.push(...page);
+    if (page.length < size) break;
+  }
+  return all;
+}

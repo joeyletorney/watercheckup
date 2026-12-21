@@ -13,7 +13,7 @@ import { getPackagedViolationCount } from '../lib/utilities-data';
 import { buildBestCitiesTieSummary } from '../lib/city-rankings';
 import { computeZipWaterScore, findCityByResolvedPwsid, refreshZipReportScore } from '../lib/zip-water-score';
 import { buildZipResultsTitle, buildZipResultsDescription } from '../lib/zip-results-seo';
-import { isARangeGrade, presentPublicWaterGrade } from '../lib/water-grade';
+import { gradeIsBetterThan, isARangeGrade, isUngraded, presentPublicWaterGrade } from '../lib/water-grade';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
 import type { ContaminantRow } from '../lib/water-contaminants';
 
@@ -156,14 +156,23 @@ test('city pages map Envirofacts violation counts into Compliance instead of Not
 test('overall letter is never an A, including Boise Chandler El Paso Winston-Salem', () => {
   const named = ['boise', 'chandler', 'el-paso', 'winston-salem'];
   const aRange: string[] = [];
+  const overallAboveHealth: string[] = [];
   for (const [slug, cd] of Object.entries(CITIES)) {
     const id = resolveCityPwsid(slug, cd.pwsid, cd.zip);
     const ws = computeCityWaterScore(cd, getCityPfasData(id));
     if (isARangeGrade(ws.grade) || (ws.health.grade && isARangeGrade(ws.health.grade))) {
       aRange.push(`${slug} ${ws.grade}/${ws.score} health ${ws.health.grade}/${ws.health.score}`);
     }
+    if (
+      !isUngraded(ws.grade)
+      && !isUngraded(ws.health.grade)
+      && gradeIsBetterThan(ws.grade, ws.health.grade)
+    ) {
+      overallAboveHealth.push(`${slug} overall ${ws.grade} health ${ws.health.grade}`);
+    }
   }
   assert.deepEqual(aRange, []);
+  assert.deepEqual(overallAboveHealth, []);
   for (const slug of named) {
     const cd = CITIES[slug];
     const id = resolveCityPwsid(slug, cd.pwsid, cd.zip);

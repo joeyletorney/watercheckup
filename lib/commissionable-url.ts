@@ -46,7 +46,7 @@ function amazonForNonProgramShop(url: URL): string | undefined {
   }
   if (host === 'sonaki.com') return amazonDpUrl('B01BLO3FAU');
   if (host === 'hquatech.com') return amazonDpUrl('B01N2YMU3O');
-  if (host === 'flecksystems.com') return amazonDpUrl('B07CM1GFQ4');
+  if (host === 'flecksystems.com') return amazonDpUrl('B010MR6T2I');
   if (host === 'aquasureusa.com') return amazonDpUrl('B07Q6JQH8Q');
   if (host === 'aquabliss.com') return amazonDpUrl('B01MUBU0YC');
   return undefined;

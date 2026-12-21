@@ -47,11 +47,11 @@ const FILTERS = [
     best: false,
   },
   {
-    name: 'SpringWell Salt-Based Softener',
+    name: 'Fleck 5600SXT 48,000 Grain Water Softener',
     badge: 'BEST FOR HARD WATER',
     price: 'Check current price',
     why: "Essential for Phoenix's extreme hardness (288 mg/L). Protects pipes, appliances, and water heater from scale. Pair with RO for drinking water.",
-    link: 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20',
+    link: 'https://www.amazon.com/dp/B010MR6T2I?tag=watercheckup-20',
     best: false,
   },
 ];

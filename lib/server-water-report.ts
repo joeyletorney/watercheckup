@@ -13,7 +13,7 @@ import { isSaneLastGoodPayload, liveViolationsLookEmptyOrGarbage } from '@/lib/l
 import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrCopper, getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
-import { EPA_CCR_FINDER_URL, envirofactsRowRange } from '@/lib/epa-data';
+import { EPA_CCR_FINDER_URL, collectEnvirofactsPages, envirofactsRowRange } from '@/lib/epa-data';
 import { ECHO_DFR_URL, parseEchoDfrEnforcement } from '@/lib/echo-enforcement';
 import {
   buildWaterBasics,
@@ -696,7 +696,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     // ─── Parallel data fetch ────────────────────────────────────────────────
     const skipLiveEpa = isEpaCircuitOpen();
     const [violations, lcr, sdwaSamples, echoData] = await Promise.all([
-      skipLiveEpa ? Promise.resolve(null) : epaGet(`VIOLATION/PWSID/${pwsid}/${envirofactsRowRange(0, 49)}/JSON`, refresh).catch(() => null),
+      skipLiveEpa ? Promise.resolve(null) : collectEnvirofactsPages(
+        (first, last) => epaGet(`VIOLATION/PWSID/${pwsid}/${envirofactsRowRange(first, last)}/JSON`, refresh).catch(() => null),
+      ).catch(() => null),
       skipLiveEpa ? Promise.resolve([]) : epaGet(`LCR_SAMPLE_RESULT/PWSID/${pwsid}/${envirofactsRowRange(0, 249)}/JSON`, refresh).catch(() => []),
       // SDWA_SAMPLES was retired from Envirofacts; LCR_SAMPLE_RESULT still covers lead/copper.
       Promise.resolve([]),

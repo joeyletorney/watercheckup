@@ -219,6 +219,7 @@ export function uniqueViolationDisplayCounts(
 ): UniqueViolationDisplayCounts {
   const asOf = EPA_DATA_AS_OF.envirofactsViolationCounts.asOf;
   const packed = getUniqueViolationSummary(pwsid);
+  const overlay = getEnvirofactsViolationCount(pwsid) ?? 0;
   if (liveRows) {
     const uniqueLive = uniqueLiveViolationRows(liveRows);
     const packedCount = packed?.count ?? 0;
@@ -226,17 +227,21 @@ export function uniqueViolationDisplayCounts(
       openCount: uniqueOpenLiveCount(uniqueLive),
       // Packaged unique-ID totals can outrank a truncated live page; a complete
       // live unique set can outrank an incomplete ECHO DFR extract (NYC).
-      totalCount: Math.max(packedCount, uniqueLive.length),
+      // Overlay REQUESTRECORDCOUNT floors truncated echo/live pages (Denver 128).
+      totalCount: Math.max(packedCount, uniqueLive.length, overlay),
       asOf,
       source: packed?.source ?? 'live-unique',
     };
   }
   if (!packed) {
-    return { openCount: null, totalCount: null, asOf, source: 'unavailable' };
+    if (overlay <= 0) {
+      return { openCount: null, totalCount: null, asOf, source: 'unavailable' };
+    }
+    return { openCount: null, totalCount: overlay, asOf, source: 'envirofacts-count' };
   }
   return {
     openCount: packed.openCount,
-    totalCount: packed.count,
+    totalCount: Math.max(packed.count, overlay),
     asOf,
     source: packed.source,
   };
