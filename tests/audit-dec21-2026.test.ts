@@ -128,6 +128,11 @@ test('Envirofacts live violation pulls page past the old 50-row cap', async () =
   assert.equal(rows?.length, 128);
   assert.equal(calls, 3);
   assert.equal(await collectEnvirofactsPages(async () => null), null);
+  const fullThenOutage = await collectEnvirofactsPages(async (first) => {
+    if (first === 0) return Array.from({ length: 50 }, (_, i) => i);
+    return null;
+  }, 50);
+  assert.equal(fullThenOutage, null);
   const report = source('lib/server-water-report.ts');
   assert.match(report, /collectEnvirofactsPages/);
   assert.doesNotMatch(report, /envirofactsRowRange\(0, 49\)/);

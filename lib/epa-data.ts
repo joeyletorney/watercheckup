@@ -70,7 +70,8 @@ export const ENVIROFACTS_MAX_ROWS = 10_000;
 
 /**
  * Walk Envirofacts `/rows/{start}:{end}` pages until a short page or maxRows.
- * A null page is an outage: return rows already collected, or null if none.
+ * A null page is an outage: return null so callers keep last-good data instead
+ * of treating a truncated pull as complete.
  */
 export async function collectEnvirofactsPages<T>(
   fetchRange: (firstInclusive: number, lastInclusive: number) => Promise<T[] | null>,
@@ -83,7 +84,7 @@ export async function collectEnvirofactsPages<T>(
   for (let start = 0; start < cap; start += size) {
     const last = Math.min(start + size - 1, cap - 1);
     const page = await fetchRange(start, last);
-    if (!Array.isArray(page)) return all.length ? all : null;
+    if (!Array.isArray(page)) return null;
     all.push(...page);
     if (page.length < size) break;
   }
