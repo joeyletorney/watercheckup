@@ -68,7 +68,7 @@ export default function HowWeGradePage() {
           </li>
         </ul>
         <p style={p}>
-          If more than one contaminant shows up, the first hit counts fully, the next is 70%, and further hits are 50%. That keeps a long list of small findings from stacking like a pile of F&apos;s. If a factor has no recent data, I scale the score to the points I do have. Missing data is Not tested, never clean. There is a confidence label (High, Medium, or Low) on every report, and a Limited data tag when coverage is thin.
+          If more than one contaminant shows up, the first hit counts fully, the next is 70%, and further hits are 50%. That keeps a long list of small findings from stacking like a pile of F&apos;s. If a factor has no recent data, I scale the score to the points I do have. Missing data is Not tested, never clean. There is a confidence label (High, Medium, or Low) on every report, and a Limited data tag when coverage is thin. The overall letter is never higher than the What&apos;s in the water letter.
         </p>
         <h2 style={h2}>Letter grades</h2>
         <p style={p}>

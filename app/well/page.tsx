@@ -159,7 +159,7 @@ const PRODUCTS = [
     removes: ['Low pH', 'Corrosive water', 'Copper leaching', 'Lead leaching from pipes'],
     why: 'If your water is acidic (pH below 7) it is actively corroding your copper pipes and leaching lead and copper into your drinking water. Calcite media raises pH naturally — no chemicals, no electricity.',
     cert: 'NSF/ANSI 61',
-    amazon: 'https://www.amazon.com/dp/B00KFRXJ6A?tag=watercheckup-20',
+    amazon: 'https://www.amazon.com/dp/B005SR0P6E?tag=watercheckup-20',
   },
   {
     rank: 5,
@@ -171,7 +171,7 @@ const PRODUCTS = [
     removes: ['Hardness >99%', 'Scale', 'Calcium', 'Magnesium'],
     why: 'Salt-based ion exchange is the standard when you need full hardness removal for every tap, shower, and appliance. The Fleck 5600SXT is a widely trusted metered valve platform — size grain capacity to your household and lab hardness.',
     cert: 'Confirm NSF/ANSI 44 on the exact valve and tank listing',
-    amazon: 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20',
+    amazon: 'https://www.amazon.com/dp/B010MR6T2I?tag=watercheckup-20',
   },
 ] as const;
 

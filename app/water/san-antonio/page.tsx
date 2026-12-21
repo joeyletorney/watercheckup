@@ -44,11 +44,11 @@ const FILTER_PICKS = [
     best: true,
   },
   {
-    name: 'SpringWell Salt-Based Water Softener',
+    name: 'Fleck 5600SXT 48,000 Grain Water Softener',
     badge: 'BEST FOR HARD WATER',
     price: 'Check current price',
-    why: "Whole-home solution for SA's extreme hardness. Removes calcium and magnesium throughout the house — protects pipes, appliances, and water heater. Pair with an RO for drinking.",
-    directLink: 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20',
+    why: "Whole-home salt-based ion exchange for SA hardness. Removes calcium and magnesium throughout the house so pipes, appliances, and the water heater take less scale. Pair with an RO for drinking.",
+    dp: 'B010MR6T2I',
     best: false,
   },
   {

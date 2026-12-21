@@ -146,7 +146,8 @@ test('future fetch-utilities counts unique ViolationIDs, not enforcement-join ro
 
 test('live Envirofacts lookups use 0-indexed row ranges so the first record is not skipped', () => {
   const report = source('lib/server-water-report.ts');
-  assert.match(report, /envirofactsRowRange\(0, 49\)/);
+  assert.match(report, /collectEnvirofactsPages/);
+  assert.doesNotMatch(report, /envirofactsRowRange\(0, 49\)/);
   assert.match(report, /envirofactsRowRange\(0, 249\)/);
   assert.match(report, /envirofactsRowRange\(0, 0\)/);
   assert.doesNotMatch(report, /rows\/1:50/);
@@ -154,6 +155,7 @@ test('live Envirofacts lookups use 0-indexed row ranges so the first record is n
   assert.doesNotMatch(report, /rows\/1:250/);
   const helper = source('lib/epa-data.ts');
   assert.match(helper, /0-indexed/);
+  assert.match(helper, /collectEnvirofactsPages/);
   assert.match(source('scripts/fetch-grade-epa.ts'), /rows\/0:199/);
   assert.match(source('scripts/refresh-envirofacts-overlays.ts'), /rows\/0:249/);
 });

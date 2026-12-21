@@ -171,7 +171,7 @@ const SERVICE_LINE_URLS: Record<string, { url: string; label: string; hasAddress
   'philadelphia': { url: 'https://arcg.is/1vPmCC', label: 'Philadelphia Service Line Map', hasAddress: true },
   'detroit': { url: 'https://detroitmi.gov/departments/water-and-sewerage-department/water/lead/lead-service-line-replacement', label: 'Detroit Lead Line Replacement', hasAddress: false },
   'cleveland': { url: '', label: 'Cleveland Water Lead Info', hasAddress: false },
-  'milwaukee': { url: 'https://city.milwaukee.gov/water/lead', label: 'Milwaukee Water Lead Info', hasAddress: false },
+  'milwaukee': { url: 'https://city.milwaukee.gov/water/LeadPipes', label: 'Milwaukee Water Lead Info', hasAddress: false },
   'pittsburgh': { url: '', label: 'Pittsburgh Water Lead Info', hasAddress: false },
   'denver': { url: 'https://www.denverwater.org/your-water/water-quality/lead', label: 'Denver Water Lead Info', hasAddress: false },
   'boston': { url: '', label: 'MWRA Lead Service Line Info', hasAddress: false },

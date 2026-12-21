@@ -8,6 +8,8 @@ import { SiteHeader } from "@/app/components/SiteHeader";
 import { buildCityHardnessTable, buildStateHardnessTable } from "@/lib/water-hardness";
 import { USGS_HARDNESS_URL } from "@/lib/certified-labs";
 import { AffiliateDisclosure } from "@/components/AffiliateDisclosure";
+import { amazonDpUrl, FLECK_5600SXT_ASIN } from "@/lib/amazon-affiliate";
+import { KIND_WATER_E3000_URL } from "@/lib/kind-water-links";
 
 import { WaterHardnessClient } from "./WaterHardnessClient";
 import { SiteTrustedFilterPicks } from "@/components/SiteTrustedFilterPicks";
@@ -41,8 +43,8 @@ const sectionTitle: CSSProperties = {
 
 const pStyle: CSSProperties = { fontSize: 15, color: "#cbd5e1", lineHeight: 1.75, margin: "0 0 14px" };
 
-const AMAZON_SOFTENER = 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20';
-const AMAZON_CONDITIONER = 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20';
+const AMAZON_SOFTENER = amazonDpUrl(FLECK_5600SXT_ASIN);
+const KIND_WATER_CONDITIONER = KIND_WATER_E3000_URL;
 const AMAZON_UNDER_SINK = 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20';
 
 export default function WaterHardnessPage() {
@@ -247,7 +249,7 @@ export default function WaterHardnessPage() {
         </h2>
         <p style={pStyle}>
           Match treatment to severity. The calculator above highlights one affiliate starting point based on your reading; the
-          three categories below cover the same ground with Amazon product links (tag <code>watercheckup-20</code>).
+          three categories below cover the same ground with affiliate product links (Amazon tag <code>watercheckup-20</code>, or Kind Water for salt-free conditioning).
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 56 }}>
           <div style={{ padding: "16px 18px", background: "#0d2240", border: "1px solid #ef444440", borderRadius: 12 }}>
@@ -266,8 +268,8 @@ export default function WaterHardnessPage() {
               Consider <strong style={{ color: "#e2e8f0" }}>scale-prevention cartridges, template-assisted crystallization,
               or hybrid conditioners</strong> before jumping to salt if your hardness is borderline.
             </p>
-            <a href={AMAZON_CONDITIONER} target="_blank" rel="noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
-              View a salt-free conditioner on Amazon →
+            <a href={KIND_WATER_CONDITIONER} target="_blank" rel="sponsored noopener noreferrer" style={{ color: "#67e8f9", fontWeight: 700 }}>
+              View a salt-free conditioner at Kind Water →
             </a>
           </div>
           <div style={{ padding: "16px 18px", background: "#0d2240", border: "1px solid #22d3ee33", borderRadius: 12 }}>

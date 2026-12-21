@@ -261,7 +261,7 @@ export default function HoustonWaterPage() {
             <div style={{ fontSize: 13, color: '#a8b4c4' }}>Complete 2024 test results from Houston Water</div>
           </div>
           <a
-            href="https://www.houstonwater.org/water-quality/"
+            href="https://www.houstonpublicworks.org/drinking-water-quality-report"
             target="_blank"
             rel="noopener noreferrer"
             style={{

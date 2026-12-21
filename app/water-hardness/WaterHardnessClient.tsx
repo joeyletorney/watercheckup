@@ -13,9 +13,11 @@ import {
   toPpm,
 } from "@/lib/water-hardness-shared";
 import { findCitySlugByZip } from "@/lib/find-city-by-zip";
+import { amazonDpUrl, FLECK_5600SXT_ASIN } from "@/lib/amazon-affiliate";
+import { KIND_WATER_E3000_URL } from "@/lib/kind-water-links";
 
-const AMAZON_SOFTENER = 'https://www.amazon.com/dp/B07CM1GFQ4?tag=watercheckup-20';
-const AMAZON_CONDITIONER = 'https://www.amazon.com/dp/B086Q7NS7S?tag=watercheckup-20';
+const AMAZON_SOFTENER = amazonDpUrl(FLECK_5600SXT_ASIN);
+const KIND_WATER_CONDITIONER = KIND_WATER_E3000_URL;
 const AMAZON_UNDER_SINK = 'https://www.amazon.com/dp/B076S1W5QY?tag=watercheckup-20';
 
 const cardStyle: CSSProperties = {
@@ -70,8 +72,8 @@ function SolutionPicks({ tier }: { tier: HardnessTier | null }) {
         ? {
             title: "Recommended: scale prevention / conditioning",
             body: "Before full softening, some households use salt-free conditioners or cartridge systems that reduce scale on fixtures. Pair with RO at the tap if you also want pristine drinking water.",
-            href: AMAZON_CONDITIONER,
-            linkLabel: "View a salt-free conditioner on Amazon →",
+            href: KIND_WATER_CONDITIONER,
+            linkLabel: "View a salt-free conditioner at Kind Water →",
           }
         : {
             title: "Recommended: maintenance or simple filtration",
@@ -97,7 +99,7 @@ function SolutionPicks({ tier }: { tier: HardnessTier | null }) {
       <a
         href={rows.href}
         target="_blank"
-        rel="noopener noreferrer"
+        rel="sponsored noopener noreferrer"
         style={{ fontSize: 14, fontWeight: 700, color: "#67e8f9", textDecoration: "none" }}
       >
         {rows.linkLabel}

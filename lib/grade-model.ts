@@ -24,6 +24,8 @@ import {
 import {
   alignDisplayedScore,
   applyPublicWaterGradeCeiling,
+  gradeIsBetterThan,
+  isUngraded,
   NOT_ENOUGH_EPA_DATA_LABEL,
   PUBLIC_WATER_GRADE_CEILING,
   PUBLIC_WATER_GRADE_CEILING_LABEL,
@@ -931,9 +933,8 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
 
   const healthScore = healthCombined.available ? healthCombined.score : null;
   // Health is scaled over A–D only (70 pts → 100). A clean 30% track record
-  // can therefore read higher on the overall 100-point scale; do not undo
-  // missing-core or PFAS/lead letter caps by pulling overall down to that
-  // harsher subscore. Hard caps + the B+ ceiling are the letter constraints.
+  // can read higher on the overall 100-point scale. Overall may not exceed
+  // the What's in the water letter.
   const healthGrade = healthScore == null ? '—' : letterFromScore100(healthScore, true);
   const complianceScore = complianceCombined.available ? complianceCombined.score : null;
   const complianceGrade = complianceScore == null ? '—' : letterFromScore100(complianceScore, true);
@@ -972,6 +973,15 @@ export function computeGradeFromInputs(inputs: GradeInputs): GradeResult {
     rankingScore = null;
     label = NOT_ENOUGH_EPA_DATA_LABEL;
     caps.push({ grade: '—', reason: `Core data missing: ${missingCore.join(',')}` });
+  } else if (
+    healthScore != null
+    && !isUngraded(healthGrade)
+    && !isUngraded(grade)
+    && gradeIsBetterThan(grade, healthGrade)
+  ) {
+    caps.push({ grade: healthGrade, reason: "Overall cannot exceed What's in the water grade" });
+    grade = healthGrade;
+    if (rankingScore != null) score = alignDisplayedScore(rankingScore, grade);
   }
 
   const years = [

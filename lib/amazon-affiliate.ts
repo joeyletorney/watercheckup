@@ -1,10 +1,16 @@
 /** Amazon Associates tag used sitewide for product links. */
 export const AMAZON_ASSOCIATE_TAG = 'watercheckup-20';
 
+/** Verified in-stock US Fleck 5600SXT 48,000 grain listing (checked Dec 21, 2026). */
+export const FLECK_5600SXT_ASIN = 'B010MR6T2I';
+/** Verified in-stock US AFWFilters 1.5 cu ft calcite acid neutralizer (checked Dec 21, 2026). */
+export const AFW_CALCITE_NEUTRALIZER_ASIN = 'B005SR0P6E';
+
 /**
  * Stale or wrong ASINs → verified US listings (checked 2026).
  * Keys are legacy ASINs still present in older blog/copy.
  */
+
 export const AMAZON_ASIN_REMAP: Record<string, string> = {
   B084HW5BMT: 'B08NDYVZV5', // Frizzlife SK99 → SK99-NEW
   B07ZY9RVN2: 'B07MFYQBTX', // Frizzlife MK99
@@ -13,6 +19,9 @@ export const AMAZON_ASIN_REMAP: Record<string, string> = {
   B00CX8R5Q8: 'B0FN9Y9JSP', // Aquasana Claryum 3-stage → AQ-6300M Max Flow
   B00XAJJVHQ: 'B0C4G2NNNK', // Aquasana WH-1000 (no featured offers) → current WH-1000 listing
   B0DK2GNB3R: 'B008GNRMYK', // iSpring WGB32B-CPB listing unavailable → in-stock WGB32B
+  B07CM1GFQ4: FLECK_5600SXT_ASIN, // Fleck 5600SXT 48k Page Not Found
+  B00KFRXJ6A: AFW_CALCITE_NEUTRALIZER_ASIN, // AFWFilters calcite Page Not Found
+  B086Q7NS7S: FLECK_5600SXT_ASIN, // SpringWell salt-based currently unavailable
 };
 
 export function extractAmazonAsin(url: string): string | null {
@@ -24,7 +33,9 @@ export function extractAmazonAsin(url: string): string | null {
 }
 
 export function amazonDpUrl(asin: string, tag = AMAZON_ASSOCIATE_TAG): string {
-  return `https://www.amazon.com/dp/${asin.trim().toUpperCase()}?tag=${tag}`;
+  const raw = asin.trim().toUpperCase();
+  const fixed = AMAZON_ASIN_REMAP[raw] ?? raw;
+  return `https://www.amazon.com/dp/${fixed}?tag=${tag}`;
 }
 
 const AMAZON_HOST = /(^|\.)amazon\.com$/i;

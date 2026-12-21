@@ -486,7 +486,7 @@ export const TOP_HARD_WATER: TopPickRow[] = [
     price: 'Check current price',
     reason: 'NSF/ANSI 44 salt softener — removes hardness at every tap; metered valve.',
     link: 'https://flecksystems.com',
-    amazon: `https://www.amazon.com/dp/B07CM1GFQ4?tag=${AMAZON}`,
+    amazon: amazonDpUrl('B010MR6T2I'),
     badge: 'SOFTENER',
   },
   {

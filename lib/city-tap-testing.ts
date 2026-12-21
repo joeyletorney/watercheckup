@@ -101,7 +101,7 @@ export const CITY_TAP_TESTING: Record<TopCityTestingSlug, CityTapTestingGuide> =
     body:
       'Test Memphis tap water if you are on a private well, if the home is older — MLGW notes customer-side lead lines were restricted after 1973 — or after an MLGW notice. This packaged UCMR5 snapshot lists no reportable PFAS detections for MLGW; missing coverage at your faucet is still a plumbing question. The city profile also lists 1,4-dioxane as a documented concern without a household reading. MLGW water customers can request a lead test kit from the utility laboratory. For a broader panel, use a certified drinking-water lab through EPA’s state contacts, or a Tap Score city-water mail-in kit. WaterCheckup does not sell tests.',
     sources: [
-      { href: MLGW_LEAD_TEST_KIT_URL, label: 'MLGW lead test kit request', external: true },
+      { href: MLGW_LEAD_TEST_KIT_URL, label: 'MLGW water quality report', external: true },
       { href: EPA_CERTIFIED_LAB_CONTACTS_URL, label: 'EPA state certified-lab contacts', external: true },
     ],
   },

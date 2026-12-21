@@ -71,7 +71,7 @@ export function FilterComparisonTool({ products }: { products: Product[] }) {
         <dl>
           <div><dt>First-year unit + filter purchases</dt><dd className={estimate.firstYearTotalCents === null ? 'wc-cost-pending' : 'wc-cost-total'}>{estimate.firstYearTotalCents === null ? 'Add a price and confirm included filters' : money(estimate.firstYearTotalCents)}</dd></div>
           <div><dt>Filter packs to buy in the first year</dt><dd>{estimate.firstYearFiltersCents === null ? 'Confirm what your purchase includes' : money(estimate.firstYearFiltersCents)}</dd></div>
-          <div><dt>Long-term annual filter allowance</dt><dd className="wc-cost-total">{money(estimate.annualAllowanceCents)}<span> / year</span></dd></div>
+          <div><dt>Long-term filter replacements</dt><dd>See the live listing for current replacement-filter cost</dd></div>
         </dl>
         <details><summary>How this estimate is calculated</summary>
           <p>At {submitted.usage} US gallons/day, replace at the gallon limit or time limit, whichever comes first. First-year purchases round up to whole packs and count replacements before day 365. Unused cartridges carry into later years.</p>

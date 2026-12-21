@@ -17,6 +17,7 @@ import { npdwrSpec } from '../lib/epa-npdwr';
 import { yearFromNote } from '../lib/sample-year';
 import { isMclgZero, normalizeAnalyteName } from '../lib/health-analyte';
 import { resolveActivePwsid } from '../lib/pws-active';
+import { gradeIsBetterThan } from '../lib/water-grade';
 import { PFAS_GRADE_CONFIG } from '../lib/pfas-grade-config';
 import { parseIsoDay } from '../lib/grade-model-version';
 import { getWaterNotices } from '../lib/water-notices';
@@ -304,10 +305,33 @@ test('10-city fixture: Boston, Jackson, Flint, Newark, Parkersburg, Houston, Hon
   assert.match(computeGrade('MA3035000').grade, /^[BCD]/);
   assert.match(computeGrade('MS0250008').grade, /^[DF]/);
   assert.match(computeGrade('CA3410020').grade, /^C/);
-  assert.match(computeGrade('OH5703512').grade, /^C/);
-  assert.match(computeGrade('NJ0714001').grade, /^[BC]/);
+  assert.match(computeGrade('OH5703512').grade, /^[CDF]/);
+  assert.match(computeGrade('NJ0714001').grade, /^[CDF]/);
   assert.match(computeGrade('TX1010013').grade, /^[BC]/);
   assert.match(computeGrade('NV0000090').grade, /^B/);
+});
+
+test('overall letter cannot exceed What\'s in the water letter', () => {
+  const src = readFileSync(join(root, 'lib/grade-model.ts'), 'utf8');
+  assert.match(src, /Overall cannot exceed What's in the water grade/);
+  const g = computeGradeFromInputs(base({
+    contaminants: [
+      { name: 'Arsenic', value: 4, unit: 'ppb', year: 2025, complianceType: true, source: 'CCR' },
+      { name: 'Nitrate', value: 4, unit: 'ppm', year: 2025, complianceType: true, source: 'CCR' },
+    ],
+    leadPeriods: [{ endIso: '2026-06-30', ppb: 6, trusted: true }],
+    violations: [],
+    violationsKnownEmpty: true,
+  }));
+  assert.equal(gradeIsBetterThan(g.grade, g.health.grade), false);
+  for (const pwsid of ['MA3035000', 'OH5703512', 'NJ0714001', 'TX0150018', 'PA3130012']) {
+    const city = computeGrade(pwsid);
+    assert.equal(
+      gradeIsBetterThan(city.grade, city.health.grade),
+      false,
+      `${pwsid} overall ${city.grade} vs health ${city.health.grade}`,
+    );
+  }
 });
 
 test('multi-system zip listing uses the compact index, not utilities.json', () => {
