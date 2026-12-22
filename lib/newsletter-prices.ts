@@ -290,7 +290,7 @@ If you're unsure, start at [watercheckup.com](https://watercheckup.com), enter y
   disclosure: DISCLOSURE_SHIPPING,
 });
 
-/** Tue Dec 22, 2026 — short recap of the same five systems. */
+/** Tue Dec 22, 2026: short recap of the same five systems. */
 export const PRICE_DEC22 = letter({
   subject: "A short recap of the water-filter prices I've been checking",
   headline: "A short recap of the water-filter prices I've been checking",
@@ -298,7 +298,9 @@ export const PRICE_DEC22 = letter({
     'The same five systems, with the prices I can still confirm. Check your zip code, then check the live page before you order.',
   intro: `Hi,
 
-Joe Letorney again. This is a short recap of the systems I've been walking through this month — two under-sink RO units, two whole-house options, and one countertop RO — with the prices I can still confirm. I first checked these on Dec 3. They will be rechecked before this note goes out, and you should still confirm the live price on the product page. Holiday deals can disappear without a published end date. I won't invent one.
+Joe Letorney again. This is a short recap of the systems I've been walking through this month (two under-sink RO units, two whole-house options, and one countertop RO) with the prices I can still confirm. I first checked these on Dec 3. They will be rechecked before this note goes out, and you should still confirm the live price on the product page. Holiday deals can disappear without a published end date. I won't invent one.
+
+If you're still looking for something to give, a filter that matches the house is how I'd give the gift of health.
 
 If you already ordered a Waterdrop G3P600 or G3P800, those product pages on Dec 3 showed a 30-day price protection policy: if the price drops within 30 days of your purchase, their policy is to refund the difference. Read the terms on their site if you think that applies.
 
@@ -311,7 +313,7 @@ Start, as always, at [watercheckup.com](https://watercheckup.com). Enter your zi
       title: 'Under the sink: Waterdrop G3P600 and G3P800',
       body: "The G3P600 is the under-sink tankless RO I'd start with for most homes that want serious drinking and cooking water. The G3P800 is the faster 800-gallon-a-day version for a larger household.",
       price:
-        "**Prices I saw on Dec 3, on Waterdrop's site:** G3P600 at $439, marked down from $539 (code **WDG3P600**); G3P800 at $849, marked down from $999 (code **WDG3P800**). Confirm both at checkout.",
+        "**Prices I saw on Dec 21, on Waterdrop's site:** G3P600 at $429, marked down from $539 (code **WDG3P600**); G3P800 at $759, marked down from $999 (code **WDG3P800**). Confirm both at checkout.",
       buttons: [
         { label: 'G3P600, with our referral link', url: G3P600_WATERDROP },
         { label: 'G3P600 on Amazon', url: G3P600_AMAZON },
