@@ -223,6 +223,40 @@ test('Dec 18 shipping issue uses rechecked Waterdrop prices, WHF3T-PG delivery, 
   assert.doesNotMatch(PRICE_DEC18.sections[1].price || '', /\$849/);
 });
 
+test('Dec 22 recap uses Dec 21 Waterdrop prices, a gift-of-health line, and no em dashes', () => {
+  const src = readFileSync(new URL('../lib/newsletter-prices.ts', import.meta.url), 'utf8');
+  const start = src.indexOf('export const PRICE_DEC22');
+  const end = src.indexOf('export const PRICE_SERIES');
+  assert.ok(start >= 0 && end > start);
+  const block = src.slice(start, end);
+  assert.doesNotMatch(block, /\u2014/);
+  assert.doesNotMatch(JSON.stringify(PRICE_DEC22), /\u2014/);
+  assert.doesNotMatch(JSON.stringify(PRICE_DEC22), /\bsafe\b/i);
+
+  assert.match(PRICE_DEC22.intro, /two under-sink RO units, two whole-house options, and one countertop RO/);
+  assert.match(PRICE_DEC22.intro, /Holiday deals can disappear without a published end date/);
+  assert.match(PRICE_DEC22.intro, /If you're still looking for something to give, a filter that matches the house is how I'd give the gift of health\./);
+  assert.doesNotMatch(PRICE_DEC22.intro, /G3P600 at \$/);
+  assert.doesNotMatch(PRICE_DEC22.closing || '', /\u2014/);
+
+  assert.equal(
+    PRICE_DEC22.sections[0].price,
+    "**Prices I saw on Dec 21, on Waterdrop's site:** G3P600 at $429, marked down from $539 (code **WDG3P600**); G3P800 at $759, marked down from $999 (code **WDG3P800**). Confirm both at checkout.",
+  );
+  assert.doesNotMatch(PRICE_DEC22.sections[0].price || '', /on Dec 3, on Waterdrop/);
+  assert.doesNotMatch(PRICE_DEC22.sections[0].price || '', /\$439/);
+  assert.doesNotMatch(PRICE_DEC22.sections[0].price || '', /\$849/);
+
+  assert.equal(
+    PRICE_DEC22.sections[1].price,
+    '**Prices I saw on Dec 3:** Aquasana Rhino at $799.20, marked down from $1,998, on Aquasana\'s site (Max Flow was $1,119.20, down from $2,798). Waterdrop WHF3T-PG at $269.99, marked down from $369.99, with code **WD3TPG**. Confirm all of these on the live pages.',
+  );
+  assert.equal(
+    PRICE_DEC22.sections[2].price,
+    "**Price I saw on Dec 3:** $475 on AquaTru's own site. I am not going to quote an Amazon price. The smaller Carafe is on Amazon; check the live price there.",
+  );
+});
+
 test('vercel.json keeps the Monday cron and adds the December price-series cron', () => {
   const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')) as {
     crons: { path: string; schedule: string }[];
