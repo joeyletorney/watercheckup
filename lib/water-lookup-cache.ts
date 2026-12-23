@@ -7,6 +7,7 @@ export type CachedWaterResponse = {
   body: Record<string, unknown>;
 };
 
+/** Presentation (violationSplit, CCR finder) is hydrated on read in refreshZipReportScore. Do not bump this just to restyle cached ZIP reports. */
 const NS = 'wc-water-v8-epa-only-2026-12';
 const LAST_GOOD_NS = 'wc-water-last-good-v6-epa-only-2026-12';
 

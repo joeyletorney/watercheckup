@@ -8,23 +8,27 @@ import { CcrFinderLinks } from '../components/CcrFinderLinks';
 import { GradeBreakdown } from '../components/GradeBreakdown';
 import { WaterBasicsCard } from '../components/WaterBasicsCard';
 import { AUTHOR_WATER_EXPERT } from '../lib/grade-copy';
+import { refreshZipReportScore } from '../lib/zip-water-score';
+import {
+  classifyLiveViolation,
+  formatViolationSplitLine,
+  liveHealthBasedStatus,
+  openViolationStatColor,
+  openViolationStatLabel,
+  summarizeLiveViolations,
+} from '../lib/violation-summary';
+import { EPA_CCR_FINDER_URL } from '../lib/epa-data';
+import { AUTHOR_REVIEW_BYLINE, BLOG_AUTHOR_BYLINE } from '../lib/site-stats';
+import { getUcmrSampleYearClarification } from '../lib/water-data-meta';
+import { hydrateCachedZipReport } from '../lib/cached-report-hydrate';
 import {
   EPA_CCR_APEX_PAGE,
   EPA_CCR_FINDER_HELP,
   ccrGoogleSearchUrl,
   encodeEpaApexValue,
   epaCcrSearchUrl,
+  isGenericEpaCcrFinderUrl,
 } from '../lib/epa-ccr-url';
-import { EPA_CCR_FINDER_URL } from '../lib/epa-data';
-import { AUTHOR_REVIEW_BYLINE, BLOG_AUTHOR_BYLINE } from '../lib/site-stats';
-import { getUcmrSampleYearClarification } from '../lib/water-data-meta';
-import {
-  classifyLiveViolation,
-  formatViolationSplitLine,
-  openViolationStatColor,
-  openViolationStatLabel,
-  summarizeLiveViolations,
-} from '../lib/violation-summary';
 
 const root = process.cwd();
 
@@ -110,8 +114,10 @@ test('Sheboygan live EPA rows split as 0 health-based and 1 open 2005 public-not
     formatViolationSplitLine(split),
     '0 health-based violations. 1 open paperwork/public-notice record from 2005.',
   );
+  assert.equal(split.openUnknownCount, 0);
   assert.equal(openViolationStatColor(split, split.openCount), '#f59e0b');
-  assert.equal(openViolationStatLabel(split, split.openCount), 'Open EPA records (not health-based)');
+  assert.equal(openViolationStatLabel(split, split.openCount), 'Open EPA record (not health-based)');
+  assert.equal(openViolationStatLabel(split, 2), 'Open EPA records (not health-based)');
 
   const open = classifyLiveViolation(SHEBOYGAN_ROWS[4]!);
   assert.equal(open.id, '1400068');
@@ -134,8 +140,10 @@ test('open health-based records keep red urgent styling', () => {
     },
   ]);
   assert.equal(split.openHealthBasedCount, 1);
+  assert.equal(split.openUnknownCount, 0);
   assert.equal(openViolationStatColor(split, 1), '#ef4444');
-  assert.equal(openViolationStatLabel(split, 1), 'Open health-based violations');
+  assert.equal(openViolationStatLabel(split, 1), 'Open health-based violation');
+  assert.equal(openViolationStatLabel({ ...split, openHealthBasedCount: 2, openCount: 2 }, 2), 'Open health-based violations');
   assert.match(formatViolationSplitLine(split), /1 open health-based violation/);
 });
 
@@ -165,6 +173,103 @@ test('mixed open records do not label the total as health-based, and missing spl
   assert.equal(openViolationStatColor(null, 1), '#ef4444');
   assert.equal(openViolationStatLabel(null, 1), 'Open EPA violations');
   assert.equal(formatViolationSplitLine(null), '');
+});
+
+test('unknown health-based flag is not treated as paperwork', () => {
+  const row = {
+    violation_id: 'u1',
+    violation_category_code: 'Other',
+    compliance_status_code: 'O',
+    rule_code: '410',
+    violation_code: '75',
+    compl_per_begin_date: '2005-07-01',
+  };
+  assert.equal(liveHealthBasedStatus(row), 'unknown');
+  const split = summarizeLiveViolations([row]);
+  assert.equal(split.openCount, 1);
+  assert.equal(split.openHealthBasedCount, 0);
+  assert.equal(split.openPaperworkCount, 0);
+  assert.equal(split.openUnknownCount, 1);
+  assert.equal(openViolationStatColor(split, 1), '#ef4444');
+  assert.equal(openViolationStatLabel(split, 1), 'Open EPA violations');
+  assert.equal(formatViolationSplitLine(split), '');
+});
+
+test('cached ZIP payloads without violationSplit hydrate from raw EPA rows', () => {
+  const stale = {
+    pwsid: SHEBOYGAN.pwsid,
+    zip: SHEBOYGAN.zip,
+    city: 'Sheboygan, WI',
+    systemName: SHEBOYGAN.name,
+    stateCode: SHEBOYGAN.state,
+    openViolations: 1,
+    violationCoverage: 'available',
+    contaminants: [],
+    score: 86,
+    grade: 'B',
+    scoreLabel: 'Fair',
+    ccrFinderHref: EPA_CCR_FINDER_URL,
+    waterBasics: {
+      rows: [{
+        id: 'hardness',
+        name: 'Hardness',
+        valueLabel: "EPA doesn't track this. Your utility's yearly report usually lists it.",
+        sourceBadge: "Your utility's report",
+        dateLabel: null,
+        stale: false,
+        meaning: 'Hardness is a comfort issue.',
+        reportHref: EPA_CCR_FINDER_URL,
+        reportLabel: "Open your utility's report on EPA.gov",
+      }],
+      caveat: 'Tap water readings can differ from house to house.',
+      ccrHref: EPA_CCR_FINDER_URL,
+      ccrLabel: '',
+    },
+    violations: [{
+      rule: 'Public Notification',
+      contaminant: 'Public Notice',
+      year: '2005',
+      status: 'Open',
+      statusColor: '#ef4444',
+    }],
+    rawViolations: SHEBOYGAN_ROWS,
+  };
+
+  const hydrated = hydrateCachedZipReport(stale);
+  const split = hydrated.violationSplit as ReturnType<typeof summarizeLiveViolations>;
+  assert.equal(split.openHealthBasedCount, 0);
+  assert.equal(split.openPaperworkCount, 1);
+  assert.equal(
+    formatViolationSplitLine(split),
+    '0 health-based violations. 1 open paperwork/public-notice record from 2005.',
+  );
+  assert.equal(openViolationStatColor(split, 1), '#f59e0b');
+  assert.equal(openViolationStatLabel(split, 1), 'Open EPA record (not health-based)');
+  const openRow = (hydrated.violations as Array<Record<string, unknown>>).find((row) => row.id === '1400068');
+  assert.equal(openRow?.kindLabel, 'Public notice');
+  assert.equal(openRow?.healthBased, false);
+  assert.equal(openRow?.isOpen, true);
+  assert.equal(openRow?.openNote, 'No return-to-compliance date in EPA records');
+  assert.equal(isGenericEpaCcrFinderUrl(String(hydrated.ccrFinderHref)), false);
+  assert.match(String(hydrated.ccrFinderHref), /ordspub\.epa\.gov\/ords\/safewater\/f\?p=136:103/);
+  const basics = hydrated.waterBasics as { ccrFinderHref?: string; rows: Array<{ reportHref?: string }> };
+  assert.match(String(basics.ccrFinderHref), /136:103/);
+  assert.doesNotMatch(String(basics.rows[0]?.reportHref), /fylccr/);
+
+  const publicBody = refreshZipReportScore(stale, SHEBOYGAN.zip);
+  assert.equal('rawViolations' in publicBody, false);
+  assert.equal((publicBody.violationSplit as { openPaperworkCount: number }).openPaperworkCount, 1);
+
+  const noRaw = hydrateCachedZipReport({
+    pwsid: SHEBOYGAN.pwsid,
+    systemName: SHEBOYGAN.name,
+    stateCode: SHEBOYGAN.state,
+    openViolations: 1,
+    violationCoverage: 'available',
+    violations: [{ rule: 'Public Notification', year: '2005', status: 'Open', statusColor: '#ef4444' }],
+  });
+  assert.equal(noRaw.violationSplit, null);
+  assert.equal(openViolationStatColor(null, 1), '#ef4444');
 });
 
 test('UCMR 5 sample-year note uses the card year and does not invent dates', () => {
@@ -219,6 +324,9 @@ test('visible bylines include Global Water Expert and leave titles/H1s/JSON-LD a
 
   const press = source('app/press/page.tsx');
   assert.match(press, /Global Water Expert/);
+  assert.match(press, /water expert/i);
+  assert.match(press, /over 30 years of water treatment experience/);
+  assert.doesNotMatch(press, /30-year water treatment expert/);
   assert.match(press, /absolute: 'Press — WaterCheckup media kit, data sources, and contact'/);
 
   const about = source('app/about/page.tsx');
@@ -226,6 +334,8 @@ test('visible bylines include Global Water Expert and leave titles/H1s/JSON-LD a
   assert.match(about, /absolute: 'About Joe Letorney — 30-Year Water Expert & Founder of WaterCheckup'/);
   assert.match(about, /I&apos;ve Spent Most of My Life in Water\. This Site is Why\./);
   assert.match(about, /jobTitle: 'Founder & Water Treatment Specialist'/);
+  assert.match(about, /That&apos;s not their fault\. The information was/);
+  assert.doesNotMatch(about.replace(/absolute: '[^']+'|title: '[^']+'/g, ''), /—/);
 
   const author = source('app/about/joe-letorney/page.tsx');
   assert.match(author, /Global Water Expert/);
@@ -248,6 +358,8 @@ test('ZIP report card wires CCR finder, violation split, and UCMR note without g
   assert.match(server, /epaCcrSearchUrl/);
   assert.match(server, /summarizeLiveViolations/);
   assert.match(server, /violationSplit/);
+  assert.match(source('lib/zip-water-score.ts'), /hydrateCachedZipReport/);
+  assert.match(source('lib/cached-report-hydrate.ts'), /rawViolations/);
 
   const basics = renderToStaticMarkup(
     createElement(WaterBasicsCard, {
@@ -266,4 +378,28 @@ test('ZIP report card wires CCR finder, violation split, and UCMR note without g
   assert.match(basics, /ordspub\.epa\.gov/);
   assert.match(basics, /google\.com\/search/);
   assert.match(basics, /does not host a PDF/);
+
+  const staleBasics = renderToStaticMarkup(
+    createElement(WaterBasicsCard, {
+      data: {
+        rows: [{
+          id: 'hardness',
+          name: 'Hardness',
+          valueLabel: "EPA doesn't track this. Your utility's yearly report usually lists it.",
+          sourceBadge: "Your utility's report",
+          dateLabel: null,
+          stale: false,
+          meaning: 'Hardness is a comfort issue.',
+          reportHref: EPA_CCR_FINDER_URL,
+        }],
+        caveat: 'Tap water readings can differ from house to house.',
+        ccrHref: EPA_CCR_FINDER_URL,
+        ccrLabel: '',
+        stateCode: SHEBOYGAN.state,
+        systemName: SHEBOYGAN.name,
+      },
+    }),
+  );
+  assert.doesNotMatch(staleBasics, /sdwis\.epa\.gov\/fylccr/);
+  assert.match(staleBasics, /ordspub\.epa\.gov\/ords\/safewater\/f\?p=136:103/);
 });

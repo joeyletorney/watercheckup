@@ -330,7 +330,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const letterGrade = blankScoreFromEpaGap ? '—' : presentPublicWaterGrade(data.grade);
   const violationSplit = data.violationSplit;
   const openHealthBasedCount = violationSplit == null ? null : Number(violationSplit.openHealthBasedCount) || 0;
-  const openRecordsUrgent = openHealthBasedCount == null || openHealthBasedCount > 0;
+  const openUnknownCount = violationSplit == null ? null : Number(violationSplit.openUnknownCount) || 0;
+  const openRecordsUrgent =
+    openHealthBasedCount == null || openHealthBasedCount > 0 || (openUnknownCount != null && openUnknownCount > 0);
   const pfasNotice = getPfasCoverageNotice(data.pfasCoverage);
   const scoreLabel = blankScoreFromEpaGap
     ? (data.scoreLabel || SCORE_LABEL(cappedScore))
@@ -560,7 +562,13 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
         {data.waterBasics?.rows?.length ? (
           <WaterBasicsCard
-            data={data.waterBasics as WaterBasicsCardData}
+            data={{
+              ...(data.waterBasics as WaterBasicsCardData),
+              stateCode: data.waterBasics.stateCode || data.stateCode,
+              systemName: data.waterBasics.systemName || data.systemName,
+              ccrFinderHref: data.waterBasics.ccrFinderHref || data.ccrFinderHref,
+              ccrGoogleHref: data.waterBasics.ccrGoogleHref || data.ccrGoogleHref,
+            }}
             neighboringSystemName={wellArea ? wellArea.nearestSystemDisplayName : undefined}
           />
         ) : null}
@@ -743,7 +751,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                           : ''}
                         , counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
                       </>
-                    ) : openHealthBasedCount === 0 ? (
+                    ) : openHealthBasedCount === 0 && openUnknownCount === 0 ? (
                       <>
                         <strong>{data.openViolations} open EPA record{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID.
                         {' '}{formatViolationSplitLine(violationSplit)}
@@ -931,7 +939,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                           ) : null}
                           {v.isOpen ? (
                             <span style={{ fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 5, background: `${v.statusColor}20`, color: v.statusColor }}>
-                              {v.healthBased ? 'Open health-based record' : 'Open paperwork record'}
+                              {v.healthBased === true
+                                ? 'Open health-based record'
+                                : v.healthBased === false
+                                  ? 'Open paperwork record'
+                                  : v.status || 'Open'}
                             </span>
                           ) : null}
                         </div>

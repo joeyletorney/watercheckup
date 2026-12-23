@@ -15,10 +15,9 @@ import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrCopper, getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
 import { EPA_CCR_FINDER_URL, collectEnvirofactsPages, envirofactsRowRange } from '@/lib/epa-data';
 import { ccrGoogleSearchUrl, epaCcrSearchUrl } from '@/lib/epa-ccr-url';
+import { formatDisplayViolations, VIOL_CATEGORY_LABELS } from '@/lib/violation-display';
 import {
-  classifyLiveViolation,
   formatViolationSplitLine,
-  openStatusDisplay,
   summarizeLiveViolations,
 } from '@/lib/violation-summary';
 import { ECHO_DFR_URL, parseEchoDfrEnforcement } from '@/lib/echo-enforcement';
@@ -425,19 +424,6 @@ const VERIFIED_POSTAL_FALLBACKS: Record<string, { pwsid: string; city: string; u
   '19101': { pwsid: 'PA1510001', city: 'Philadelphia, PA', utility: 'Philadelphia Water Department' },
 };
 
-// ─── VIOL / contaminant label maps ───────────────────────────────────────────
-const VIOL_LABELS: Record<string, string> = {
-  MCL: 'Max Contaminant Level Exceeded', MRDL: 'Max Residual Disinfectant Level',
-  TT: 'Treatment Technique', MR: 'Monitoring & Reporting',
-  RPT: 'Reporting Requirement', PN: 'Public Notification',
-};
-const STATUS_META: Record<string, { label: string; color: string }> = {
-  O: { label: 'Open', color: '#ef4444' },
-  U: { label: 'Unaddressed', color: '#ef4444' },
-  R: { label: 'Resolved', color: '#22d3ee' },
-  A: { label: 'Addressed', color: '#f59e0b' },
-};
-const CONTAM_NAMES: Record<string, string> = CONTAM_CODE_NAMES;
 
 function upsertCanonicalLeadRow(contaminants: ContaminantRow[], lcrLead: LcrLeadResult): void {
   const val = lcrLead.leadPpb;
@@ -802,7 +788,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
         contaminantName: f(v, 'contaminant_name'),
         ruleCode: f(v, 'rule_code'),
         category: cat,
-      }, CONTAM_NAMES);
+      }, CONTAM_CODE_NAMES);
       // Rule/treatment-technique codes are not measured contaminants.
       if (!subject || subject.kind !== 'contaminant') continue;
       const name = subject.name;
@@ -820,7 +806,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
           limit: name === 'Nitrate' ? 10 : name === 'Nitrite' ? 1 : null,
           unit,
           severity: isOpenViolationStatus(sc) ? 'high' : 'moderate',
-          note: `${isOpenViolationStatus(sc) ? 'OPEN' : 'Resolved'} — ${VIOL_LABELS[cat] || ''}`,
+          note: `${isOpenViolationStatus(sc) ? 'OPEN' : 'Resolved'} — ${VIOL_CATEGORY_LABELS[cat] || ''}`,
           violationBased: true, source: 'EPA SDWIS',
           healthEffects: ctx?.effects,
           healthSources: ctx?.sources,
@@ -908,49 +894,7 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const nationalPercentile = nationalPercentileFromSafetyScore(score ?? 0);
 
     // ─── Format violations ───────────────────────────────────────────────────
-    const fmtViols = [...viols]
-      .sort((a, b) =>
-        new Date(violationBeginDate(b) || 0).getTime() -
-        new Date(violationBeginDate(a) || 0).getTime()
-      )
-      .slice(0, 10)
-      .map(v => {
-        const cat = f(v, 'violation_category_code') || '';
-        const sc  = violationStatusCode(v);
-        const cc  = f(v, 'contaminant_code')         || '';
-        const begin = violationBeginDate(v);
-        const subject = labelSdwisViolationSubject({
-          contaminantCode: cc,
-          contaminantName: f(v, 'contaminant_name'),
-          ruleCode: f(v, 'rule_code'),
-          category: cat,
-        }, CONTAM_NAMES);
-        const classified = classifyLiveViolation(v);
-        const openLook = openStatusDisplay(
-          classified,
-          STATUS_META[sc]?.label || sc || '—',
-          STATUS_META[sc]?.color || '#94a3b8',
-        );
-        const tierRaw = f(v, 'public_notification_tier');
-        const tier = tierRaw === '' ? null : Number(tierRaw);
-        return {
-          id:          f(v, 'violation_id') || undefined,
-          rule:        VIOL_LABELS[cat] || cat || 'Violation',
-          contaminant: subject?.name || '',
-          year:        classified.year || (begin || '').slice(0, 4) || '—',
-          beginIso:    classified.beginIso || (begin || '').slice(0, 10) || undefined,
-          beginLabel:  classified.beginLabel || undefined,
-          status:      openLook.label,
-          statusColor: openLook.color,
-          openNote:    openLook.openNote,
-          publicNotificationTier: Number.isFinite(tier) ? tier : null,
-          healthBased: classified.healthBased,
-          kind:        classified.kind,
-          kindLabel:   classified.kindLabel,
-          isOpen:      classified.isOpen,
-          rtcDate:     classified.rtcIso,
-        };
-      });
+    const fmtViols = formatDisplayViolations(viols);
 
     const pfasCount = combinedPfas.pfasCount;
     const pfasAbove = combinedPfas.pfasAboveLimit;

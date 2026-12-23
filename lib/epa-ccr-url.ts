@@ -30,6 +30,12 @@ export function encodeEpaApexValue(value: string): string {
   return encodeURIComponent(cleaned);
 }
 
+export function isGenericEpaCcrFinderUrl(href?: string | null): boolean {
+  const url = String(href || '').trim();
+  if (!url) return true;
+  return url === EPA_CCR_FINDER_URL || /sdwis\.epa\.gov\/fylccr/i.test(url);
+}
+
 export function epaCcrSearchUrl(
   stateCode: string | null | undefined,
   systemName: string | null | undefined,

@@ -3,8 +3,8 @@ import {
   EPA_CCR_FINDER_HELP,
   ccrGoogleSearchUrl,
   epaCcrSearchUrl,
+  isGenericEpaCcrFinderUrl,
 } from '@/lib/epa-ccr-url';
-import { EPA_CCR_FINDER_URL } from '@/lib/epa-data';
 
 const LINK: CSSProperties = {
   fontSize: 13,
@@ -34,7 +34,8 @@ export function CcrFinderLinks({
   googleHref,
   variant = 'stack',
 }: Props) {
-  const finder = finderHref || epaCcrSearchUrl(stateCode, systemName) || EPA_CCR_FINDER_URL;
+  const apex = epaCcrSearchUrl(stateCode, systemName);
+  const finder = isGenericEpaCcrFinderUrl(finderHref) ? apex : String(finderHref);
   const google = googleHref || ccrGoogleSearchUrl(systemName, stateCode);
   const tools = variant === 'tools';
 

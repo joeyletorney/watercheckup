@@ -107,7 +107,9 @@ test('/press is a real media page, listed in the sitemap and footer, and is not 
   assert.doesNotMatch(vercel, /"source": "\/press"/);
 
   const press = source('app/press/page.tsx');
-  assert.match(press, /30-year water treatment expert/);
+  assert.match(press, /over 30 years of water treatment experience/);
+  assert.match(press, /Global Water Expert/);
+  assert.match(press, /water expert/i);
   assert.match(press, /AUTHOR_FORMER_WQA_CREDENTIAL/);
   assert.match(press, /EPA SDWIS/);
   assert.match(press, /UCMR5/);

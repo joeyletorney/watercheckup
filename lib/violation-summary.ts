@@ -17,13 +17,18 @@ export type ViolationSplit = {
   openPaperworkCount: number;
   openPublicNoticeCount: number;
   openMonitoringCount: number;
+  openUnknownCount: number;
   openPaperworkYears: number[];
 };
+
+export type HealthBasedStatus = 'Y' | 'N' | 'unknown';
 
 export type ClassifiedViolation = {
   id: string;
   category: string;
   healthBased: boolean;
+  /** False when EPA did not list Y/N and the category is not MCL/MRDL/TT. */
+  healthBasedKnown: boolean;
   kind: ViolationKind;
   kindLabel: string;
   isOpen: boolean;
@@ -70,14 +75,24 @@ export function liveViolationStatusCode(row: Record<string, unknown>): string {
   ).trim();
 }
 
-export function isHealthBasedLiveRow(row: Record<string, unknown>): boolean {
+/** EPA `is_health_based_ind`, else MCL/MRDL/TT category. Never infers N from a blank flag. */
+export function liveHealthBasedStatus(row: Record<string, unknown>): HealthBasedStatus {
   const flag = String(field(row, 'is_health_based_ind', 'IS_HEALTH_BASED_IND') ?? '')
     .trim()
     .toUpperCase();
-  if (flag === 'Y' || flag === 'YES') return true;
-  if (flag === 'N' || flag === 'NO') return false;
+  if (flag === 'Y' || flag === 'YES') return 'Y';
+  if (flag === 'N' || flag === 'NO') return 'N';
   const category = String(field(row, 'violation_category_code') ?? '').trim().toUpperCase();
-  return category === 'MCL' || category === 'MRDL' || category === 'TT';
+  if (category === 'MCL' || category === 'MRDL' || category === 'TT') return 'Y';
+  return 'unknown';
+}
+
+export function isHealthBasedLiveRow(row: Record<string, unknown>): boolean {
+  return liveHealthBasedStatus(row) === 'Y';
+}
+
+export function liveViolationField(row: Record<string, unknown>, ...keys: string[]): unknown {
+  return field(row, ...keys);
 }
 
 export function classifyViolationKind(input: {
@@ -102,7 +117,9 @@ export function kindLabel(kind: ViolationKind): string {
 export function classifyLiveViolation(row: Record<string, unknown>): ClassifiedViolation {
   const id = String(field(row, 'violation_id', 'VIOLATION_ID') ?? '').trim();
   const category = String(field(row, 'violation_category_code') ?? '').trim();
-  const healthBased = isHealthBasedLiveRow(row);
+  const healthStatus = liveHealthBasedStatus(row);
+  const healthBased = healthStatus === 'Y';
+  const healthBasedKnown = healthStatus !== 'unknown';
   const kind = classifyViolationKind({
     category,
     ruleCode: String(field(row, 'rule_code') ?? ''),
@@ -118,6 +135,7 @@ export function classifyLiveViolation(row: Record<string, unknown>): ClassifiedV
     id,
     category,
     healthBased,
+    healthBasedKnown,
     kind,
     kindLabel: kindLabel(kind),
     isOpen,
@@ -139,7 +157,7 @@ export function summarizeClassifiedViolations(rows: ClassifiedViolation[]): Viol
     unique.push(row);
   }
   const open = unique.filter((row) => row.isOpen);
-  const openPaperwork = open.filter((row) => !row.healthBased);
+  const openPaperwork = open.filter((row) => row.healthBasedKnown && !row.healthBased);
   const years = Array.from(
     new Set(
       openPaperwork
@@ -155,6 +173,7 @@ export function summarizeClassifiedViolations(rows: ClassifiedViolation[]): Viol
     openPaperworkCount: openPaperwork.length,
     openPublicNoticeCount: openPaperwork.filter((row) => row.kind === 'public-notice').length,
     openMonitoringCount: openPaperwork.filter((row) => row.kind === 'monitoring-reporting').length,
+    openUnknownCount: open.filter((row) => !row.healthBasedKnown).length,
     openPaperworkYears: years,
   };
 }
@@ -188,6 +207,7 @@ function paperworkPhrase(split: ViolationSplit): string | null {
 /** One or two factual sentences. Omits years/kinds we do not have. */
 export function formatViolationSplitLine(split: ViolationSplit | null | undefined): string {
   if (!split) return '';
+  if ((split.openUnknownCount || 0) > 0) return '';
   const health =
     split.healthBasedCount === 0
       ? '0 health-based violations.'
@@ -200,29 +220,37 @@ export function formatViolationSplitLine(split: ViolationSplit | null | undefine
 
 export function openViolationStatColor(split: ViolationSplit | null | undefined, openCount: number): string {
   if (!openCount) return '#22d3ee';
-  if (!split || split.openHealthBasedCount > 0) return '#ef4444';
+  if (!split || split.openHealthBasedCount > 0 || (split.openUnknownCount || 0) > 0) return '#ef4444';
   return '#f59e0b';
 }
 
 export function openViolationStatLabel(split: ViolationSplit | null | undefined, openCount: number): string {
-  if (split && split.openHealthBasedCount > 0 && split.openHealthBasedCount === openCount) {
-    return 'Open health-based violations';
+  if (!split || (split.openUnknownCount || 0) > 0) {
+    return 'Open EPA violations';
   }
-  if (openCount > 0 && split && split.openHealthBasedCount === 0) {
-    return 'Open EPA records (not health-based)';
+  if (split.openHealthBasedCount > 0 && split.openHealthBasedCount === openCount) {
+    return split.openHealthBasedCount === 1 ? 'Open health-based violation' : 'Open health-based violations';
+  }
+  if (openCount > 0 && split.openHealthBasedCount === 0) {
+    return openCount === 1 ? 'Open EPA record (not health-based)' : 'Open EPA records (not health-based)';
   }
   return 'Open EPA violations';
 }
 
-export function openStatusDisplay(classified: Pick<ClassifiedViolation, 'isOpen' | 'healthBased' | 'rtcIso'>, fallbackLabel: string, fallbackColor: string): {
+export function openStatusDisplay(
+  classified: Pick<ClassifiedViolation, 'isOpen' | 'healthBased' | 'healthBasedKnown' | 'rtcIso'>,
+  fallbackLabel: string,
+  fallbackColor: string,
+): {
   label: string;
   color: string;
   openNote: string | null;
 } {
   if (!classified.isOpen) return { label: fallbackLabel, color: fallbackColor, openNote: null };
+  const knownPaperwork = classified.healthBasedKnown && !classified.healthBased;
   return {
     label: fallbackLabel,
-    color: classified.healthBased ? '#ef4444' : '#f59e0b',
+    color: knownPaperwork ? '#f59e0b' : '#ef4444',
     openNote: classified.rtcIso ? null : 'No return-to-compliance date in EPA records',
   };
 }
