@@ -14,6 +14,13 @@ import ucmr5Raw from '@/lib/ucmr5.json';
 import lcrDataRaw from '@/lib/lcr-data.json';
 import { getLcrCopper, getLcrLead, type LcrLeadResult } from '@/lib/lcr-lead';
 import { EPA_CCR_FINDER_URL, collectEnvirofactsPages, envirofactsRowRange } from '@/lib/epa-data';
+import { ccrGoogleSearchUrl, epaCcrSearchUrl } from '@/lib/epa-ccr-url';
+import {
+  classifyLiveViolation,
+  formatViolationSplitLine,
+  openStatusDisplay,
+  summarizeLiveViolations,
+} from '@/lib/violation-summary';
 import { ECHO_DFR_URL, parseEchoDfrEnforcement } from '@/lib/echo-enforcement';
 import {
   buildWaterBasics,
@@ -918,17 +925,30 @@ export async function lookupWaterReport(zip: string, refresh = false) {
           ruleCode: f(v, 'rule_code'),
           category: cat,
         }, CONTAM_NAMES);
+        const classified = classifyLiveViolation(v);
+        const openLook = openStatusDisplay(
+          classified,
+          STATUS_META[sc]?.label || sc || '—',
+          STATUS_META[sc]?.color || '#94a3b8',
+        );
         const tierRaw = f(v, 'public_notification_tier');
         const tier = tierRaw === '' ? null : Number(tierRaw);
         return {
           id:          f(v, 'violation_id') || undefined,
           rule:        VIOL_LABELS[cat] || cat || 'Violation',
           contaminant: subject?.name || '',
-          year:        (begin || '').slice(0, 4) || '—',
-          beginIso:    (begin || '').slice(0, 10) || undefined,
-          status:      STATUS_META[sc]?.label || sc || '—',
-          statusColor: STATUS_META[sc]?.color || '#94a3b8',
+          year:        classified.year || (begin || '').slice(0, 4) || '—',
+          beginIso:    classified.beginIso || (begin || '').slice(0, 10) || undefined,
+          beginLabel:  classified.beginLabel || undefined,
+          status:      openLook.label,
+          statusColor: openLook.color,
+          openNote:    openLook.openNote,
           publicNotificationTier: Number.isFinite(tier) ? tier : null,
+          healthBased: classified.healthBased,
+          kind:        classified.kind,
+          kindLabel:   classified.kindLabel,
+          isOpen:      classified.isOpen,
+          rtcDate:     classified.rtcIso,
         };
       });
 
@@ -960,14 +980,20 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     };
     const hasProfile =
       mergedProfile.hardness != null || mergedProfile.pH != null || !!mergedProfile.source;
+    const ccrFinderHref = epaCcrSearchUrl(stateCode, pwsName);
+    const ccrGoogleHref = ccrGoogleSearchUrl(pwsName, stateCode);
     const waterBasics = buildWaterBasics({
       lcrLead: getLcrLead(pwsid),
       lcrCopper: getLcrCopper(pwsid),
       liveLcr,
       nitrateViolations,
       cityProfile: hasProfile ? mergedProfile : null,
-      ccrHref: ccrRecord?.sourceUrl || EPA_CCR_FINDER_URL,
+      ccrHref: ccrRecord?.sourceUrl || ccrFinderHref || EPA_CCR_FINDER_URL,
       ccrLabel: ccrRecord ? `Read the ${ccrRecord.reportYear} report` : undefined,
+      ccrFinderHref,
+      ccrGoogleHref: ccrGoogleHref || undefined,
+      stateCode: stateCode || undefined,
+      systemName: pwsName,
       violationCoverage,
     });
     const uniqueCounts = uniqueViolationDisplayCounts(
@@ -977,6 +1003,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     const openCount = openV.length;
     const totalUniqueCount = uniqueCounts.totalCount ?? viols.length;
     const violationAsOf = uniqueCounts.asOf || EPA_DATA_AS_OF.envirofactsViolationCounts.asOf;
+    const violationSplit = violationCoverage === 'unavailable'
+      ? null
+      : summarizeLiveViolations(viols);
 
     const ucmr5Summary = ucmr5Row ? {
       maxPfasPpt: ucmr5Row[0],
@@ -995,14 +1024,15 @@ export async function lookupWaterReport(zip: string, refresh = false) {
     if (lithiumVal)    dataSources.push('UCMR5 Lithium');
     if (echoData)      dataSources.push('EPA ECHO Enforcement');
 
+    const splitLine = formatViolationSplitLine(violationSplit);
     const summary = violationCoverage === 'unavailable'
       ? 'Current EPA violation records could not be loaded. The grade below uses historical UCMR5 and packaged samples and does not establish current compliance.'
       : violationCoverage === 'cached'
-      ? 'Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.'
+      ? `Showing the last successful EPA violation records. A live refresh was unavailable; confirm current compliance with your supplier.${splitLine ? ` ${splitLine}` : ''}`
       : totalUniqueCount > 0
       ? openCount > 0
-        ? `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file, including ${openCount} open (as of ${violationAsOf}).`
-        : `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file (as of ${violationAsOf}).`
+        ? `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file, including ${openCount} open (as of ${violationAsOf}).${splitLine ? ` ${splitLine}` : ''}`
+        : `${pwsName} has ${totalUniqueCount} unique EPA violation record${totalUniqueCount === 1 ? '' : 's'} on file (as of ${violationAsOf}).${splitLine ? ` ${splitLine}` : ''}`
       : `${pwsName} returned no unique EPA violation records in this lookup. This is not a certification of current compliance.`;
 
     const pfasSummary = combinedPfas.stateResults.length
@@ -1063,6 +1093,9 @@ export async function lookupWaterReport(zip: string, refresh = false) {
       epaCheckedAt:     new Date().toISOString(),
       openViolations:   violationCoverage === 'unavailable' ? null : openCount,
       totalViolations:  violationCoverage === 'unavailable' ? null : totalUniqueCount,
+      violationSplit,
+      ccrFinderHref,
+      ccrGoogleHref,
       violationAsOf,
       uniqueViolationSource: uniqueCounts.source,
       rawViolations:    violationCoverage === 'available' ? viols : undefined,

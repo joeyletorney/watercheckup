@@ -22,8 +22,8 @@ export function AuthorByline() {
       }}
     >
       <span>
-        Reviewed by <strong style={{ color: '#e2e8f0' }}>Joe Letorney</strong>, 30-year water treatment
-        expert · {AUTHOR_FORMER_WQA_CREDENTIAL}.
+        Reviewed by <strong style={{ color: '#e2e8f0' }}>Joe Letorney</strong>, Global Water Expert,
+        30-year water treatment expert · {AUTHOR_FORMER_WQA_CREDENTIAL}.
       </span>
       <Link
         prefetch

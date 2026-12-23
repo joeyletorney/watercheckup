@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { WaterScoreResult } from '@/lib/city-water-score';
 import { EPA_SERVICE_LINE_INVENTORY_URL } from '@/lib/certified-labs';
+import { getUcmrSampleYearClarification } from '@/lib/water-data-meta';
 import { PUBLIC_WATER_GRADE_CEILING } from '@/lib/water-grade';
 import { GRADE_MODEL_VERSION } from '@/lib/grade-model-version';
 import { GradeExplanationBlock } from '@/components/GradeExplanationBlock';
@@ -43,7 +44,14 @@ export function GradeBreakdown({ result, compact, showPublicWaterCapLine = true 
       ) : null}
       <GradeExplanationBlock result={result} showPublicWaterCapLine={showPublicWaterCapLine} />
       {result.sourceLine ? (
-        <p className="wc-grade-source">{result.sourceLine}</p>
+        <>
+          <p className="wc-grade-source">{result.sourceLine}</p>
+          {/UCMR/i.test(result.sourceLine) ? (
+            <p className="wc-grade-source" style={{ marginTop: 4 }}>
+              {getUcmrSampleYearClarification(result.sampleYearRange)}
+            </p>
+          ) : null}
+        </>
       ) : null}
       <div className="wc-grade-subs">
         <Sub title="What's in the water" sub={result.health} />

@@ -32,7 +32,7 @@ export function AuthorReviewBadge({
       <Link prefetch href={AUTHOR_PAGE_PATH} style={{ color: palette.link, fontWeight: 700, textDecoration: 'none' }}>
         Joe Letorney
       </Link>
-      , 30-year water treatment expert
+      , Global Water Expert, 30-year water treatment expert
       <span style={{ opacity: 0.85 }}> · {AUTHOR_FORMER_WQA_CREDENTIAL}</span>
     </p>
   );

@@ -87,8 +87,8 @@ test('llms.txt follows llmstxt.org (H1, summary, H2 markdown link lists) and sta
   assert.match(text, /not affiliated with the U\.S\. EPA or any state agency/);
   assert.match(text, /public water system, not a test of water from a household tap/);
   assert.match(text, /monitoring results above one of EPA's 2024 PFAS limits/);
-  assert.match(text, /Joe Letorney, Water Expert/);
-  assert.match(text, /about 30 years in water treatment/);
+  assert.match(text, /Joe Letorney, Global Water Expert/);
+  assert.match(text, /over 30 years in water treatment/);
   assert.match(text, /former WQA Level VI Certified Water Specialist/);
   assert.match(text, /\/about\/joe-letorney/);
   assert.match(text, /\/state-of-tap-water-2026/);

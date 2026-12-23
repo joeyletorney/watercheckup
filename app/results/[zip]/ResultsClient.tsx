@@ -14,7 +14,13 @@ import type { ZipFilterSignals } from '@/lib/zip-filter-picks';
 import { SupplierUpdatesSignup } from '@/components/SupplierUpdatesSignup';
 import { PrivateWellTestingPanel, PrivateWellZipNotice } from '@/components/PrivateWellZipNotice';
 import type { ReportCityLink } from '@/lib/report-city-link.server';
-import { EPA_CCR_FINDER_URL, sdwisPublicReportUrl } from '@/lib/epa-data';
+import { sdwisPublicReportUrl } from '@/lib/epa-data';
+import { CcrFinderLinks } from '@/components/CcrFinderLinks';
+import {
+  formatViolationSplitLine,
+  openViolationStatColor,
+  openViolationStatLabel,
+} from '@/lib/violation-summary';
 import type { PrivateWellAreaPayload } from '@/lib/zip-private-well';
 import { getUcmrSnapshotLabel, getUcmrVintageLine, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 import { PageTapDisclaimer } from '@/components/PageTapDisclaimer';
@@ -322,6 +328,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const cappedScore = CAP_SCORE(data.score);
   const sc = blankScoreFromEpaGap ? '#94a3b8' : (data.scoreColor || SCORE_COLOR(cappedScore));
   const letterGrade = blankScoreFromEpaGap ? '—' : presentPublicWaterGrade(data.grade);
+  const violationSplit = data.violationSplit;
+  const openHealthBasedCount = violationSplit == null ? null : Number(violationSplit.openHealthBasedCount) || 0;
+  const openRecordsUrgent = openHealthBasedCount == null || openHealthBasedCount > 0;
   const pfasNotice = getPfasCoverageNotice(data.pfasCoverage);
   const scoreLabel = blankScoreFromEpaGap
     ? (data.scoreLabel || SCORE_LABEL(cappedScore))
@@ -501,7 +510,15 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
             {[
-              { label: 'Open EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations, color: data.openViolations > 0 ? '#ef4444' : '#22d3ee' },
+              {
+                label: data.violationCoverage === 'unavailable'
+                  ? 'Open EPA violations'
+                  : openViolationStatLabel(data.violationSplit, Number(data.openViolations) || 0),
+                value: data.violationCoverage === 'unavailable' ? '—' : data.openViolations,
+                color: data.violationCoverage === 'unavailable'
+                  ? '#94a3b8'
+                  : openViolationStatColor(data.violationSplit, Number(data.openViolations) || 0),
+              },
               { label: 'Total unique EPA violations', value: data.violationCoverage === 'unavailable' ? '—' : data.totalViolations, color: '#cbd5e1' },
               { label: 'PFAS Detected', value: data.pfasCoverage === 'available' ? data.pfasCount : '—', color: data.pfasCoverage !== 'available' ? '#94a3b8' : data.pfasCount > 0 ? '#f59e0b' : '#22d3ee' },
             ].map(({ label, value, color }) => (
@@ -510,6 +527,11 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                 <div style={{ fontSize: 13, color: '#a8b4c4', letterSpacing: 0.5 }}>{label}</div>
               </div>
             ))}
+            {data.violationCoverage !== 'unavailable' && formatViolationSplitLine(data.violationSplit) ? (
+              <div style={{ fontSize: 12, color: '#cbd5e1', textAlign: 'center', maxWidth: 220, lineHeight: 1.45 }}>
+                {formatViolationSplitLine(data.violationSplit)}
+              </div>
+            ) : null}
             {data.violationCoverage !== 'unavailable' && data.violationAsOf ? (
               <div style={{ fontSize: 12, color: '#94a3b8', textAlign: 'center', maxWidth: 180 }}>
                 Unique EPA violation IDs as of {data.violationAsOf}
@@ -591,7 +613,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
           </div>
         )}
 
-        <ReportNextSteps zip={zip} historicalOnly={liveViolationsDown} supplierReportHref={data.dataFreshness?.links?.ccr} />
+        <ReportNextSteps zip={zip} historicalOnly={liveViolationsDown} supplierReportHref={data.ccrReport?.sourceUrl || data.ccrFinderHref || data.dataFreshness?.links?.ccr} />
 
         {/* Quick share */}
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
@@ -638,7 +660,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               <span style={{ color: '#cbd5e1', fontFamily: 'ui-monospace, monospace', fontSize: 13 }}>{data.pwsid}</span>
               .
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'flex-start' }}>
               <a
                 href={sdwisPublicReportUrl(data.pwsid)}
                 target="_blank"
@@ -656,23 +678,15 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               >
                 Open SDWIS record on EPA.gov ↗
               </a>
-              <a
-                href={EPA_CCR_FINDER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontSize: 13,
-                  padding: '7px 12px',
-                  background: '#0d2240',
-                  border: '1px solid #1a3a5c',
-                  borderRadius: 8,
-                  color: '#bae6fd',
-                  fontWeight: 600,
-                  textDecoration: 'none',
-                }}
-              >
-                Open CCR finder on EPA.gov ↗
-              </a>
+            </div>
+            <div style={{ marginTop: 10 }}>
+              <CcrFinderLinks
+                variant="tools"
+                stateCode={data.stateCode}
+                systemName={data.systemName}
+                finderHref={data.ccrFinderHref}
+                googleHref={data.ccrGoogleHref}
+              />
             </div>
           </div>
         ) : null}
@@ -717,9 +731,29 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               ) : null}
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span style={{ color: '#ef4444', fontSize: 16, flexShrink: 0 }}>🚨</span>
+                  <span style={{ color: openRecordsUrgent ? '#ef4444' : '#f59e0b', fontSize: 16, flexShrink: 0 }}>
+                    {openRecordsUrgent ? '🚨' : 'ℹ️'}
+                  </span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
+                    {openHealthBasedCount != null && openHealthBasedCount > 0 ? (
+                      <>
+                        <strong>{openHealthBasedCount} open health-based EPA violation{openHealthBasedCount !== 1 ? 's' : ''}</strong>
+                        {data.openViolations > openHealthBasedCount
+                          ? `, plus ${data.openViolations - openHealthBasedCount} open paperwork record${data.openViolations - openHealthBasedCount !== 1 ? 's' : ''}`
+                          : ''}
+                        , counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
+                      </>
+                    ) : openHealthBasedCount === 0 ? (
+                      <>
+                        <strong>{data.openViolations} open EPA record{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID.
+                        {' '}{formatViolationSplitLine(violationSplit)}
+                        {' '}Check the type, dates, and supplier’s current instructions; this is not a measurement at your tap.
+                      </>
+                    ) : (
+                      <>
+                        <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
+                      </>
+                    )}
                   </p>
                 </div>
               )}
@@ -889,10 +923,29 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
                       <div>
                         <div style={{ fontSize: 13, fontWeight: 700, color: '#e2e8f0', marginBottom: 2 }}>{v.rule}</div>
                         {v.contaminant && <div style={{ fontSize: 13, color: '#cbd5e1' }}>{v.contaminant}</div>}
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+                          {v.kindLabel ? (
+                            <span style={{ fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 5, background: v.healthBased ? '#ef444420' : '#0d2240', color: v.healthBased ? '#fca5a5' : '#94a3b8', border: '1px solid #1a3a5c' }}>
+                              {v.kindLabel}
+                            </span>
+                          ) : null}
+                          {v.isOpen ? (
+                            <span style={{ fontSize: 12, fontWeight: 700, padding: '2px 8px', borderRadius: 5, background: `${v.statusColor}20`, color: v.statusColor }}>
+                              {v.healthBased ? 'Open health-based record' : 'Open paperwork record'}
+                            </span>
+                          ) : null}
+                        </div>
                       </div>
-                      <div style={{ display: 'flex', gap: 6, flexShrink: 0, alignItems: 'center' }}>
-                        <span style={{ fontSize: 13, color: '#a8b4c4' }}>{v.year}</span>
-                        <span style={{ fontSize: 13, fontWeight: 700, padding: '2px 8px', borderRadius: 5, background: `${v.statusColor}20`, color: v.statusColor }}>{v.status}</span>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: 6, flexShrink: 0, alignItems: 'flex-end' }}>
+                        <span style={{ fontSize: 13, color: '#a8b4c4' }}>{v.beginLabel || v.year}</span>
+                        <span style={{ fontSize: 13, fontWeight: 700, padding: '2px 8px', borderRadius: 5, background: `${v.statusColor}20`, color: v.statusColor, textAlign: 'right', maxWidth: 220 }}>
+                          {v.status}
+                        </span>
+                        {v.openNote ? (
+                          <span style={{ fontSize: 12, color: '#94a3b8', textAlign: 'right', maxWidth: 220, lineHeight: 1.4 }}>
+                            {v.openNote}
+                          </span>
+                        ) : null}
                       </div>
                     </div>
                   </div>
@@ -933,7 +986,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
-            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile — {data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? `${data.openViolations} open violations, ` : ''}{letterGrade !== '—' ? `grade ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL} — here are the right filters for your home.
+            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile ({data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? (openHealthBasedCount != null && openHealthBasedCount > 0 ? `${openHealthBasedCount} open health-based violation${openHealthBasedCount !== 1 ? 's' : ''}, ` : openHealthBasedCount === 0 ? `${data.openViolations} open paperwork record${data.openViolations !== 1 ? 's' : ''}, ` : `${data.openViolations} open EPA record${data.openViolations !== 1 ? 's' : ''}, `) : ''}{letterGrade !== '—' ? `grade ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL}). Here are the right filters for your home.
           </p>
           <MatchedFilterPicks
             data={zipFilterSignalsFromReport(data)}

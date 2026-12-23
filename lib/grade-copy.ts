@@ -3,7 +3,7 @@
  * no em dashes, no marketing phrasing.
  */
 
-export const AUTHOR_WATER_EXPERT = 'Joe Letorney, Water Expert';
+export const AUTHOR_WATER_EXPERT = 'Joe Letorney, Global Water Expert';
 
 export const GRADE_EDUCATIONAL_DISCLAIMER =
   "Grades on watercheckup.com are for educational purposes only. They're based on public EPA records and my judgment as a water treatment professional, not a lab test of your tap. Water can change between the plant and your faucet, especially in older homes with old pipes. A grade isn't a guarantee or medical advice. If you're worried about your health, talk to your doctor and get your own water tested. Whatever your grade, I recommend a home filtration system matched to what you want to fix.";
