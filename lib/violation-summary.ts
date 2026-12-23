@@ -200,12 +200,14 @@ export function formatViolationSplitLine(split: ViolationSplit | null | undefine
 
 export function openViolationStatColor(split: ViolationSplit | null | undefined, openCount: number): string {
   if (!openCount) return '#22d3ee';
-  if (split && split.openHealthBasedCount > 0) return '#ef4444';
+  if (!split || split.openHealthBasedCount > 0) return '#ef4444';
   return '#f59e0b';
 }
 
 export function openViolationStatLabel(split: ViolationSplit | null | undefined, openCount: number): string {
-  if (split && split.openHealthBasedCount > 0) return 'Open health-based violations';
+  if (split && split.openHealthBasedCount > 0 && split.openHealthBasedCount === openCount) {
+    return 'Open health-based violations';
+  }
   if (openCount > 0 && split && split.openHealthBasedCount === 0) {
     return 'Open EPA records (not health-based)';
   }

@@ -15,14 +15,18 @@ export const EPA_CCR_FINDER_HELP =
   "EPA's finder opens a filtered list for this utility. Open the matching system, then use the CCR Website column if a link is listed. EPA does not host a PDF for every utility.";
 
 /**
- * APEX `p` values are colon-delimited. Encode the system name so commas,
- * colons, slashes, and punctuation cannot split the parameter list.
+ * APEX `p` values are colon-delimited, and item values are comma-delimited
+ * after URL decoding. Escape backslashes and commas so names such as
+ * "BEVERLY HILLS-CITY, WATER DEPT." stay one filter value. Colons become
+ * spaces because they split the `p` string itself.
  */
 export function encodeEpaApexValue(value: string): string {
   const cleaned = String(value || '')
     .replace(/[:]/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim()
+    .replace(/\\/g, '\\\\')
+    .replace(/,/g, '\\,');
   return encodeURIComponent(cleaned);
 }
 

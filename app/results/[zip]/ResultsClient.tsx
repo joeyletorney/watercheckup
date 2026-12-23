@@ -328,6 +328,9 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
   const cappedScore = CAP_SCORE(data.score);
   const sc = blankScoreFromEpaGap ? '#94a3b8' : (data.scoreColor || SCORE_COLOR(cappedScore));
   const letterGrade = blankScoreFromEpaGap ? '—' : presentPublicWaterGrade(data.grade);
+  const violationSplit = data.violationSplit;
+  const openHealthBasedCount = violationSplit == null ? null : Number(violationSplit.openHealthBasedCount) || 0;
+  const openRecordsUrgent = openHealthBasedCount == null || openHealthBasedCount > 0;
   const pfasNotice = getPfasCoverageNotice(data.pfasCoverage);
   const scoreLabel = blankScoreFromEpaGap
     ? (data.scoreLabel || SCORE_LABEL(cappedScore))
@@ -728,23 +731,27 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
               ) : null}
               {data.openViolations > 0 && (
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-                  <span style={{ color: Number(data.violationSplit?.openHealthBasedCount) > 0 ? '#ef4444' : '#f59e0b', fontSize: 16, flexShrink: 0 }}>
-                    {Number(data.violationSplit?.openHealthBasedCount) > 0 ? '🚨' : 'ℹ️'}
+                  <span style={{ color: openRecordsUrgent ? '#ef4444' : '#f59e0b', fontSize: 16, flexShrink: 0 }}>
+                    {openRecordsUrgent ? '🚨' : 'ℹ️'}
                   </span>
                   <p style={{ fontSize: 14, color: '#e2e8f0', margin: 0, lineHeight: 1.6 }}>
-                    {Number(data.violationSplit?.openHealthBasedCount) > 0 ? (
+                    {openHealthBasedCount != null && openHealthBasedCount > 0 ? (
                       <>
-                        <strong>{data.violationSplit.openHealthBasedCount} open health-based EPA violation{data.violationSplit.openHealthBasedCount !== 1 ? 's' : ''}</strong>
-                        {data.openViolations > data.violationSplit.openHealthBasedCount
-                          ? `, plus ${data.openViolations - data.violationSplit.openHealthBasedCount} open paperwork record${data.openViolations - data.violationSplit.openHealthBasedCount !== 1 ? 's' : ''}`
+                        <strong>{openHealthBasedCount} open health-based EPA violation{openHealthBasedCount !== 1 ? 's' : ''}</strong>
+                        {data.openViolations > openHealthBasedCount
+                          ? `, plus ${data.openViolations - openHealthBasedCount} open paperwork record${data.openViolations - openHealthBasedCount !== 1 ? 's' : ''}`
                           : ''}
                         , counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
                       </>
-                    ) : (
+                    ) : openHealthBasedCount === 0 ? (
                       <>
                         <strong>{data.openViolations} open EPA record{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID.
-                        {' '}{formatViolationSplitLine(data.violationSplit) || 'None of the open records are health-based contamination findings.'}
+                        {' '}{formatViolationSplitLine(violationSplit)}
                         {' '}Check the type, dates, and supplier’s current instructions; this is not a measurement at your tap.
+                      </>
+                    ) : (
+                      <>
+                        <strong>{data.openViolations} open EPA violation{data.openViolations !== 1 ? 's' : ''}</strong>, counted once per unique EPA violation ID. Check the violation type, dates and supplier’s current instructions; this is not a measurement at your tap.
                       </>
                     )}
                   </p>
@@ -979,7 +986,7 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
         <div>
           <FilterRecommendationsBanner style={{ marginBottom: 20 }} />
           <p style={{ fontSize: 14, color: '#cbd5e1', marginBottom: 16, lineHeight: 1.6 }}>
-            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile ({data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? (Number(data.violationSplit?.openHealthBasedCount) > 0 ? `${data.violationSplit.openHealthBasedCount} open health-based violation${data.violationSplit.openHealthBasedCount !== 1 ? 's' : ''}, ` : `${data.openViolations} open paperwork record${data.openViolations !== 1 ? 's' : ''}, `) : ''}{letterGrade !== '—' ? `grade ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL}). Here are the right filters for your home.
+            Based on <strong style={{ color: '#e2e8f0' }}>{data.city?.split(',')[0]}</strong>'s water profile ({data.pfasCount > 0 ? 'PFAS detected, ' : ''}{data.openViolations > 0 ? (openHealthBasedCount != null && openHealthBasedCount > 0 ? `${openHealthBasedCount} open health-based violation${openHealthBasedCount !== 1 ? 's' : ''}, ` : openHealthBasedCount === 0 ? `${data.openViolations} open paperwork record${data.openViolations !== 1 ? 's' : ''}, ` : `${data.openViolations} open EPA record${data.openViolations !== 1 ? 's' : ''}, `) : ''}{letterGrade !== '—' ? `grade ${letterGrade}` : NOT_ENOUGH_EPA_DATA_LABEL}). Here are the right filters for your home.
           </p>
           <MatchedFilterPicks
             data={zipFilterSignalsFromReport(data)}

@@ -63,9 +63,17 @@ test('EPA CCR finder is pre-filtered by state and encoded system name', () => {
   assert.equal(epaCcrSearchUrl('', ''), EPA_CCR_FINDER_URL);
   const punctuated = epaCcrSearchUrl('TX', 'CITY, TOWN OF: NORTH');
   assert.equal(punctuated.includes(':'), true);
-  assert.equal(punctuated.split('P103_WATER_SYSTEM_NAME:')[1], 'TX,CITY%2C%20TOWN%20OF%20NORTH');
-  assert.match(punctuated, /CITY%2C%20TOWN%20OF%20NORTH/);
+  assert.equal(punctuated.split('P103_WATER_SYSTEM_NAME:')[1], 'TX,CITY%5C%2C%20TOWN%20OF%20NORTH');
+  assert.match(punctuated, /CITY%5C%2C%20TOWN%20OF%20NORTH/);
   assert.doesNotMatch(punctuated.split('P103_WATER_SYSTEM_NAME:')[1] || '', /:/);
+
+  const beverly = epaCcrSearchUrl('CA', 'BEVERLY HILLS-CITY, WATER DEPT.');
+  assert.equal(
+    beverly.split('P103_WATER_SYSTEM_NAME:')[1],
+    'CA,BEVERLY%20HILLS-CITY%5C%2C%20WATER%20DEPT.',
+  );
+  const worcester = epaCcrSearchUrl('MA', 'WORCESTER DPWP, WATER SUPPLY DIVISION');
+  assert.match(worcester, /WORCESTER%20DPWP%5C%2C%20WATER%20SUPPLY%20DIVISION/);
 
   const google = ccrGoogleSearchUrl(SHEBOYGAN.name, SHEBOYGAN.state);
   assert.ok(google);
@@ -131,6 +139,34 @@ test('open health-based records keep red urgent styling', () => {
   assert.match(formatViolationSplitLine(split), /1 open health-based violation/);
 });
 
+test('mixed open records do not label the total as health-based, and missing splits stay urgent', () => {
+  const mixed = summarizeLiveViolations([
+    {
+      violation_id: 'hb1',
+      violation_category_code: 'MCL',
+      compliance_status_code: 'O',
+      is_health_based_ind: 'Y',
+      compl_per_begin_date: '2024-01-01',
+    },
+    {
+      violation_id: 'pn1',
+      violation_category_code: 'PN',
+      compliance_status_code: 'O',
+      is_health_based_ind: 'N',
+      rule_code: '410',
+      violation_code: '75',
+      compl_per_begin_date: '2005-07-01',
+    },
+  ]);
+  assert.equal(mixed.openCount, 2);
+  assert.equal(mixed.openHealthBasedCount, 1);
+  assert.equal(openViolationStatColor(mixed, 2), '#ef4444');
+  assert.equal(openViolationStatLabel(mixed, 2), 'Open EPA violations');
+  assert.equal(openViolationStatColor(null, 1), '#ef4444');
+  assert.equal(openViolationStatLabel(null, 1), 'Open EPA violations');
+  assert.equal(formatViolationSplitLine(null), '');
+});
+
 test('UCMR 5 sample-year note uses the card year and does not invent dates', () => {
   assert.equal(
     getUcmrSampleYearClarification('2024'),
@@ -138,6 +174,8 @@ test('UCMR 5 sample-year note uses the card year and does not invent dates', () 
   );
   assert.match(getUcmrSampleYearClarification(''), /2023 to 2025/);
   assert.doesNotMatch(getUcmrSampleYearClarification(''), /such as/);
+  assert.doesNotMatch(getUcmrSampleYearClarification('2024–2025'), /such as/);
+  assert.doesNotMatch(getUcmrSampleYearClarification('2019–2024'), /such as/);
 
   const html = renderToStaticMarkup(
     createElement(GradeBreakdown, {
@@ -203,6 +241,8 @@ test('ZIP report card wires CCR finder, violation split, and UCMR note without g
   assert.match(results, /openViolationStatColor/);
   assert.doesNotMatch(results, /EPA_CCR_FINDER_URL/);
   assert.doesNotMatch(results, /sdwis\.epa\.gov\/fylccr/);
+  assert.doesNotMatch(results, /None of the open records are health-based contamination findings/);
+  assert.match(results, /openRecordsUrgent/);
 
   const server = source('lib/server-water-report.ts');
   assert.match(server, /epaCcrSearchUrl/);

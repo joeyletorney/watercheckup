@@ -83,7 +83,7 @@ export function getUcmrVintageLine(): string {
  */
 export function getUcmrSampleYearClarification(sampleYearRange?: string | null): string {
   const sample = String(sampleYearRange || '').trim();
-  const suchAs = sample ? ` (such as ${sample})` : '';
+  const suchAs = /^(2023|2024|2025)$/.test(sample) ? ` (such as ${sample})` : '';
   return `UCMR 5 sample years${suchAs} show when EPA ran this utility's scheduled nationwide testing round (2023 to 2025). That is not a website update date.`;
 }
 
