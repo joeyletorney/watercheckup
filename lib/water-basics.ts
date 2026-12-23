@@ -8,6 +8,7 @@
 
 import { CITIES, type WaterProfile } from '@/app/water/[city]/cities-data';
 import { resolveCityPwsid } from '@/lib/city-pwsid';
+import { epaCcrSearchUrl } from '@/lib/epa-ccr-url';
 import { EPA_CCR_FINDER_URL, EPA_LEAD_ACTION_LEVEL_UGL, LEAD_ACTION_LEVEL_DROP_NOTE } from '@/lib/epa-data';
 import type { LcrCopperResult, LcrLeadResult } from '@/lib/lcr-lead';
 import {
@@ -271,7 +272,7 @@ export function buildWaterBasics(input: {
   now?: Date;
   violationCoverage?: 'available' | 'cached' | 'unavailable';
 }): WaterBasicsCardData {
-  const ccrHref = input.ccrHref || input.ccrFinderHref || EPA_CCR_FINDER_URL;
+  const ccrHref = input.ccrHref || input.ccrFinderHref || epaCcrSearchUrl(input.stateCode, input.systemName) || EPA_CCR_FINDER_URL;
   const now = input.now ?? new Date();
   const profile = input.cityProfile;
   const ccrLabel = input.ccrLabel || "Open your utility's report on EPA.gov";

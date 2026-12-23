@@ -100,7 +100,7 @@ export default function PressPage() {
         >
           <Image
             src="/joe-letorney.jpeg"
-            alt="Headshot of Joe Letorney, Global Water Expert, 30-year water treatment expert and founder of WaterCheckup"
+            alt="Headshot of Joe Letorney, Global Water Expert with over 30 years of water treatment experience, and founder of WaterCheckup"
             width={120}
             height={120}
             style={{ borderRadius: 14, objectFit: 'cover', objectPosition: 'center 15%', border: '1px solid #1a3a5c' }}
@@ -110,7 +110,7 @@ export default function PressPage() {
           </figcaption>
         </figure>
         <p style={p}>
-          Joe Letorney is a Global Water Expert, 30-year water treatment expert, and founder of WaterCheckup. He is a {AUTHOR_FORMER_WQA_CREDENTIAL}.
+          Joe Letorney is a Global Water Expert with over 30 years of water treatment experience, and founder of WaterCheckup. He is a {AUTHOR_FORMER_WQA_CREDENTIAL}.
           The WQA Certified Water Specialist (CWS) Level VI credential is former, not current.
         </p>
         <p style={p}>

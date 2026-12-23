@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { CcrFinderLinks } from '@/components/CcrFinderLinks';
+import { epaCcrSearchUrl, isGenericEpaCcrFinderUrl } from '@/lib/epa-ccr-url';
 import { EPA_CCR_FINDER_URL } from '@/lib/epa-data';
 import type { WaterBasicsCardData, WaterBasicsRow } from '@/lib/water-basics';
 
@@ -85,7 +86,9 @@ export function WaterBasicsCard({
   data: WaterBasicsCardData;
   neighboringSystemName?: string;
 }) {
-  const ccrHref = data.ccrHref || EPA_CCR_FINDER_URL;
+  const apex = epaCcrSearchUrl(data.stateCode, data.systemName);
+  const ccrHref = isGenericEpaCcrFinderUrl(data.ccrHref) ? (isGenericEpaCcrFinderUrl(apex) ? EPA_CCR_FINDER_URL : apex) : data.ccrHref;
+  const finderHref = isGenericEpaCcrFinderUrl(data.ccrFinderHref) ? undefined : data.ccrFinderHref;
   return (
     <section aria-labelledby="wc-water-basics-heading" style={CARD}>
       <div style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 4 }}>
@@ -104,7 +107,13 @@ export function WaterBasicsCard({
       </p>
       <div>
         {data.rows.map((row) => (
-          <Row key={row.id} row={row} />
+          <Row
+            key={row.id}
+            row={{
+              ...row,
+              reportHref: isGenericEpaCcrFinderUrl(row.reportHref) ? ccrHref : row.reportHref,
+            }}
+          />
         ))}
       </div>
       <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '12px 0 0' }}>{data.caveat}</p>
@@ -122,7 +131,7 @@ export function WaterBasicsCard({
         <CcrFinderLinks
           stateCode={data.stateCode}
           systemName={data.systemName}
-          finderHref={data.ccrFinderHref || (!data.ccrLabel ? ccrHref : undefined)}
+          finderHref={finderHref}
           googleHref={data.ccrGoogleHref}
         />
       </div>

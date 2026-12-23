@@ -38,17 +38,17 @@ const p: React.CSSProperties = {
 };
 
 const CREDENTIALS_PRIMARY = [
-  'Former Certified Water Treatment Specialist — Level VI (Water Quality Association)',
+  'Former Certified Water Treatment Specialist, Level VI (Water Quality Association)',
   'Former Certified Installer (Water Quality Association)',
 ];
 
 const CREDENTIALS_REST = [
   '30+ Years Water Industry Experience',
-  'Vice President, Durastill Export, Inc. — Water purification systems sold to 100+ countries worldwide',
-  'Founder, The WaterPro, Inc. — New England water treatment',
-  'Published Author — Water Technology Magazine',
-  'Published Author — Water Conditioning & Purification Magazine',
-  'Industry Speaker — Lectured at Water Quality Association conventions throughout career',
+  'Vice President, Durastill Export, Inc. Water purification systems sold to 100+ countries worldwide',
+  'Founder, The WaterPro, Inc. New England water treatment',
+  'Published Author, Water Technology Magazine',
+  'Published Author, Water Conditioning & Purification Magazine',
+  'Industry Speaker. Lectured at Water Quality Association conventions throughout career',
   'Advised thousands of water industry professionals and consumers nationwide',
 ];
 
@@ -108,7 +108,7 @@ const PILLARS = [
   },
   {
     title: 'Real Data',
-    body: 'We use EPA UCMR5 and SDWIS data — the same sources government agencies use — presented in plain English.',
+    body: 'We use EPA UCMR5 and SDWIS data, the same sources government agencies use, presented in plain English.',
   },
   {
     title: 'Real Answers',
@@ -202,7 +202,7 @@ function PullQuote() {
           fontStyle: 'italic',
         }}
       >
-        &ldquo;Most people have no idea what&apos;s in their water. That&apos;s not their fault — the information was
+        &ldquo;Most people have no idea what&apos;s in their water. That&apos;s not their fault. The information was
         never made easy to find. That&apos;s what I&apos;m fixing.&rdquo;
       </p>
       <footer
@@ -303,7 +303,7 @@ export default function AboutPage() {
         <p style={p}>
           That&apos;s really what WaterCheckup is. I want to give people the real truth about water. Not watered down
           information, not scare tactics, just straight honest answers about what&apos;s in your water, what it means for
-          your health, and what to do about it. Testing, contaminants, filters, whole house systems — all of it broken
+          your health, and what to do about it. Testing, contaminants, filters, whole house systems. All of it broken
           down in plain language that anyone can understand without a chemistry degree.
         </p>
         <p style={p}>
@@ -316,22 +316,22 @@ export default function AboutPage() {
         <p style={p}>
           Throughout my career I&apos;ve shared my water expertise beyond the treatment room. I&apos;ve published
           articles in leading water industry trade journals including Water Technology Magazine and Water Conditioning
-          &amp; Purification Magazine — two of the most respected publications in the water treatment field.
+          &amp; Purification Magazine, two of the most respected publications in the water treatment field.
         </p>
         <p style={p}>
           I&apos;ve also lectured at Water Quality Association conventions and advised thousands of water professionals
-          and consumers throughout my career — always with the same goal: helping people understand their water and
+          and consumers throughout my career, always with the same goal: helping people understand their water and
           what to do about it.
         </p>
         <p style={p}>
-          WaterCheckup is the next chapter of that same mission — now available to anyone, anywhere, for free.
+          WaterCheckup is the next chapter of that same mission, now available to anyone, anywhere, for free.
         </p>
 
         <h2 style={h2}>Why I Built WaterCheckup</h2>
         <p style={p}>
           I built WaterCheckup because I felt the need to educate the average consumer on knowing exactly what&apos;s in
           their water and what to do about it. Taking my years of expertise in the field and recommending certified water
-          filtration systems to remove various contaminants. You deserve straight answers — not confusing EPA
+          filtration systems to remove various contaminants. You deserve straight answers, not confusing EPA
           spreadsheets, not generic advice, not a faceless algorithm. Real expertise, applied to your water.
         </p>
 
@@ -350,7 +350,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <h2 style={h2}>Every Type of Water Treatment System — I&apos;ve Installed It</h2>
+        <h2 style={h2}>Every Type of Water Treatment System. I&apos;ve Installed It</h2>
         <div
           style={{
             display: 'grid',

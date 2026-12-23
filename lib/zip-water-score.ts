@@ -10,6 +10,7 @@ import type { ViolationRecord } from '@/lib/health-weighted-grade';
 import { combinedPfasSignals } from '@/lib/combined-pfas';
 import { getCityPfasData } from '@/lib/ucmr5-city-pfas';
 import type { ContaminantRow } from '@/lib/water-contaminants';
+import { hydrateCachedZipReport } from '@/lib/cached-report-hydrate';
 import { replaceLeadWithLcrNinetieth } from '@/lib/lcr-lead';
 
 export function findCityByResolvedPwsid(pwsid: string): { slug: string; cd: (typeof CITIES)[string] } | null {
@@ -182,22 +183,23 @@ export function refreshZipReportScore(
   body: Record<string, unknown>,
   zip: string,
 ): Record<string, unknown> {
-  const pwsid = typeof body.pwsid === 'string' ? body.pwsid : '';
+  const hydrated = hydrateCachedZipReport(body);
+  const pwsid = typeof hydrated.pwsid === 'string' ? hydrated.pwsid : '';
   if (!pwsid) {
-    const next = { ...body };
+    const next = { ...hydrated };
     delete next.rawViolations;
     return next;
   }
   const contaminants = replaceLeadWithLcrNinetieth(
-    Array.isArray(body.contaminants) ? (body.contaminants as ContaminantRow[]) : [],
+    Array.isArray(hydrated.contaminants) ? (hydrated.contaminants as ContaminantRow[]) : [],
     pwsid,
   );
-  const coverage = body.violationCoverage;
+  const coverage = hydrated.violationCoverage;
   const openViolations =
     coverage === 'unavailable'
       ? null
-      : typeof body.openViolations === 'number'
-        ? body.openViolations
+      : typeof hydrated.openViolations === 'number'
+        ? hydrated.openViolations
         : 0;
   const violationRecords = coverage === 'unavailable' ? undefined : violationRecordsFromCachedReport(body);
   const safety = computeZipWaterScore({
@@ -207,10 +209,10 @@ export function refreshZipReportScore(
     openViolations,
     violationRecords,
   });
-  const priorLabel = typeof body.scoreLabel === 'string' ? body.scoreLabel : '';
+  const priorLabel = typeof hydrated.scoreLabel === 'string' ? hydrated.scoreLabel : '';
   const cachedNote = coverage === 'cached' && !/\(using last successful EPA records\)/.test(priorLabel);
   const next: Record<string, unknown> = {
-    ...body,
+    ...hydrated,
     contaminants,
     score: safety.score,
     grade: safety.grade,
