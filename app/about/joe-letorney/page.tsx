@@ -85,14 +85,14 @@ export default function JoeLetorneyAuthorPage() {
         >
           <Image
             src="/joe-letorney.jpeg"
-            alt="Headshot of Joe Letorney, 30-year water treatment expert and founder of WaterCheckup"
+            alt="Headshot of Joe Letorney, Global Water Expert, 30-year water treatment expert and founder of WaterCheckup"
             width={160}
             height={160}
             priority
             style={{ borderRadius: 16, objectFit: 'cover', objectPosition: 'center 15%', border: '1px solid #1a3a5c' }}
           />
           <figcaption style={{ fontSize: 13, color: '#94a3b8', maxWidth: 360, lineHeight: 1.6 }}>
-            Headshot: Joe Letorney, founder of WaterCheckup.
+            Headshot: Joe Letorney, Global Water Expert &amp; founder of WaterCheckup.
           </figcaption>
         </figure>
 
@@ -100,11 +100,11 @@ export default function JoeLetorneyAuthorPage() {
           Joe Letorney
         </h1>
         <p style={{ fontSize: 18, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 22px' }}>
-          30-year water treatment expert · {AUTHOR_FORMER_WQA_CREDENTIAL}. Founder of WaterCheckup.
+          Global Water Expert · 30-year water treatment expert · {AUTHOR_FORMER_WQA_CREDENTIAL}. Founder of WaterCheckup.
         </p>
 
         <ul style={{ margin: '0 0 28px', paddingLeft: 20, color: '#cbd5e1', lineHeight: 1.8, fontSize: 16 }}>
-          <li>30-year water treatment expert</li>
+          <li>Global Water Expert, 30-year water treatment expert</li>
           <li>{AUTHOR_FORMER_WQA_CREDENTIAL}</li>
           <li>Founder of WaterCheckup — free EPA-sourced tap water reports by ZIP</li>
         </ul>

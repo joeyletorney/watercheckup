@@ -106,7 +106,7 @@ export const SITE_COMPARISON_ROWS: {
 ];
 
 export const AUTHOR_REVIEW_BYLINE =
-  'Reviewed by Joe Letorney, 30-year water treatment expert';
+  'Reviewed by Joe Letorney, Global Water Expert, 30-year water treatment expert';
 
 /** Matches /about — certification is historical, not current. */
 export const AUTHOR_FORMER_WQA_CREDENTIAL =
@@ -123,6 +123,6 @@ export const TIKTOK_BIO_UTM_URL =
 
 export const BLOG_AUTHOR_BYLINE = {
   name: 'Joe Letorney',
-  credentials: `30-year water treatment expert · ${AUTHOR_FORMER_WQA_CREDENTIAL}`,
+  credentials: `Global Water Expert · 30-year water treatment expert · ${AUTHOR_FORMER_WQA_CREDENTIAL}`,
   href: AUTHOR_PAGE_PATH,
 } as const;

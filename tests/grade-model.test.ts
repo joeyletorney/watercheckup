@@ -258,7 +258,7 @@ test('how-we-grade is linked from footer, reports, and sitemap', () => {
   assert.match(page, /Every grade on watercheckup.com comes from public EPA data/);
   assert.match(page, /No public water system gets an A from us/);
   assert.match(page, /ceiling of 89/);
-  assert.match(page, /Joe Letorney, Water Expert/);
+  assert.match(page, /AUTHOR_WATER_EXPERT/);
   assert.match(page, /zip code/);
   assert.doesNotMatch(page, /\$\d/);
   const breakdown = readFileSync(join(root, 'components/GradeBreakdown.tsx'), 'utf8');

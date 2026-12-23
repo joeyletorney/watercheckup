@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { CcrFinderLinks } from '@/components/CcrFinderLinks';
 import { EPA_CCR_FINDER_URL } from '@/lib/epa-data';
 import type { WaterBasicsCardData, WaterBasicsRow } from '@/lib/water-basics';
 
@@ -107,14 +108,24 @@ export function WaterBasicsCard({
         ))}
       </div>
       <p style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.55, margin: '12px 0 0' }}>{data.caveat}</p>
-      <a
-        href={ccrHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{ display: 'inline-block', marginTop: 10, fontSize: 13, color: '#67e8f9', fontWeight: 700 }}
-      >
-        {data.ccrLabel || "Find your utility's yearly report on EPA.gov"}
-      </a>
+      {data.ccrLabel ? (
+        <a
+          href={ccrHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'inline-block', marginTop: 10, marginBottom: 8, fontSize: 13, color: '#67e8f9', fontWeight: 700 }}
+        >
+          {data.ccrLabel}
+        </a>
+      ) : null}
+      <div style={{ marginTop: data.ccrLabel ? 4 : 10 }}>
+        <CcrFinderLinks
+          stateCode={data.stateCode}
+          systemName={data.systemName}
+          finderHref={data.ccrFinderHref || (!data.ccrLabel ? ccrHref : undefined)}
+          googleHref={data.ccrGoogleHref}
+        />
+      </div>
     </section>
   );
 }

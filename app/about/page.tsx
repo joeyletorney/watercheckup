@@ -214,7 +214,7 @@ function PullQuote() {
           fontStyle: 'normal',
         }}
       >
-        — Joe Letorney, Founder
+        Joe Letorney, Global Water Expert &amp; Founder
       </footer>
     </blockquote>
   );
@@ -245,12 +245,12 @@ export default function AboutPage() {
               ABOUT THE FOUNDER
             </p>
 
-            <section className="about-hero" aria-label="Joe Letorney, founder">
+            <section className="about-hero" aria-label="Joe Letorney, Global Water Expert and founder">
           <div className="about-hero__portrait">
             <div className="about-hero__portrait-inner">
               <Image
                 src="/joe-letorney.jpeg"
-                alt="Joe Letorney - Founder of WaterCheckup, 30-year water treatment expert"
+                alt="Joe Letorney, Global Water Expert and founder of WaterCheckup, 30-year water treatment expert"
                 width={200}
                 height={200}
                 sizes="(max-width: 767px) 180px, 200px"

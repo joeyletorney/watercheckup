@@ -76,6 +76,17 @@ export function getUcmrVintageLine(): string {
   return `EPA UCMR5 PFAS testing 2023–2025 (EPA final dataset, ${getUcmrSnapshotLabel()}; results through ${ucmrCollectionEndMonthYear()})`;
 }
 
+/**
+ * ZIP/report-card note: a UCMR 5 sample year is the scheduled testing round,
+ * not a stale website date. Uses the year's range already on the card; does
+ * not invent a year.
+ */
+export function getUcmrSampleYearClarification(sampleYearRange?: string | null): string {
+  const sample = String(sampleYearRange || '').trim();
+  const suchAs = sample ? ` (such as ${sample})` : '';
+  return `UCMR 5 sample years${suchAs} show when EPA ran this utility's scheduled nationwide testing round (2023 to 2025). That is not a website update date.`;
+}
+
 export function getPageUpdatedLine(): string {
   return PAGE_UPDATED_LABEL;
 }

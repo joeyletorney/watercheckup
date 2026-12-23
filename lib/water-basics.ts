@@ -45,6 +45,10 @@ export type WaterBasicsCardData = {
   caveat: string;
   ccrHref: string;
   ccrLabel: string;
+  ccrFinderHref?: string;
+  ccrGoogleHref?: string;
+  stateCode?: string;
+  systemName?: string;
 };
 
 export type LiveLcrNinetieth = {
@@ -260,10 +264,14 @@ export function buildWaterBasics(input: {
   cityProfile: CityProfileBasics | null;
   ccrHref?: string;
   ccrLabel?: string;
+  ccrFinderHref?: string;
+  ccrGoogleHref?: string;
+  stateCode?: string;
+  systemName?: string;
   now?: Date;
   violationCoverage?: 'available' | 'cached' | 'unavailable';
 }): WaterBasicsCardData {
-  const ccrHref = input.ccrHref || EPA_CCR_FINDER_URL;
+  const ccrHref = input.ccrHref || input.ccrFinderHref || EPA_CCR_FINDER_URL;
   const now = input.now ?? new Date();
   const profile = input.cityProfile;
   const ccrLabel = input.ccrLabel || "Open your utility's report on EPA.gov";
@@ -423,5 +431,9 @@ export function buildWaterBasics(input: {
     caveat: WATER_BASICS_CAVEAT,
     ccrHref,
     ccrLabel,
+    ccrFinderHref: input.ccrFinderHref,
+    ccrGoogleHref: input.ccrGoogleHref,
+    stateCode: input.stateCode,
+    systemName: input.systemName,
   };
 }

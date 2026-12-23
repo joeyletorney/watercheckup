@@ -7,6 +7,7 @@ import { EPA_DATA_AS_OF } from '@/lib/epa-data-as-of';
 import { AFFILIATE_DISCLOSURE_TEXT } from '@/lib/site-stats';
 import { ScoreGradeDisclaimer } from '@/components/ScoreGradeDisclaimer';
 import {
+  AUTHOR_WATER_EXPERT,
   OVER_AND_NEAR_LIMIT_PARAGRAPHS,
   PFOA_PFOS_LIMIT_EFFECTIVE_LINE,
   PUBLIC_WATER_CAP_WHY_PARAGRAPHS,
@@ -37,7 +38,7 @@ export default function HowWeGradePage() {
       <main className="wc-reading-panel wc-reading-methodology">
         <p style={{ fontSize: 13, fontWeight: 700, color: '#0891b2', letterSpacing: 2, marginBottom: 10 }}>HOW WE GRADE</p>
         <h1>How we grade tap water</h1>
-        <p style={{ fontSize: 14, color: '#64748b', margin: '0 0 16px' }}>Joe Letorney, Water Expert</p>
+        <p style={{ fontSize: 14, color: '#64748b', margin: '0 0 16px' }}>{AUTHOR_WATER_EXPERT}</p>
         <p style={p}>
           Every grade on watercheckup.com comes from public EPA data for the water system that serves your town or zip code. I use the same rules for every town, and I show where each number came from and how old it is. I do not use EWG guidelines. Deductions are measured against EPA health goals (MCLGs) and EPA legal limits, from a water treatment professional&apos;s view.
         </p>

@@ -27,7 +27,8 @@ test('EPA tool pages and ZIP results do not iframe EPA.gov', () => {
   const results = source('app/results/[zip]/ResultsClient.tsx');
   assert.doesNotMatch(results, /in-site|inside our site|VIEW ON WATERCHECKUP/);
   assert.match(results, /Open SDWIS record on EPA\.gov/);
-  assert.match(results, /Open CCR finder on EPA\.gov/);
+  assert.match(results, /CcrFinderLinks/);
+  assert.doesNotMatch(results, /Open CCR finder on EPA\.gov/);
 });
 
 test('ECHO links use the Detailed Facility Report URL, not the 404 facility-info path', () => {

@@ -15,7 +15,7 @@ WaterCheckup is free to use. Some of the filter links on this page are affiliate
 
 ## About
 
-- [Joe Letorney](https://watercheckup.com/about/joe-letorney): Joe Letorney, Water Expert; about 30 years in water treatment; former WQA Level VI Certified Water Specialist.
+- [Joe Letorney](https://watercheckup.com/about/joe-letorney): Joe Letorney, Global Water Expert; over 30 years in water treatment; former WQA Level VI Certified Water Specialist.
 - [About](https://watercheckup.com/about): Who built WaterCheckup and how the site is meant to be used.
 - [Press](https://watercheckup.com/press): Media kit, founder bio, and newsroom resources.
 - [Methodology](https://watercheckup.com/methodology): Data sources and how reports are built from public EPA datasets.
