@@ -121,7 +121,8 @@ test('02330 results page does not present Middleborough as the user\'s town wate
   assert.doesNotMatch(html, /View filter picks for this ZIP/);
   assert.doesNotMatch(html, /the right filters for your home/);
   assert.doesNotMatch(html, /Based on <strong[^>]*>Carver/);
-  assert.doesNotMatch(text, /\$\d/);
+  assert.match(text, /Get Joe.s review for \$29\.95/);
+  assert.doesNotMatch(text.replace(/Get Joe.s review for \$29\.95 →/g, ''), /\$\d/);
 });
 
 test('well ZIP testing panel does not recommend city-water filters from the neighboring supplier', () => {

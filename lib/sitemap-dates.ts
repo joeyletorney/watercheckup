@@ -26,14 +26,15 @@ export { UTILITIES_DATA_LASTMOD } from './epa-data-as-of';
  * Dates follow the last meaningful content commit for that route.
  */
 export const STATIC_PATH_LASTMOD: Record<string, string> = {
-  '': '2026-12-04',
+  '': '2026-12-25',
+  '/review': '2026-12-25',
   '/about': '2026-11-23',
-  '/about/joe-letorney': '2026-11-23',
+  '/about/joe-letorney': '2026-12-24',
   '/press': '2026-12-10',
   '/widget': '2026-11-29',
   '/contact': '2026-11-15',
-  '/privacy': '2026-06-01',
-  '/terms': '2026-06-01',
+  '/privacy': '2026-12-24',
+  '/terms': '2026-12-25',
   '/water': '2026-11-28',
   '/how-we-grade': '2026-12-12',
   '/methodology': '2026-12-11',

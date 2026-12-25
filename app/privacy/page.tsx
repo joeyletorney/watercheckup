@@ -42,7 +42,7 @@ export default function PrivacyPage() {
         <h1 style={{ fontSize: 32, fontWeight: 900, color: '#f1f5f9', lineHeight: 1.2, margin: '0 0 12px' }}>
           Privacy Policy
         </h1>
-        <p style={{ ...p, fontSize: 14, color: '#94a3b8', marginBottom: 28 }}>Last updated: June 2026</p>
+        <p style={{ ...p, fontSize: 14, color: '#94a3b8', marginBottom: 28 }}>Last updated: December 2026</p>
 
         <p style={p}>
           WaterCheckup (&quot;we,&quot; &quot;us&quot;) operates watercheckup.com. This policy explains what we collect,
@@ -58,6 +58,12 @@ export default function PrivacyPage() {
         <p style={p}>
           <strong style={{ color: '#e2e8f0' }}>Newsletter.</strong> If you subscribe, we store your email address to
           send water-quality alerts you requested. You can unsubscribe anytime via the link in any email.
+        </p>
+        <p style={p}>
+          <strong style={{ color: '#e2e8f0' }}>Personal review requests.</strong> When you request a review, we send
+          your email address, report type and selected question to Joe Letorney through Resend so he can reply.
+          The form does not collect files or card details or enroll you in the newsletter. Redact identifying details
+          from any report or quote you later share with Joe.
         </p>
         <p style={p}>
           <strong style={{ color: '#e2e8f0' }}>Utility claim forms.</strong> If you are a public water system operator

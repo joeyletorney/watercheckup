@@ -577,6 +577,17 @@ export default function ResultsClient({ zip, initialData, cityReport }: { zip: s
 
         <PageTapDisclaimer />
 
+        <aside style={{ padding: '18px 20px', borderRadius: 12, border: '1px solid #33607a', background: '#0c233b', marginBottom: 22 }}>
+          <h2 style={{ fontSize: 19, fontWeight: 800, marginBottom: 6 }}>Have a report or a dealer’s quote?</h2>
+          <p style={{ color: '#c6d8e9', fontSize: 15, lineHeight: 1.6, marginBottom: 10 }}>
+            Get a personal second opinion from Joe Letorney, a global water expert with over 30 years of experience.
+            Joe reads your report and writes your recommendation himself, without AI.
+          </p>
+          <Link href="/review" style={{ display: 'inline-block', padding: '8px 0', color: '#76ecdc', fontWeight: 750 }}>
+            Get Joe’s review for $29.95 →
+          </Link>
+        </aside>
+
         <SupplierUpdatesSignup
           zip={zip}
           supplierName={typeof data.systemName === 'string' ? data.systemName : ''}
