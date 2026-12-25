@@ -11,6 +11,7 @@ test('all public request combinations arrive as unpaid inquiries', () => {
     assert.ok(message.includes(decision) && message.includes(report));
     assert.match(message, /No payment collected/);
     assert.match(message, /\$29\.95/);
+    assert.match(message, /I leave affiliate links out of your paid review\./);
   }
 });
 test('rejects extra fields, addresses with header injection and free-form values', () => {

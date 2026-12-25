@@ -55,12 +55,13 @@ export default function TermsPage() {
         <p style={p}>
           WaterCheckup aggregates and summarizes <strong style={{ color: '#e2e8f0' }}>public</strong> drinking-water
           data (EPA SDWIS, UCMR5 PFAS monitoring, and related sources) and presents it in plain language with filter
-          education. Public ZIP reports are free and do not require an account.
+          education. Public zip code reports are free and do not require an account.
         </p>
         <p style={p}>
           An optional <Link href="/review" style={{ color: '#67e8f9' }}>personal water report review</Link> is
           $29.95 for one report and an optional dealer quote. The initial request is free. Joe will confirm
-          timing and payment with you before proceeding. This review cannot certify the safety of your water.
+          timing and payment with you before proceeding. This review cannot verify what is coming out of a
+          particular tap or replace a certified lab test.
         </p>
         <p style={p}>
           Our WaterCheckup scores and letter grades are independent indexes, not official EPA grades, utility ratings, or lab results from your tap. See{' '}

@@ -233,8 +233,9 @@ test('homepage expert line is not duplicated', () => {
   assert.doesNotMatch(home, /id="wc-home-expert-heading">Meet Joe Letorney</);
   assert.match(
     home,
-    /<p>A real water expert with hands-on experience in water treatment, giving honest recommendations\.<\/p>/,
+    /<p>Joe Letorney is a global water expert with over 30 years of experience in water treatment\.<\/p>/,
   );
+  assert.match(home, /href="\/review">Need a personal report review\? \$29\.95 →/);
   assert.doesNotMatch(
     home,
     /Former WQA Certified Water Treatment Specialist, Level VI\. Compare published model evidence/,

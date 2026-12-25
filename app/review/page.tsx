@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function ReviewPage() {
   return (
     <div className={styles.page}>
-      <SiteHeader variant="inner" showCta ctaLabel="Free ZIP report →" ctaHref="/" />
+      <SiteHeader variant="inner" showCta ctaLabel="Free zip code report →" ctaHref="/" />
       <div className={styles.wrap}>
         <div className={styles.hero}>
           <section aria-labelledby="review-title">
@@ -57,8 +57,8 @@ export default function ReviewPage() {
         <section className={styles.faq} aria-labelledby="questions">
           <h2 id="questions">Before you request a review</h2>
           <details><summary>What can I send?</summary><p>One utility report or one home or private well lab report, plus an optional dealer quote. Keep the dates, measurements, units and equipment details visible. Remove names, street addresses, account numbers and payment details.</p></details>
-          <details><summary>What if I just want to check my ZIP?</summary><p>Your <Link href="/">public water report is free</Link>. The $29.95 is for my personal review of your paperwork and your specific question. No subscription.</p></details>
-          <details><summary>Does the review tell me my water is safe?</summary><p>A document review can’t certify your water, test your tap or replace medical advice. For an urgent issue, follow current utility or local health department instructions right away.</p></details>
+          <details><summary>What if I just want to check my zip code?</summary><p>Your <Link href="/">public water report is free</Link>. The $29.95 is for my personal review of your paperwork and your specific question. No subscription.</p></details>
+          <details><summary>Can a document review replace a tap test?</summary><p>A document review can’t certify your water, measure what is at your tap, or replace medical advice. For an urgent issue, follow current utility or local health department instructions right away.</p></details>
           <details><summary>Do you earn money from product links?</summary><p>WaterCheckup may earn a commission from purchases through links on this site. I leave affiliate links out of your paid review.</p></details>
         </section>
       </div>
