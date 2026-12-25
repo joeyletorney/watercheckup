@@ -38,7 +38,7 @@ export default function ReviewPage() {
         </div>
         <section className={styles.steps} aria-labelledby="review-output">
           <h2 id="review-output">What I’ll email you</h2>
-          <p>One page written for your home and the decision you’re trying to make.</p>
+          <p>One page written for your home and the decision you’re trying to make. I send it by email. There is no phone or video call.</p>
           <ol>
             <li><h3>What the numbers mean</h3>Which results matter for your question, what the report leaves out and when I’d test further.</li>
             <li><h3>What I’d keep or change</h3>Whether your current filter or a proposed system fits the concern, and which claims I’d verify.</li>
@@ -59,7 +59,8 @@ export default function ReviewPage() {
           <details><summary>What can I send?</summary><p>One utility report or one home or private well lab report, plus an optional dealer quote. Keep the dates, measurements, units and equipment details visible. Remove names, street addresses, account numbers and payment details.</p></details>
           <details><summary>What if I just want to check my zip code?</summary><p>Your <Link href="/">public water report is free</Link>. The $29.95 is for my personal review of your paperwork and your specific question. No subscription.</p></details>
           <details><summary>Can a document review replace a tap test?</summary><p>A document review can’t certify your water, measure what is at your tap, or replace medical advice. For an urgent issue, follow current utility or local health department instructions right away.</p></details>
-          <details><summary>Do you earn money from product links?</summary><p>WaterCheckup may earn a commission from purchases through links on this site. I leave affiliate links out of your paid review.</p></details>
+          <details><summary>Do you earn money from product links?</summary><p>WaterCheckup may earn a commission when you buy through links on the site or links I share in your review email, at no extra cost to you. I recommend products I genuinely stand behind, name the exact model so you can buy it anywhere, and as an Amazon Associate I earn from qualifying purchases.</p></details>
+          <details><summary>Do you do phone or video calls?</summary><p>No. I write your review and send it by email. There is no phone or video call.</p></details>
         </section>
       </div>
     </div>

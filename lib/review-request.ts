@@ -20,6 +20,7 @@ export function inquiryMessage(order: Inquiry) {
     'Reply to: ' + order.email, 'Report: ' + order.report, 'Goal: ' + order.decision,
     '',
     'Confirm availability and timing, explain how to share a redacted report and optional quote, and arrange the one-time ' + reviewPrice + ' payment.',
-    'Do not ask for card details by email. Send the customer your own one-page review. I leave affiliate links out of your paid review.',
+    'Do not ask for card details by email. Send the customer your own one-page written review by email. There is no phone or video call.',
+    'If you include product links in a solicited review email, disclose commissions. Keep Amazon affiliate links out of PDF attachments.',
   ].join('\n');
 }

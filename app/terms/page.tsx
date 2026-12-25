@@ -60,8 +60,10 @@ export default function TermsPage() {
         <p style={p}>
           An optional <Link href="/review" style={{ color: '#67e8f9' }}>personal water report review</Link> is
           $29.95 for one report and an optional dealer quote. The initial request is free. Joe will confirm
-          timing and payment with you before proceeding. This review cannot verify what is coming out of a
-          particular tap or replace a certified lab test.
+          timing and payment with you before proceeding. The review is written and sent by email. There is
+          no phone or video call. If product links are included in a solicited review email, commissions are
+          disclosed. Amazon affiliate links stay out of PDF attachments. This review cannot verify what is
+          coming out of a particular tap or replace a certified lab test.
         </p>
         <p style={p}>
           Our WaterCheckup scores and letter grades are independent indexes, not official EPA grades, utility ratings, or lab results from your tap. See{' '}
