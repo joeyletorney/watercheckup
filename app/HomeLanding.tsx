@@ -36,9 +36,12 @@ export default function HomeLanding() {
       </div>
       <WaterSearch autoFocusDesktop />
       <p className="wc-home-data-date">{getUtilityDataAsOfLine()} · {getEpaRecordsFreshnessLine()} · {getPageUpdatedLine()}</p>
-      <Link href="/about/joe-letorney" className="wc-founder-intro wc-founder-intro--below-search">
+      <Link href="/review" className="wc-founder-intro wc-founder-intro--below-search">
         <Image src="/joe-letorney.jpeg" alt="" width={44} height={44} />
-        <span><strong>Recommendations from a real Water Expert</strong><span>30 years in water treatment · Meet Joe →</span></span>
+        <span>
+          <strong>Have Joe personally review your water report · $29.95 →</strong>
+          <span>Global water expert · Over 30 years in water treatment · Joe reviews it himself, without AI</span>
+        </span>
       </Link>
     </section>
       <HomeTopThreeFilters />
@@ -64,7 +67,7 @@ export default function HomeLanding() {
         </section>
         <section className="wc-home-expert" aria-labelledby="wc-home-expert-heading">
           <Image src="/joe-letorney.jpeg" alt="Joe Letorney, founder of WaterCheckup" width={96} height={96} style={{ borderRadius: '50%', objectFit: 'cover' }} />
-          <div><h2 id="wc-home-expert-heading">Meet Joe</h2><p>A real water expert with hands-on experience in water treatment, giving honest recommendations.</p><Link href="/about/joe-letorney">Meet Joe →</Link> · <Link href="/methodology">How we use water records →</Link></div>
+          <div><h2 id="wc-home-expert-heading">Meet Joe</h2><p>Joe Letorney is a global water expert with over 30 years of experience in water treatment. He personally reads every paid report and writes your recommendation.</p><Link href="/about/joe-letorney">Meet Joe →</Link> · <Link href="/methodology">How we use water records →</Link></div>
         </section>
         <section className="wc-home-decide" aria-labelledby="wc-home-guides-heading"><h2 id="wc-home-guides-heading">Need help deciding?</h2><div className="wc-home-guide-links">
           <Link href="/lead">Lead in tap water{'\u00A0→'}</Link>

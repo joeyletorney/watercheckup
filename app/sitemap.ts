@@ -50,6 +50,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
 
   const staticEntries = [
     { path: '',              priority: 1.0, changeFreq: 'daily'   as const },
+    { path: '/review',       priority: 0.8, changeFreq: 'monthly' as const },
     { path: '/about',        priority: 0.5, changeFreq: 'monthly' as const },
     { path: '/about/joe-letorney', priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/press',        priority: 0.6,  changeFreq: 'monthly' as const },

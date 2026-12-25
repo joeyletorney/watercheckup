@@ -100,11 +100,16 @@ export default function JoeLetorneyAuthorPage() {
           Joe Letorney
         </h1>
         <p style={{ fontSize: 18, color: '#cbd5e1', lineHeight: 1.7, margin: '0 0 22px' }}>
-          Global Water Expert · 30-year water treatment expert · {AUTHOR_FORMER_WQA_CREDENTIAL}. Founder of WaterCheckup.
+          Global Water Expert · Over 30 years of experience in water treatment · {AUTHOR_FORMER_WQA_CREDENTIAL}. Founder of WaterCheckup.
+        </p>
+
+        <p style={{ marginBottom: 24, color: '#cbd5e1', lineHeight: 1.7 }}>
+          I personally read your water report and write your recommendation. AI doesn’t do the review.{' '}
+          <Link href="/review" style={{ color: '#76ecdc', fontWeight: 700 }}>Request my personal review for $29.95 →</Link>
         </p>
 
         <ul style={{ margin: '0 0 28px', paddingLeft: 20, color: '#cbd5e1', lineHeight: 1.8, fontSize: 16 }}>
-          <li>Global Water Expert, 30-year water treatment expert</li>
+          <li>Over 30 years of experience in water treatment worldwide</li>
           <li>{AUTHOR_FORMER_WQA_CREDENTIAL}</li>
           <li>Founder of WaterCheckup — free EPA-sourced tap water reports by ZIP</li>
         </ul>
