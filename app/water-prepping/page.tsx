@@ -4,6 +4,7 @@ import { withAmazonAssociateTag } from '@/lib/amazon-affiliate';
 import { WATERDROP_REF } from '@/lib/waterdrop-buy';
 import { siteUrl } from '@/lib/site-url';
 import { SiteHeader } from '../components/SiteHeader';
+import { groups, waterGuides } from '@/lib/water-guides';
 import Planner from './Planner';
 import s from './prep.module.css';
 
@@ -29,6 +30,11 @@ export default function WaterPreppingPage() {
         <div className={s.kicker}>Water prepping &nbsp; / &nbsp; Emergency calculator</div>
         <h1>How long would your water last?</h1>
         <p>One 24-pack sounds like plenty. For four people, it covers about <b>19 hours</b> at the CDC minimum. Change the example to see what’s in your pantry.</p>
+        <nav className={s.shortcuts} aria-label="Water prepping tools">
+          <a href="#calculator">Calculator</a>
+          <a href="#guides">{waterGuides.length} emergency water guides</a>
+          <a href="#supplies">Storage supplies</a>
+        </nav>
       </header>
       <Planner />
       <div className={s.notes}>
@@ -52,7 +58,7 @@ export default function WaterPreppingPage() {
           <dt>Do not use</dt><dd>Avoid all tap water use and contact until officials give the all-clear. Use commercially bottled water.</dd>
         </dl>
         <p><b>After the all-clear,</b> follow utility instructions for taps, filters, ice makers and appliances. Discard ice made during the order. <Link href="/blog/boil-water-advisory-what-to-do-and-how-long">Read the boil advisory guide →</Link></p>
-        <div className={s.shop}>
+        <div className={s.shop} id="supplies">
           <h2>What’s worth buying?</h2>
           <p>These are shopping budgets, not price quotes. Check current prices and shipping.</p>
           <section><h3>Under $50 · Start with three days</h3>
@@ -75,6 +81,20 @@ export default function WaterPreppingPage() {
           <p className={s.byline}>By <Link href="/about/joe-letorney">Joe Letorney</Link> · <a href="#calculator">Back to calculator ↑</a></p>
         </div>
       </article>
+      <section id="guides" className={s.directory} aria-labelledby="guides-heading">
+        <h2 id="guides-heading">Water prepping guides</h2>
+        <div className={s.columns}>
+          {groups.map(group => (
+            <div key={group}>
+              <h3>{group}</h3>
+              {waterGuides.filter(item => item.group === group).map(item => (
+                <Link key={item.slug} href={'/water-prepping/' + item.slug}>{item.title}</Link>
+              ))}
+            </div>
+          ))}
+        </div>
+        <a href="#calculator">Back to calculator ↑</a>
+      </section>
     </div>
   </div>;
 }

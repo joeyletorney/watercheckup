@@ -1,0 +1,47 @@
+.feature {
+  position: relative;
+  margin: 32px auto 0;
+  width: min(1052px, 100% - 40px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(18px, 2.3vw, 34px);
+  padding: clamp(20px, 2.4vw, 32px);
+  background: linear-gradient(110deg, #0c3d50, #09253e 75%);
+  border: 1px solid #286079;
+  border-radius: 20px;
+}
+.dial {
+  width: 104px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  color: #dafefa;
+  background: radial-gradient(closest-side, #0c3649 86%, transparent 88%),
+    conic-gradient(#65e3d6 0 calc(19 / 24 * 100%), #2f556b 0);
+  border-radius: 50%;
+  line-height: 1.1;
+}
+.dial strong { font-size: 34px; }
+.dial span, .label { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 750; color: #75e7dc; }
+.feature h2 { margin: 5px 0 8px; color: #f8fafc; font-size: clamp(23px, 2.4vw, 30px); letter-spacing: -.025em; line-height: 1.16; text-wrap: balance; }
+.feature p { margin: 0; color: #d0e1ef; font-size: 16px; line-height: 1.5; max-width: 48ch; }
+.actions { display: grid; gap: 8px; text-align: center; }
+.actions a { padding: 8px 4px; font-size: 15px; color: #b9ecff; text-underline-offset: 4px; }
+.actions a:first-child { background: #70e7d8; color: #082838; border-radius: 10px; padding: 15px; font-weight: 750; text-decoration: none; text-wrap: balance; }
+.actions a:first-child:hover { background: #adfff2; }
+.actions a:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+@media (max-width: 920px) {
+  .feature { grid-template-columns: auto 1fr; }
+  .actions { grid-column: 1 / -1; grid-template-columns: auto auto; align-items: center; }
+}
+@media (max-width: 640px) {
+  .feature { display: block; margin-top: 24px; }
+  .dial { float: right; width: 74px; margin: 0 0 8px 10px; }
+  .dial strong { font-size: 24px; }
+  .dial span { font-size: 10px; }
+  .feature p { clear: both; margin-top: 12px; }
+  .actions { grid-template-columns: 1fr; margin-top: 18px; gap: 6px; }
+}
+@media (max-width: 370px) { .dial { display: none; } }

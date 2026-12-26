@@ -26,7 +26,7 @@ export { UTILITIES_DATA_LASTMOD } from './epa-data-as-of';
  * Dates follow the last meaningful content commit for that route.
  */
 export const STATIC_PATH_LASTMOD: Record<string, string> = {
-  '': '2026-12-04',
+  '': '2026-12-26',
   '/about': '2026-11-23',
   '/about/joe-letorney': '2026-11-23',
   '/press': '2026-12-10',
@@ -40,7 +40,7 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
   '/corrections': '2026-12-12',
   '/faq': '2026-12-10',
   '/contaminants': '2026-12-02',
-  '/blog': '2026-12-17',
+  '/blog': '2026-12-26',
   '/water-prepping': '2026-12-26',
   '/quiz': '2026-11-23',
   '/worst': '2026-11-19',
@@ -67,5 +67,6 @@ export const STATIC_PATH_LASTMOD: Record<string, string> = {
 export const CITY_FILTER_PAGE_LASTMOD = '2026-11-28';
 
 export function staticPathLastmod(path: string): string {
+  if (path.startsWith('/water-prepping/')) return STATIC_PATH_LASTMOD['/water-prepping'];
   return STATIC_PATH_LASTMOD[path] ?? CITY_PAGE_LASTMOD;
 }

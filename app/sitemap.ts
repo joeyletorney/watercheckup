@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next'
 import { BLOG_POST_SLUGS, HIGH_PRIORITY_BLOG_SLUGS } from '@/lib/blog-post-slugs'
 import { BLOG_POST_DATE_MODIFIED } from '@/lib/blog-post-dates'
 import { WATER_CITY_SLUGS, CITIES } from './water/[city]/cities-data'
+import { waterGuides } from '@/lib/water-guides'
 import { SITE_ORIGIN } from '@/lib/site-url'
 import {
   CITY_FILTER_PAGE_LASTMOD,
@@ -54,6 +55,9 @@ function buildSitemap(): MetadataRoute.Sitemap {
     { path: '/about/joe-letorney', priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/press',        priority: 0.6,  changeFreq: 'monthly' as const },
     { path: '/water-prepping', priority: 0.82, changeFreq: 'monthly' as const },
+    ...waterGuides.map(({ slug }) => ({
+      path: `/water-prepping/${slug}`, priority: 0.68, changeFreq: 'monthly' as const,
+    })),
     { path: '/widget',       priority: 0.5,  changeFreq: 'monthly' as const },
     { path: '/contact',      priority: 0.55, changeFreq: 'monthly' as const },
     { path: '/privacy',      priority: 0.35, changeFreq: 'yearly'  as const },

@@ -721,6 +721,7 @@ export default function BlogIndex() {
             Browse expert articles on tap water quality, PFAS, lead, and EPA violations — backed by the only free tool that combines 5 EPA databases.
           </p>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <Link href="/water-prepping#guides" style={{ color: '#76ecde', fontSize: 14, fontWeight: 700, padding: '4px 10px' }}>Emergency water guides →</Link>
             {CATEGORIES.map(cat => (
               <a
                 key={cat.label}

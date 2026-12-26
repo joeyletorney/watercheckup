@@ -5,6 +5,7 @@ import { HomeFilterShop, HomeTopThreeFilters } from '@/components/HomeFilterShop
 import { buildHomeShoppingCategories } from '@/lib/home-shopping';
 import { HomeNewsletterSignup } from '@/components/HomeNewsletterSignup';
 import { WaterSearch } from '@/components/WaterSearch';
+import { WaterPrepFeature } from './components/WaterPrepFeature';
 import { HomeStickyCta } from '@/components/HomeStickyCta';
 import { HOME_FAQS } from '@/lib/site-faq-schema';
 import { latestBlogLinks } from '@/lib/blog-hub-links';
@@ -41,6 +42,7 @@ export default function HomeLanding() {
         <span><strong>Recommendations from a real Water Expert</strong><span>30 years in water treatment · Meet Joe →</span></span>
       </Link>
     </section>
+      <WaterPrepFeature />
       <HomeTopThreeFilters />
       <section id="wc-zip-repeat" className="wc-home-zip-repeat" aria-labelledby="wc-zip-repeat-heading">
         <h2 id="wc-zip-repeat-heading">Free water quality report by ZIP code</h2>
