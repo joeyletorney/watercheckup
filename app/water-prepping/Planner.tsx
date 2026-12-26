@@ -42,7 +42,7 @@ export default function Planner() {
         {field('days', 'Days to cover')}{field('extra', 'Extra gal/day')}
       </div>
       <p>Allow extra for heat, illness, pregnancy, other animals or medical needs. Count any special water separately if it can’t be used for drinking.</p>
-      <h3>Safe water already stored</h3>
+      <h3>Drinking water already stored</h3>
       <div className={s.fields}>
         {field('cases', 'Cases of 24')}{field('gallons', 'Other gallons')}
       </div>
@@ -66,14 +66,14 @@ export default function Planner() {
           <p>Based on {fmt(plan.daily)} gallons a day for {input.days} {input.days === 1 ? 'day' : 'days'}.</p>
           {plan.gap > 1e-9 ? <>
             <h3>Still needed ≈ {fmt(plan.gap)} gal</h3>
-            <p>Buy {plan.jugs} one-gallon {plan.jugs === 1 ? 'jug' : 'jugs'} <b>or</b> {plan.packs} more {plan.packs === 1 ? 'case' : 'cases'}. You can also fill sanitized food-grade containers with safe water.</p>
+            <p>Buy {plan.jugs} one-gallon {plan.jugs === 1 ? 'jug' : 'jugs'} <b>or</b> {plan.packs} more {plan.packs === 1 ? 'case' : 'cases'}. You can also fill sanitized food-grade containers with clean drinking water.</p>
           </> : <h3>You’ve met this storage goal. Check dates and look for leaks.</h3>}
           {input.days < 3 && <p>CDC recommends starting with at least three days of water.</p>}
         </> : <p>Check the highlighted fields. Include at least one person and 1–365 days. Use whole numbers for people, pets and cases. Enter zero for anything you don’t have.</p>}
       </div>
       <div className={s.tips}>
         <h3>Your backup plan</h3>
-        <p>{well ? 'A power failure can stop your well pump. Set aside a reserve before a storm. If your well floods, use a safe alternate supply until the well is inspected, treated and tested.' : 'Save the utility’s emergency number and sign up for local alerts. A running faucet doesn’t rule out a drinking water advisory.'}</p>
+        <p>{well ? 'A power failure can stop your well pump. Set aside a reserve before a storm. If your well floods, use bottled water or another verified drinking water supply until the well is inspected, treated and tested.' : 'Save the utility’s emergency number and sign up for local alerts. A running faucet doesn’t rule out a drinking water advisory.'}</p>
         <p>{apt ? 'Choose containers you can carry up the stairs. Ask management how a power outage affects water pressure on your floor.' : 'Keep water in a cool, shaded spot away from fuel and cleaners. Practice dispensing from the largest jug before you need it.'}</p>
       </div>
       <button type="button" className={s.print} onClick={() => window.print()}>Print my water plan</button>
