@@ -110,6 +110,9 @@ test('homepage canonical is the bare origin and hash URLs are not crawl targets'
   }
   assert.equal(MAIN_NAV_ITEMS[0]?.href, '/');
   assert.equal(MAIN_NAV_ITEMS[1]?.href, '/quiz');
+  assert.ok(MAIN_NAV_ITEMS.some((item) => item.href === '/water-prepping' && item.label === 'Water Prepping'));
+  assert.doesNotMatch(source('app/components/SiteNav.tsx'), /href: '\/worst-violations'/);
+  assert.doesNotMatch(source('app/components/SiteNav.tsx'), /label: 'EPA Violations'/);
 
   for (const rel of [
     'app/components/SiteNav.tsx',

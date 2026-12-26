@@ -9,7 +9,7 @@ export const MAIN_NAV_ITEMS = [
   { href: '/quiz', label: 'Find a Filter', scrollId: 'find-a-filter' },
   { href: '/best-cities', label: 'Best Cities' },
   { href: '/rankings', label: 'Rankings' },
-  { href: '/worst-violations', label: 'EPA Violations' },
+  { href: '/water-prepping', label: 'Water Prepping' },
   { href: '/blog', label: 'Guides' },
   { href: '/about', label: 'About Joe' },
 ] as const;

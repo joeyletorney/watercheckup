@@ -88,7 +88,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(home, /id="wc-home-popular-heading">Popular guides</);
   const popular = home.slice(
     home.indexOf('id="wc-home-popular-heading"'),
-    home.indexOf('id="wc-home-expert-heading"'),
+    home.indexOf('wc-home-resources'),
   );
   for (const href of [
     '/worst-states',
@@ -107,7 +107,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(popular, /Water hardness by city\{'\\u00A0→'\}/);
   assert.match(popular, /Private well water guide\{'\\u00A0→'\}/);
   const css = source('app/globals.css');
-  assert.match(css, /\.wc-home-popular \.wc-home-guide-links,[\s\S]*\.wc-home-decide \.wc-home-guide-links \{[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(css, /\.wc-home-popular \.wc-home-guide-links \{[\s\S]*repeat\(4, minmax\(0, 1fr\)\)/);
   assert.doesNotMatch(popular, /\/water\/gaithersburg/);
   assert.doesNotMatch(popular, /\/utilities\/md\/annapolis/);
   assert.doesNotMatch(popular, /\/water\/san-antonio/);
@@ -123,18 +123,18 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
   assert.match(source('lib/waterdrop-buy.ts'), /ref=anbyjkqb|WATERDROP_REF/);
   assert.match(source('lib/amazon-affiliate.ts'), /watercheckup-20/);
 
-  const decide = home.slice(
-    home.indexOf('id="wc-home-guides-heading"'),
-    home.indexOf('wc-home-resources'),
+  const resources = home.slice(
+    home.indexOf('<details className="wc-home-resources">'),
+    home.indexOf('id="find-a-filter"'),
   );
-  assert.match(decide, /Need help deciding\?/);
-  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water']) {
-    assert.match(decide, new RegExp(`href="${href}"`));
+  assert.match(resources, /<details className="wc-home-resources">/);
+  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water', '/methodology', '/blog/best-under-sink-water-filter', '/worst-violations']) {
+    assert.match(resources, new RegExp(`href="${href}"`));
   }
-  assert.doesNotMatch(decide, /href="\/does-reverse-osmosis-remove-pfas"/);
-  assert.doesNotMatch(decide, /href="\/worst-cities"/);
-  assert.doesNotMatch(decide, /href="\/blog\/best-water-filter-for-lead-removal"/);
-  assert.doesNotMatch(decide, /watercheckup-vs-ewg/);
+  assert.equal((resources.match(/href="\/rankings"/g) ?? []).length, 1);
+  assert.doesNotMatch(resources, /href="\/does-reverse-osmosis-remove-pfas"/);
+  assert.doesNotMatch(resources, /href="\/blog\/best-water-filter-for-lead-removal"/);
+  assert.doesNotMatch(resources, /watercheckup-vs-ewg/);
   assert.match(home, /latestBlogLinks\(8\)/);
   assert.match(home, /\.slice\(0, 3\)/);
 });
