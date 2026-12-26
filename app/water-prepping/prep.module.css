@@ -42,7 +42,7 @@
 .shop section { padding: 24px 0; border-top: 1px solid #ccdbe6; }
 .shop section:first-of-type { margin-top: 18px; }
 .shop section p { margin: 10px 0; }
-.byline { margin-top: 22px; font-size: 15px; }
+.shop .byline { margin-top: 22px; font-size: 15px; }
 @media (max-width: 800px) {
   .panel { grid-template-columns: 1fr; }
   .wrap { padding: 28px 14px 54px; }

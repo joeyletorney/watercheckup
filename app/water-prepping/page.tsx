@@ -40,21 +40,21 @@ export default function WaterPreppingPage() {
         <h2>Before you spend a dollar</h2>
         <p>Walk to the kitchen. Pick up your biggest full jug and pour a glass. Can everyone in your house do it? Five gallons of water weigh about 42 pounds before you count the container. A smaller jug or a spigot can solve a problem a bigger tank won’t.</p>
         <ol>
-          <li><b>Count what’s safe.</b> Start with sealed bottled water. Check dates, seals and leaks. Leave pool water, open tubs and questionable sources out of your drinking supply.</li>
-          <li><b>Fill while the tap is safe.</b> Follow the <a href={storage}>CDC container cleaning steps</a>. Label self-filled containers “Drinking water” with the fill date. Replace the water every six months. Follow the printed date on commercial bottles.</li>
+          <li><b>Count what is ready to drink.</b> Start with sealed bottled water. Check dates, seals and leaks. Leave pool water, open tubs and questionable sources out of your drinking supply.</li>
+          <li><b>Fill while your tap water is normal.</b> Follow the <a href={storage}>CDC container cleaning steps</a>. Label self-filled containers “Drinking water” with the fill date. Replace the water every six months. Follow the printed date on commercial bottles.</li>
           <li><b>Pick a refill point.</b> Write down the utility’s number and where your town posts distribution notices. Find someone who can help carry water if the elevator stops.</li>
         </ol>
         <h2>Read the exact words on the alert</h2>
         <p>Follow local officials. Skip refrigerator water and automatic ice during any advisory. The <a href={alerts}>CDC distinguishes three notices</a>.</p>
         <dl>
-          <dt>Boil water</dt><dd>Use commercially bottled water or bring tap water to a rolling boil for one minute, even after filtering. Above 6,500 feet, boil for three minutes. Let it cool. Use safe water for brushing teeth, preparing food and filling pet bowls.</dd>
-          <dt>Do not drink</dt><dd>Use commercially bottled water for food, drinks, ice and brushing teeth. Boiling won’t make chemical contamination safe. Check the notice for bathing and other uses.</dd>
+          <dt>Boil water</dt><dd>Use commercially bottled water or bring tap water to a rolling boil for one minute, even after filtering. Above 6,500 feet, boil for three minutes. Let it cool. Use bottled or boiled water for brushing teeth, preparing food and filling pet bowls.</dd>
+          <dt>Do not drink</dt><dd>Use commercially bottled water for food, drinks, ice and brushing teeth. Boiling will not remove chemical contamination. Check the notice for bathing and other uses.</dd>
           <dt>Do not use</dt><dd>Avoid all tap water use and contact until officials give the all-clear. Use commercially bottled water.</dd>
         </dl>
         <p><b>After the all-clear,</b> follow utility instructions for taps, filters, ice makers and appliances. Discard ice made during the order. <Link href="/blog/boil-water-advisory-what-to-do-and-how-long">Read the boil advisory guide →</Link></p>
         <div className={s.shop}>
           <h2>What’s worth buying?</h2>
-          <p>These are shopping budgets, not price quotes. Check current prices and shipping. If you buy through these links, WaterCheckup may earn a commission. As an Amazon Associate I earn from qualifying purchases.</p>
+          <p>These are shopping budgets, not price quotes. Check current prices and shipping.</p>
           <section><h3>Under $50 · Start with three days</h3>
             <p>Buy sealed water locally or use sanitized containers you already own. If space is tight, measure the shelf before you shop. A one-gallon jug weighs about eight pounds when full.</p>
             <a href={amazon('1 gallon food grade drinking water storage container screw cap')} rel={sponsored} data-product="One-gallon storage jugs">Compare small drinking water jugs on Amazon →</a>
@@ -68,9 +68,10 @@ export default function WaterPreppingPage() {
             <a href={amazon('55 gallon drinking water storage barrel food grade manual pump kit')} rel={sponsored} data-product="Drinking water storage barrel kits">Compare barrel and pump kits on Amazon →</a>
           </section>
           <section><h3>Do you need a filter?</h3>
-            <p>If you already have safe water and dislike the chlorine taste, a gravity carbon unit such as the Waterdrop King Tank works without electricity. It cannot replace stored water or override an advisory. If fuel or toxic chemicals are suspected, switch sources.</p>
+            <p>If your tap water already meets EPA limits and you dislike the chlorine taste, a gravity carbon unit such as the Waterdrop King Tank works without electricity. It cannot replace stored water or override an advisory. If fuel or toxic chemicals are suspected, switch sources.</p>
             <a href={'https://www.waterdropfilter.com/products/wd-tank-king?ref=' + WATERDROP_REF} rel={sponsored} data-product="Waterdrop King Tank">See the King Tank at Waterdrop →</a>
           </section>
+          <p>If you buy through these links, WaterCheckup may earn a commission. As an Amazon Associate I earn from qualifying purchases.</p>
           <p className={s.byline}>By <Link href="/about/joe-letorney">Joe Letorney</Link> · <a href="#calculator">Back to calculator ↑</a></p>
         </div>
       </article>
