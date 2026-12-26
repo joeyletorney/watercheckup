@@ -66,6 +66,39 @@ test('90210 prefers Beverly Hills over Los Angeles city water', () => {
   assert.match(row.n, /BEVERLY HILLS/i);
 });
 
+test('Coffee County, GA zips map to Coffee County CWS, not Douglasville', () => {
+  assert.equal(packagedZipSupplier('31533')?.p, 'GA0690002', '31533 Douglas is already on the packaged map');
+  assert.equal(getZipSupplier('31533')?.p, 'GA0690002');
+  assert.equal(packagedZipSupplier('31535'), undefined);
+  assert.equal(packagedZipSupplier('31519'), undefined);
+  assert.equal(packagedZipSupplier('31554'), undefined);
+  assert.equal(packagedZipSupplier('31567'), undefined);
+  assert.equal(packagedZipSupplier('31512'), undefined);
+
+  const expected: Record<string, { p: string; n: string }> = {
+    '31533': { p: 'GA0690002', n: 'DOUGLAS' },
+    '31535': { p: 'GA0690002', n: 'DOUGLAS' },
+    '31519': { p: 'GA0690001', n: 'BROXTON' },
+    '31554': { p: 'GA0690003', n: 'NICHOLLS' },
+    '31567': { p: 'GA0690002', n: 'DOUGLAS' },
+    '31512': { p: 'GA0690000', n: 'AMBROSE' },
+  };
+  for (const [zip, want] of Object.entries(expected)) {
+    const row = getZipSupplier(zip);
+    assert.ok(row, zip);
+    assert.equal(row.p, want.p, zip);
+    assert.equal(row.n, want.n, zip);
+    assert.notEqual(row.p, 'GA0970000', zip);
+    assert.notEqual(row.p, 'GA0970001', zip);
+    assert.doesNotMatch(row.n, /DOUGLASVILLE/i, zip);
+  }
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31535']?.p, 'GA0690002');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31519']?.p, 'GA0690001');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31554']?.p, 'GA0690003');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31567']?.p, 'GA0690002');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31512']?.p, 'GA0690000');
+});
+
 test('placeholder and nonexistent ZIPs are not lookupable', () => {
   assert.equal(isLookupableZip('00000'), false);
   assert.equal(isLookupableZip('99999'), false);
@@ -159,6 +192,38 @@ test('90210 lookup uses the Beverly Hills PWSID even when EPA returns a larger n
     assert.match(String(data.systemName), /BEVERLY HILLS/i);
     assert.match(String(data.city), /Beverly Hills/i);
     assert.doesNotMatch(String(data.city), /\d+\s+\S+.*(St|Ave|Rd|Dr)/i);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('31519 Broxton lookup uses Coffee County GA0690001, not a 404', async () => {
+  const original = globalThis.fetch;
+  (globalThis as typeof globalThis & { __wcEpaCircuit?: unknown }).__wcEpaCircuit = { fails: 0, openUntil: 0 };
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.includes('WATER_SYSTEM')) {
+      assert.match(url, /GA0690001/);
+      assert.doesNotMatch(url, /GA0970000|GA0970001/);
+      return new Response(JSON.stringify([{
+        pwsid: 'GA0690001',
+        pws_name: 'BROXTON',
+        city_name: 'BROXTON',
+        state_code: 'GA',
+        population_served_count: '1353',
+        primary_source_code: 'GW',
+        pws_type_code: 'CWS',
+      }]), { headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+  };
+  try {
+    const response = await lookupWaterReport('31519', true);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.pwsid, 'GA0690001');
+    assert.match(String(data.systemName), /BROXTON/i);
+    assert.doesNotMatch(String(data.systemName), /DOUGLASVILLE/i);
   } finally {
     globalThis.fetch = original;
   }

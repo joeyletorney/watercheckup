@@ -348,6 +348,24 @@ test('multi-system zip listing uses the compact index, not utilities.json', () =
   assert.ok(dayton.some((s) => /dayton/i.test(s.name)));
 });
 
+test('Douglas, GA otherSystems does not list Douglasville / Douglas County WSA', () => {
+  const other = listCommunitySystemsServingCity({
+    state: 'GA',
+    city: 'Douglas',
+    excludePwsid: 'GA0690002',
+  });
+  assert.equal(other.some((s) => s.pwsid === 'GA0970000'), false);
+  assert.equal(other.some((s) => s.pwsid === 'GA0970001'), false);
+  assert.equal(other.some((s) => /douglasville/i.test(s.name)), false);
+  const ville = listCommunitySystemsServingCity({
+    state: 'GA',
+    city: 'Douglasville',
+    excludePwsid: 'GA0970000',
+  });
+  assert.ok(ville.some((s) => s.pwsid === 'GA0970001'), 'Douglasville still lists the city system');
+  assert.equal(ville.some((s) => s.pwsid === 'GA0690002'), false, 'Coffee County Douglas stays out of Douglasville');
+});
+
 test('contaminants older than 5 years are history, not a clean Factor A/B score', () => {
   const g = computeGradeFromInputs(base({
     contaminants: [
