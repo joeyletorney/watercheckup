@@ -128,7 +128,7 @@ test('homepage popular guides and ZIP-report matching pick stay wired', () => {
     home.indexOf('id="find-a-filter"'),
   );
   assert.match(resources, /<details className="wc-home-resources">/);
-  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water', '/methodology', '/blog/best-under-sink-water-filter']) {
+  for (const href of ['/lead', '/pfas', '/rankings', '/blog/best-countertop-water-filter', '/blog/best-water-filter-hard-water', '/methodology', '/blog/best-under-sink-water-filter', '/worst-violations']) {
     assert.match(resources, new RegExp(`href="${href}"`));
   }
   assert.equal((resources.match(/href="\/rankings"/g) ?? []).length, 1);

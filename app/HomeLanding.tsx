@@ -76,6 +76,7 @@ export default function HomeLanding() {
           <Link href="/blog/best-water-filter-hard-water">Hard water: softener or filter?{'\u00A0→'}</Link>
           <Link href="/blog/best-water-filter-pitcher-2025">Best water filter pitchers{'\u00A0→'}</Link>
           <Link href="/blog/best-under-sink-water-filter">Best under-sink filters{'\u00A0→'}</Link>
+          <Link href="/worst-violations">EPA violations →</Link>
           {latestPosts.map((post) => (
             <Link key={post.href} href={post.href}>{post.label}{'\u00A0→'}</Link>
           ))}
