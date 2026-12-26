@@ -16,6 +16,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: 'Check your water',
     links: [
       { href: '/', label: 'Search by ZIP' },
+      { href: '/water-prepping', label: 'Emergency water calculator' },
       { href: '/quiz', label: 'Filter quiz' },
       { href: '/utilities', label: 'Water utilities' },
       { href: '/epa/ccr-finder', label: 'Find your CCR' },

@@ -1,0 +1,66 @@
+.page { background: radial-gradient(ellipse 80% 32% at 80% 0%, #0a3651, transparent), #041527; color: #eaf6ff; line-height: 1.55; }
+.wrap { max-width: 1080px; margin: auto; padding: 50px 24px 90px; }
+.hero { max-width: 880px; margin-bottom: 32px; }
+.wrap :is(h1,h2,h3,p,dl,dd) { margin: 0; }
+.wrap :is(h1,h2,h3) { line-height: 1.15; letter-spacing: -.03em; }
+.wrap h1 { font-size: clamp(36px,5vw,54px); margin: 12px 0 16px; }
+.wrap h2 { font-size: clamp(23px,3vw,30px); }
+.wrap h3 { font-size: 20px; }
+.hero p { color: #c2d8eb; font-size: 18px; max-width: 730px; }
+.kicker { text-transform: uppercase; font-size: 13px; font-weight: 800; letter-spacing: .12em; color: #62e3e1; }
+.panel { display: grid; grid-template-columns: 1.17fr 1fr; border: 1px solid #35516c; border-radius: 22px; overflow: hidden; scroll-margin: 24px; }
+.inputs, .result { padding: clamp(22px,3vw,36px); min-width: 0; }
+.inputs { background: #f6fafc; color: #102c45; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.panel button { font-size: 15px; cursor: pointer; border: none; font-weight: 700; }
+.inputs button { color: #03657b; background: transparent; text-decoration: underline; padding: 6px 0; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 18px; margin-top: 16px; }
+.fields label { font-weight: 650; font-size: 15px; min-width: 0; }
+.fields :is(input,select) { display: block; width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #94adbf; color: #102c45; font-size: 17px; margin-top: 4px; background: white; height: 46px; }
+.fields input[aria-invalid=true] { border: 2px solid #ac2534; }
+.inputs :focus-visible, .guide a:focus-visible { outline: 3px solid #007488; outline-offset: 2px; }
+.inputs p { font-size: 14px; color: #496077; margin: 12px 0 20px; }
+.result { background: #0b3049; color: #e8f4ff; display: flex; flex-direction: column; }
+.duration { font-size: clamp(32px,4vw,48px); letter-spacing: -.04em; display: block; margin: 4px 0 18px; line-height: 1.23; overflow-wrap: anywhere; }
+.track { height: 12px; background: #34556e; border-radius: 8px; overflow: hidden; margin-top: 8px; }
+.track div { background: #52dfd0; height: 100%; }
+.result p { margin: 10px 0 18px; color: #d0e4f5; }
+.tips { border-top: 1px solid #43637e; padding-top: 20px; margin: 6px 0 12px; }
+.print { margin-top: auto; padding: 15px; background: #6ae4d8; border-radius: 10px; color: #08283a; }
+.print:hover { background: #abfff4; }
+.notes { color: #bcd1e4; font-size: 15px; margin: 24px 0 40px; }
+.notes p + p { margin-top: 10px; }
+.wrap a { color: inherit; text-underline-offset: 3px; text-decoration: underline; }
+.guide { background: white; border-radius: 20px; color: #243b50; padding: clamp(22px,6vw,68px); font-size: 17px; line-height: 1.7; }
+.guide .kicker, .guide a { color: #006079; font-weight: 700; }
+.guide h2 { margin: 38px 0 16px; color: #092b48; }
+.guide .kicker + h2 { margin-top: 8px; }
+.guide ol { padding-left: 22px; }
+.guide li, .guide dt { margin-top: 12px; }
+.guide dt { font-weight: 800; color: #063b55; }
+.guide dl { padding: 4px 20px 18px; border-left: 4px solid #098491; background: #eff8fb; margin: 20px 0; }
+.shop section { padding: 24px 0; border-top: 1px solid #ccdbe6; }
+.shop section:first-of-type { margin-top: 18px; }
+.shop section p { margin: 10px 0; }
+.byline { margin-top: 22px; font-size: 15px; }
+@media (max-width: 800px) {
+  .panel { grid-template-columns: 1fr; }
+  .wrap { padding: 28px 14px 54px; }
+  .fields { gap: 12px 10px; }
+  .fields select { padding: 5px; font-size: 16px; }
+  .inputs, .result { padding: 20px 16px; }
+}
+@media print {
+  .page :global(.wc-site-header), .print, .inputs button, .shop, .hero p, body:has(.page) footer, body:has(.page) canvas { display: none !important; }
+  .page, .wrap * { background: white !important; color: black !important; }
+  .wrap { padding: 0; }
+  .panel { grid-template-columns: 1fr 1fr; border-radius: 0; }
+  .wrap h1 { font-size: 23px; }
+  .wrap :is(h2,h3), .duration { font-size: 16px; }
+  .inputs, .result, .guide { padding: 12px; }
+  .wrap :is(p,label,select,input,li,dt,dd,span,strong) { font-size: 10pt; line-height: 1.25; }
+  .fields :is(input,select) { height: 26px; padding: 2px; }
+  .fields { margin-top: 6px; gap: 4px 10px; }
+  .track { display: none; }
+  .guide { break-before: page; }
+}
