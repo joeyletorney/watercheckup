@@ -2756,8 +2756,6 @@ button.wc-nav-badge-nsf:focus-visible {
 .wc-shop-video video { max-width:100%; }
 .wc-home-shortcuts { max-width:1000px; margin:48px auto 0; padding:0 24px 64px; }
 .wc-home-shortcuts h2 { color:#f1f5f9; font-size:23px; margin:0 0 14px; }
-.wc-home-expert { display:flex; align-items:center; gap:20px; padding:24px 0; margin-bottom:28px; }
-.wc-home-expert p { color:#cbd5e1; line-height:1.7; font-size:14px; }
 .wc-home-guide-links { display:flex; flex-wrap:wrap; gap:12px; }
 .wc-home-guide-links a { flex:1 1 200px; padding:15px; background:#091c2c; border:1px solid #36566d; border-radius:9px; line-height:1.6; box-sizing:border-box; }
 @media (min-width: 560px) {
@@ -2766,16 +2764,14 @@ button.wc-nav-badge-nsf:focus-visible {
 @media (min-width: 840px) {
   .wc-home-guide-links a { max-width: calc(33.333% - 8px); }
 }
-/* Popular guides + Need help deciding: even 1 / 2 / 4 columns, no leftover row. */
-.wc-home-popular .wc-home-guide-links,
-.wc-home-decide .wc-home-guide-links {
+/* Popular guides: even 1 / 2 / 4 columns, no leftover row. */
+.wc-home-popular .wc-home-guide-links {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
   align-items: stretch;
 }
-.wc-home-popular .wc-home-guide-links a,
-.wc-home-decide .wc-home-guide-links a {
+.wc-home-popular .wc-home-guide-links a {
   flex: none;
   max-width: none;
   min-width: 0;
@@ -2783,16 +2779,51 @@ button.wc-nav-badge-nsf:focus-visible {
   height: 100%;
 }
 @media (min-width: 560px) {
-  .wc-home-popular .wc-home-guide-links,
-  .wc-home-decide .wc-home-guide-links {
+  .wc-home-popular .wc-home-guide-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (min-width: 840px) {
-  .wc-home-popular .wc-home-guide-links,
-  .wc-home-decide .wc-home-guide-links {
+  .wc-home-popular .wc-home-guide-links {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+.wc-home-filter-callout {
+  margin-top: 36px;
+  padding: 28px 22px;
+  text-align: center;
+  border: 1px solid rgba(8,145,178,0.35);
+  border-radius: 16px;
+  background: linear-gradient(165deg, rgba(8,42,72,0.7), rgba(4,16,40,0.85));
+  scroll-margin-top: 80px;
+}
+.wc-home-filter-callout .wc-home-section-eyebrow { margin: 0 0 10px; }
+.wc-home-filter-callout h2 { color: #f8fafc; font-size: 24px; margin: 0 0 8px; }
+.wc-home-filter-callout > p { color: #cbd5e1; font-size: 15px; line-height: 1.65; margin: 0 auto 18px; max-width: 520px; }
+.wc-home-filter-callout-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+}
+.wc-home-filter-callout-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #0891b2;
+  color: #fff !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+.wc-home-filter-callout-links a:not(.wc-home-filter-callout-primary) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
 }
 .wc-home-resources { margin-top:28px; color:#cbd5e1; font-size:14px; }
 .wc-home-resources summary { padding:16px 0; cursor:pointer; font-weight:700; }
@@ -2829,8 +2860,6 @@ button.wc-nav-badge-nsf:focus-visible {
   .wc-shop-choices { gap:8px; }
   .wc-shop-choices button { flex-basis:100%; min-height:44px; padding:10px; }
   .wc-shop-quiz { width:100%; text-align:center; box-sizing:border-box; }
-  .wc-home-expert { align-items:flex-start; gap:14px; }
-  .wc-home-expert img { width:64px; height:64px; }
 }
 .wc-home-simple .wc-search-hero-panel { animation:none; box-shadow:0 6px 24px rgba(0,0,0,.2); }
 .wc-home-simple .wc-search-input { animation:none; }

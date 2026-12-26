@@ -75,10 +75,11 @@ test('homepage ZIP search is numeric, fires form_start, and autofocuses only on 
   assert.ok(home.indexOf('<WaterSearch autoFocusDesktop') < home.indexOf('wc-founder-intro'));
   assert.ok(home.indexOf('<HomeTopThreeFilters') > home.indexOf('wc-founder-intro'));
   assert.ok(home.indexOf('id="wc-zip-repeat"') > home.indexOf('<HomeTopThreeFilters'));
-  assert.ok(home.indexOf('id="wc-zip-repeat"') < home.indexOf('Need help deciding?'));
-  assert.ok(home.indexOf('<HomeTopThreeFilters') < home.indexOf('Need help deciding?'));
-  assert.ok(home.indexOf('<HomeFilterShop') > home.indexOf('Need help deciding?'));
-  assert.ok(home.indexOf('<HomeFilterShop') < home.indexOf('wc-home-faq-heading'));
+  assert.ok(home.indexOf('id="wc-zip-repeat"') < home.indexOf('id="wc-home-popular-heading"'));
+  assert.ok(home.indexOf('<HomeTopThreeFilters') < home.indexOf('id="wc-home-popular-heading"'));
+  assert.doesNotMatch(home, /<HomeFilterShop/);
+  assert.ok(home.indexOf('id="find-a-filter"') > home.indexOf('wc-home-resources'));
+  assert.ok(home.indexOf('id="find-a-filter"') < home.indexOf('wc-home-faq-heading'));
 
   const sticky = readFileSync(join(root, 'components/HomeStickyCta.tsx'), 'utf8');
   assert.match(sticky, /wc-hero-anchor/);
