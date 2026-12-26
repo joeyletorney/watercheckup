@@ -80,7 +80,6 @@ test('Coffee County, GA zips map to Coffee County CWS, not Douglasville', () => 
     '31535': { p: 'GA0690002', n: 'DOUGLAS' },
     '31519': { p: 'GA0690001', n: 'BROXTON' },
     '31554': { p: 'GA0690003', n: 'NICHOLLS' },
-    '31567': { p: 'GA0690002', n: 'DOUGLAS' },
     '31512': { p: 'GA0690000', n: 'AMBROSE' },
   };
   for (const [zip, want] of Object.entries(expected)) {
@@ -95,7 +94,7 @@ test('Coffee County, GA zips map to Coffee County CWS, not Douglasville', () => 
   assert.equal(ZIP_SUPPLIER_OVERRIDES['31535']?.p, 'GA0690002');
   assert.equal(ZIP_SUPPLIER_OVERRIDES['31519']?.p, 'GA0690001');
   assert.equal(ZIP_SUPPLIER_OVERRIDES['31554']?.p, 'GA0690003');
-  assert.equal(ZIP_SUPPLIER_OVERRIDES['31567']?.p, 'GA0690002');
+  assert.equal(ZIP_SUPPLIER_OVERRIDES['31567'], undefined, 'West Green is a well-area ZIP, not a Douglas remap');
   assert.equal(ZIP_SUPPLIER_OVERRIDES['31512']?.p, 'GA0690000');
 });
 

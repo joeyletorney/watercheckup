@@ -27,14 +27,27 @@ const FILE = payloadRaw as FileShape;
 
 /**
  * Whole-token city match so "Douglas" does not hit "Douglasville".
- * When EPA lists cities served, use that field only — utility names can
- * mention a different county (DOUGLASVILLE-DOUGLAS COUNTY WSA).
  */
 export function fieldServesCity(field: string, city: string): boolean {
   const needle = city.trim().toLowerCase();
   if (!needle) return false;
   const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '[^a-z0-9]+');
   return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:[^a-z0-9]|$)`).test(field.toLowerCase());
+}
+
+/**
+ * A system serves the city if citiesServed or the system name contains it
+ * as a whole token. Name-only hits that also contain `{city}ville` are
+ * skipped so "DOUGLASVILLE-DOUGLAS COUNTY WSA" does not appear on Douglas, GA.
+ */
+export function communitySystemServesCity(
+  system: { n: string; c?: string },
+  city: string,
+): boolean {
+  if (fieldServesCity(system.c || '', city)) return true;
+  if (!fieldServesCity(system.n, city)) return false;
+  if (fieldServesCity(system.n, `${city}ville`)) return false;
+  return true;
 }
 
 export function listCommunitySystemsServingCity(opts: {
@@ -53,10 +66,7 @@ export function listCommunitySystemsServingCity(opts: {
   for (const u of list) {
     const id = u.p.trim().toUpperCase();
     if (id === exclude) continue;
-    const servesCity = u.c
-      ? fieldServesCity(u.c, city)
-      : fieldServesCity(u.n, city);
-    if (!servesCity) continue;
+    if (!communitySystemServesCity(u, city)) continue;
     out.push({ pwsid: id, name: u.n, populationServed: u.pop });
     if (out.length >= limit) break;
   }

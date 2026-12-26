@@ -118,9 +118,9 @@ export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
    * Municipal CWS rows from `data/utilities.json` (ECHO SDWA 2026-12-15):
    *   GA0690000 AMBROSE, GA0690001 BROXTON, GA0690002 DOUGLAS, GA0690003 NICHOLLS.
    * West Green (31567) has no municipal CWS (only NTNCWS GA0690006 West Green
-   * Elementary School), so it uses the county seat’s system, same nearest-CWS
-   * rule as the packaged map. Do not use Douglas County / Douglasville
-   * (GA097xxxx) — that is metro Atlanta, not Coffee County.
+   * Elementary School) — flagged as a private-well ZIP in zip-private-well.ts
+   * with City of Douglas as the nearest neighbor, not as West Green’s own
+   * supply. Do not use Douglas County / Douglasville (GA097xxxx).
    */
   '31535': {
     p: 'GA0690002',
@@ -144,14 +144,6 @@ export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
     c: 'NICHOLLS',
     s: 'GA',
     pop: 3514,
-    src: 'GW',
-  },
-  '31567': {
-    p: 'GA0690002',
-    n: 'DOUGLAS',
-    c: 'DOUGLAS',
-    s: 'GA',
-    pop: 13684,
     src: 'GW',
   },
   '31512': {

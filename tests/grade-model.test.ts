@@ -22,7 +22,7 @@ import { PFAS_GRADE_CONFIG } from '../lib/pfas-grade-config';
 import { parseIsoDay } from '../lib/grade-model-version';
 import { getWaterNotices } from '../lib/water-notices';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
-import { listCommunitySystemsServingCity } from '../lib/city-community-systems';
+import { communitySystemServesCity, listCommunitySystemsServingCity } from '../lib/city-community-systems';
 
 const root = process.cwd();
 const REF = parseIsoDay('2026-12-11');
@@ -349,6 +349,15 @@ test('multi-system zip listing uses the compact index, not utilities.json', () =
 });
 
 test('Douglas, GA otherSystems does not list Douglasville / Douglas County WSA', () => {
+  assert.equal(
+    communitySystemServesCity({ n: 'DOUGLASVILLE-DOUGLAS COUNTY WSA', c: 'DOUGLASVILLE' }, 'Douglas'),
+    false,
+  );
+  assert.equal(
+    communitySystemServesCity({ n: 'ATLANTA-FULTON COUNTY WATER', c: 'ATLANTA' }, 'Fulton'),
+    true,
+    'regional names can still match a city that citiesServed omitted',
+  );
   const other = listCommunitySystemsServingCity({
     state: 'GA',
     city: 'Douglas',

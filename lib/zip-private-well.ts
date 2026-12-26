@@ -83,10 +83,25 @@ const TAUNTON: PrivateWellNearestSystem = {
   src: 'SW',
 };
 
+const DOUGLAS_GA: PrivateWellNearestSystem = {
+  pwsid: 'GA0690002',
+  name: 'DOUGLAS',
+  city: 'DOUGLAS',
+  href: '/utilities/ga/douglas',
+  pop: 13684,
+  src: 'GW',
+};
+
 /**
  * Hand-reviewed zip codes with no municipal public water system in EPA
  * records. Start with 02330 Carver; the rest are the same nearest-system
  * fallback in neighboring Plymouth/Bristol towns.
+ *
+ * 31567 West Green, GA was absent from the packaged ZIP map (live lookup
+ * 404'd). Coffee County SDWIS has no municipal CWS for West Green (only
+ * NTNCWS GA0690006 West Green Elementary School), so this is a well-area
+ * ZIP with City of Douglas as the nearest neighbor — not West Green’s own
+ * supply.
  */
 export const PRIVATE_WELL_ZIP_OVERRIDES: Record<string, PrivateWellZipRecord> = {
   '02330': { town: 'Carver', state: 'MA', nearest: MIDDLEBOROUGH },
@@ -94,6 +109,7 @@ export const PRIVATE_WELL_ZIP_OVERRIDES: Record<string, PrivateWellZipRecord> = 
   '02367': { town: 'Plympton', state: 'MA', nearest: MIDDLEBOROUGH },
   '02770': { town: 'Rochester', state: 'MA', nearest: MIDDLEBOROUGH },
   '02779': { town: 'Berkley', state: 'MA', nearest: TAUNTON },
+  '31567': { town: 'West Green', state: 'GA', nearest: DOUGLAS_GA },
 };
 
 export const PRIVATE_WELL_SDWA_NOTE =

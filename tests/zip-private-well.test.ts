@@ -31,10 +31,10 @@ function visibleText(html: string): string {
     .trim();
 }
 
-test('five well-only zip codes are flagged; genuine town systems are not', () => {
+test('well-only zip codes are flagged; genuine town systems are not', () => {
   const flagged = flaggedPrivateWellZips();
-  assert.deepEqual(flagged, ['02330', '02366', '02367', '02770', '02779']);
-  assert.equal(flagged.length, 5);
+  assert.deepEqual(flagged, ['02330', '02366', '02367', '02770', '02779', '31567']);
+  assert.equal(flagged.length, 6);
 
   const carver = getPrivateWellZip('02330');
   assert.ok(carver);
@@ -47,6 +47,14 @@ test('five well-only zip codes are flagged; genuine town systems are not', () =>
   assert.equal(getPrivateWellZip('02346'), undefined, 'Middleborough has town water; remapped in ZIP_SUPPLIER_OVERRIDES');
   assert.equal(getPrivateWellZip('02766'), undefined, 'Norton has a municipal CWS');
   assert.equal(getPrivateWellZip('02347'), undefined, 'Lakeville may be on Taunton water');
+  assert.equal(getPrivateWellZip('31533'), undefined, 'Douglas, GA has a municipal CWS');
+  const westGreen = getPrivateWellZip('31567');
+  assert.ok(westGreen);
+  assert.equal(westGreen.town, 'West Green');
+  assert.equal(westGreen.state, 'GA');
+  assert.equal(westGreen.nearest.pwsid, 'GA0690002');
+  assert.equal(westGreen.nearest.name, 'DOUGLAS');
+  assert.equal(getZipSupplier('31567'), undefined, 'West Green is not remapped as Douglas municipal water');
 
   const mapped = getZipSupplier('02330');
   assert.equal(mapped?.p, 'MA4182000');
@@ -250,6 +258,40 @@ test('02366 uses the Carver well notice and Middleborough as the neighboring sys
     assert.equal(response.status, 200);
     assert.equal(data.privateWellArea?.town, 'South Carver');
     assert.equal(data.pwsid, 'MA4182000');
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test('31567 West Green lookup is not a 404 and does not present Douglas as the town supply', async () => {
+  const original = globalThis.fetch;
+  (globalThis as typeof globalThis & { __wcEpaCircuit?: unknown }).__wcEpaCircuit = { fails: 0, openUntil: 0 };
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (url.includes('WATER_SYSTEM')) {
+      assert.match(url, /GA0690002/);
+      assert.doesNotMatch(url, /GA0970000|GA0970001|GA0690006/);
+      return new Response(JSON.stringify([{
+        pwsid: 'GA0690002',
+        pws_name: 'DOUGLAS',
+        city_name: 'DOUGLAS',
+        state_code: 'GA',
+        population_served_count: '13684',
+        primary_source_code: 'GW',
+        pws_type_code: 'CWS',
+      }]), { headers: { 'Content-Type': 'application/json' } });
+    }
+    return new Response('[]', { headers: { 'Content-Type': 'application/json' } });
+  };
+  try {
+    const response = await lookupWaterReport('31567', true);
+    const data = await response.json();
+    assert.equal(response.status, 200);
+    assert.equal(data.pwsid, 'GA0690002');
+    assert.equal(data.privateWellArea?.town, 'West Green');
+    assert.equal(data.privateWellArea?.nearestPwsid, 'GA0690002');
+    assert.match(String(data.city), /West Green/i);
+    assert.doesNotMatch(String(data.city), /Douglasville/i);
   } finally {
     globalThis.fetch = original;
   }
