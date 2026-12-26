@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { SiteHeader } from './components/SiteHeader';
-import { HomeTopThreeFilters } from '@/components/HomeFilterShop';
 import { HomeNewsletterSignup } from '@/components/HomeNewsletterSignup';
 import { WaterSearch } from '@/components/WaterSearch';
 import { WaterPrepFeature } from './components/WaterPrepFeature';
@@ -10,7 +9,7 @@ import { HOME_FAQS } from '@/lib/site-faq-schema';
 import { latestBlogLinks } from '@/lib/blog-hub-links';
 import { getEpaRecordsFreshnessLine, getPageUpdatedLine, getUtilityDataAsOfLine } from '@/lib/water-data-meta';
 
-/** Keep the homepage content on the server; only search, product photos and signup need browser code. */
+/** Keep the homepage content on the server; only search and signup need browser code. */
 export default function HomeLanding() {
   const popularHrefs = new Set([
     '/worst-states',
@@ -42,13 +41,6 @@ export default function HomeLanding() {
       </Link>
     </section>
       <WaterPrepFeature />
-      <HomeTopThreeFilters />
-      <section id="wc-zip-repeat" className="wc-home-zip-repeat" aria-labelledby="wc-zip-repeat-heading">
-        <h2 id="wc-zip-repeat-heading">Free water quality report by ZIP code</h2>
-        <p>Check water quality by ZIP code for free, with no signup. Your city average is not your tap. Look up your public water supplier, then take the 60-second filter quiz.</p>
-        <WaterSearch variant="compact" idPrefix="wc-repeat" />
-        <Link href="/quiz" className="wc-home-zip-repeat-quiz">Take the 60-second filter quiz →</Link>
-      </section>
       <div className="wc-home-shortcuts">
         <section className="wc-home-popular" aria-labelledby="wc-home-popular-heading">
           <h2 id="wc-home-popular-heading">Popular guides</h2>
@@ -83,6 +75,7 @@ export default function HomeLanding() {
           <Link href="/blog/best-countertop-water-filter">Countertop and pitcher comparison{'\u00A0→'}</Link>
           <Link href="/blog/best-water-filter-hard-water">Hard water: softener or filter?{'\u00A0→'}</Link>
           <Link href="/blog/best-water-filter-pitcher-2025">Best water filter pitchers{'\u00A0→'}</Link>
+          <Link href="/blog/best-under-sink-water-filter">Best under-sink filters{'\u00A0→'}</Link>
           {latestPosts.map((post) => (
             <Link key={post.href} href={post.href}>{post.label}{'\u00A0→'}</Link>
           ))}
@@ -95,6 +88,12 @@ export default function HomeLanding() {
             <Link href="/quiz" className="wc-home-filter-callout-primary">Take the 60-second filter quiz →</Link>
             <Link href="/blog/best-countertop-water-filter">Countertop and pitcher comparison →</Link>
           </div>
+        </section>
+        <section id="wc-zip-repeat" className="wc-home-zip-repeat" aria-labelledby="wc-zip-repeat-heading">
+          <h2 id="wc-zip-repeat-heading">Free water quality report by ZIP code</h2>
+          <p>Check water quality by ZIP code for free, with no signup. Your city average is not your tap. Look up your public water supplier, then take the 60-second filter quiz.</p>
+          <WaterSearch variant="compact" idPrefix="wc-repeat" />
+          <Link href="/quiz" className="wc-home-zip-repeat-quiz">Take the 60-second filter quiz →</Link>
         </section>
         <section aria-labelledby="wc-home-faq-heading" className="wc-home-faq">
           <h2 id="wc-home-faq-heading">Tap water quality by ZIP code — FAQ</h2>

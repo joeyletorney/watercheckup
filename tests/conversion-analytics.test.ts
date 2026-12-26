@@ -73,12 +73,12 @@ test('homepage ZIP search is numeric, fires form_start, and autofocuses only on 
   assert.match(home, /idPrefix="wc-repeat"/);
   assert.match(home, /Free water quality report by ZIP code/);
   assert.ok(home.indexOf('<WaterSearch autoFocusDesktop') < home.indexOf('wc-founder-intro'));
-  assert.ok(home.indexOf('<HomeTopThreeFilters') > home.indexOf('wc-founder-intro'));
-  assert.ok(home.indexOf('id="wc-zip-repeat"') > home.indexOf('<HomeTopThreeFilters'));
-  assert.ok(home.indexOf('id="wc-zip-repeat"') < home.indexOf('id="wc-home-popular-heading"'));
-  assert.ok(home.indexOf('<HomeTopThreeFilters') < home.indexOf('id="wc-home-popular-heading"'));
+  assert.doesNotMatch(home, /<HomeTopThreeFilters/);
   assert.doesNotMatch(home, /<HomeFilterShop/);
+  assert.ok(home.indexOf('id="wc-home-popular-heading"') > home.indexOf('wc-founder-intro'));
   assert.ok(home.indexOf('id="find-a-filter"') > home.indexOf('wc-home-resources'));
+  assert.ok(home.indexOf('id="wc-zip-repeat"') > home.indexOf('id="find-a-filter"'));
+  assert.ok(home.indexOf('id="wc-zip-repeat"') < home.indexOf('wc-home-faq-heading'));
   assert.ok(home.indexOf('id="find-a-filter"') < home.indexOf('wc-home-faq-heading'));
 
   const sticky = readFileSync(join(root, 'components/HomeStickyCta.tsx'), 'utf8');

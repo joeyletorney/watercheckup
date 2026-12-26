@@ -3293,6 +3293,7 @@ button.wc-nav-badge-nsf:focus-visible {
   .wc-search-compact-row { flex-direction: column; }
   .wc-search-compact-submit { width: 100%; }
   .wc-home-zip-repeat { margin-left: 20px; margin-right: 20px; padding: 22px 16px; }
+  .wc-home-shortcuts .wc-home-zip-repeat { margin-left: auto; margin-right: auto; }
   .wc-home-sticky-cta .wc-search-compact-label { display: none; margin: 0; }
   .wc-home-sticky-cta .wc-search-compact-row { flex-direction: row; }
   .wc-home-sticky-cta .wc-search-compact-submit { width: auto; min-width: 104px; }
