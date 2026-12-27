@@ -22,7 +22,7 @@ import { PFAS_GRADE_CONFIG } from '../lib/pfas-grade-config';
 import { parseIsoDay } from '../lib/grade-model-version';
 import { getWaterNotices } from '../lib/water-notices';
 import { decodePfasMonitoring } from '../lib/pfas-monitoring';
-import { listCommunitySystemsServingCity } from '../lib/city-community-systems';
+import { communitySystemServesCity, listCommunitySystemsServingCity } from '../lib/city-community-systems';
 
 const root = process.cwd();
 const REF = parseIsoDay('2026-12-11');
@@ -346,6 +346,33 @@ test('multi-system zip listing uses the compact index, not utilities.json', () =
   assert.ok(dayton.length > 0, 'Dayton zip reports should list other community systems');
   assert.equal(dayton.some((s) => s.pwsid === 'OH5703512'), false);
   assert.ok(dayton.some((s) => /dayton/i.test(s.name)));
+});
+
+test('Douglas, GA otherSystems does not list Douglasville / Douglas County WSA', () => {
+  assert.equal(
+    communitySystemServesCity({ n: 'DOUGLASVILLE-DOUGLAS COUNTY WSA', c: 'DOUGLASVILLE' }, 'Douglas'),
+    false,
+  );
+  assert.equal(
+    communitySystemServesCity({ n: 'ATLANTA-FULTON COUNTY WATER', c: 'ATLANTA' }, 'Fulton'),
+    true,
+    'regional names can still match a city that citiesServed omitted',
+  );
+  const other = listCommunitySystemsServingCity({
+    state: 'GA',
+    city: 'Douglas',
+    excludePwsid: 'GA0690002',
+  });
+  assert.equal(other.some((s) => s.pwsid === 'GA0970000'), false);
+  assert.equal(other.some((s) => s.pwsid === 'GA0970001'), false);
+  assert.equal(other.some((s) => /douglasville/i.test(s.name)), false);
+  const ville = listCommunitySystemsServingCity({
+    state: 'GA',
+    city: 'Douglasville',
+    excludePwsid: 'GA0970000',
+  });
+  assert.ok(ville.some((s) => s.pwsid === 'GA0970001'), 'Douglasville still lists the city system');
+  assert.equal(ville.some((s) => s.pwsid === 'GA0690002'), false, 'Coffee County Douglas stays out of Douglasville');
 });
 
 test('contaminants older than 5 years are history, not a clean Factor A/B score', () => {

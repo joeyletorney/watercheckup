@@ -113,6 +113,47 @@ export const ZIP_SUPPLIER_OVERRIDES: Record<string, ZipRecord> = {
     pop: 141527,
     src: 'GW',
   },
+  /**
+   * Coffee County, GA (FIPS 069) — missing from the packaged ZIP map.
+   * Municipal CWS rows from `data/utilities.json` (ECHO SDWA 2026-12-15):
+   *   GA0690000 AMBROSE, GA0690001 BROXTON, GA0690002 DOUGLAS, GA0690003 NICHOLLS.
+   * West Green (31567) has no municipal CWS (only NTNCWS GA0690006 West Green
+   * Elementary School) — flagged as a private-well ZIP in zip-private-well.ts
+   * with City of Douglas as the nearest neighbor, not as West Green’s own
+   * supply. Do not use Douglas County / Douglasville (GA097xxxx).
+   */
+  '31535': {
+    p: 'GA0690002',
+    n: 'DOUGLAS',
+    c: 'DOUGLAS',
+    s: 'GA',
+    pop: 13684,
+    src: 'GW',
+  },
+  '31519': {
+    p: 'GA0690001',
+    n: 'BROXTON',
+    c: 'BROXTON',
+    s: 'GA',
+    pop: 1353,
+    src: 'GW',
+  },
+  '31554': {
+    p: 'GA0690003',
+    n: 'NICHOLLS',
+    c: 'NICHOLLS',
+    s: 'GA',
+    pop: 3514,
+    src: 'GW',
+  },
+  '31512': {
+    p: 'GA0690000',
+    n: 'AMBROSE',
+    c: 'AMBROSE',
+    s: 'GA',
+    pop: 332,
+    src: 'GW',
+  },
 };
 
 const INVALID_ZIPS = new Set(['00000', '99999']);
